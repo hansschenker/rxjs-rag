@@ -1,17 +1,126 @@
-# RxJS RAG
+# RxJS RAG — Reactive Behavioral Retrieval
 
-Symbolic, knowledge-grounded retrieval for the RxJS Construction Engine.
+### API Index · Semantic Knowledge · Semantic Topology
 
-Target RxJS: **7.8.2**.
+**Version 0.1.0 · RxJS 7.8.2 · 2026-12-09**
 
-The three complementary knowledge dimensions:
+The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
-- API Index: what exists.
-- Semantic Knowledge: what it means.
-- Semantic Topology: how it is connected.
+> Discover by Similarity. Select by Semantics. Compose by Rules. Verify by Specification.
 
-The [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md) in [rxjs-ops](https://github.com/hansschenker/rxjs-ops) governs the curated knowledge units. The [operator semantics](https://github.com/hansschenker/rxjs-operator-semantics) and [semantic topology](https://github.com/hansschenker/rxjs-semantic-topology) are independent source projects. This repository is the retrieval layer, not the authoritative editor of their knowledge.
+```mermaid
+flowchart TD
+  API["API Index: what exists"] --> K["Versioned retrieval snapshot"]
+  SEM["Semantic Knowledge: what it means"] --> K
+  RST["Semantic Topology: how it relates"] --> K
+  OST["Operator Semantic Template: seven perspectives"] --> SEM
+  Q["LLM / Construction Engine: query and explicit constraints"] --> RET["Discover, constrain, expand, assemble"]
+  K --> RET
+  RET --> C["Candidates + discriminators + provenance"]
+  C --> E["Construction Engine: interpret, specialize, compose, verify"]
+```
 
-Discover by Similarity. Select by Semantics. Compose by Rules. Verify by Specification.
+## Three complementary knowledge dimensions
 
-**Contributors:** Hans Schenker — project direction and reactive domain concepts; OpenAI ChatGPT (GPT-6.2) — co-author and AI-assisted architecture and implementation.
+| Dimension | Source | Initial implementation |
+| --- | --- | --- |
+| API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 6 seven-perspective RKUs; 111 imported operator fingerprints |
+| Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
+
+The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
+
+The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The six RKUs are reviewed starter records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local six-record crosswalk until OPS-01 through OPS-04 mature.
+
+## Seven semantic perspectives
+
+1. Semantic Identity
+2. Semantic Vocabulary
+3. Semantic Intentions
+4. Domain Examples
+5. Semantic Vector
+6. Semantic Neighbors
+7. Semantic Discriminators
+
+The starter records distinguish **mergeMap / switchMap / concatMap / exhaustMap** and **scan / reduce**. The semantic vector consists of named, interpretable properties, not opaque embeddings. The canonical RST strategy `VAL.Accumulate` covers both scan and reduce; the emission discriminator distinguishes the variants.
+
+## Run
+
+Node.js 22.6+ for the optional TypeScript adapter. The JavaScript retrieval core and HTTP/CLI have no external runtime dependencies.
+
+```sh
+npm test
+npm run query -- 'accumulate values'
+npm run query -- 'accumulate values' '{"value.emissionPolicy":"per-source-next"}'
+npm run query -- 'process requests' '{"concurrency.innerPolicy":"only-latest"}'
+npm run query -- 'rxjs/operators:merge'
+npm run serve
+```
+
+```sh
+curl -s http://127.0.0.1:8787/retrieve \
+  -H 'content-type: application/json' \
+  -d '{"query":"process requests","constraints":{"concurrency.innerPolicy":"only-latest"}}'
+```
+
+Expected: the scoped switchMap record, API bindings, existing fingerprint, graph context including `CON.Latest`, and evidence. Without the constraint, the generic request must remain ambiguous. Exact API lookups outside the six records return API-only context, not fabricated RKU knowledge.
+
+For RxJS and the typed adapter:
+```sh
+npm install
+npm run typecheck
+npm run test:rxjs
+```
+
+```ts
+import { loadKnowledge } from './src/knowledge.mjs';
+import { retrieve$ } from './src/reactive.ts';
+
+const knowledge = loadKnowledge();
+const result$ = retrieve$(knowledge, {
+  query: 'accumulate values',
+  constraints: { 'value.emissionPolicy': 'per-source-next' }
+});
+result$.subscribe(result => console.log(result.status));
+```
+
+The typed RxJS adapter describes a cold, synchronous retrieval computation; work begins on subscription. Each subscription emits its own result and completes or errors. No sharing or scheduling is introduced. Cancelling a synchronous computation cannot preempt CPU work already running. Keep the supplied knowledge snapshot read-only.
+
+## Retrieval design
+
+Exact API bindings and normalized phrase cues discover candidate records. With explicit constraints, all curated candidates (or the exact API scope) are checked, including candidates with no lexical phrase match. Rank by matched phrase count and stable ID; the count is not a similarity probability. Apply constraints as exact comparisons within the stated scope. Expand the selected implementation's actual typed graph relationships and parent family, attach its API bindings, existing fingerprint and evidence. The returned context reports ambiguity, missing coverage, constraints and provenance. Text negation, parameter inference, physical cancellation and general natural-language understanding remain the responsibility of the LLM and RIM; a lexical hit is never an unconditional synonym.
+
+See [LLM integration](docs/LLM.md) for request/response semantics. HTTP is local-only, not a hosted MCP deployment. The prototype uses a small dependency-free functional ECMAScript core with a TypeScript model and typed RxJS adapter, rather than introducing a vector engine or framework.
+
+## Validation and coverage
+
+The structural checks and deterministic retrieval checks (30 named assertions) were executed on the exact core functions and generated snapshot in the authoring JavaScript runtime before committing. The Node test suite reproduces those checks. The pinned implementations for all six starter operators were inspected; additional RxJS marble and lifecycle tests are supplied. Node integration, dependency installation, TypeScript compilation and RxJS runtime tests are not claimed as executed in this initial commit. Run the commands above in the checkout to establish that baseline. No behavioral verification claim is made for all 111 imported legacy profiles. For exhaustMap, the older fingerprint's "every incoming value" wording is qualified by the reviewed fact that busy events never invoke project.
+
+## Roadmap
+
+| Milestone | Deliverable | Status |
+| --- | --- | --- |
+| RAG-01 | Three-dimensional source snapshot and six template-aligned RKUs | Prototype |
+| RAG-02 | Deterministic discovery, policy constraints, graph context and local CLI/HTTP | Prototype |
+| RAG-03 | Reconcile official API docs, versioned OPS registry and full declaration coverage; automate source synchronization | Planned |
+| RAG-04 | Expand and verify semantic coverage; benchmark ambiguous and adversarial intentions | Planned |
+| RAG-05 | RIM/RIL and Construction Engine integration | Planned |
+| RAG-06 | MCP tools, secure deployment and optional embedding evaluation | Planned |
+
+## Related projects
+
+- [rxjs-ops](https://github.com/hansschenker/rxjs-ops) — inventory architecture and reusable Template.
+- [rxjs-vocabulary](https://github.com/hansschenker/rxjs-vocabulary) — canonical Topology / Family / Strategy / Parameterization.
+- [rxjs-55-strategies](https://github.com/hansschenker/rxjs-55-strategies) — strategy contracts.
+- [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) — fingerprints and operator behaviors.
+- [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) — connected knowledge and relationships.
+- [rxjs-rim](https://github.com/hansschenker/rxjs-rim) and [rxjs-ril](https://github.com/hansschenker/rxjs-ril) — structured intention.
+- [rxjs-construction-engine](https://github.com/hansschenker/rxjs-construction-engine) — knowledge-guided construction and verification.
+- [rxjs-construction-engine-plan](https://github.com/hansschenker/rxjs-construction-engine-plan) — wider architecture and milestones.
+
+## Contributors
+
+Hans Schenker — project direction, RxJS domain knowledge and collaborative design.  
+OpenAI ChatGPT (GPT-6.2) — co-author and AI-assisted architecture, semantic records, retrieval implementation, test design and documentation. Project-level attribution, not an assertion of a GitHub account.
+
+**What exists. What it means. How it is connected.**

@@ -1,0 +1,71 @@
+export type DimensionValue = boolean | number | string;
+export type RetrievalRequest = {
+  query: string;
+  constraints?: Readonly<Record<string, DimensionValue>>;
+  limit?: number;
+};
+export type ApiBinding = {
+  id: string;
+  name: string;
+  entryPoint: string;
+  sourcePath: string;
+  declaredName: string;
+  declarationRef: string;
+  kind: string;
+  exportSource: string;
+};
+export type SourceRef = { repository: string; ref: string; path: string; blob: string; url: string };
+export type GraphNode = { id: string; name: string; kind: string } & Record<string, unknown>;
+export type GraphEdge = { from: string; to: string; relation: string } & Record<string, unknown>;
+export type TopologyContext = { nodes: GraphNode[]; edges: GraphEdge[] };
+export type LegacyProfile = { operator: string; coordinates: number[]; actions: Record<string, string> };
+export type RKU = {
+  id: string;
+  rxjsVersion: string;
+  schemaVersion: string;
+  dimensionRegistryVersion: string;
+  validationStatus: string;
+  scope: string;
+  template: SourceRef;
+  semanticIdentity: {
+    operator: string; externalTopology: string; topologyIds: string[];
+    familyId: string; strategyId: string; localBehaviorVariant: string;
+    fundamentalConcept: string; canonicalIntention: string; behavioralDefinition: string;
+    parameterization: string; apiIds: string[]; implementationId: string;
+  };
+  semanticVocabulary: { cluster: string; terms: string[]; meaning: string }[];
+  semanticIntentions: { id: string; phrase: string; qualification: string }[];
+  domainExamples: { domain: string; businessIntention: string; incoming: string; expected: string }[];
+  semanticVector: { values: Record<string, DimensionValue>; qualification: string; registryVersion: string };
+  semanticNeighbors: { id: string; relationship: string; sharedBehavior: string }[];
+  semanticDiscriminators: {
+    comparisons: { neighborId: string; selectWhen: string; selectAlternativeWhen: string; dimensionId: string }[];
+    positiveSelectionRule: string; exclusionRule: string; ambiguityRule: string; verificationReference: string;
+  };
+  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string; topologyImplementation: string; validationNote: string };
+};
+export type Knowledge = {
+  apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };
+  registry: { schemaVersion: string; dimensions: Record<string, { values: DimensionValue[]; meaning: string }> };
+  rkus: RKU[];
+  graph: TopologyContext & { rxjsVersion: string; schemaVersion: string };
+  profiles: LegacyProfile[];
+  manifest: {
+    template: SourceRef; profiles: SourceRef; topology: SourceRef; apiSources: SourceRef[];
+  };
+};
+export type RetrievalCandidate = {
+  rku: RKU; matchedPhrases: string[]; api: ApiBinding[];
+  legacyProfile: LegacyProfile | null; topology: TopologyContext;
+  matchedConstraints: Record<string, DimensionValue>;
+};
+export type RetrievalStatus = 'ambiguous' | 'candidate' | 'constraint-match-within-corpus' | 'api-only' | 'unresolved-api-only' | 'no-compatible-candidate' | 'no-match';
+export type RetrievalResult = {
+  schemaVersion: string; rxjsVersion: string; query: string;
+  constraints: Record<string, DimensionValue>; status: RetrievalStatus;
+  candidateCount: number; truncated: boolean; apiMatches: ApiBinding[];
+  uncoveredApi: ApiBinding[]; candidates: RetrievalCandidate[];
+  nameMatchedContext: { warning: string; profile: LegacyProfile | null; topology: TopologyContext } | null;
+  coverage: { apiExportBindings: number; curatedRecords: number; legacyProfiles: number; graphNodes: number; graphEdges: number; apiDocumentationReconciled: boolean };
+  provenance: Knowledge['manifest']; caution: string;
+};

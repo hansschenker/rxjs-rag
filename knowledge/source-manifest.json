@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "0.1.0",
+  "rxjsVersion": "7.8.2",
+  "retrievedOn": "2026-12-09",
+  "officialDocumentation": "https://rxjs.dev/api/index",
+  "documentationReconciled": false,
+  "template": {
+    "repository": "hansschenker/rxjs-ops",
+    "ref": "main (snapshot)",
+    "path": "templates/operator-semantic-template.md",
+    "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+    "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+  },
+  "profiles": {
+    "repository": "hansschenker/rxjs-operator-semantics",
+    "ref": "main (snapshot)",
+    "path": "operator-profiles.json",
+    "blob": "986fe615e9e99ab2aa242ae90dd264de9969288b",
+    "url": "https://github.com/hansschenker/rxjs-operator-semantics/blob/main/operator-profiles.json"
+  },
+  "topology": {
+    "repository": "hansschenker/rxjs-semantic-topology",
+    "ref": "main (snapshot)",
+    "path": "knowledge/graph.json",
+    "blob": "238e561a6d839c196bbe77c5a2386d798816a767",
+    "url": "https://github.com/hansschenker/rxjs-semantic-topology/blob/main/knowledge/graph.json"
+  },
+  "apiSources": [
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/index.ts",
+      "blob": "1805341dfb6861b5aed6a04517705eac51173ba5",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/index.ts"
+    },
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/operators/index.ts",
+      "blob": "5b190197e57d8cf63ceb33e4a99a66876253af07",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts"
+    },
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/testing/index.ts",
+      "blob": "d861e3513abd9848d51c024edd85aef51db27f57",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/testing/index.ts"
+    },
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/ajax/index.ts",
+      "blob": "f30f026bc95d3acce55557a16581ef2d1b570076",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/ajax/index.ts"
+    },
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/fetch/index.ts",
+      "blob": "e6ff01da27dc49c7ffbc875ea87b803c96aa9868",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/fetch/index.ts"
+    },
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/webSocket/index.ts",
+      "blob": "833d9504792a676f0ae94b434a26d78ed889f7b7",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/webSocket/index.ts"
+    },
+    {
+      "repository": "ReactiveX/rxjs",
+      "ref": "7.8.2",
+      "path": "src/internal/types.ts",
+      "blob": "b72eab3a11a3563a3f4c660de52eff8c60567209",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/types.ts"
+    }
+  ],
+  "scope": "Six documented public package entry points; excludes internal/* and members. Named re-exports plus direct declarations from internal/types. Declaration kinds, alias resolution, package declaration and rendered documentation reconciliation are pending."
+}

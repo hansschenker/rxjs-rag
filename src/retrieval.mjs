@@ -1,0 +1,78 @@
+export function lookupApi(kb,name,entryPoint){
+ return kb.apiIndex.entries.filter(e=>e.name===name&&(!entryPoint||e.entryPoint===entryPoint));
+}
+
+function normalize(value){
+ return value.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu," ").split(" ").filter(x=>x&&!["a","an","the"].includes(x)).join(" ");
+}
+
+function lexicalMatches(record,query){
+ const q=` ${normalize(query)} `;
+ const phrases=[record.semanticIdentity.operator,record.semanticIdentity.canonicalIntention,...record.semanticVocabulary.flatMap(x=>x.terms),...record.semanticIntentions.map(x=>x.phrase),...record.domainExamples.map(x=>x.businessIntention)];
+ return [...new Set(phrases.map(normalize).filter(p=>p&&q.includes(` ${p} `)))].sort();
+}
+
+export function expandTopology(kb,implementationId){
+ const node=kb.graph.nodes.find(n=>n.id===implementationId);
+ if(!node)return {nodes:[],edges:[]};
+ const first=kb.graph.edges.filter(e=>e.from===implementationId||e.to===implementationId);
+ const strategies=new Set(first.filter(e=>e.from===implementationId&&["realizes","participatesIn"].includes(e.relation)).map(e=>e.to));
+ const edges=[...first,...kb.graph.edges.filter(e=>e.relation==="contains"&&strategies.has(e.to))];
+ const ids=new Set([implementationId,...edges.flatMap(e=>[e.from,e.to])]);
+ return {nodes:kb.graph.nodes.filter(n=>ids.has(n.id)),edges};
+}
+
+function validateRequest(kb,request){
+ if(!request||typeof request!=="object"||Array.isArray(request))throw Error("Expected a request object");
+ for(const key of Object.keys(request))if(!["query","constraints","limit"].includes(key))throw Error(`Unknown request key: ${key}`);
+ if(typeof request.query!=="string"||request.query.length>2000)throw Error("query must be a string of at most 2000 characters");
+ const constraints=request.constraints===undefined?{}:request.constraints;
+ if(!constraints||typeof constraints!=="object"||Array.isArray(constraints))throw Error("constraints must be an object");
+ for(const [id,value] of Object.entries(constraints)){
+  if(!Object.hasOwn(kb.registry.dimensions,id)||!kb.registry.dimensions[id].values.includes(value))throw Error(`Unknown or invalid constraint: ${id}`);
+ }
+ const limit=request.limit===undefined?6:request.limit;
+ if(!Number.isInteger(limit)||limit<1||limit>20)throw Error("limit must be an integer between 1 and 20");
+ if(!request.query.trim()&&!Object.keys(constraints).length)throw Error("Provide a query or structured constraints");
+ return {query:request.query.trim(),constraints,limit};
+}
+
+export function retrieve(kb,request){
+ const {query,constraints,limit}=validateRequest(kb,request);
+ const requested=Object.entries(constraints);
+ const qualified=/^(rxjs(?:\/[A-Za-z]+)?):([A-Za-z_$][\w$]*)$/.exec(query);
+ const apiMatches=qualified?lookupApi(kb,qualified[2],qualified[1]):lookupApi(kb,query);
+ const exactScope=apiMatches.length>0;
+ const pool=kb.rkus.filter(r=>!exactScope||r.semanticIdentity.apiIds.some(id=>apiMatches.some(e=>e.id===id)));
+ const discovered=pool.map(rku=>({rku,matchedPhrases:lexicalMatches(rku,query)})).filter(c=>exactScope||requested.length||c.matchedPhrases.length);
+ const eligible=discovered.filter(c=>requested.every(([id,value])=>Object.hasOwn(c.rku.semanticVector.values,id)&&c.rku.semanticVector.values[id]===value));
+ eligible.sort((a,b)=>b.matchedPhrases.length-a.matchedPhrases.length||(a.rku.id<b.rku.id?-1:a.rku.id>b.rku.id?1:0));
+ const candidates=eligible.slice(0,limit).map(c=>({...c,api:kb.apiIndex.entries.filter(e=>c.rku.semanticIdentity.apiIds.includes(e.id)),legacyProfile:kb.profiles.find(p=>p.operator===c.rku.semanticIdentity.operator)??null,topology:expandTopology(kb,c.rku.semanticIdentity.implementationId),matchedConstraints:Object.fromEntries(requested)}));
+ const uncoveredApi=apiMatches.filter(e=>!pool.some(r=>r.semanticIdentity.apiIds.includes(e.id)));
+ const status=eligible.length>1?"ambiguous":eligible.length===1?(requested.length?"constraint-match-within-corpus":"candidate"):(uncoveredApi.length?(requested.length?"unresolved-api-only":"api-only"):discovered.length&&requested.length?"no-compatible-candidate":"no-match");
+ const matchedName=apiMatches.length?apiMatches[0].name:null;
+ return {schemaVersion:"0.1.0",rxjsVersion:kb.apiIndex.rxjsVersion,query,constraints,status,candidateCount:eligible.length,truncated:eligible.length>limit,apiMatches,uncoveredApi,candidates,nameMatchedContext:matchedName?{warning:"Name-only legacy/graph match is contextual evidence, not a verified mapping to a declaration. In particular, same-name entry-point exports may differ.",profile:kb.profiles.find(p=>p.operator===matchedName)??null,topology:expandTopology(kb,"implementation:"+matchedName)}:null,coverage:{apiExportBindings:kb.apiIndex.entries.length,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length,apiDocumentationReconciled:kb.apiIndex.documentationReconciled},provenance:{template:kb.manifest.template,profiles:kb.manifest.profiles,topology:kb.manifest.topology,apiSources:kb.manifest.apiSources},caution:"Lexical matches are discovery cues, not probabilities or interpreted requirements. Negation and business context are not inferred. Structured constraints are compared against curated scoped variants only; a match is not proof or a unique global operator selection. API-only and legacy records do not imply complete semantic coverage."};
+}
+
+export function validateKnowledge(kb){
+ const assert=(condition,message)=>{if(!condition)throw Error(message);};
+ assert(kb.apiIndex.rxjsVersion==="7.8.2"&&kb.graph.rxjsVersion==="7.8.2","Version mismatch");
+ const unique=(list,label)=>assert(new Set(list).size===list.length,`Duplicate ${label}`);
+ unique(kb.apiIndex.entries.map(e=>e.id),"API bindings");
+ unique(kb.rkus.map(r=>r.id),"RKU IDs");
+ unique(kb.graph.nodes.map(n=>n.id),"graph IDs");
+ const ids=new Set(kb.graph.nodes.map(n=>n.id)),apiIds=new Set(kb.apiIndex.entries.map(e=>e.id)),rkuIds=new Set(kb.rkus.map(r=>r.id));
+ for(const edge of kb.graph.edges)assert(ids.has(edge.from)&&ids.has(edge.to),"Dangling graph edge");
+ for(const r of kb.rkus){
+  assert(r.rxjsVersion==="7.8.2"&&r.dimensionRegistryVersion===kb.registry.schemaVersion,`Version mismatch: ${r.id}`);
+  for(const part of ["semanticIdentity","semanticVocabulary","semanticIntentions","domainExamples","semanticVector","semanticNeighbors","semanticDiscriminators"])assert(r[part]!==undefined,`Missing ${part}: ${r.id}`);
+  assert(r.semanticIdentity.apiIds.length&&r.semanticIdentity.apiIds.every(id=>apiIds.has(id)),`Missing API mapping: ${r.id}`);
+  assert(ids.has(r.semanticIdentity.implementationId)&&ids.has(r.semanticIdentity.strategyId)&&ids.has(r.semanticIdentity.familyId),`Missing graph identity: ${r.id}`);
+  assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="realizes"&&e.to===r.semanticIdentity.strategyId),`Missing strategy link: ${r.id}`);
+  assert(kb.profiles.some(p=>p.operator===r.semanticIdentity.operator),`Missing profile: ${r.id}`);
+  for(const [id,definition] of Object.entries(kb.registry.dimensions))assert(Object.hasOwn(r.semanticVector.values,id)&&definition.values.includes(r.semanticVector.values[id]),`Invalid ${id}: ${r.id}`);
+  assert(Object.keys(r.semanticVector.values).length===Object.keys(kb.registry.dimensions).length,`Extra dimensions: ${r.id}`);
+  for(const neighbor of r.semanticNeighbors)assert(rkuIds.has(neighbor.id),`Unknown neighbor: ${r.id}`);
+ }
+ return {apiExportBindings:kb.apiIndex.entries.length,declarationReferences:new Set(kb.apiIndex.entries.map(e=>e.declarationRef)).size,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length};
+}

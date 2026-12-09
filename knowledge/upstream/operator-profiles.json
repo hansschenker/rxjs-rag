@@ -1,0 +1,1587 @@
+[
+  {
+    "operator": "ajax",
+    "coordinates": [
+      12
+    ],
+    "actions": {
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "bindCallback",
+    "coordinates": [
+      12
+    ],
+    "actions": {
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "bindNodeCallback",
+    "coordinates": [
+      9,
+      12
+    ],
+    "actions": {
+      "9": "recover the callback's failure argument through the failure channel",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "defer",
+    "coordinates": [
+      12
+    ],
+    "actions": {
+      "12": "manage lazy creation of a fresh source execution for every participant"
+    }
+  },
+  {
+    "operator": "empty",
+    "coordinates": [
+      10,
+      12
+    ],
+    "actions": {
+      "10": "terminate successfully without producing a value",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "from",
+    "coordinates": [
+      1,
+      12
+    ],
+    "actions": {
+      "1": "transform a supported input into a dataflow",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "fromEvent",
+    "coordinates": [
+      12
+    ],
+    "actions": {
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "fromEventPattern",
+    "coordinates": [
+      12
+    ],
+    "actions": {
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "generate",
+    "coordinates": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      10,
+      12
+    ],
+    "actions": {
+      "1": "transform successive generated states into output values",
+      "2": "select which values or executions are allowed to continue",
+      "3": "remember the current generated position or state",
+      "7": "produce generated values in their defined sequence order",
+      "8": "repeat the generation step while its continuation condition holds",
+      "10": "terminate generation when its configured boundary is reached",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "interval",
+    "coordinates": [
+      3,
+      6,
+      7,
+      8,
+      12
+    ],
+    "actions": {
+      "3": "remember the current generated position or state",
+      "6": "schedule the production of generated values",
+      "7": "produce generated values in their defined sequence order",
+      "8": "repeat scheduled value production according to the configured period",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "of",
+    "coordinates": [
+      7,
+      12
+    ],
+    "actions": {
+      "7": "produce generated values in their defined sequence order",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "range",
+    "coordinates": [
+      3,
+      7,
+      8,
+      10,
+      12
+    ],
+    "actions": {
+      "3": "remember the current generated position or state",
+      "7": "produce generated values in their defined sequence order",
+      "8": "repeat generation until the configured count is reached",
+      "10": "terminate generation when its configured boundary is reached",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "throwError",
+    "coordinates": [
+      10,
+      12
+    ],
+    "actions": {
+      "10": "terminate immediately with failure",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "timer",
+    "coordinates": [
+      3,
+      6,
+      7,
+      8,
+      12
+    ],
+    "actions": {
+      "3": "remember the current generated position or state",
+      "6": "schedule the production of generated values",
+      "7": "produce generated values in their defined sequence order",
+      "8": "repeat scheduled value production according to the configured period",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "iif",
+    "coordinates": [
+      2,
+      12
+    ],
+    "actions": {
+      "2": "select one of two input processes at execution time",
+      "12": "manage creation and teardown of the source execution"
+    }
+  },
+  {
+    "operator": "combineLatest",
+    "coordinates": [
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "3": "remember the latest available value from each participating input",
+      "4": "combine the latest values from all participating inputs",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "concat",
+    "coordinates": [
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "4": "combine process outputs sequentially",
+      "7": "preserve outer arrival order by completing one process before starting the next",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "forkJoin",
+    "coordinates": [
+      3,
+      4,
+      10,
+      12
+    ],
+    "actions": {
+      "3": "remember the latest value from every input until all inputs finish",
+      "4": "combine the final remembered values after every input finishes",
+      "10": "terminate after all participating inputs finish and the final combination is produced",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "merge",
+    "coordinates": [
+      4,
+      12
+    ],
+    "actions": {
+      "4": "combine values from concurrently active processes into one output",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "partition",
+    "coordinates": [
+      2,
+      5,
+      12
+    ],
+    "actions": {
+      "2": "select values into one of two predicate-defined paths",
+      "5": "group incoming values into matching and non-matching paths",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "race",
+    "coordinates": [
+      2,
+      4,
+      12
+    ],
+    "actions": {
+      "2": "select the first competing input that produces a notification",
+      "4": "combine competing inputs behind one selected output path",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "zip",
+    "coordinates": [
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "3": "remember unmatched values until corresponding values are available",
+      "4": "combine corresponding values by position",
+      "7": "order combinations by corresponding input position",
+      "12": "manage subscriptions to all participating input executions"
+    }
+  },
+  {
+    "operator": "buffer",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "actions": {
+      "1": "transform individual incoming values into collection values",
+      "3": "remember the values currently collected for a future result",
+      "4": "combine several incoming values into one collection",
+      "5": "group incoming values into collection values",
+      "7": "preserve incoming-value order inside each collection"
+    }
+  },
+  {
+    "operator": "bufferCount",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "actions": {
+      "1": "transform individual incoming values into collection values",
+      "3": "remember the values currently collected for a future result",
+      "4": "combine several incoming values into one collection",
+      "5": "group incoming values into collection values",
+      "7": "preserve incoming-value order inside each collection"
+    }
+  },
+  {
+    "operator": "bufferTime",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "actions": {
+      "1": "transform individual incoming values into collection values",
+      "3": "remember the values currently collected for a future result",
+      "4": "combine several incoming values into one collection",
+      "5": "group incoming values into collection values",
+      "6": "schedule collection boundaries",
+      "7": "preserve incoming-value order inside each collection"
+    }
+  },
+  {
+    "operator": "bufferToggle",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform individual incoming values into collection values",
+      "3": "remember the values currently collected for a future result",
+      "4": "combine several incoming values into one collection",
+      "5": "group incoming values into collection values",
+      "7": "preserve incoming-value order inside each collection",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "bufferWhen",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform individual incoming values into collection values",
+      "3": "remember the values currently collected for a future result",
+      "4": "combine several incoming values into one collection",
+      "5": "group incoming values into collection values",
+      "7": "preserve incoming-value order inside each collection",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "concatMap",
+    "coordinates": [
+      1,
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform every incoming value into a value-producing process",
+      "3": "remember active work and values waiting in the queue",
+      "4": "combine process outputs sequentially",
+      "7": "preserve outer arrival order by completing one process before starting the next",
+      "12": "manage queued process creation, completion, cancellation, and teardown"
+    }
+  },
+  {
+    "operator": "concatMapTo",
+    "coordinates": [
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "3": "remember active work and values waiting in the queue",
+      "4": "combine process outputs sequentially",
+      "7": "preserve outer arrival order by completing one process before starting the next",
+      "12": "manage queued process creation, completion, cancellation, and teardown"
+    }
+  },
+  {
+    "operator": "exhaust",
+    "coordinates": [
+      2,
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "2": "select new work only while no process is active",
+      "3": "remember whether a process is currently active",
+      "4": "combine the outer dataflow with the currently accepted process",
+      "7": "preserve the accepted process until it finishes before considering later work",
+      "12": "manage the accepted process while ignoring new work during its lifetime"
+    }
+  },
+  {
+    "operator": "exhaustMap",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform every incoming value into a value-producing process",
+      "2": "select new work only while no process is active",
+      "3": "remember whether a process is currently active",
+      "4": "combine the outer dataflow with the currently accepted process",
+      "7": "preserve the accepted process until it finishes before considering later work",
+      "12": "manage the accepted process while ignoring new work during its lifetime"
+    }
+  },
+  {
+    "operator": "expand",
+    "coordinates": [
+      1,
+      3,
+      4,
+      8,
+      12
+    ],
+    "actions": {
+      "1": "transform every incoming value into a value-producing process",
+      "3": "remember recursively generated work that is active or waiting",
+      "4": "combine original values with recursively generated values",
+      "8": "repeat the projection recursively for newly produced values",
+      "12": "manage the lifecycles of concurrently active processes"
+    }
+  },
+  {
+    "operator": "groupBy",
+    "coordinates": [
+      1,
+      2,
+      3,
+      5,
+      12
+    ],
+    "actions": {
+      "1": "transform one dataflow into keyed group processes",
+      "2": "select which values or executions are allowed to continue",
+      "3": "remember the currently established keyed groups",
+      "5": "group incoming values by key",
+      "12": "manage creation, completion, and teardown of grouped processes"
+    }
+  },
+  {
+    "operator": "map",
+    "coordinates": [
+      1
+    ],
+    "actions": {
+      "1": "transform every incoming value"
+    }
+  },
+  {
+    "operator": "mapTo",
+    "coordinates": [
+      1
+    ],
+    "actions": {
+      "1": "transform every incoming value into the configured constant value"
+    }
+  },
+  {
+    "operator": "mergeMap",
+    "coordinates": [
+      1,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform every incoming value into a value-producing process",
+      "3": "remember the set of currently active processes",
+      "4": "combine values from concurrently active processes into one output",
+      "12": "manage the lifecycles of concurrently active processes"
+    }
+  },
+  {
+    "operator": "mergeMapTo",
+    "coordinates": [
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "3": "remember the set of currently active processes",
+      "4": "combine values from concurrently active processes into one output",
+      "12": "manage the lifecycles of concurrently active processes"
+    }
+  },
+  {
+    "operator": "mergeScan",
+    "coordinates": [
+      1,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform incoming values into state-producing processes",
+      "3": "remember the current accumulated state and active state-producing work",
+      "4": "combine incoming values with accumulated state through state-producing processes",
+      "12": "manage the lifecycles of concurrently active processes"
+    }
+  },
+  {
+    "operator": "pairwise",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "actions": {
+      "1": "transform successive values into adjacent pairs",
+      "3": "remember the previous incoming value",
+      "4": "combine the previous and current values into a pair",
+      "5": "group adjacent incoming values into pairs",
+      "7": "preserve adjacency and arrival order within every pair"
+    }
+  },
+  {
+    "operator": "pluck",
+    "coordinates": [
+      1
+    ],
+    "actions": {
+      "1": "transform every incoming object into the value at the configured property path"
+    }
+  },
+  {
+    "operator": "scan",
+    "coordinates": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "actions": {
+      "1": "transform incoming values into successive states",
+      "3": "remember the current accumulated state",
+      "4": "combine every incoming value with the current state",
+      "7": "process state changes in incoming-value order"
+    }
+  },
+  {
+    "operator": "switchScan",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform incoming values into state-producing processes",
+      "2": "select only the most recently started process",
+      "3": "remember the current accumulated state and active state-producing work",
+      "4": "combine incoming values with accumulated state through state-producing processes",
+      "12": "manage creation, replacement, cancellation, and teardown of the latest process"
+    }
+  },
+  {
+    "operator": "switchMap",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform every incoming value into a value-producing process",
+      "2": "select only the newest process",
+      "3": "remember the currently active process",
+      "4": "combine the outer dataflow with values from the newest process",
+      "12": "manage the creation, replacement, cancellation, and teardown of those processes"
+    }
+  },
+  {
+    "operator": "switchMapTo",
+    "coordinates": [
+      2,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "2": "select only the most recently started process",
+      "3": "remember the currently active process",
+      "4": "combine the outer dataflow with values from the newest process",
+      "12": "manage creation, replacement, cancellation, and teardown of the latest process"
+    }
+  },
+  {
+    "operator": "window",
+    "coordinates": [
+      1,
+      3,
+      5,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform one outer dataflow into a dataflow of window processes",
+      "3": "remember the currently active windows",
+      "5": "group incoming values into window processes",
+      "7": "preserve incoming-value order inside each window",
+      "12": "manage creation, completion, and teardown of grouped processes"
+    }
+  },
+  {
+    "operator": "windowCount",
+    "coordinates": [
+      1,
+      3,
+      5,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform one outer dataflow into a dataflow of window processes",
+      "3": "remember the currently active windows",
+      "5": "group incoming values into window processes",
+      "7": "preserve incoming-value order inside each window",
+      "12": "manage creation, completion, and teardown of grouped processes"
+    }
+  },
+  {
+    "operator": "windowTime",
+    "coordinates": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform the outer structure",
+      "3": "remember active windows",
+      "5": "group values into windows",
+      "6": "schedule window boundaries",
+      "7": "preserve value ordering",
+      "12": "manage window lifecycles"
+    }
+  },
+  {
+    "operator": "windowToggle",
+    "coordinates": [
+      1,
+      3,
+      5,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform one outer dataflow into a dataflow of window processes",
+      "3": "remember the currently active windows",
+      "5": "group incoming values into window processes",
+      "7": "preserve incoming-value order inside each window",
+      "12": "manage creation, completion, and teardown of grouped processes"
+    }
+  },
+  {
+    "operator": "windowWhen",
+    "coordinates": [
+      1,
+      3,
+      5,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform one outer dataflow into a dataflow of window processes",
+      "3": "remember the currently active windows",
+      "5": "group incoming values into window processes",
+      "7": "preserve incoming-value order inside each window",
+      "12": "manage creation, completion, and teardown of grouped processes"
+    }
+  },
+  {
+    "operator": "audit",
+    "coordinates": [
+      2,
+      3,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "auditTime",
+    "coordinates": [
+      2,
+      3,
+      6,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "6": "schedule the temporal boundary used by the selection policy",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "debounce",
+    "coordinates": [
+      2,
+      3,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "debounceTime",
+    "coordinates": [
+      2,
+      3,
+      6,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "6": "schedule the temporal boundary used by the selection policy",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "distinct",
+    "coordinates": [
+      2,
+      3
+    ],
+    "actions": {
+      "2": "select values that are distinct according to the configured comparison policy",
+      "3": "remember values required for future distinctness comparisons"
+    }
+  },
+  {
+    "operator": "distinctUntilChanged",
+    "coordinates": [
+      2,
+      3
+    ],
+    "actions": {
+      "2": "select values that are distinct according to the configured comparison policy",
+      "3": "remember values required for future distinctness comparisons"
+    }
+  },
+  {
+    "operator": "distinctUntilKeyChanged",
+    "coordinates": [
+      2,
+      3
+    ],
+    "actions": {
+      "2": "select values that are distinct according to the configured comparison policy",
+      "3": "remember values required for future distinctness comparisons"
+    }
+  },
+  {
+    "operator": "elementAt",
+    "coordinates": [
+      2,
+      3,
+      9,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select the value that satisfies the configured positional or predicate condition",
+      "3": "remember the count, state, or values required by the selection policy",
+      "9": "recover from a missing selected value with the configured default when available",
+      "10": "terminate as soon as the required result is determined",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "filter",
+    "coordinates": [
+      2
+    ],
+    "actions": {
+      "2": "select which incoming values continue"
+    }
+  },
+  {
+    "operator": "first",
+    "coordinates": [
+      2,
+      9,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select the value that satisfies the configured positional or predicate condition",
+      "9": "recover from a missing selected value with the configured default when available",
+      "10": "terminate as soon as the required result is determined",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "ignoreElements",
+    "coordinates": [
+      2
+    ],
+    "actions": {
+      "2": "select no ordinary incoming values for delivery"
+    }
+  },
+  {
+    "operator": "last",
+    "coordinates": [
+      2,
+      3,
+      9,
+      10
+    ],
+    "actions": {
+      "2": "select the value that satisfies the configured positional or predicate condition",
+      "3": "remember the count, state, or values required by the selection policy",
+      "9": "recover from a missing selected value with the configured default when available",
+      "10": "terminate after source completion determines the selected result"
+    }
+  },
+  {
+    "operator": "sample",
+    "coordinates": [
+      2,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "4": "combine participating values or executions into one result",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "sampleTime",
+    "coordinates": [
+      2,
+      3,
+      6,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "6": "schedule the temporal boundary used by the selection policy",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "single",
+    "coordinates": [
+      2,
+      3,
+      10
+    ],
+    "actions": {
+      "2": "select the value that satisfies the configured positional or predicate condition",
+      "3": "remember the count, state, or values required by the selection policy",
+      "10": "terminate after source completion determines the selected result"
+    }
+  },
+  {
+    "operator": "skip",
+    "coordinates": [
+      2,
+      3
+    ],
+    "actions": {
+      "2": "select values that remain after the configured skipping policy",
+      "3": "remember the count, state, or values required by the selection policy"
+    }
+  },
+  {
+    "operator": "skipLast",
+    "coordinates": [
+      2,
+      3
+    ],
+    "actions": {
+      "2": "select values that remain after the configured skipping policy",
+      "3": "remember the count, state, or values required by the selection policy"
+    }
+  },
+  {
+    "operator": "skipUntil",
+    "coordinates": [
+      2,
+      3,
+      12
+    ],
+    "actions": {
+      "2": "select values that remain after the configured skipping policy",
+      "3": "remember the count, state, or values required by the selection policy",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "skipWhile",
+    "coordinates": [
+      2,
+      3
+    ],
+    "actions": {
+      "2": "select values that remain after the configured skipping policy",
+      "3": "remember the count, state, or values required by the selection policy"
+    }
+  },
+  {
+    "operator": "take",
+    "coordinates": [
+      2,
+      3,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select values that occur before the configured taking boundary",
+      "3": "remember the count, state, or values required by the selection policy",
+      "10": "terminate after the configured number of values has been accepted",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "takeLast",
+    "coordinates": [
+      2,
+      3,
+      7,
+      10
+    ],
+    "actions": {
+      "2": "select values that occur before the configured taking boundary",
+      "3": "remember the count, state, or values required by the selection policy",
+      "7": "preserve or control the required value and execution order",
+      "10": "terminate after source completion determines the selected result"
+    }
+  },
+  {
+    "operator": "takeUntil",
+    "coordinates": [
+      2,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select values that occur before the configured taking boundary",
+      "10": "terminate when the stopping input produces its first signal",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "takeWhile",
+    "coordinates": [
+      2,
+      3,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select values that occur before the configured taking boundary",
+      "3": "remember the count, state, or values required by the selection policy",
+      "10": "terminate when the supplied continuation condition stops holding",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "throttle",
+    "coordinates": [
+      2,
+      3,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "12": "manage the supporting execution used to control value passage"
+    }
+  },
+  {
+    "operator": "throttleTime",
+    "coordinates": [
+      2,
+      3,
+      6,
+      12
+    ],
+    "actions": {
+      "2": "select which values survive the operator's temporal policy",
+      "3": "remember the value or temporal state required by the selection policy",
+      "6": "schedule the temporal boundary used by the selection policy",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "combineLatestAll",
+    "coordinates": [
+      1,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform a nested dataflow into a single output dataflow",
+      "3": "remember the latest available value from each participating input",
+      "4": "combine the latest values from all participating inputs",
+      "12": "manage the lifecycles of dynamically participating input processes"
+    }
+  },
+  {
+    "operator": "concatAll",
+    "coordinates": [
+      1,
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform a nested dataflow into a single output dataflow",
+      "3": "remember active work and values waiting in the queue",
+      "4": "combine process outputs sequentially",
+      "7": "preserve outer arrival order by completing one process before starting the next",
+      "12": "manage queued process creation, completion, cancellation, and teardown"
+    }
+  },
+  {
+    "operator": "exhaustAll",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      12
+    ],
+    "actions": {
+      "1": "transform a nested dataflow into a single output dataflow",
+      "2": "select new work only while no process is active",
+      "3": "remember whether a process is currently active",
+      "4": "combine the outer dataflow with the currently accepted process",
+      "7": "preserve the accepted process until it finishes before considering later work",
+      "12": "manage the accepted process while ignoring new work during its lifetime"
+    }
+  },
+  {
+    "operator": "mergeAll",
+    "coordinates": [
+      1,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform a nested dataflow into a single output dataflow",
+      "3": "remember the set of currently active processes",
+      "4": "combine values from concurrently active processes into one output",
+      "12": "manage the lifecycles of concurrently active processes"
+    }
+  },
+  {
+    "operator": "switchAll",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform a nested dataflow into a single output dataflow",
+      "2": "select only the most recently started process",
+      "3": "remember the currently active process",
+      "4": "combine the outer dataflow with values from the newest process",
+      "12": "manage creation, replacement, cancellation, and teardown of the latest process"
+    }
+  },
+  {
+    "operator": "startWith",
+    "coordinates": [
+      4,
+      7
+    ],
+    "actions": {
+      "4": "combine configured prefix values with the incoming sequence",
+      "7": "place configured values before values from the incoming sequence"
+    }
+  },
+  {
+    "operator": "withLatestFrom",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      12
+    ],
+    "actions": {
+      "1": "transform each eligible primary value into a contextual combined value",
+      "2": "select primary arrivals as the only combination triggers",
+      "3": "remember the latest available value from each participating input",
+      "4": "combine each eligible primary value with the latest supporting values",
+      "12": "manage the primary and supporting input subscriptions"
+    }
+  },
+  {
+    "operator": "multicast",
+    "coordinates": [
+      11,
+      12
+    ],
+    "actions": {
+      "11": "share one connected source execution among multiple participants",
+      "12": "manage connection, participation, disconnection, and teardown of the shared execution"
+    }
+  },
+  {
+    "operator": "publish",
+    "coordinates": [
+      11,
+      12
+    ],
+    "actions": {
+      "11": "share one connected source execution among multiple participants",
+      "12": "manage connection, participation, disconnection, and teardown of the shared execution"
+    }
+  },
+  {
+    "operator": "publishBehavior",
+    "coordinates": [
+      3,
+      11,
+      12
+    ],
+    "actions": {
+      "3": "remember the value history required by the configured sharing behavior",
+      "11": "share one execution together with a current remembered value",
+      "12": "manage connection, participation, disconnection, and teardown of the shared execution"
+    }
+  },
+  {
+    "operator": "publishLast",
+    "coordinates": [
+      2,
+      3,
+      10,
+      11,
+      12
+    ],
+    "actions": {
+      "2": "select which values or executions are allowed to continue",
+      "3": "remember the value history required by the configured sharing behavior",
+      "10": "terminate the shared execution after publishing its retained final value",
+      "11": "share the final retained value after successful completion",
+      "12": "manage connection, participation, disconnection, and teardown of the shared execution"
+    }
+  },
+  {
+    "operator": "publishReplay",
+    "coordinates": [
+      3,
+      7,
+      11,
+      12
+    ],
+    "actions": {
+      "3": "remember the value history required by the configured sharing behavior",
+      "7": "preserve replay order for later participants",
+      "11": "share one execution together with replayable value history",
+      "12": "manage connection, participation, disconnection, and teardown of the shared execution"
+    }
+  },
+  {
+    "operator": "share",
+    "coordinates": [
+      11,
+      12
+    ],
+    "actions": {
+      "11": "share one source execution among overlapping participants",
+      "12": "manage connection, participation, disconnection, and teardown of the shared execution"
+    }
+  },
+  {
+    "operator": "catchError",
+    "coordinates": [
+      2,
+      4,
+      9,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select the continuation path after a failure",
+      "4": "combine the successful prefix with the selected continuation process",
+      "9": "recover from failure by continuing with a replacement process",
+      "10": "determine final termination from the source or its recovery path",
+      "12": "manage the transition from the failed execution to its replacement"
+    }
+  },
+  {
+    "operator": "retry",
+    "coordinates": [
+      3,
+      8,
+      9,
+      10,
+      12
+    ],
+    "actions": {
+      "3": "remember the current re-execution attempt and recovery state",
+      "8": "repeat the original execution after failure",
+      "9": "recover from failure by starting the original execution again",
+      "10": "determine final termination from the source or its recovery path",
+      "12": "manage failed attempts, resubscription, cancellation, and teardown"
+    }
+  },
+  {
+    "operator": "retryWhen",
+    "coordinates": [
+      2,
+      3,
+      4,
+      8,
+      9,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select the continuation path after a failure",
+      "3": "remember the current re-execution attempt and recovery state",
+      "4": "combine the successful prefix with the selected continuation process",
+      "8": "repeat the original execution when the recovery controller permits it",
+      "9": "recover from failure under the control of a recovery process",
+      "10": "determine final termination from the source or its recovery path",
+      "12": "manage failed attempts, resubscription, cancellation, and teardown"
+    }
+  },
+  {
+    "operator": "tap",
+    "coordinates": [],
+    "actions": {}
+  },
+  {
+    "operator": "delay",
+    "coordinates": [
+      3,
+      6,
+      7,
+      12
+    ],
+    "actions": {
+      "3": "remember values whose delivery is still pending",
+      "6": "schedule when pending values are released",
+      "7": "control the delivery order of pending delayed values",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "delayWhen",
+    "coordinates": [
+      3,
+      6,
+      7,
+      12
+    ],
+    "actions": {
+      "3": "remember values whose delivery is still pending",
+      "6": "schedule when pending values are released",
+      "7": "control the delivery order of pending delayed values",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "dematerialize",
+    "coordinates": [
+      1,
+      7,
+      10
+    ],
+    "actions": {
+      "1": "transform descriptive notification values into values and terminal events",
+      "7": "preserve represented notification order while restoring protocol behavior",
+      "10": "terminate according to the represented terminal notification"
+    }
+  },
+  {
+    "operator": "materialize",
+    "coordinates": [
+      1,
+      7,
+      9,
+      10
+    ],
+    "actions": {
+      "1": "transform values and terminal events into ordinary descriptive values",
+      "7": "preserve notification order while representing notifications as values",
+      "9": "recover the failure channel as an ordinary descriptive value",
+      "10": "terminate successfully after representing the source's terminal event"
+    }
+  },
+  {
+    "operator": "observeOn",
+    "coordinates": [
+      6,
+      7,
+      12
+    ],
+    "actions": {
+      "6": "schedule downstream notification delivery",
+      "7": "control execution ordering across the scheduling boundary",
+      "12": "manage pending scheduled notification deliveries and their cancellation"
+    }
+  },
+  {
+    "operator": "subscribeOn",
+    "coordinates": [
+      6,
+      7,
+      12
+    ],
+    "actions": {
+      "6": "schedule when the upstream execution begins",
+      "7": "control execution ordering across the scheduling boundary",
+      "12": "manage the scheduled start and teardown of the upstream execution"
+    }
+  },
+  {
+    "operator": "timeInterval",
+    "coordinates": [
+      1,
+      3
+    ],
+    "actions": {
+      "1": "transform every value into a value paired with the elapsed interval",
+      "3": "remember the time of the previous value"
+    }
+  },
+  {
+    "operator": "timestamp",
+    "coordinates": [
+      1
+    ],
+    "actions": {
+      "1": "transform every value into a value paired with its observation time"
+    }
+  },
+  {
+    "operator": "timeout",
+    "coordinates": [
+      2,
+      3,
+      6,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select whether the source remains timely enough to continue",
+      "3": "remember the current timing deadline and observed progress",
+      "6": "schedule the deadline used to detect missing or late values",
+      "10": "terminate or replace the source when the configured deadline is missed",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "timeoutWith",
+    "coordinates": [
+      2,
+      3,
+      4,
+      6,
+      9,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select whether the source remains timely enough to continue",
+      "3": "remember the current timing deadline and observed progress",
+      "4": "combine the successful prefix with the selected continuation process",
+      "6": "schedule the deadline used to detect missing or late values",
+      "9": "recover from a missed deadline by continuing with a replacement process",
+      "10": "terminate or replace the source when the configured deadline is missed",
+      "12": "manage pending temporal work and its cancellation or teardown"
+    }
+  },
+  {
+    "operator": "toArray",
+    "coordinates": [
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "actions": {
+      "1": "transform individual incoming values into collection values",
+      "3": "remember the values currently collected for a future result",
+      "4": "combine several incoming values into one collection",
+      "5": "group all incoming values into one final array",
+      "7": "preserve incoming-value order inside each collection"
+    }
+  },
+  {
+    "operator": "defaultIfEmpty",
+    "coordinates": [
+      1,
+      2,
+      3,
+      9
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "2": "select the condition or values contributing to the final result",
+      "3": "remember the accumulated evidence required for the final result",
+      "9": "recover from an empty input by producing a fallback value"
+    }
+  },
+  {
+    "operator": "every",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      12
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "2": "select the condition or values contributing to the final result",
+      "3": "remember the accumulated evidence required for the final result",
+      "4": "combine accumulated evidence or values into a final result",
+      "10": "terminate as soon as the required result is determined",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "find",
+    "coordinates": [
+      2,
+      10,
+      12
+    ],
+    "actions": {
+      "2": "select the value that satisfies the configured positional or predicate condition",
+      "10": "terminate as soon as the required result is determined",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "findIndex",
+    "coordinates": [
+      1,
+      2,
+      3,
+      10,
+      12
+    ],
+    "actions": {
+      "1": "transform a successful match into its position",
+      "2": "select the value that satisfies the configured positional or predicate condition",
+      "3": "remember the accumulated evidence required for the final result",
+      "10": "terminate as soon as the required result is determined",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "isEmpty",
+    "coordinates": [
+      1,
+      2,
+      3,
+      10,
+      12
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "2": "select the condition or values contributing to the final result",
+      "3": "remember the accumulated evidence required for the final result",
+      "10": "terminate as soon as the required result is determined",
+      "12": "manage early source cancellation after the result terminates"
+    }
+  },
+  {
+    "operator": "count",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "2": "select the condition or values contributing to the final result",
+      "3": "remember the accumulated evidence required for the final result",
+      "4": "combine accumulated evidence or values into a final result"
+    }
+  },
+  {
+    "operator": "max",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "2": "select the condition or values contributing to the final result",
+      "3": "remember the accumulated evidence required for the final result",
+      "4": "combine accumulated evidence or values into a final result"
+    }
+  },
+  {
+    "operator": "min",
+    "coordinates": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "2": "select the condition or values contributing to the final result",
+      "3": "remember the accumulated evidence required for the final result",
+      "4": "combine accumulated evidence or values into a final result"
+    }
+  },
+  {
+    "operator": "reduce",
+    "coordinates": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "actions": {
+      "1": "transform the complete input behavior into a derived result",
+      "3": "remember the accumulated evidence required for the final result",
+      "4": "combine accumulated evidence or values into a final result",
+      "7": "process accumulated values in incoming-value order"
+    }
+  }
+]

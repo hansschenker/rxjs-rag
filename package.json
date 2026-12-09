@@ -1,0 +1,22 @@
+{
+  "name": "rxjs-rag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node --test test/retrieval.test.mjs",
+    "test:rxjs": "node --experimental-strip-types --test test/reactive.test.ts",
+    "typecheck": "tsc --noEmit",
+    "query": "node src/cli.mjs",
+    "serve": "node src/server.mjs"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

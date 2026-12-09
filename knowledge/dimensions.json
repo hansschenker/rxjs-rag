@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "0.1.0",
+  "scope": "Provisional registry for the six curated RKUs; not a full RxJS dimension registry. Missing evidence is unknown; notApplicable differs from false. An absent query constraint is unspecified.",
+  "dimensions": {
+    "state.retainsInternalState": {
+      "values": [
+        true,
+        false
+      ],
+      "meaning": "Operator maintains execution-local information across notifications."
+    },
+    "value.emissionPolicy": {
+      "values": [
+        "per-source-next",
+        "on-source-complete",
+        "per-inner-next"
+      ],
+      "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases."
+    },
+    "time.trigger": {
+      "values": [
+        "source-next",
+        "source-next-and-complete",
+        "source-and-inner"
+      ],
+      "meaning": "Events controlling the behavior."
+    },
+    "time.introducesScheduling": {
+      "values": [
+        true,
+        false
+      ],
+      "meaning": "Operator itself schedules work; sources and user functions may still schedule."
+    },
+    "concurrency.innerPolicy": {
+      "values": [
+        "allow-overlap",
+        "only-latest",
+        "queue",
+        "ignore-while-busy",
+        "notApplicable"
+      ],
+      "meaning": "Policy for new outer values during active inner execution, in the documented scope."
+    },
+    "cancellation.policy": {
+      "values": [
+        "supersede-inner-on-source-next",
+        "no-supersession",
+        "notApplicable"
+      ],
+      "meaning": "Whether an active inner is replaced on source next; not a claim of physical abort. Downstream teardown is separate."
+    },
+    "termination.completionPolicy": {
+      "values": [
+        "source-completion",
+        "source-and-inners-drained"
+      ],
+      "meaning": "Normal completion condition; queued values must also drain when present."
+    },
+    "termination.errorPolicy": {
+      "values": [
+        "propagate-and-teardown"
+      ],
+      "meaning": "An unhandled source, inner, or computation error terminates the output and tears down active subscriptions."
+    },
+    "sharing.introducesSharing": {
+      "values": [
+        true,
+        false
+      ],
+      "meaning": "Operator introduces shared execution."
+    },
+    "sharing.replayPolicy": {
+      "values": [
+        "none-introduced"
+      ],
+      "meaning": "Operator does not introduce replay to late subscribers."
+    },
+    "lifetime.subscriptionScope": {
+      "values": [
+        "per-subscription"
+      ],
+      "meaning": "Internal control state is allocated per subscription; supplied objects and sources may be shared."
+    }
+  }
+}

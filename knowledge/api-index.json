@@ -1,0 +1,3658 @@
+{
+  "schemaVersion": "0.1.0",
+  "rxjsVersion": "7.8.2",
+  "scope": "Six documented public package entry points; excludes internal/* and members. Named re-exports plus direct declarations from internal/types. Declaration kinds, alias resolution, package declaration and rendered documentation reconciliation are pending.",
+  "documentationReconciled": false,
+  "entries": [
+    {
+      "id": "rxjs/ajax:AjaxConfig",
+      "name": "AjaxConfig",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "AjaxConfig",
+      "sourcePath": "src/internal/ajax/types.ts",
+      "declarationRef": "src/internal/ajax/types.ts#AjaxConfig",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/ajax:AjaxDirection",
+      "name": "AjaxDirection",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "AjaxDirection",
+      "sourcePath": "src/internal/ajax/types.ts",
+      "declarationRef": "src/internal/ajax/types.ts#AjaxDirection",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/ajax:AjaxError",
+      "name": "AjaxError",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "AjaxError",
+      "sourcePath": "src/internal/ajax/errors.ts",
+      "declarationRef": "src/internal/ajax/errors.ts#AjaxError",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/ajax:AjaxRequest",
+      "name": "AjaxRequest",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "AjaxRequest",
+      "sourcePath": "src/internal/ajax/types.ts",
+      "declarationRef": "src/internal/ajax/types.ts#AjaxRequest",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/ajax:AjaxResponse",
+      "name": "AjaxResponse",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "AjaxResponse",
+      "sourcePath": "src/internal/ajax/AjaxResponse.ts",
+      "declarationRef": "src/internal/ajax/AjaxResponse.ts#AjaxResponse",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/ajax:AjaxTimeoutError",
+      "name": "AjaxTimeoutError",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "AjaxTimeoutError",
+      "sourcePath": "src/internal/ajax/errors.ts",
+      "declarationRef": "src/internal/ajax/errors.ts#AjaxTimeoutError",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/ajax:ajax",
+      "name": "ajax",
+      "entryPoint": "rxjs/ajax",
+      "declaredName": "ajax",
+      "sourcePath": "src/internal/ajax/ajax.ts",
+      "declarationRef": "src/internal/ajax/ajax.ts#ajax",
+      "kind": "unclassified",
+      "exportSource": "src/ajax/index.ts"
+    },
+    {
+      "id": "rxjs/fetch:fromFetch",
+      "name": "fromFetch",
+      "entryPoint": "rxjs/fetch",
+      "declaredName": "fromFetch",
+      "sourcePath": "src/internal/observable/dom/fetch.ts",
+      "declarationRef": "src/internal/observable/dom/fetch.ts#fromFetch",
+      "kind": "unclassified",
+      "exportSource": "src/fetch/index.ts"
+    },
+    {
+      "id": "rxjs/operators:BasicGroupByOptions",
+      "name": "BasicGroupByOptions",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "BasicGroupByOptions",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#BasicGroupByOptions",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:ConnectConfig",
+      "name": "ConnectConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "ConnectConfig",
+      "sourcePath": "src/internal/operators/connect.ts",
+      "declarationRef": "src/internal/operators/connect.ts#ConnectConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:GroupByOptionsWithElement",
+      "name": "GroupByOptionsWithElement",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "GroupByOptionsWithElement",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#GroupByOptionsWithElement",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:RepeatConfig",
+      "name": "RepeatConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "RepeatConfig",
+      "sourcePath": "src/internal/operators/repeat.ts",
+      "declarationRef": "src/internal/operators/repeat.ts#RepeatConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:RetryConfig",
+      "name": "RetryConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "RetryConfig",
+      "sourcePath": "src/internal/operators/retry.ts",
+      "declarationRef": "src/internal/operators/retry.ts#RetryConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:ShareConfig",
+      "name": "ShareConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "ShareConfig",
+      "sourcePath": "src/internal/operators/share.ts",
+      "declarationRef": "src/internal/operators/share.ts#ShareConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:ShareReplayConfig",
+      "name": "ShareReplayConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "ShareReplayConfig",
+      "sourcePath": "src/internal/operators/shareReplay.ts",
+      "declarationRef": "src/internal/operators/shareReplay.ts#ShareReplayConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:TapObserver",
+      "name": "TapObserver",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "TapObserver",
+      "sourcePath": "src/internal/operators/tap.ts",
+      "declarationRef": "src/internal/operators/tap.ts#TapObserver",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:ThrottleConfig",
+      "name": "ThrottleConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "ThrottleConfig",
+      "sourcePath": "src/internal/operators/throttle.ts",
+      "declarationRef": "src/internal/operators/throttle.ts#ThrottleConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:TimeoutConfig",
+      "name": "TimeoutConfig",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "TimeoutConfig",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#TimeoutConfig",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:TimeoutInfo",
+      "name": "TimeoutInfo",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "TimeoutInfo",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#TimeoutInfo",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:audit",
+      "name": "audit",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "audit",
+      "sourcePath": "src/internal/operators/audit.ts",
+      "declarationRef": "src/internal/operators/audit.ts#audit",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:auditTime",
+      "name": "auditTime",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "auditTime",
+      "sourcePath": "src/internal/operators/auditTime.ts",
+      "declarationRef": "src/internal/operators/auditTime.ts#auditTime",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:buffer",
+      "name": "buffer",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "buffer",
+      "sourcePath": "src/internal/operators/buffer.ts",
+      "declarationRef": "src/internal/operators/buffer.ts#buffer",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:bufferCount",
+      "name": "bufferCount",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "bufferCount",
+      "sourcePath": "src/internal/operators/bufferCount.ts",
+      "declarationRef": "src/internal/operators/bufferCount.ts#bufferCount",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:bufferTime",
+      "name": "bufferTime",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "bufferTime",
+      "sourcePath": "src/internal/operators/bufferTime.ts",
+      "declarationRef": "src/internal/operators/bufferTime.ts#bufferTime",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:bufferToggle",
+      "name": "bufferToggle",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "bufferToggle",
+      "sourcePath": "src/internal/operators/bufferToggle.ts",
+      "declarationRef": "src/internal/operators/bufferToggle.ts#bufferToggle",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:bufferWhen",
+      "name": "bufferWhen",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "bufferWhen",
+      "sourcePath": "src/internal/operators/bufferWhen.ts",
+      "declarationRef": "src/internal/operators/bufferWhen.ts#bufferWhen",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:catchError",
+      "name": "catchError",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "catchError",
+      "sourcePath": "src/internal/operators/catchError.ts",
+      "declarationRef": "src/internal/operators/catchError.ts#catchError",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:combineAll",
+      "name": "combineAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "combineAll",
+      "sourcePath": "src/internal/operators/combineAll.ts",
+      "declarationRef": "src/internal/operators/combineAll.ts#combineAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:combineLatest",
+      "name": "combineLatest",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "combineLatest",
+      "sourcePath": "src/internal/operators/combineLatest.ts",
+      "declarationRef": "src/internal/operators/combineLatest.ts#combineLatest",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:combineLatestAll",
+      "name": "combineLatestAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "combineLatestAll",
+      "sourcePath": "src/internal/operators/combineLatestAll.ts",
+      "declarationRef": "src/internal/operators/combineLatestAll.ts#combineLatestAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:combineLatestWith",
+      "name": "combineLatestWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "combineLatestWith",
+      "sourcePath": "src/internal/operators/combineLatestWith.ts",
+      "declarationRef": "src/internal/operators/combineLatestWith.ts#combineLatestWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:concat",
+      "name": "concat",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "concat",
+      "sourcePath": "src/internal/operators/concat.ts",
+      "declarationRef": "src/internal/operators/concat.ts#concat",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:concatAll",
+      "name": "concatAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "concatAll",
+      "sourcePath": "src/internal/operators/concatAll.ts",
+      "declarationRef": "src/internal/operators/concatAll.ts#concatAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:concatMap",
+      "name": "concatMap",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "concatMap",
+      "sourcePath": "src/internal/operators/concatMap.ts",
+      "declarationRef": "src/internal/operators/concatMap.ts#concatMap",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:concatMapTo",
+      "name": "concatMapTo",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "concatMapTo",
+      "sourcePath": "src/internal/operators/concatMapTo.ts",
+      "declarationRef": "src/internal/operators/concatMapTo.ts#concatMapTo",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:concatWith",
+      "name": "concatWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "concatWith",
+      "sourcePath": "src/internal/operators/concatWith.ts",
+      "declarationRef": "src/internal/operators/concatWith.ts#concatWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:connect",
+      "name": "connect",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "connect",
+      "sourcePath": "src/internal/operators/connect.ts",
+      "declarationRef": "src/internal/operators/connect.ts#connect",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:count",
+      "name": "count",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "count",
+      "sourcePath": "src/internal/operators/count.ts",
+      "declarationRef": "src/internal/operators/count.ts#count",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:debounce",
+      "name": "debounce",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "debounce",
+      "sourcePath": "src/internal/operators/debounce.ts",
+      "declarationRef": "src/internal/operators/debounce.ts#debounce",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:debounceTime",
+      "name": "debounceTime",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "debounceTime",
+      "sourcePath": "src/internal/operators/debounceTime.ts",
+      "declarationRef": "src/internal/operators/debounceTime.ts#debounceTime",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:defaultIfEmpty",
+      "name": "defaultIfEmpty",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "defaultIfEmpty",
+      "sourcePath": "src/internal/operators/defaultIfEmpty.ts",
+      "declarationRef": "src/internal/operators/defaultIfEmpty.ts#defaultIfEmpty",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:delay",
+      "name": "delay",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "delay",
+      "sourcePath": "src/internal/operators/delay.ts",
+      "declarationRef": "src/internal/operators/delay.ts#delay",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:delayWhen",
+      "name": "delayWhen",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "delayWhen",
+      "sourcePath": "src/internal/operators/delayWhen.ts",
+      "declarationRef": "src/internal/operators/delayWhen.ts#delayWhen",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:dematerialize",
+      "name": "dematerialize",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "dematerialize",
+      "sourcePath": "src/internal/operators/dematerialize.ts",
+      "declarationRef": "src/internal/operators/dematerialize.ts#dematerialize",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:distinct",
+      "name": "distinct",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "distinct",
+      "sourcePath": "src/internal/operators/distinct.ts",
+      "declarationRef": "src/internal/operators/distinct.ts#distinct",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:distinctUntilChanged",
+      "name": "distinctUntilChanged",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "distinctUntilChanged",
+      "sourcePath": "src/internal/operators/distinctUntilChanged.ts",
+      "declarationRef": "src/internal/operators/distinctUntilChanged.ts#distinctUntilChanged",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:distinctUntilKeyChanged",
+      "name": "distinctUntilKeyChanged",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "distinctUntilKeyChanged",
+      "sourcePath": "src/internal/operators/distinctUntilKeyChanged.ts",
+      "declarationRef": "src/internal/operators/distinctUntilKeyChanged.ts#distinctUntilKeyChanged",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:elementAt",
+      "name": "elementAt",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "elementAt",
+      "sourcePath": "src/internal/operators/elementAt.ts",
+      "declarationRef": "src/internal/operators/elementAt.ts#elementAt",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:endWith",
+      "name": "endWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "endWith",
+      "sourcePath": "src/internal/operators/endWith.ts",
+      "declarationRef": "src/internal/operators/endWith.ts#endWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:every",
+      "name": "every",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "every",
+      "sourcePath": "src/internal/operators/every.ts",
+      "declarationRef": "src/internal/operators/every.ts#every",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:exhaust",
+      "name": "exhaust",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "exhaust",
+      "sourcePath": "src/internal/operators/exhaust.ts",
+      "declarationRef": "src/internal/operators/exhaust.ts#exhaust",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:exhaustAll",
+      "name": "exhaustAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "exhaustAll",
+      "sourcePath": "src/internal/operators/exhaustAll.ts",
+      "declarationRef": "src/internal/operators/exhaustAll.ts#exhaustAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:exhaustMap",
+      "name": "exhaustMap",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "exhaustMap",
+      "sourcePath": "src/internal/operators/exhaustMap.ts",
+      "declarationRef": "src/internal/operators/exhaustMap.ts#exhaustMap",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:expand",
+      "name": "expand",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "expand",
+      "sourcePath": "src/internal/operators/expand.ts",
+      "declarationRef": "src/internal/operators/expand.ts#expand",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:filter",
+      "name": "filter",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "filter",
+      "sourcePath": "src/internal/operators/filter.ts",
+      "declarationRef": "src/internal/operators/filter.ts#filter",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:finalize",
+      "name": "finalize",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "finalize",
+      "sourcePath": "src/internal/operators/finalize.ts",
+      "declarationRef": "src/internal/operators/finalize.ts#finalize",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:find",
+      "name": "find",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "find",
+      "sourcePath": "src/internal/operators/find.ts",
+      "declarationRef": "src/internal/operators/find.ts#find",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:findIndex",
+      "name": "findIndex",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "findIndex",
+      "sourcePath": "src/internal/operators/findIndex.ts",
+      "declarationRef": "src/internal/operators/findIndex.ts#findIndex",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:first",
+      "name": "first",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "first",
+      "sourcePath": "src/internal/operators/first.ts",
+      "declarationRef": "src/internal/operators/first.ts#first",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:flatMap",
+      "name": "flatMap",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "flatMap",
+      "sourcePath": "src/internal/operators/flatMap.ts",
+      "declarationRef": "src/internal/operators/flatMap.ts#flatMap",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:groupBy",
+      "name": "groupBy",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "groupBy",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#groupBy",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:ignoreElements",
+      "name": "ignoreElements",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "ignoreElements",
+      "sourcePath": "src/internal/operators/ignoreElements.ts",
+      "declarationRef": "src/internal/operators/ignoreElements.ts#ignoreElements",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:isEmpty",
+      "name": "isEmpty",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "isEmpty",
+      "sourcePath": "src/internal/operators/isEmpty.ts",
+      "declarationRef": "src/internal/operators/isEmpty.ts#isEmpty",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:last",
+      "name": "last",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "last",
+      "sourcePath": "src/internal/operators/last.ts",
+      "declarationRef": "src/internal/operators/last.ts#last",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:map",
+      "name": "map",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "map",
+      "sourcePath": "src/internal/operators/map.ts",
+      "declarationRef": "src/internal/operators/map.ts#map",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:mapTo",
+      "name": "mapTo",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "mapTo",
+      "sourcePath": "src/internal/operators/mapTo.ts",
+      "declarationRef": "src/internal/operators/mapTo.ts#mapTo",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:materialize",
+      "name": "materialize",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "materialize",
+      "sourcePath": "src/internal/operators/materialize.ts",
+      "declarationRef": "src/internal/operators/materialize.ts#materialize",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:max",
+      "name": "max",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "max",
+      "sourcePath": "src/internal/operators/max.ts",
+      "declarationRef": "src/internal/operators/max.ts#max",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:merge",
+      "name": "merge",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "merge",
+      "sourcePath": "src/internal/operators/merge.ts",
+      "declarationRef": "src/internal/operators/merge.ts#merge",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:mergeAll",
+      "name": "mergeAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "mergeAll",
+      "sourcePath": "src/internal/operators/mergeAll.ts",
+      "declarationRef": "src/internal/operators/mergeAll.ts#mergeAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:mergeMap",
+      "name": "mergeMap",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "mergeMap",
+      "sourcePath": "src/internal/operators/mergeMap.ts",
+      "declarationRef": "src/internal/operators/mergeMap.ts#mergeMap",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:mergeMapTo",
+      "name": "mergeMapTo",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "mergeMapTo",
+      "sourcePath": "src/internal/operators/mergeMapTo.ts",
+      "declarationRef": "src/internal/operators/mergeMapTo.ts#mergeMapTo",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:mergeScan",
+      "name": "mergeScan",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "mergeScan",
+      "sourcePath": "src/internal/operators/mergeScan.ts",
+      "declarationRef": "src/internal/operators/mergeScan.ts#mergeScan",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:mergeWith",
+      "name": "mergeWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "mergeWith",
+      "sourcePath": "src/internal/operators/mergeWith.ts",
+      "declarationRef": "src/internal/operators/mergeWith.ts#mergeWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:min",
+      "name": "min",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "min",
+      "sourcePath": "src/internal/operators/min.ts",
+      "declarationRef": "src/internal/operators/min.ts#min",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:multicast",
+      "name": "multicast",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "multicast",
+      "sourcePath": "src/internal/operators/multicast.ts",
+      "declarationRef": "src/internal/operators/multicast.ts#multicast",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:observeOn",
+      "name": "observeOn",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "observeOn",
+      "sourcePath": "src/internal/operators/observeOn.ts",
+      "declarationRef": "src/internal/operators/observeOn.ts#observeOn",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:onErrorResumeNext",
+      "name": "onErrorResumeNext",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "onErrorResumeNext",
+      "sourcePath": "src/internal/operators/onErrorResumeNextWith.ts",
+      "declarationRef": "src/internal/operators/onErrorResumeNextWith.ts#onErrorResumeNext",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:pairwise",
+      "name": "pairwise",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "pairwise",
+      "sourcePath": "src/internal/operators/pairwise.ts",
+      "declarationRef": "src/internal/operators/pairwise.ts#pairwise",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:partition",
+      "name": "partition",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "partition",
+      "sourcePath": "src/internal/operators/partition.ts",
+      "declarationRef": "src/internal/operators/partition.ts#partition",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:pluck",
+      "name": "pluck",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "pluck",
+      "sourcePath": "src/internal/operators/pluck.ts",
+      "declarationRef": "src/internal/operators/pluck.ts#pluck",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:publish",
+      "name": "publish",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "publish",
+      "sourcePath": "src/internal/operators/publish.ts",
+      "declarationRef": "src/internal/operators/publish.ts#publish",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:publishBehavior",
+      "name": "publishBehavior",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "publishBehavior",
+      "sourcePath": "src/internal/operators/publishBehavior.ts",
+      "declarationRef": "src/internal/operators/publishBehavior.ts#publishBehavior",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:publishLast",
+      "name": "publishLast",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "publishLast",
+      "sourcePath": "src/internal/operators/publishLast.ts",
+      "declarationRef": "src/internal/operators/publishLast.ts#publishLast",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:publishReplay",
+      "name": "publishReplay",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "publishReplay",
+      "sourcePath": "src/internal/operators/publishReplay.ts",
+      "declarationRef": "src/internal/operators/publishReplay.ts#publishReplay",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:race",
+      "name": "race",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "race",
+      "sourcePath": "src/internal/operators/race.ts",
+      "declarationRef": "src/internal/operators/race.ts#race",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:raceWith",
+      "name": "raceWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "raceWith",
+      "sourcePath": "src/internal/operators/raceWith.ts",
+      "declarationRef": "src/internal/operators/raceWith.ts#raceWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:reduce",
+      "name": "reduce",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "reduce",
+      "sourcePath": "src/internal/operators/reduce.ts",
+      "declarationRef": "src/internal/operators/reduce.ts#reduce",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:refCount",
+      "name": "refCount",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "refCount",
+      "sourcePath": "src/internal/operators/refCount.ts",
+      "declarationRef": "src/internal/operators/refCount.ts#refCount",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:repeat",
+      "name": "repeat",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "repeat",
+      "sourcePath": "src/internal/operators/repeat.ts",
+      "declarationRef": "src/internal/operators/repeat.ts#repeat",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:repeatWhen",
+      "name": "repeatWhen",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "repeatWhen",
+      "sourcePath": "src/internal/operators/repeatWhen.ts",
+      "declarationRef": "src/internal/operators/repeatWhen.ts#repeatWhen",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:retry",
+      "name": "retry",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "retry",
+      "sourcePath": "src/internal/operators/retry.ts",
+      "declarationRef": "src/internal/operators/retry.ts#retry",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:retryWhen",
+      "name": "retryWhen",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "retryWhen",
+      "sourcePath": "src/internal/operators/retryWhen.ts",
+      "declarationRef": "src/internal/operators/retryWhen.ts#retryWhen",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:sample",
+      "name": "sample",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "sample",
+      "sourcePath": "src/internal/operators/sample.ts",
+      "declarationRef": "src/internal/operators/sample.ts#sample",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:sampleTime",
+      "name": "sampleTime",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "sampleTime",
+      "sourcePath": "src/internal/operators/sampleTime.ts",
+      "declarationRef": "src/internal/operators/sampleTime.ts#sampleTime",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:scan",
+      "name": "scan",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "scan",
+      "sourcePath": "src/internal/operators/scan.ts",
+      "declarationRef": "src/internal/operators/scan.ts#scan",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:sequenceEqual",
+      "name": "sequenceEqual",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "sequenceEqual",
+      "sourcePath": "src/internal/operators/sequenceEqual.ts",
+      "declarationRef": "src/internal/operators/sequenceEqual.ts#sequenceEqual",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:share",
+      "name": "share",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "share",
+      "sourcePath": "src/internal/operators/share.ts",
+      "declarationRef": "src/internal/operators/share.ts#share",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:shareReplay",
+      "name": "shareReplay",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "shareReplay",
+      "sourcePath": "src/internal/operators/shareReplay.ts",
+      "declarationRef": "src/internal/operators/shareReplay.ts#shareReplay",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:single",
+      "name": "single",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "single",
+      "sourcePath": "src/internal/operators/single.ts",
+      "declarationRef": "src/internal/operators/single.ts#single",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:skip",
+      "name": "skip",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "skip",
+      "sourcePath": "src/internal/operators/skip.ts",
+      "declarationRef": "src/internal/operators/skip.ts#skip",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:skipLast",
+      "name": "skipLast",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "skipLast",
+      "sourcePath": "src/internal/operators/skipLast.ts",
+      "declarationRef": "src/internal/operators/skipLast.ts#skipLast",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:skipUntil",
+      "name": "skipUntil",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "skipUntil",
+      "sourcePath": "src/internal/operators/skipUntil.ts",
+      "declarationRef": "src/internal/operators/skipUntil.ts#skipUntil",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:skipWhile",
+      "name": "skipWhile",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "skipWhile",
+      "sourcePath": "src/internal/operators/skipWhile.ts",
+      "declarationRef": "src/internal/operators/skipWhile.ts#skipWhile",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:startWith",
+      "name": "startWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "startWith",
+      "sourcePath": "src/internal/operators/startWith.ts",
+      "declarationRef": "src/internal/operators/startWith.ts#startWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:subscribeOn",
+      "name": "subscribeOn",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "subscribeOn",
+      "sourcePath": "src/internal/operators/subscribeOn.ts",
+      "declarationRef": "src/internal/operators/subscribeOn.ts#subscribeOn",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:switchAll",
+      "name": "switchAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "switchAll",
+      "sourcePath": "src/internal/operators/switchAll.ts",
+      "declarationRef": "src/internal/operators/switchAll.ts#switchAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:switchMap",
+      "name": "switchMap",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "switchMap",
+      "sourcePath": "src/internal/operators/switchMap.ts",
+      "declarationRef": "src/internal/operators/switchMap.ts#switchMap",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:switchMapTo",
+      "name": "switchMapTo",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "switchMapTo",
+      "sourcePath": "src/internal/operators/switchMapTo.ts",
+      "declarationRef": "src/internal/operators/switchMapTo.ts#switchMapTo",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:switchScan",
+      "name": "switchScan",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "switchScan",
+      "sourcePath": "src/internal/operators/switchScan.ts",
+      "declarationRef": "src/internal/operators/switchScan.ts#switchScan",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:take",
+      "name": "take",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "take",
+      "sourcePath": "src/internal/operators/take.ts",
+      "declarationRef": "src/internal/operators/take.ts#take",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:takeLast",
+      "name": "takeLast",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "takeLast",
+      "sourcePath": "src/internal/operators/takeLast.ts",
+      "declarationRef": "src/internal/operators/takeLast.ts#takeLast",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:takeUntil",
+      "name": "takeUntil",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "takeUntil",
+      "sourcePath": "src/internal/operators/takeUntil.ts",
+      "declarationRef": "src/internal/operators/takeUntil.ts#takeUntil",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:takeWhile",
+      "name": "takeWhile",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "takeWhile",
+      "sourcePath": "src/internal/operators/takeWhile.ts",
+      "declarationRef": "src/internal/operators/takeWhile.ts#takeWhile",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:tap",
+      "name": "tap",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "tap",
+      "sourcePath": "src/internal/operators/tap.ts",
+      "declarationRef": "src/internal/operators/tap.ts#tap",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:throttle",
+      "name": "throttle",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "throttle",
+      "sourcePath": "src/internal/operators/throttle.ts",
+      "declarationRef": "src/internal/operators/throttle.ts#throttle",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:throttleTime",
+      "name": "throttleTime",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "throttleTime",
+      "sourcePath": "src/internal/operators/throttleTime.ts",
+      "declarationRef": "src/internal/operators/throttleTime.ts#throttleTime",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:throwIfEmpty",
+      "name": "throwIfEmpty",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "throwIfEmpty",
+      "sourcePath": "src/internal/operators/throwIfEmpty.ts",
+      "declarationRef": "src/internal/operators/throwIfEmpty.ts#throwIfEmpty",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:timeInterval",
+      "name": "timeInterval",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "timeInterval",
+      "sourcePath": "src/internal/operators/timeInterval.ts",
+      "declarationRef": "src/internal/operators/timeInterval.ts#timeInterval",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:timeout",
+      "name": "timeout",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "timeout",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#timeout",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:timeoutWith",
+      "name": "timeoutWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "timeoutWith",
+      "sourcePath": "src/internal/operators/timeoutWith.ts",
+      "declarationRef": "src/internal/operators/timeoutWith.ts#timeoutWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:timestamp",
+      "name": "timestamp",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "timestamp",
+      "sourcePath": "src/internal/operators/timestamp.ts",
+      "declarationRef": "src/internal/operators/timestamp.ts#timestamp",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:toArray",
+      "name": "toArray",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "toArray",
+      "sourcePath": "src/internal/operators/toArray.ts",
+      "declarationRef": "src/internal/operators/toArray.ts#toArray",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:window",
+      "name": "window",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "window",
+      "sourcePath": "src/internal/operators/window.ts",
+      "declarationRef": "src/internal/operators/window.ts#window",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:windowCount",
+      "name": "windowCount",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "windowCount",
+      "sourcePath": "src/internal/operators/windowCount.ts",
+      "declarationRef": "src/internal/operators/windowCount.ts#windowCount",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:windowTime",
+      "name": "windowTime",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "windowTime",
+      "sourcePath": "src/internal/operators/windowTime.ts",
+      "declarationRef": "src/internal/operators/windowTime.ts#windowTime",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:windowToggle",
+      "name": "windowToggle",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "windowToggle",
+      "sourcePath": "src/internal/operators/windowToggle.ts",
+      "declarationRef": "src/internal/operators/windowToggle.ts#windowToggle",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:windowWhen",
+      "name": "windowWhen",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "windowWhen",
+      "sourcePath": "src/internal/operators/windowWhen.ts",
+      "declarationRef": "src/internal/operators/windowWhen.ts#windowWhen",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:withLatestFrom",
+      "name": "withLatestFrom",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "withLatestFrom",
+      "sourcePath": "src/internal/operators/withLatestFrom.ts",
+      "declarationRef": "src/internal/operators/withLatestFrom.ts#withLatestFrom",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:zip",
+      "name": "zip",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "zip",
+      "sourcePath": "src/internal/operators/zip.ts",
+      "declarationRef": "src/internal/operators/zip.ts#zip",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:zipAll",
+      "name": "zipAll",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "zipAll",
+      "sourcePath": "src/internal/operators/zipAll.ts",
+      "declarationRef": "src/internal/operators/zipAll.ts#zipAll",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/operators:zipWith",
+      "name": "zipWith",
+      "entryPoint": "rxjs/operators",
+      "declaredName": "zipWith",
+      "sourcePath": "src/internal/operators/zipWith.ts",
+      "declarationRef": "src/internal/operators/zipWith.ts#zipWith",
+      "kind": "unclassified",
+      "exportSource": "src/operators/index.ts"
+    },
+    {
+      "id": "rxjs/testing:RunHelpers",
+      "name": "RunHelpers",
+      "entryPoint": "rxjs/testing",
+      "declaredName": "RunHelpers",
+      "sourcePath": "src/internal/testing/TestScheduler.ts",
+      "declarationRef": "src/internal/testing/TestScheduler.ts#RunHelpers",
+      "kind": "unclassified",
+      "exportSource": "src/testing/index.ts"
+    },
+    {
+      "id": "rxjs/testing:TestScheduler",
+      "name": "TestScheduler",
+      "entryPoint": "rxjs/testing",
+      "declaredName": "TestScheduler",
+      "sourcePath": "src/internal/testing/TestScheduler.ts",
+      "declarationRef": "src/internal/testing/TestScheduler.ts#TestScheduler",
+      "kind": "unclassified",
+      "exportSource": "src/testing/index.ts"
+    },
+    {
+      "id": "rxjs/webSocket:WebSocketSubject",
+      "name": "WebSocketSubject",
+      "entryPoint": "rxjs/webSocket",
+      "declaredName": "WebSocketSubject",
+      "sourcePath": "src/internal/observable/dom/WebSocketSubject.ts",
+      "declarationRef": "src/internal/observable/dom/WebSocketSubject.ts#WebSocketSubject",
+      "kind": "unclassified",
+      "exportSource": "src/webSocket/index.ts"
+    },
+    {
+      "id": "rxjs/webSocket:WebSocketSubjectConfig",
+      "name": "WebSocketSubjectConfig",
+      "entryPoint": "rxjs/webSocket",
+      "declaredName": "WebSocketSubjectConfig",
+      "sourcePath": "src/internal/observable/dom/WebSocketSubject.ts",
+      "declarationRef": "src/internal/observable/dom/WebSocketSubject.ts#WebSocketSubjectConfig",
+      "kind": "unclassified",
+      "exportSource": "src/webSocket/index.ts"
+    },
+    {
+      "id": "rxjs/webSocket:webSocket",
+      "name": "webSocket",
+      "entryPoint": "rxjs/webSocket",
+      "declaredName": "webSocket",
+      "sourcePath": "src/internal/observable/dom/webSocket.ts",
+      "declarationRef": "src/internal/observable/dom/webSocket.ts#webSocket",
+      "kind": "unclassified",
+      "exportSource": "src/webSocket/index.ts"
+    },
+    {
+      "id": "rxjs:ArgumentOutOfRangeError",
+      "name": "ArgumentOutOfRangeError",
+      "entryPoint": "rxjs",
+      "declaredName": "ArgumentOutOfRangeError",
+      "sourcePath": "src/internal/util/ArgumentOutOfRangeError.ts",
+      "declarationRef": "src/internal/util/ArgumentOutOfRangeError.ts#ArgumentOutOfRangeError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:AsyncSubject",
+      "name": "AsyncSubject",
+      "entryPoint": "rxjs",
+      "declaredName": "AsyncSubject",
+      "sourcePath": "src/internal/AsyncSubject.ts",
+      "declarationRef": "src/internal/AsyncSubject.ts#AsyncSubject",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:BasicGroupByOptions",
+      "name": "BasicGroupByOptions",
+      "entryPoint": "rxjs",
+      "declaredName": "BasicGroupByOptions",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#BasicGroupByOptions",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:BehaviorSubject",
+      "name": "BehaviorSubject",
+      "entryPoint": "rxjs",
+      "declaredName": "BehaviorSubject",
+      "sourcePath": "src/internal/BehaviorSubject.ts",
+      "declarationRef": "src/internal/BehaviorSubject.ts#BehaviorSubject",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:CompleteNotification",
+      "name": "CompleteNotification",
+      "entryPoint": "rxjs",
+      "declaredName": "CompleteNotification",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#CompleteNotification",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:CompletionObserver",
+      "name": "CompletionObserver",
+      "entryPoint": "rxjs",
+      "declaredName": "CompletionObserver",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#CompletionObserver",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ConnectConfig",
+      "name": "ConnectConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "ConnectConfig",
+      "sourcePath": "src/internal/operators/connect.ts",
+      "declarationRef": "src/internal/operators/connect.ts#ConnectConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Connectable",
+      "name": "Connectable",
+      "entryPoint": "rxjs",
+      "declaredName": "Connectable",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Connectable",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ConnectableObservable",
+      "name": "ConnectableObservable",
+      "entryPoint": "rxjs",
+      "declaredName": "ConnectableObservable",
+      "sourcePath": "src/internal/observable/ConnectableObservable.ts",
+      "declarationRef": "src/internal/observable/ConnectableObservable.ts#ConnectableObservable",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Cons",
+      "name": "Cons",
+      "entryPoint": "rxjs",
+      "declaredName": "Cons",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Cons",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:EMPTY",
+      "name": "EMPTY",
+      "entryPoint": "rxjs",
+      "declaredName": "EMPTY",
+      "sourcePath": "src/internal/observable/empty.ts",
+      "declarationRef": "src/internal/observable/empty.ts#EMPTY",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:EmptyError",
+      "name": "EmptyError",
+      "entryPoint": "rxjs",
+      "declaredName": "EmptyError",
+      "sourcePath": "src/internal/util/EmptyError.ts",
+      "declarationRef": "src/internal/util/EmptyError.ts#EmptyError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ErrorNotification",
+      "name": "ErrorNotification",
+      "entryPoint": "rxjs",
+      "declaredName": "ErrorNotification",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ErrorNotification",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ErrorObserver",
+      "name": "ErrorObserver",
+      "entryPoint": "rxjs",
+      "declaredName": "ErrorObserver",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ErrorObserver",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:FactoryOrValue",
+      "name": "FactoryOrValue",
+      "entryPoint": "rxjs",
+      "declaredName": "FactoryOrValue",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#FactoryOrValue",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Falsy",
+      "name": "Falsy",
+      "entryPoint": "rxjs",
+      "declaredName": "Falsy",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Falsy",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:GlobalConfig",
+      "name": "GlobalConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "GlobalConfig",
+      "sourcePath": "src/internal/config.ts",
+      "declarationRef": "src/internal/config.ts#GlobalConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:GroupByOptionsWithElement",
+      "name": "GroupByOptionsWithElement",
+      "entryPoint": "rxjs",
+      "declaredName": "GroupByOptionsWithElement",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#GroupByOptionsWithElement",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:GroupedObservable",
+      "name": "GroupedObservable",
+      "entryPoint": "rxjs",
+      "declaredName": "GroupedObservable",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#GroupedObservable",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Head",
+      "name": "Head",
+      "entryPoint": "rxjs",
+      "declaredName": "Head",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Head",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:InteropObservable",
+      "name": "InteropObservable",
+      "entryPoint": "rxjs",
+      "declaredName": "InteropObservable",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#InteropObservable",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:MonoTypeOperatorFunction",
+      "name": "MonoTypeOperatorFunction",
+      "entryPoint": "rxjs",
+      "declaredName": "MonoTypeOperatorFunction",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#MonoTypeOperatorFunction",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:NEVER",
+      "name": "NEVER",
+      "entryPoint": "rxjs",
+      "declaredName": "NEVER",
+      "sourcePath": "src/internal/observable/never.ts",
+      "declarationRef": "src/internal/observable/never.ts#NEVER",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:NextNotification",
+      "name": "NextNotification",
+      "entryPoint": "rxjs",
+      "declaredName": "NextNotification",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#NextNotification",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:NextObserver",
+      "name": "NextObserver",
+      "entryPoint": "rxjs",
+      "declaredName": "NextObserver",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#NextObserver",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:NotFoundError",
+      "name": "NotFoundError",
+      "entryPoint": "rxjs",
+      "declaredName": "NotFoundError",
+      "sourcePath": "src/internal/util/NotFoundError.ts",
+      "declarationRef": "src/internal/util/NotFoundError.ts#NotFoundError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Notification",
+      "name": "Notification",
+      "entryPoint": "rxjs",
+      "declaredName": "Notification",
+      "sourcePath": "src/internal/Notification.ts",
+      "declarationRef": "src/internal/Notification.ts#Notification",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:NotificationKind",
+      "name": "NotificationKind",
+      "entryPoint": "rxjs",
+      "declaredName": "NotificationKind",
+      "sourcePath": "src/internal/Notification.ts",
+      "declarationRef": "src/internal/Notification.ts#NotificationKind",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObjectUnsubscribedError",
+      "name": "ObjectUnsubscribedError",
+      "entryPoint": "rxjs",
+      "declaredName": "ObjectUnsubscribedError",
+      "sourcePath": "src/internal/util/ObjectUnsubscribedError.ts",
+      "declarationRef": "src/internal/util/ObjectUnsubscribedError.ts#ObjectUnsubscribedError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Observable",
+      "name": "Observable",
+      "entryPoint": "rxjs",
+      "declaredName": "Observable",
+      "sourcePath": "src/internal/Observable.ts",
+      "declarationRef": "src/internal/Observable.ts#Observable",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservableInput",
+      "name": "ObservableInput",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservableInput",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservableInput",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservableInputTuple",
+      "name": "ObservableInputTuple",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservableInputTuple",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservableInputTuple",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservableLike",
+      "name": "ObservableLike",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservableLike",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservableLike",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservableNotification",
+      "name": "ObservableNotification",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservableNotification",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservableNotification",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservedValueOf",
+      "name": "ObservedValueOf",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservedValueOf",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservedValueOf",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservedValueTupleFromArray",
+      "name": "ObservedValueTupleFromArray",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservedValueTupleFromArray",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservedValueTupleFromArray",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservedValueUnionFromArray",
+      "name": "ObservedValueUnionFromArray",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservedValueUnionFromArray",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservedValueUnionFromArray",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ObservedValuesFromArray",
+      "name": "ObservedValuesFromArray",
+      "entryPoint": "rxjs",
+      "declaredName": "ObservedValuesFromArray",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ObservedValuesFromArray",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Observer",
+      "name": "Observer",
+      "entryPoint": "rxjs",
+      "declaredName": "Observer",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Observer",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Operator",
+      "name": "Operator",
+      "entryPoint": "rxjs",
+      "declaredName": "Operator",
+      "sourcePath": "src/internal/Operator.ts",
+      "declarationRef": "src/internal/Operator.ts#Operator",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:OperatorFunction",
+      "name": "OperatorFunction",
+      "entryPoint": "rxjs",
+      "declaredName": "OperatorFunction",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#OperatorFunction",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:PartialObserver",
+      "name": "PartialObserver",
+      "entryPoint": "rxjs",
+      "declaredName": "PartialObserver",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#PartialObserver",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ReadableStreamLike",
+      "name": "ReadableStreamLike",
+      "entryPoint": "rxjs",
+      "declaredName": "ReadableStreamLike",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ReadableStreamLike",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:RepeatConfig",
+      "name": "RepeatConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "RepeatConfig",
+      "sourcePath": "src/internal/operators/repeat.ts",
+      "declarationRef": "src/internal/operators/repeat.ts#RepeatConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ReplaySubject",
+      "name": "ReplaySubject",
+      "entryPoint": "rxjs",
+      "declaredName": "ReplaySubject",
+      "sourcePath": "src/internal/ReplaySubject.ts",
+      "declarationRef": "src/internal/ReplaySubject.ts#ReplaySubject",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:RetryConfig",
+      "name": "RetryConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "RetryConfig",
+      "sourcePath": "src/internal/operators/retry.ts",
+      "declarationRef": "src/internal/operators/retry.ts#RetryConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Scheduler",
+      "name": "Scheduler",
+      "entryPoint": "rxjs",
+      "declaredName": "Scheduler",
+      "sourcePath": "src/internal/Scheduler.ts",
+      "declarationRef": "src/internal/Scheduler.ts#Scheduler",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:SchedulerAction",
+      "name": "SchedulerAction",
+      "entryPoint": "rxjs",
+      "declaredName": "SchedulerAction",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#SchedulerAction",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:SchedulerLike",
+      "name": "SchedulerLike",
+      "entryPoint": "rxjs",
+      "declaredName": "SchedulerLike",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#SchedulerLike",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:SequenceError",
+      "name": "SequenceError",
+      "entryPoint": "rxjs",
+      "declaredName": "SequenceError",
+      "sourcePath": "src/internal/util/SequenceError.ts",
+      "declarationRef": "src/internal/util/SequenceError.ts#SequenceError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ShareConfig",
+      "name": "ShareConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "ShareConfig",
+      "sourcePath": "src/internal/operators/share.ts",
+      "declarationRef": "src/internal/operators/share.ts#ShareConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ShareReplayConfig",
+      "name": "ShareReplayConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "ShareReplayConfig",
+      "sourcePath": "src/internal/operators/shareReplay.ts",
+      "declarationRef": "src/internal/operators/shareReplay.ts#ShareReplayConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Subject",
+      "name": "Subject",
+      "entryPoint": "rxjs",
+      "declaredName": "Subject",
+      "sourcePath": "src/internal/Subject.ts",
+      "declarationRef": "src/internal/Subject.ts#Subject",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:SubjectLike",
+      "name": "SubjectLike",
+      "entryPoint": "rxjs",
+      "declaredName": "SubjectLike",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#SubjectLike",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Subscribable",
+      "name": "Subscribable",
+      "entryPoint": "rxjs",
+      "declaredName": "Subscribable",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Subscribable",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:SubscribableOrPromise",
+      "name": "SubscribableOrPromise",
+      "entryPoint": "rxjs",
+      "declaredName": "SubscribableOrPromise",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#SubscribableOrPromise",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Subscriber",
+      "name": "Subscriber",
+      "entryPoint": "rxjs",
+      "declaredName": "Subscriber",
+      "sourcePath": "src/internal/Subscriber.ts",
+      "declarationRef": "src/internal/Subscriber.ts#Subscriber",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Subscription",
+      "name": "Subscription",
+      "entryPoint": "rxjs",
+      "declaredName": "Subscription",
+      "sourcePath": "src/internal/Subscription.ts",
+      "declarationRef": "src/internal/Subscription.ts#Subscription",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:SubscriptionLike",
+      "name": "SubscriptionLike",
+      "entryPoint": "rxjs",
+      "declaredName": "SubscriptionLike",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#SubscriptionLike",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Tail",
+      "name": "Tail",
+      "entryPoint": "rxjs",
+      "declaredName": "Tail",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Tail",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TapObserver",
+      "name": "TapObserver",
+      "entryPoint": "rxjs",
+      "declaredName": "TapObserver",
+      "sourcePath": "src/internal/operators/tap.ts",
+      "declarationRef": "src/internal/operators/tap.ts#TapObserver",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TeardownLogic",
+      "name": "TeardownLogic",
+      "entryPoint": "rxjs",
+      "declaredName": "TeardownLogic",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#TeardownLogic",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ThrottleConfig",
+      "name": "ThrottleConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "ThrottleConfig",
+      "sourcePath": "src/internal/operators/throttle.ts",
+      "declarationRef": "src/internal/operators/throttle.ts#ThrottleConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TimeInterval",
+      "name": "TimeInterval",
+      "entryPoint": "rxjs",
+      "declaredName": "TimeInterval",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#TimeInterval",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TimeoutConfig",
+      "name": "TimeoutConfig",
+      "entryPoint": "rxjs",
+      "declaredName": "TimeoutConfig",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#TimeoutConfig",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TimeoutError",
+      "name": "TimeoutError",
+      "entryPoint": "rxjs",
+      "declaredName": "TimeoutError",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#TimeoutError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TimeoutInfo",
+      "name": "TimeoutInfo",
+      "entryPoint": "rxjs",
+      "declaredName": "TimeoutInfo",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#TimeoutInfo",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Timestamp",
+      "name": "Timestamp",
+      "entryPoint": "rxjs",
+      "declaredName": "Timestamp",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Timestamp",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TimestampProvider",
+      "name": "TimestampProvider",
+      "entryPoint": "rxjs",
+      "declaredName": "TimestampProvider",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#TimestampProvider",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:TruthyTypesOf",
+      "name": "TruthyTypesOf",
+      "entryPoint": "rxjs",
+      "declaredName": "TruthyTypesOf",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#TruthyTypesOf",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:UnaryFunction",
+      "name": "UnaryFunction",
+      "entryPoint": "rxjs",
+      "declaredName": "UnaryFunction",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#UnaryFunction",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:Unsubscribable",
+      "name": "Unsubscribable",
+      "entryPoint": "rxjs",
+      "declaredName": "Unsubscribable",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#Unsubscribable",
+      "kind": "interface",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:UnsubscriptionError",
+      "name": "UnsubscriptionError",
+      "entryPoint": "rxjs",
+      "declaredName": "UnsubscriptionError",
+      "sourcePath": "src/internal/util/UnsubscriptionError.ts",
+      "declarationRef": "src/internal/util/UnsubscriptionError.ts#UnsubscriptionError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ValueFromArray",
+      "name": "ValueFromArray",
+      "entryPoint": "rxjs",
+      "declaredName": "ValueFromArray",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ValueFromArray",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ValueFromNotification",
+      "name": "ValueFromNotification",
+      "entryPoint": "rxjs",
+      "declaredName": "ValueFromNotification",
+      "sourcePath": "src/internal/types.ts",
+      "declarationRef": "src/internal/types.ts#ValueFromNotification",
+      "kind": "typeAlias",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:VirtualAction",
+      "name": "VirtualAction",
+      "entryPoint": "rxjs",
+      "declaredName": "VirtualAction",
+      "sourcePath": "src/internal/scheduler/VirtualTimeScheduler.ts",
+      "declarationRef": "src/internal/scheduler/VirtualTimeScheduler.ts#VirtualAction",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:VirtualTimeScheduler",
+      "name": "VirtualTimeScheduler",
+      "entryPoint": "rxjs",
+      "declaredName": "VirtualTimeScheduler",
+      "sourcePath": "src/internal/scheduler/VirtualTimeScheduler.ts",
+      "declarationRef": "src/internal/scheduler/VirtualTimeScheduler.ts#VirtualTimeScheduler",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:animationFrame",
+      "name": "animationFrame",
+      "entryPoint": "rxjs",
+      "declaredName": "animationFrame",
+      "sourcePath": "src/internal/scheduler/animationFrame.ts",
+      "declarationRef": "src/internal/scheduler/animationFrame.ts#animationFrame",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:animationFrameScheduler",
+      "name": "animationFrameScheduler",
+      "entryPoint": "rxjs",
+      "declaredName": "animationFrameScheduler",
+      "sourcePath": "src/internal/scheduler/animationFrame.ts",
+      "declarationRef": "src/internal/scheduler/animationFrame.ts#animationFrameScheduler",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:animationFrames",
+      "name": "animationFrames",
+      "entryPoint": "rxjs",
+      "declaredName": "animationFrames",
+      "sourcePath": "src/internal/observable/dom/animationFrames.ts",
+      "declarationRef": "src/internal/observable/dom/animationFrames.ts#animationFrames",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:asap",
+      "name": "asap",
+      "entryPoint": "rxjs",
+      "declaredName": "asap",
+      "sourcePath": "src/internal/scheduler/asap.ts",
+      "declarationRef": "src/internal/scheduler/asap.ts#asap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:asapScheduler",
+      "name": "asapScheduler",
+      "entryPoint": "rxjs",
+      "declaredName": "asapScheduler",
+      "sourcePath": "src/internal/scheduler/asap.ts",
+      "declarationRef": "src/internal/scheduler/asap.ts#asapScheduler",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:async",
+      "name": "async",
+      "entryPoint": "rxjs",
+      "declaredName": "async",
+      "sourcePath": "src/internal/scheduler/async.ts",
+      "declarationRef": "src/internal/scheduler/async.ts#async",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:asyncScheduler",
+      "name": "asyncScheduler",
+      "entryPoint": "rxjs",
+      "declaredName": "asyncScheduler",
+      "sourcePath": "src/internal/scheduler/async.ts",
+      "declarationRef": "src/internal/scheduler/async.ts#asyncScheduler",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:audit",
+      "name": "audit",
+      "entryPoint": "rxjs",
+      "declaredName": "audit",
+      "sourcePath": "src/internal/operators/audit.ts",
+      "declarationRef": "src/internal/operators/audit.ts#audit",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:auditTime",
+      "name": "auditTime",
+      "entryPoint": "rxjs",
+      "declaredName": "auditTime",
+      "sourcePath": "src/internal/operators/auditTime.ts",
+      "declarationRef": "src/internal/operators/auditTime.ts#auditTime",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:bindCallback",
+      "name": "bindCallback",
+      "entryPoint": "rxjs",
+      "declaredName": "bindCallback",
+      "sourcePath": "src/internal/observable/bindCallback.ts",
+      "declarationRef": "src/internal/observable/bindCallback.ts#bindCallback",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:bindNodeCallback",
+      "name": "bindNodeCallback",
+      "entryPoint": "rxjs",
+      "declaredName": "bindNodeCallback",
+      "sourcePath": "src/internal/observable/bindNodeCallback.ts",
+      "declarationRef": "src/internal/observable/bindNodeCallback.ts#bindNodeCallback",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:buffer",
+      "name": "buffer",
+      "entryPoint": "rxjs",
+      "declaredName": "buffer",
+      "sourcePath": "src/internal/operators/buffer.ts",
+      "declarationRef": "src/internal/operators/buffer.ts#buffer",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:bufferCount",
+      "name": "bufferCount",
+      "entryPoint": "rxjs",
+      "declaredName": "bufferCount",
+      "sourcePath": "src/internal/operators/bufferCount.ts",
+      "declarationRef": "src/internal/operators/bufferCount.ts#bufferCount",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:bufferTime",
+      "name": "bufferTime",
+      "entryPoint": "rxjs",
+      "declaredName": "bufferTime",
+      "sourcePath": "src/internal/operators/bufferTime.ts",
+      "declarationRef": "src/internal/operators/bufferTime.ts#bufferTime",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:bufferToggle",
+      "name": "bufferToggle",
+      "entryPoint": "rxjs",
+      "declaredName": "bufferToggle",
+      "sourcePath": "src/internal/operators/bufferToggle.ts",
+      "declarationRef": "src/internal/operators/bufferToggle.ts#bufferToggle",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:bufferWhen",
+      "name": "bufferWhen",
+      "entryPoint": "rxjs",
+      "declaredName": "bufferWhen",
+      "sourcePath": "src/internal/operators/bufferWhen.ts",
+      "declarationRef": "src/internal/operators/bufferWhen.ts#bufferWhen",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:catchError",
+      "name": "catchError",
+      "entryPoint": "rxjs",
+      "declaredName": "catchError",
+      "sourcePath": "src/internal/operators/catchError.ts",
+      "declarationRef": "src/internal/operators/catchError.ts#catchError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:combineAll",
+      "name": "combineAll",
+      "entryPoint": "rxjs",
+      "declaredName": "combineAll",
+      "sourcePath": "src/internal/operators/combineAll.ts",
+      "declarationRef": "src/internal/operators/combineAll.ts#combineAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:combineLatest",
+      "name": "combineLatest",
+      "entryPoint": "rxjs",
+      "declaredName": "combineLatest",
+      "sourcePath": "src/internal/observable/combineLatest.ts",
+      "declarationRef": "src/internal/observable/combineLatest.ts#combineLatest",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:combineLatestAll",
+      "name": "combineLatestAll",
+      "entryPoint": "rxjs",
+      "declaredName": "combineLatestAll",
+      "sourcePath": "src/internal/operators/combineLatestAll.ts",
+      "declarationRef": "src/internal/operators/combineLatestAll.ts#combineLatestAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:combineLatestWith",
+      "name": "combineLatestWith",
+      "entryPoint": "rxjs",
+      "declaredName": "combineLatestWith",
+      "sourcePath": "src/internal/operators/combineLatestWith.ts",
+      "declarationRef": "src/internal/operators/combineLatestWith.ts#combineLatestWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:concat",
+      "name": "concat",
+      "entryPoint": "rxjs",
+      "declaredName": "concat",
+      "sourcePath": "src/internal/observable/concat.ts",
+      "declarationRef": "src/internal/observable/concat.ts#concat",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:concatAll",
+      "name": "concatAll",
+      "entryPoint": "rxjs",
+      "declaredName": "concatAll",
+      "sourcePath": "src/internal/operators/concatAll.ts",
+      "declarationRef": "src/internal/operators/concatAll.ts#concatAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:concatMap",
+      "name": "concatMap",
+      "entryPoint": "rxjs",
+      "declaredName": "concatMap",
+      "sourcePath": "src/internal/operators/concatMap.ts",
+      "declarationRef": "src/internal/operators/concatMap.ts#concatMap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:concatMapTo",
+      "name": "concatMapTo",
+      "entryPoint": "rxjs",
+      "declaredName": "concatMapTo",
+      "sourcePath": "src/internal/operators/concatMapTo.ts",
+      "declarationRef": "src/internal/operators/concatMapTo.ts#concatMapTo",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:concatWith",
+      "name": "concatWith",
+      "entryPoint": "rxjs",
+      "declaredName": "concatWith",
+      "sourcePath": "src/internal/operators/concatWith.ts",
+      "declarationRef": "src/internal/operators/concatWith.ts#concatWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:config",
+      "name": "config",
+      "entryPoint": "rxjs",
+      "declaredName": "config",
+      "sourcePath": "src/internal/config.ts",
+      "declarationRef": "src/internal/config.ts#config",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:connect",
+      "name": "connect",
+      "entryPoint": "rxjs",
+      "declaredName": "connect",
+      "sourcePath": "src/internal/operators/connect.ts",
+      "declarationRef": "src/internal/operators/connect.ts#connect",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:connectable",
+      "name": "connectable",
+      "entryPoint": "rxjs",
+      "declaredName": "connectable",
+      "sourcePath": "src/internal/observable/connectable.ts",
+      "declarationRef": "src/internal/observable/connectable.ts#connectable",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:count",
+      "name": "count",
+      "entryPoint": "rxjs",
+      "declaredName": "count",
+      "sourcePath": "src/internal/operators/count.ts",
+      "declarationRef": "src/internal/operators/count.ts#count",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:debounce",
+      "name": "debounce",
+      "entryPoint": "rxjs",
+      "declaredName": "debounce",
+      "sourcePath": "src/internal/operators/debounce.ts",
+      "declarationRef": "src/internal/operators/debounce.ts#debounce",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:debounceTime",
+      "name": "debounceTime",
+      "entryPoint": "rxjs",
+      "declaredName": "debounceTime",
+      "sourcePath": "src/internal/operators/debounceTime.ts",
+      "declarationRef": "src/internal/operators/debounceTime.ts#debounceTime",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:defaultIfEmpty",
+      "name": "defaultIfEmpty",
+      "entryPoint": "rxjs",
+      "declaredName": "defaultIfEmpty",
+      "sourcePath": "src/internal/operators/defaultIfEmpty.ts",
+      "declarationRef": "src/internal/operators/defaultIfEmpty.ts#defaultIfEmpty",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:defer",
+      "name": "defer",
+      "entryPoint": "rxjs",
+      "declaredName": "defer",
+      "sourcePath": "src/internal/observable/defer.ts",
+      "declarationRef": "src/internal/observable/defer.ts#defer",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:delay",
+      "name": "delay",
+      "entryPoint": "rxjs",
+      "declaredName": "delay",
+      "sourcePath": "src/internal/operators/delay.ts",
+      "declarationRef": "src/internal/operators/delay.ts#delay",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:delayWhen",
+      "name": "delayWhen",
+      "entryPoint": "rxjs",
+      "declaredName": "delayWhen",
+      "sourcePath": "src/internal/operators/delayWhen.ts",
+      "declarationRef": "src/internal/operators/delayWhen.ts#delayWhen",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:dematerialize",
+      "name": "dematerialize",
+      "entryPoint": "rxjs",
+      "declaredName": "dematerialize",
+      "sourcePath": "src/internal/operators/dematerialize.ts",
+      "declarationRef": "src/internal/operators/dematerialize.ts#dematerialize",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:distinct",
+      "name": "distinct",
+      "entryPoint": "rxjs",
+      "declaredName": "distinct",
+      "sourcePath": "src/internal/operators/distinct.ts",
+      "declarationRef": "src/internal/operators/distinct.ts#distinct",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:distinctUntilChanged",
+      "name": "distinctUntilChanged",
+      "entryPoint": "rxjs",
+      "declaredName": "distinctUntilChanged",
+      "sourcePath": "src/internal/operators/distinctUntilChanged.ts",
+      "declarationRef": "src/internal/operators/distinctUntilChanged.ts#distinctUntilChanged",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:distinctUntilKeyChanged",
+      "name": "distinctUntilKeyChanged",
+      "entryPoint": "rxjs",
+      "declaredName": "distinctUntilKeyChanged",
+      "sourcePath": "src/internal/operators/distinctUntilKeyChanged.ts",
+      "declarationRef": "src/internal/operators/distinctUntilKeyChanged.ts#distinctUntilKeyChanged",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:elementAt",
+      "name": "elementAt",
+      "entryPoint": "rxjs",
+      "declaredName": "elementAt",
+      "sourcePath": "src/internal/operators/elementAt.ts",
+      "declarationRef": "src/internal/operators/elementAt.ts#elementAt",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:empty",
+      "name": "empty",
+      "entryPoint": "rxjs",
+      "declaredName": "empty",
+      "sourcePath": "src/internal/observable/empty.ts",
+      "declarationRef": "src/internal/observable/empty.ts#empty",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:endWith",
+      "name": "endWith",
+      "entryPoint": "rxjs",
+      "declaredName": "endWith",
+      "sourcePath": "src/internal/operators/endWith.ts",
+      "declarationRef": "src/internal/operators/endWith.ts#endWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:every",
+      "name": "every",
+      "entryPoint": "rxjs",
+      "declaredName": "every",
+      "sourcePath": "src/internal/operators/every.ts",
+      "declarationRef": "src/internal/operators/every.ts#every",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:exhaust",
+      "name": "exhaust",
+      "entryPoint": "rxjs",
+      "declaredName": "exhaust",
+      "sourcePath": "src/internal/operators/exhaust.ts",
+      "declarationRef": "src/internal/operators/exhaust.ts#exhaust",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:exhaustAll",
+      "name": "exhaustAll",
+      "entryPoint": "rxjs",
+      "declaredName": "exhaustAll",
+      "sourcePath": "src/internal/operators/exhaustAll.ts",
+      "declarationRef": "src/internal/operators/exhaustAll.ts#exhaustAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:exhaustMap",
+      "name": "exhaustMap",
+      "entryPoint": "rxjs",
+      "declaredName": "exhaustMap",
+      "sourcePath": "src/internal/operators/exhaustMap.ts",
+      "declarationRef": "src/internal/operators/exhaustMap.ts#exhaustMap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:expand",
+      "name": "expand",
+      "entryPoint": "rxjs",
+      "declaredName": "expand",
+      "sourcePath": "src/internal/operators/expand.ts",
+      "declarationRef": "src/internal/operators/expand.ts#expand",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:filter",
+      "name": "filter",
+      "entryPoint": "rxjs",
+      "declaredName": "filter",
+      "sourcePath": "src/internal/operators/filter.ts",
+      "declarationRef": "src/internal/operators/filter.ts#filter",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:finalize",
+      "name": "finalize",
+      "entryPoint": "rxjs",
+      "declaredName": "finalize",
+      "sourcePath": "src/internal/operators/finalize.ts",
+      "declarationRef": "src/internal/operators/finalize.ts#finalize",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:find",
+      "name": "find",
+      "entryPoint": "rxjs",
+      "declaredName": "find",
+      "sourcePath": "src/internal/operators/find.ts",
+      "declarationRef": "src/internal/operators/find.ts#find",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:findIndex",
+      "name": "findIndex",
+      "entryPoint": "rxjs",
+      "declaredName": "findIndex",
+      "sourcePath": "src/internal/operators/findIndex.ts",
+      "declarationRef": "src/internal/operators/findIndex.ts#findIndex",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:first",
+      "name": "first",
+      "entryPoint": "rxjs",
+      "declaredName": "first",
+      "sourcePath": "src/internal/operators/first.ts",
+      "declarationRef": "src/internal/operators/first.ts#first",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:firstValueFrom",
+      "name": "firstValueFrom",
+      "entryPoint": "rxjs",
+      "declaredName": "firstValueFrom",
+      "sourcePath": "src/internal/firstValueFrom.ts",
+      "declarationRef": "src/internal/firstValueFrom.ts#firstValueFrom",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:flatMap",
+      "name": "flatMap",
+      "entryPoint": "rxjs",
+      "declaredName": "flatMap",
+      "sourcePath": "src/internal/operators/flatMap.ts",
+      "declarationRef": "src/internal/operators/flatMap.ts#flatMap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:forkJoin",
+      "name": "forkJoin",
+      "entryPoint": "rxjs",
+      "declaredName": "forkJoin",
+      "sourcePath": "src/internal/observable/forkJoin.ts",
+      "declarationRef": "src/internal/observable/forkJoin.ts#forkJoin",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:from",
+      "name": "from",
+      "entryPoint": "rxjs",
+      "declaredName": "from",
+      "sourcePath": "src/internal/observable/from.ts",
+      "declarationRef": "src/internal/observable/from.ts#from",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:fromEvent",
+      "name": "fromEvent",
+      "entryPoint": "rxjs",
+      "declaredName": "fromEvent",
+      "sourcePath": "src/internal/observable/fromEvent.ts",
+      "declarationRef": "src/internal/observable/fromEvent.ts#fromEvent",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:fromEventPattern",
+      "name": "fromEventPattern",
+      "entryPoint": "rxjs",
+      "declaredName": "fromEventPattern",
+      "sourcePath": "src/internal/observable/fromEventPattern.ts",
+      "declarationRef": "src/internal/observable/fromEventPattern.ts#fromEventPattern",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:generate",
+      "name": "generate",
+      "entryPoint": "rxjs",
+      "declaredName": "generate",
+      "sourcePath": "src/internal/observable/generate.ts",
+      "declarationRef": "src/internal/observable/generate.ts#generate",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:groupBy",
+      "name": "groupBy",
+      "entryPoint": "rxjs",
+      "declaredName": "groupBy",
+      "sourcePath": "src/internal/operators/groupBy.ts",
+      "declarationRef": "src/internal/operators/groupBy.ts#groupBy",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:identity",
+      "name": "identity",
+      "entryPoint": "rxjs",
+      "declaredName": "identity",
+      "sourcePath": "src/internal/util/identity.ts",
+      "declarationRef": "src/internal/util/identity.ts#identity",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:ignoreElements",
+      "name": "ignoreElements",
+      "entryPoint": "rxjs",
+      "declaredName": "ignoreElements",
+      "sourcePath": "src/internal/operators/ignoreElements.ts",
+      "declarationRef": "src/internal/operators/ignoreElements.ts#ignoreElements",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:iif",
+      "name": "iif",
+      "entryPoint": "rxjs",
+      "declaredName": "iif",
+      "sourcePath": "src/internal/observable/iif.ts",
+      "declarationRef": "src/internal/observable/iif.ts#iif",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:interval",
+      "name": "interval",
+      "entryPoint": "rxjs",
+      "declaredName": "interval",
+      "sourcePath": "src/internal/observable/interval.ts",
+      "declarationRef": "src/internal/observable/interval.ts#interval",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:isEmpty",
+      "name": "isEmpty",
+      "entryPoint": "rxjs",
+      "declaredName": "isEmpty",
+      "sourcePath": "src/internal/operators/isEmpty.ts",
+      "declarationRef": "src/internal/operators/isEmpty.ts#isEmpty",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:isObservable",
+      "name": "isObservable",
+      "entryPoint": "rxjs",
+      "declaredName": "isObservable",
+      "sourcePath": "src/internal/util/isObservable.ts",
+      "declarationRef": "src/internal/util/isObservable.ts#isObservable",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:last",
+      "name": "last",
+      "entryPoint": "rxjs",
+      "declaredName": "last",
+      "sourcePath": "src/internal/operators/last.ts",
+      "declarationRef": "src/internal/operators/last.ts#last",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:lastValueFrom",
+      "name": "lastValueFrom",
+      "entryPoint": "rxjs",
+      "declaredName": "lastValueFrom",
+      "sourcePath": "src/internal/lastValueFrom.ts",
+      "declarationRef": "src/internal/lastValueFrom.ts#lastValueFrom",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:map",
+      "name": "map",
+      "entryPoint": "rxjs",
+      "declaredName": "map",
+      "sourcePath": "src/internal/operators/map.ts",
+      "declarationRef": "src/internal/operators/map.ts#map",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:mapTo",
+      "name": "mapTo",
+      "entryPoint": "rxjs",
+      "declaredName": "mapTo",
+      "sourcePath": "src/internal/operators/mapTo.ts",
+      "declarationRef": "src/internal/operators/mapTo.ts#mapTo",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:materialize",
+      "name": "materialize",
+      "entryPoint": "rxjs",
+      "declaredName": "materialize",
+      "sourcePath": "src/internal/operators/materialize.ts",
+      "declarationRef": "src/internal/operators/materialize.ts#materialize",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:max",
+      "name": "max",
+      "entryPoint": "rxjs",
+      "declaredName": "max",
+      "sourcePath": "src/internal/operators/max.ts",
+      "declarationRef": "src/internal/operators/max.ts#max",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:merge",
+      "name": "merge",
+      "entryPoint": "rxjs",
+      "declaredName": "merge",
+      "sourcePath": "src/internal/observable/merge.ts",
+      "declarationRef": "src/internal/observable/merge.ts#merge",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:mergeAll",
+      "name": "mergeAll",
+      "entryPoint": "rxjs",
+      "declaredName": "mergeAll",
+      "sourcePath": "src/internal/operators/mergeAll.ts",
+      "declarationRef": "src/internal/operators/mergeAll.ts#mergeAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:mergeMap",
+      "name": "mergeMap",
+      "entryPoint": "rxjs",
+      "declaredName": "mergeMap",
+      "sourcePath": "src/internal/operators/mergeMap.ts",
+      "declarationRef": "src/internal/operators/mergeMap.ts#mergeMap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:mergeMapTo",
+      "name": "mergeMapTo",
+      "entryPoint": "rxjs",
+      "declaredName": "mergeMapTo",
+      "sourcePath": "src/internal/operators/mergeMapTo.ts",
+      "declarationRef": "src/internal/operators/mergeMapTo.ts#mergeMapTo",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:mergeScan",
+      "name": "mergeScan",
+      "entryPoint": "rxjs",
+      "declaredName": "mergeScan",
+      "sourcePath": "src/internal/operators/mergeScan.ts",
+      "declarationRef": "src/internal/operators/mergeScan.ts#mergeScan",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:mergeWith",
+      "name": "mergeWith",
+      "entryPoint": "rxjs",
+      "declaredName": "mergeWith",
+      "sourcePath": "src/internal/operators/mergeWith.ts",
+      "declarationRef": "src/internal/operators/mergeWith.ts#mergeWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:min",
+      "name": "min",
+      "entryPoint": "rxjs",
+      "declaredName": "min",
+      "sourcePath": "src/internal/operators/min.ts",
+      "declarationRef": "src/internal/operators/min.ts#min",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:multicast",
+      "name": "multicast",
+      "entryPoint": "rxjs",
+      "declaredName": "multicast",
+      "sourcePath": "src/internal/operators/multicast.ts",
+      "declarationRef": "src/internal/operators/multicast.ts#multicast",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:never",
+      "name": "never",
+      "entryPoint": "rxjs",
+      "declaredName": "never",
+      "sourcePath": "src/internal/observable/never.ts",
+      "declarationRef": "src/internal/observable/never.ts#never",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:noop",
+      "name": "noop",
+      "entryPoint": "rxjs",
+      "declaredName": "noop",
+      "sourcePath": "src/internal/util/noop.ts",
+      "declarationRef": "src/internal/util/noop.ts#noop",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:observable",
+      "name": "observable",
+      "entryPoint": "rxjs",
+      "declaredName": "observable",
+      "sourcePath": "src/internal/symbol/observable.ts",
+      "declarationRef": "src/internal/symbol/observable.ts#observable",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:observeOn",
+      "name": "observeOn",
+      "entryPoint": "rxjs",
+      "declaredName": "observeOn",
+      "sourcePath": "src/internal/operators/observeOn.ts",
+      "declarationRef": "src/internal/operators/observeOn.ts#observeOn",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:of",
+      "name": "of",
+      "entryPoint": "rxjs",
+      "declaredName": "of",
+      "sourcePath": "src/internal/observable/of.ts",
+      "declarationRef": "src/internal/observable/of.ts#of",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:onErrorResumeNext",
+      "name": "onErrorResumeNext",
+      "entryPoint": "rxjs",
+      "declaredName": "onErrorResumeNext",
+      "sourcePath": "src/internal/observable/onErrorResumeNext.ts",
+      "declarationRef": "src/internal/observable/onErrorResumeNext.ts#onErrorResumeNext",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:onErrorResumeNextWith",
+      "name": "onErrorResumeNextWith",
+      "entryPoint": "rxjs",
+      "declaredName": "onErrorResumeNextWith",
+      "sourcePath": "src/internal/operators/onErrorResumeNextWith.ts",
+      "declarationRef": "src/internal/operators/onErrorResumeNextWith.ts#onErrorResumeNextWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:pairs",
+      "name": "pairs",
+      "entryPoint": "rxjs",
+      "declaredName": "pairs",
+      "sourcePath": "src/internal/observable/pairs.ts",
+      "declarationRef": "src/internal/observable/pairs.ts#pairs",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:pairwise",
+      "name": "pairwise",
+      "entryPoint": "rxjs",
+      "declaredName": "pairwise",
+      "sourcePath": "src/internal/operators/pairwise.ts",
+      "declarationRef": "src/internal/operators/pairwise.ts#pairwise",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:partition",
+      "name": "partition",
+      "entryPoint": "rxjs",
+      "declaredName": "partition",
+      "sourcePath": "src/internal/observable/partition.ts",
+      "declarationRef": "src/internal/observable/partition.ts#partition",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:pipe",
+      "name": "pipe",
+      "entryPoint": "rxjs",
+      "declaredName": "pipe",
+      "sourcePath": "src/internal/util/pipe.ts",
+      "declarationRef": "src/internal/util/pipe.ts#pipe",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:pluck",
+      "name": "pluck",
+      "entryPoint": "rxjs",
+      "declaredName": "pluck",
+      "sourcePath": "src/internal/operators/pluck.ts",
+      "declarationRef": "src/internal/operators/pluck.ts#pluck",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:publish",
+      "name": "publish",
+      "entryPoint": "rxjs",
+      "declaredName": "publish",
+      "sourcePath": "src/internal/operators/publish.ts",
+      "declarationRef": "src/internal/operators/publish.ts#publish",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:publishBehavior",
+      "name": "publishBehavior",
+      "entryPoint": "rxjs",
+      "declaredName": "publishBehavior",
+      "sourcePath": "src/internal/operators/publishBehavior.ts",
+      "declarationRef": "src/internal/operators/publishBehavior.ts#publishBehavior",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:publishLast",
+      "name": "publishLast",
+      "entryPoint": "rxjs",
+      "declaredName": "publishLast",
+      "sourcePath": "src/internal/operators/publishLast.ts",
+      "declarationRef": "src/internal/operators/publishLast.ts#publishLast",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:publishReplay",
+      "name": "publishReplay",
+      "entryPoint": "rxjs",
+      "declaredName": "publishReplay",
+      "sourcePath": "src/internal/operators/publishReplay.ts",
+      "declarationRef": "src/internal/operators/publishReplay.ts#publishReplay",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:queue",
+      "name": "queue",
+      "entryPoint": "rxjs",
+      "declaredName": "queue",
+      "sourcePath": "src/internal/scheduler/queue.ts",
+      "declarationRef": "src/internal/scheduler/queue.ts#queue",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:queueScheduler",
+      "name": "queueScheduler",
+      "entryPoint": "rxjs",
+      "declaredName": "queueScheduler",
+      "sourcePath": "src/internal/scheduler/queue.ts",
+      "declarationRef": "src/internal/scheduler/queue.ts#queueScheduler",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:race",
+      "name": "race",
+      "entryPoint": "rxjs",
+      "declaredName": "race",
+      "sourcePath": "src/internal/observable/race.ts",
+      "declarationRef": "src/internal/observable/race.ts#race",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:raceWith",
+      "name": "raceWith",
+      "entryPoint": "rxjs",
+      "declaredName": "raceWith",
+      "sourcePath": "src/internal/operators/raceWith.ts",
+      "declarationRef": "src/internal/operators/raceWith.ts#raceWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:range",
+      "name": "range",
+      "entryPoint": "rxjs",
+      "declaredName": "range",
+      "sourcePath": "src/internal/observable/range.ts",
+      "declarationRef": "src/internal/observable/range.ts#range",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:reduce",
+      "name": "reduce",
+      "entryPoint": "rxjs",
+      "declaredName": "reduce",
+      "sourcePath": "src/internal/operators/reduce.ts",
+      "declarationRef": "src/internal/operators/reduce.ts#reduce",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:refCount",
+      "name": "refCount",
+      "entryPoint": "rxjs",
+      "declaredName": "refCount",
+      "sourcePath": "src/internal/operators/refCount.ts",
+      "declarationRef": "src/internal/operators/refCount.ts#refCount",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:repeat",
+      "name": "repeat",
+      "entryPoint": "rxjs",
+      "declaredName": "repeat",
+      "sourcePath": "src/internal/operators/repeat.ts",
+      "declarationRef": "src/internal/operators/repeat.ts#repeat",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:repeatWhen",
+      "name": "repeatWhen",
+      "entryPoint": "rxjs",
+      "declaredName": "repeatWhen",
+      "sourcePath": "src/internal/operators/repeatWhen.ts",
+      "declarationRef": "src/internal/operators/repeatWhen.ts#repeatWhen",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:retry",
+      "name": "retry",
+      "entryPoint": "rxjs",
+      "declaredName": "retry",
+      "sourcePath": "src/internal/operators/retry.ts",
+      "declarationRef": "src/internal/operators/retry.ts#retry",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:retryWhen",
+      "name": "retryWhen",
+      "entryPoint": "rxjs",
+      "declaredName": "retryWhen",
+      "sourcePath": "src/internal/operators/retryWhen.ts",
+      "declarationRef": "src/internal/operators/retryWhen.ts#retryWhen",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:sample",
+      "name": "sample",
+      "entryPoint": "rxjs",
+      "declaredName": "sample",
+      "sourcePath": "src/internal/operators/sample.ts",
+      "declarationRef": "src/internal/operators/sample.ts#sample",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:sampleTime",
+      "name": "sampleTime",
+      "entryPoint": "rxjs",
+      "declaredName": "sampleTime",
+      "sourcePath": "src/internal/operators/sampleTime.ts",
+      "declarationRef": "src/internal/operators/sampleTime.ts#sampleTime",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:scan",
+      "name": "scan",
+      "entryPoint": "rxjs",
+      "declaredName": "scan",
+      "sourcePath": "src/internal/operators/scan.ts",
+      "declarationRef": "src/internal/operators/scan.ts#scan",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:scheduled",
+      "name": "scheduled",
+      "entryPoint": "rxjs",
+      "declaredName": "scheduled",
+      "sourcePath": "src/internal/scheduled/scheduled.ts",
+      "declarationRef": "src/internal/scheduled/scheduled.ts#scheduled",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:sequenceEqual",
+      "name": "sequenceEqual",
+      "entryPoint": "rxjs",
+      "declaredName": "sequenceEqual",
+      "sourcePath": "src/internal/operators/sequenceEqual.ts",
+      "declarationRef": "src/internal/operators/sequenceEqual.ts#sequenceEqual",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:share",
+      "name": "share",
+      "entryPoint": "rxjs",
+      "declaredName": "share",
+      "sourcePath": "src/internal/operators/share.ts",
+      "declarationRef": "src/internal/operators/share.ts#share",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:shareReplay",
+      "name": "shareReplay",
+      "entryPoint": "rxjs",
+      "declaredName": "shareReplay",
+      "sourcePath": "src/internal/operators/shareReplay.ts",
+      "declarationRef": "src/internal/operators/shareReplay.ts#shareReplay",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:single",
+      "name": "single",
+      "entryPoint": "rxjs",
+      "declaredName": "single",
+      "sourcePath": "src/internal/operators/single.ts",
+      "declarationRef": "src/internal/operators/single.ts#single",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:skip",
+      "name": "skip",
+      "entryPoint": "rxjs",
+      "declaredName": "skip",
+      "sourcePath": "src/internal/operators/skip.ts",
+      "declarationRef": "src/internal/operators/skip.ts#skip",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:skipLast",
+      "name": "skipLast",
+      "entryPoint": "rxjs",
+      "declaredName": "skipLast",
+      "sourcePath": "src/internal/operators/skipLast.ts",
+      "declarationRef": "src/internal/operators/skipLast.ts#skipLast",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:skipUntil",
+      "name": "skipUntil",
+      "entryPoint": "rxjs",
+      "declaredName": "skipUntil",
+      "sourcePath": "src/internal/operators/skipUntil.ts",
+      "declarationRef": "src/internal/operators/skipUntil.ts#skipUntil",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:skipWhile",
+      "name": "skipWhile",
+      "entryPoint": "rxjs",
+      "declaredName": "skipWhile",
+      "sourcePath": "src/internal/operators/skipWhile.ts",
+      "declarationRef": "src/internal/operators/skipWhile.ts#skipWhile",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:startWith",
+      "name": "startWith",
+      "entryPoint": "rxjs",
+      "declaredName": "startWith",
+      "sourcePath": "src/internal/operators/startWith.ts",
+      "declarationRef": "src/internal/operators/startWith.ts#startWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:subscribeOn",
+      "name": "subscribeOn",
+      "entryPoint": "rxjs",
+      "declaredName": "subscribeOn",
+      "sourcePath": "src/internal/operators/subscribeOn.ts",
+      "declarationRef": "src/internal/operators/subscribeOn.ts#subscribeOn",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:switchAll",
+      "name": "switchAll",
+      "entryPoint": "rxjs",
+      "declaredName": "switchAll",
+      "sourcePath": "src/internal/operators/switchAll.ts",
+      "declarationRef": "src/internal/operators/switchAll.ts#switchAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:switchMap",
+      "name": "switchMap",
+      "entryPoint": "rxjs",
+      "declaredName": "switchMap",
+      "sourcePath": "src/internal/operators/switchMap.ts",
+      "declarationRef": "src/internal/operators/switchMap.ts#switchMap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:switchMapTo",
+      "name": "switchMapTo",
+      "entryPoint": "rxjs",
+      "declaredName": "switchMapTo",
+      "sourcePath": "src/internal/operators/switchMapTo.ts",
+      "declarationRef": "src/internal/operators/switchMapTo.ts#switchMapTo",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:switchScan",
+      "name": "switchScan",
+      "entryPoint": "rxjs",
+      "declaredName": "switchScan",
+      "sourcePath": "src/internal/operators/switchScan.ts",
+      "declarationRef": "src/internal/operators/switchScan.ts#switchScan",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:take",
+      "name": "take",
+      "entryPoint": "rxjs",
+      "declaredName": "take",
+      "sourcePath": "src/internal/operators/take.ts",
+      "declarationRef": "src/internal/operators/take.ts#take",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:takeLast",
+      "name": "takeLast",
+      "entryPoint": "rxjs",
+      "declaredName": "takeLast",
+      "sourcePath": "src/internal/operators/takeLast.ts",
+      "declarationRef": "src/internal/operators/takeLast.ts#takeLast",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:takeUntil",
+      "name": "takeUntil",
+      "entryPoint": "rxjs",
+      "declaredName": "takeUntil",
+      "sourcePath": "src/internal/operators/takeUntil.ts",
+      "declarationRef": "src/internal/operators/takeUntil.ts#takeUntil",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:takeWhile",
+      "name": "takeWhile",
+      "entryPoint": "rxjs",
+      "declaredName": "takeWhile",
+      "sourcePath": "src/internal/operators/takeWhile.ts",
+      "declarationRef": "src/internal/operators/takeWhile.ts#takeWhile",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:tap",
+      "name": "tap",
+      "entryPoint": "rxjs",
+      "declaredName": "tap",
+      "sourcePath": "src/internal/operators/tap.ts",
+      "declarationRef": "src/internal/operators/tap.ts#tap",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:throttle",
+      "name": "throttle",
+      "entryPoint": "rxjs",
+      "declaredName": "throttle",
+      "sourcePath": "src/internal/operators/throttle.ts",
+      "declarationRef": "src/internal/operators/throttle.ts#throttle",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:throttleTime",
+      "name": "throttleTime",
+      "entryPoint": "rxjs",
+      "declaredName": "throttleTime",
+      "sourcePath": "src/internal/operators/throttleTime.ts",
+      "declarationRef": "src/internal/operators/throttleTime.ts#throttleTime",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:throwError",
+      "name": "throwError",
+      "entryPoint": "rxjs",
+      "declaredName": "throwError",
+      "sourcePath": "src/internal/observable/throwError.ts",
+      "declarationRef": "src/internal/observable/throwError.ts#throwError",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:throwIfEmpty",
+      "name": "throwIfEmpty",
+      "entryPoint": "rxjs",
+      "declaredName": "throwIfEmpty",
+      "sourcePath": "src/internal/operators/throwIfEmpty.ts",
+      "declarationRef": "src/internal/operators/throwIfEmpty.ts#throwIfEmpty",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:timeInterval",
+      "name": "timeInterval",
+      "entryPoint": "rxjs",
+      "declaredName": "timeInterval",
+      "sourcePath": "src/internal/operators/timeInterval.ts",
+      "declarationRef": "src/internal/operators/timeInterval.ts#timeInterval",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:timeout",
+      "name": "timeout",
+      "entryPoint": "rxjs",
+      "declaredName": "timeout",
+      "sourcePath": "src/internal/operators/timeout.ts",
+      "declarationRef": "src/internal/operators/timeout.ts#timeout",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:timeoutWith",
+      "name": "timeoutWith",
+      "entryPoint": "rxjs",
+      "declaredName": "timeoutWith",
+      "sourcePath": "src/internal/operators/timeoutWith.ts",
+      "declarationRef": "src/internal/operators/timeoutWith.ts#timeoutWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:timer",
+      "name": "timer",
+      "entryPoint": "rxjs",
+      "declaredName": "timer",
+      "sourcePath": "src/internal/observable/timer.ts",
+      "declarationRef": "src/internal/observable/timer.ts#timer",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:timestamp",
+      "name": "timestamp",
+      "entryPoint": "rxjs",
+      "declaredName": "timestamp",
+      "sourcePath": "src/internal/operators/timestamp.ts",
+      "declarationRef": "src/internal/operators/timestamp.ts#timestamp",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:toArray",
+      "name": "toArray",
+      "entryPoint": "rxjs",
+      "declaredName": "toArray",
+      "sourcePath": "src/internal/operators/toArray.ts",
+      "declarationRef": "src/internal/operators/toArray.ts#toArray",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:using",
+      "name": "using",
+      "entryPoint": "rxjs",
+      "declaredName": "using",
+      "sourcePath": "src/internal/observable/using.ts",
+      "declarationRef": "src/internal/observable/using.ts#using",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:window",
+      "name": "window",
+      "entryPoint": "rxjs",
+      "declaredName": "window",
+      "sourcePath": "src/internal/operators/window.ts",
+      "declarationRef": "src/internal/operators/window.ts#window",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:windowCount",
+      "name": "windowCount",
+      "entryPoint": "rxjs",
+      "declaredName": "windowCount",
+      "sourcePath": "src/internal/operators/windowCount.ts",
+      "declarationRef": "src/internal/operators/windowCount.ts#windowCount",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:windowTime",
+      "name": "windowTime",
+      "entryPoint": "rxjs",
+      "declaredName": "windowTime",
+      "sourcePath": "src/internal/operators/windowTime.ts",
+      "declarationRef": "src/internal/operators/windowTime.ts#windowTime",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:windowToggle",
+      "name": "windowToggle",
+      "entryPoint": "rxjs",
+      "declaredName": "windowToggle",
+      "sourcePath": "src/internal/operators/windowToggle.ts",
+      "declarationRef": "src/internal/operators/windowToggle.ts#windowToggle",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:windowWhen",
+      "name": "windowWhen",
+      "entryPoint": "rxjs",
+      "declaredName": "windowWhen",
+      "sourcePath": "src/internal/operators/windowWhen.ts",
+      "declarationRef": "src/internal/operators/windowWhen.ts#windowWhen",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:withLatestFrom",
+      "name": "withLatestFrom",
+      "entryPoint": "rxjs",
+      "declaredName": "withLatestFrom",
+      "sourcePath": "src/internal/operators/withLatestFrom.ts",
+      "declarationRef": "src/internal/operators/withLatestFrom.ts#withLatestFrom",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:zip",
+      "name": "zip",
+      "entryPoint": "rxjs",
+      "declaredName": "zip",
+      "sourcePath": "src/internal/observable/zip.ts",
+      "declarationRef": "src/internal/observable/zip.ts#zip",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:zipAll",
+      "name": "zipAll",
+      "entryPoint": "rxjs",
+      "declaredName": "zipAll",
+      "sourcePath": "src/internal/operators/zipAll.ts",
+      "declarationRef": "src/internal/operators/zipAll.ts#zipAll",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    },
+    {
+      "id": "rxjs:zipWith",
+      "name": "zipWith",
+      "entryPoint": "rxjs",
+      "declaredName": "zipWith",
+      "sourcePath": "src/internal/operators/zipWith.ts",
+      "declarationRef": "src/internal/operators/zipWith.ts#zipWith",
+      "kind": "unclassified",
+      "exportSource": "src/index.ts"
+    }
+  ]
+}

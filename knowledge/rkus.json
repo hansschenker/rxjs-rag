@@ -1,0 +1,992 @@
+[
+  {
+    "id": "operator.mergeMap",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.1.0",
+    "dimensionRegistryVersion": "0.1.0",
+    "validationStatus": "reviewed",
+    "scope": "Default concurrent Infinity; no deprecated resultSelector",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "mergeMap",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Dynamic Expansion",
+        "topology:Flattening"
+      ],
+      "familyId": "CON",
+      "strategyId": "CON.Overlap",
+      "localBehaviorVariant": "Allow overlap (default concurrency)",
+      "fundamentalConcept": "Concurrency",
+      "canonicalIntention": "Start new inner work even when earlier work remains active.",
+      "behavioralDefinition": "Project accepted outer values, subscribe to inners and forward their emissions. At a finite concurrency cap, queue outer values until capacity is available.",
+      "parameterization": "project required; default concurrent Infinity; finite concurrent changes capacity; deprecated result selector excluded.",
+      "apiIds": [
+        "rxjs/operators:mergeMap",
+        "rxjs:mergeMap"
+      ],
+      "implementationId": "implementation:mergeMap"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Concurrency",
+        "terms": [
+          "overlap",
+          "parallel",
+          "concurrent",
+          "simultaneous",
+          "multiple active processes",
+          "inner observable",
+          "flatten",
+          "process requests"
+        ],
+        "meaning": "Start new inner work even when earlier work remains active."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "MERGEMAP-I01",
+        "phrase": "allow overlap",
+        "qualification": "Use when overlapping inner subscriptions are permitted; finite capacity may queue."
+      },
+      {
+        "id": "MERGEMAP-I02",
+        "phrase": "process all requests in parallel",
+        "qualification": "Use when overlapping inner subscriptions are permitted; finite capacity may queue."
+      },
+      {
+        "id": "MERGEMAP-I03",
+        "phrase": "run processes concurrently",
+        "qualification": "Use when overlapping inner subscriptions are permitted; finite capacity may queue."
+      },
+      {
+        "id": "MERGEMAP-I04",
+        "phrase": "start new work while existing work is active",
+        "qualification": "Use when overlapping inner subscriptions are permitted; finite capacity may queue."
+      },
+      {
+        "id": "MERGEMAP-I05",
+        "phrase": "allow multiple processes to overlap",
+        "qualification": "Use when overlapping inner subscriptions are permitted; finite capacity may queue."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "HTTP",
+        "businessIntention": "Fetch independent details concurrently",
+        "incoming": "Product IDs",
+        "expected": "Interleaved results as each request emits"
+      },
+      {
+        "domain": "Jobs",
+        "businessIntention": "Process all tasks with bounded concurrency",
+        "incoming": "Jobs",
+        "expected": "Start when capacity permits; forward results"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-inner-next",
+        "time.trigger": "source-and-inner",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "allow-overlap",
+        "cancellation.policy": "no-supersession",
+        "termination.completionPolicy": "source-and-inners-drained",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription"
+      },
+      "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
+      "registryVersion": "0.1.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.switchMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.concatMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.exhaustMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.switchMap",
+          "selectWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "selectAlternativeWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.concatMap",
+          "selectWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "selectAlternativeWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.exhaustMap",
+          "selectWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "selectAlternativeWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "dimensionId": "concurrency.innerPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+      "exclusionRule": "Only latest, strict serial execution without overlap, or ignore-while-busy is required.",
+      "ambiguityRule": "Can work overlap? If so, what capacity and ordering are required?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeMap-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/mergeMap.ts",
+        "blob": "5b698ea48497b0b7b28ddfb0acff8046b46b40ea",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMap.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeMap-spec.ts",
+      "profileOperator": "mergeMap",
+      "topologyImplementation": "implementation:mergeMap",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.switchMap",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.1.0",
+    "dimensionRegistryVersion": "0.1.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard project form; no deprecated resultSelector",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "switchMap",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Dynamic Expansion",
+        "topology:Flattening"
+      ],
+      "familyId": "CON",
+      "strategyId": "CON.Latest",
+      "localBehaviorVariant": "Only latest",
+      "fundamentalConcept": "Supersession",
+      "canonicalIntention": "A new outer value supersedes the previously active inner subscription.",
+      "behavioralDefinition": "Unsubscribe the previous inner before projecting and connecting the new inner. Forward only the active inner's values.",
+      "parameterization": "project required; deprecated result selector excluded.",
+      "apiIds": [
+        "rxjs/operators:switchMap",
+        "rxjs:switchMap"
+      ],
+      "implementationId": "implementation:switchMap"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Supersession",
+        "terms": [
+          "latest",
+          "supersede",
+          "replace",
+          "cancel previous",
+          "cancel active",
+          "freshness",
+          "inner observable",
+          "flatten",
+          "process requests"
+        ],
+        "meaning": "A new outer value supersedes the previously active inner subscription."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "SWITCHMAP-I01",
+        "phrase": "cancel the previous request",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I02",
+        "phrase": "only keep the latest request",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I03",
+        "phrase": "new process supersedes the previous process",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I04",
+        "phrase": "replace the currently active operation",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I05",
+        "phrase": "only process the latest search request",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I06",
+        "phrase": "cancel previous inner subscription",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Live search",
+        "businessIntention": "Display results for latest query",
+        "incoming": "Search terms",
+        "expected": "Supersede previous query subscription"
+      },
+      {
+        "domain": "Navigation",
+        "businessIntention": "Load the latest selected item",
+        "incoming": "Selected IDs",
+        "expected": "Stop delivery from superseded inner subscriptions"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-inner-next",
+        "time.trigger": "source-and-inner",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "only-latest",
+        "cancellation.policy": "supersede-inner-on-source-next",
+        "termination.completionPolicy": "source-and-inners-drained",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription"
+      },
+      "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
+      "registryVersion": "0.1.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.mergeMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.concatMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.exhaustMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.mergeMap",
+          "selectWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "selectAlternativeWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.concatMap",
+          "selectWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "selectAlternativeWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.exhaustMap",
+          "selectWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "selectAlternativeWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "dimensionId": "concurrency.innerPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when a new outer event must supersede the active inner subscription.",
+      "exclusionRule": "All accepted operations must finish, be queued, or new events must be ignored while busy.",
+      "ambiguityRule": "Does latest mean cancel the active subscription or merely display the latest result? Is physical abort required?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/switchMap-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/switchMap.ts",
+        "blob": "0ded7ba9fd788249045b40abd6aa5b61f2bfc703",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/switchMap-spec.ts",
+      "profileOperator": "switchMap",
+      "topologyImplementation": "implementation:switchMap",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.concatMap",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.1.0",
+    "dimensionRegistryVersion": "0.1.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard project form; no deprecated resultSelector",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "concatMap",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Dynamic Expansion",
+        "topology:Flattening"
+      ],
+      "familyId": "CON",
+      "strategyId": "CON.Queue",
+      "localBehaviorVariant": "Queue",
+      "fundamentalConcept": "Sequential execution",
+      "canonicalIntention": "Queue new work until the current inner completes.",
+      "behavioralDefinition": "Process outer values in arrival order, with at most one active inner; defer queued projections until capacity becomes available.",
+      "parameterization": "project required; deprecated result selector excluded; equivalent to mergeMap(project, 1).",
+      "apiIds": [
+        "rxjs/operators:concatMap",
+        "rxjs:concatMap"
+      ],
+      "implementationId": "implementation:concatMap"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Sequential execution",
+        "terms": [
+          "queue",
+          "enqueue",
+          "sequential",
+          "serial",
+          "one after another",
+          "inner observable",
+          "flatten",
+          "process requests"
+        ],
+        "meaning": "Queue new work until the current inner completes."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "CONCATMAP-I01",
+        "phrase": "queue new work",
+        "qualification": "Use when all accepted outer values should be processed serially in arrival order."
+      },
+      {
+        "id": "CONCATMAP-I02",
+        "phrase": "process orders one after another",
+        "qualification": "Use when all accepted outer values should be processed serially in arrival order."
+      },
+      {
+        "id": "CONCATMAP-I03",
+        "phrase": "wait until the current process completes",
+        "qualification": "Use when all accepted outer values should be processed serially in arrival order."
+      },
+      {
+        "id": "CONCATMAP-I04",
+        "phrase": "process requests sequentially",
+        "qualification": "Use when all accepted outer values should be processed serially in arrival order."
+      },
+      {
+        "id": "CONCATMAP-I05",
+        "phrase": "preserve arrival order",
+        "qualification": "Use when all accepted outer values should be processed serially in arrival order."
+      },
+      {
+        "id": "CONCATMAP-I06",
+        "phrase": "do not overlap operations",
+        "qualification": "Use when all accepted outer values should be processed serially in arrival order."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Order processing",
+        "businessIntention": "Save changes sequentially",
+        "incoming": "Order updates",
+        "expected": "Wait for each save to complete"
+      },
+      {
+        "domain": "Animation",
+        "businessIntention": "Play animation sequences in order",
+        "incoming": "Animation commands",
+        "expected": "One sequence starts after the previous completes"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-inner-next",
+        "time.trigger": "source-and-inner",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "queue",
+        "cancellation.policy": "no-supersession",
+        "termination.completionPolicy": "source-and-inners-drained",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription"
+      },
+      "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
+      "registryVersion": "0.1.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.mergeMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.switchMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.exhaustMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.mergeMap",
+          "selectWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "selectAlternativeWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.switchMap",
+          "selectWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "selectAlternativeWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.exhaustMap",
+          "selectWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "selectAlternativeWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "dimensionId": "concurrency.innerPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when all accepted outer values should be processed serially in arrival order.",
+      "exclusionRule": "New work must replace or be ignored during existing work, or work must overlap.",
+      "ambiguityRule": "Should every incoming value be retained? Can the active inner fail or never complete?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatMap-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/concatMap.ts",
+        "blob": "1a6dc67104f894b1e4e73d3b87dc0d1f7fb955c9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatMap-spec.ts",
+      "profileOperator": "concatMap",
+      "topologyImplementation": "implementation:concatMap",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.exhaustMap",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.1.0",
+    "dimensionRegistryVersion": "0.1.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard project form; no deprecated resultSelector",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "exhaustMap",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Dynamic Expansion",
+        "topology:Flattening"
+      ],
+      "familyId": "CON",
+      "strategyId": "CON.Ignore",
+      "localBehaviorVariant": "Ignore while busy",
+      "fundamentalConcept": "Admission control",
+      "canonicalIntention": "Ignore new outer values while an inner subscription is active.",
+      "behavioralDefinition": "When idle, project and subscribe; while busy, discard outer values without invoking the projection; accept again after inner completion.",
+      "parameterization": "project required; deprecated result selector excluded.",
+      "apiIds": [
+        "rxjs/operators:exhaustMap",
+        "rxjs:exhaustMap"
+      ],
+      "implementationId": "implementation:exhaustMap"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Admission control",
+        "terms": [
+          "ignore while busy",
+          "discard while busy",
+          "ignore repeated",
+          "drop new events",
+          "busy",
+          "inner observable",
+          "flatten",
+          "process requests"
+        ],
+        "meaning": "Ignore new outer values while an inner subscription is active."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "EXHAUSTMAP-I01",
+        "phrase": "ignore new events while a process is active",
+        "qualification": "Use when existing work is retained and new outer values must be discarded while busy."
+      },
+      {
+        "id": "EXHAUSTMAP-I02",
+        "phrase": "ignore repeated submissions while saving",
+        "qualification": "Use when existing work is retained and new outer values must be discarded while busy."
+      },
+      {
+        "id": "EXHAUSTMAP-I03",
+        "phrase": "discard new requests while busy",
+        "qualification": "Use when existing work is retained and new outer values must be discarded while busy."
+      },
+      {
+        "id": "EXHAUSTMAP-I04",
+        "phrase": "keep current operation and ignore new work",
+        "qualification": "Use when existing work is retained and new outer values must be discarded while busy."
+      },
+      {
+        "id": "EXHAUSTMAP-I05",
+        "phrase": "ignore while busy",
+        "qualification": "Use when existing work is retained and new outer values must be discarded while busy."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "UI",
+        "businessIntention": "Prevent duplicate submissions during a save",
+        "incoming": "Submit clicks",
+        "expected": "Ignore clicks until current save completes"
+      },
+      {
+        "domain": "Game",
+        "businessIntention": "Ignore attack commands during active animation",
+        "incoming": "Attack events",
+        "expected": "Accept another command only after completion"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-inner-next",
+        "time.trigger": "source-and-inner",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "ignore-while-busy",
+        "cancellation.policy": "no-supersession",
+        "termination.completionPolicy": "source-and-inners-drained",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription"
+      },
+      "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
+      "registryVersion": "0.1.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.mergeMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.switchMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.concatMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.mergeMap",
+          "selectWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "selectAlternativeWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.switchMap",
+          "selectWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "selectAlternativeWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.concatMap",
+          "selectWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "selectAlternativeWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "dimensionId": "concurrency.innerPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when existing work is retained and new outer values must be discarded while busy.",
+      "exclusionRule": "Every incoming value must be processed or the active work must be replaced.",
+      "ambiguityRule": "Should busy events be ignored permanently, or queued for later?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/exhaustMap-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/exhaustMap.ts",
+        "blob": "bf666830ab21fddd66bf5ff92d80e7d01a5f28b2",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/exhaustMap-spec.ts",
+      "profileOperator": "exhaustMap",
+      "topologyImplementation": "implementation:exhaustMap",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.scan",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.1.0",
+    "dimensionRegistryVersion": "0.1.0",
+    "validationStatus": "reviewed",
+    "scope": "Optional seed, with empty-source qualification",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "scan",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Accumulate",
+      "localBehaviorVariant": "Incremental accumulation",
+      "fundamentalConcept": "State over time",
+      "canonicalIntention": "Maintain accumulated state and emit each successive state as values arrive.",
+      "behavioralDefinition": "Combine the previous accumulated state with each incoming value; emit the resulting state. Without a seed, the first value becomes state and is emitted without calling the accumulator.",
+      "parameterization": "accumulator required; optional seed (including explicitly supplied undefined); index provided.",
+      "apiIds": [
+        "rxjs/operators:scan",
+        "rxjs:scan"
+      ],
+      "implementationId": "implementation:scan"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "State over time",
+        "terms": [
+          "accumulate",
+          "accumulation",
+          "state",
+          "memory",
+          "running",
+          "running total",
+          "incremental",
+          "fold",
+          "reduce values",
+          "track state",
+          "intermediate results"
+        ],
+        "meaning": "Maintain accumulated state and emit each successive state as values arrive."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "SCAN-I01",
+        "phrase": "accumulate values",
+        "qualification": "Shared cue; emission policy must be resolved"
+      },
+      {
+        "id": "SCAN-I02",
+        "phrase": "maintain a running state",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I03",
+        "phrase": "emit after each update",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I04",
+        "phrase": "emit after every update",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I05",
+        "phrase": "keep a running total",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I06",
+        "phrase": "transform events into states",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I07",
+        "phrase": "maintain accumulated state",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I08",
+        "phrase": "update the state whenever a new value arrives",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      },
+      {
+        "id": "SCAN-I09",
+        "phrase": "running balance",
+        "qualification": "Use when incremental state updates must be observable before source completion."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Business",
+        "businessIntention": "Maintain current shopping cart",
+        "incoming": "Cart actions",
+        "expected": "Updated cart on each action"
+      },
+      {
+        "domain": "Finance",
+        "businessIntention": "Maintain a running balance",
+        "incoming": "Transactions",
+        "expected": "New accumulated balance per transaction"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription"
+      },
+      "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
+      "registryVersion": "0.1.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.reduce",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Retain accumulation state over source values"
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.reduce",
+          "selectWhen": "Use when incremental state updates must be observable before source completion.",
+          "selectAlternativeWhen": "Use when a terminal aggregate is required and the source is expected to complete.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when incremental state updates must be observable before source completion.",
+      "exclusionRule": "Only a final result on source completion is required, or an inner-Observable accumulator is required.",
+      "ambiguityRule": "Should intermediate states be emitted, or only the final accumulation?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/scan-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/scan.ts",
+        "blob": "ce30695cdcddf7572215b16d2dbad1748f097d3f",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/scan-spec.ts",
+      "profileOperator": "scan",
+      "topologyImplementation": "implementation:scan",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.reduce",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.1.0",
+    "dimensionRegistryVersion": "0.1.0",
+    "validationStatus": "reviewed",
+    "scope": "Optional seed, with empty-source qualification",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "reduce",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Accumulate",
+      "localBehaviorVariant": "Terminal accumulation",
+      "fundamentalConcept": "Final aggregate",
+      "canonicalIntention": "Accumulate values and emit the final result on normal source completion.",
+      "behavioralDefinition": "Maintain accumulated state as source values arrive, but withhold it until normal completion; seeded empty input emits the seed, unseeded empty input completes without a next.",
+      "parameterization": "accumulator required; optional seed (including explicitly supplied undefined); index provided.",
+      "apiIds": [
+        "rxjs/operators:reduce",
+        "rxjs:reduce"
+      ],
+      "implementationId": "implementation:reduce"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Final aggregate",
+        "terms": [
+          "accumulate",
+          "accumulation",
+          "state",
+          "memory",
+          "aggregate",
+          "final",
+          "fold",
+          "reduce values",
+          "final result",
+          "completion"
+        ],
+        "meaning": "Accumulate values and emit the final result on normal source completion."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "REDUCE-I01",
+        "phrase": "accumulate values",
+        "qualification": "Shared cue; emission policy must be resolved"
+      },
+      {
+        "id": "REDUCE-I02",
+        "phrase": "emit only the final result",
+        "qualification": "Use when a terminal aggregate is required and the source is expected to complete."
+      },
+      {
+        "id": "REDUCE-I03",
+        "phrase": "emit on completion",
+        "qualification": "Use when a terminal aggregate is required and the source is expected to complete."
+      },
+      {
+        "id": "REDUCE-I04",
+        "phrase": "emit the final result on completion",
+        "qualification": "Use when a terminal aggregate is required and the source is expected to complete."
+      },
+      {
+        "id": "REDUCE-I05",
+        "phrase": "calculate final invoice total",
+        "qualification": "Use when a terminal aggregate is required and the source is expected to complete."
+      },
+      {
+        "id": "REDUCE-I06",
+        "phrase": "return one final aggregate",
+        "qualification": "Use when a terminal aggregate is required and the source is expected to complete."
+      },
+      {
+        "id": "REDUCE-I07",
+        "phrase": "wait until the source completes",
+        "qualification": "Use when a terminal aggregate is required and the source is expected to complete."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Finance",
+        "businessIntention": "Calculate final invoice total",
+        "incoming": "Invoice lines",
+        "expected": "Final total when the finite source completes"
+      },
+      {
+        "domain": "Analytics",
+        "businessIntention": "Summarize a completed session",
+        "incoming": "Session events",
+        "expected": "Single summary on normal completion"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-source-complete",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription"
+      },
+      "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
+      "registryVersion": "0.1.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.scan",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Retain accumulation state over source values"
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.scan",
+          "selectWhen": "Use when a terminal aggregate is required and the source is expected to complete.",
+          "selectAlternativeWhen": "Use when incremental state updates must be observable before source completion.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when a terminal aggregate is required and the source is expected to complete.",
+      "exclusionRule": "Intermediate states must be emitted, or no completion boundary is available for the desired result.",
+      "ambiguityRule": "Should intermediate states be emitted, or only the final accumulation? Will the source complete?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/reduce-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/reduce.ts",
+        "blob": "5ee565e9d0be00d0036f4747a990045ff0048fb3",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/reduce.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/reduce-spec.ts",
+      "profileOperator": "reduce",
+      "topologyImplementation": "implementation:reduce",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  }
+]
