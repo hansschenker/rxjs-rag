@@ -1,0 +1,1382 @@
+{
+  "schemaVersion": "1.0.0",
+  "rxjsVersion": "7.8.2",
+  "createdOn": "2026-12-09",
+  "scope": "Union of lowercase function names in src/index.ts Operators section and src/operators/index.ts. Counts public pipeable names, including compatibility names/aliases, not distinct behaviors or overloads. Creation track is separate; member APIs, classes, interfaces, type aliases, utilities and non-source conversion sinks excluded from these tracks.",
+  "sources": {
+    "officialApiIndex": "https://rxjs.dev/api/index",
+    "root": {
+      "path": "src/index.ts",
+      "tag": "7.8.2",
+      "blob": "1805341dfb6861b5aed6a04517705eac51173ba5"
+    },
+    "operators": {
+      "path": "src/operators/index.ts",
+      "tag": "7.8.2",
+      "blob": "5b190197e57d8cf63ceb33e4a99a66876253af07"
+    },
+    "template": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md",
+    "initialSnapshotCommit": "11ad6bd4d4c6dd1a85c1b197e69781016e4d0681",
+    "officialDocumentationFullyReconciled": false
+  },
+  "batchSize": 5,
+  "pipeable": {
+    "totalNames": 114,
+    "initialReviewed": [
+      {
+        "name": "mergeMap",
+        "rkuId": "operator.mergeMap",
+        "status": "reviewed"
+      },
+      {
+        "name": "switchMap",
+        "rkuId": "operator.switchMap",
+        "status": "reviewed"
+      },
+      {
+        "name": "concatMap",
+        "rkuId": "operator.concatMap",
+        "status": "reviewed"
+      },
+      {
+        "name": "exhaustMap",
+        "rkuId": "operator.exhaustMap",
+        "status": "reviewed"
+      },
+      {
+        "name": "scan",
+        "rkuId": "operator.scan",
+        "status": "reviewed"
+      },
+      {
+        "name": "reduce",
+        "rkuId": "operator.reduce",
+        "status": "reviewed"
+      }
+    ],
+    "remainingNames": 108,
+    "sessionCount": 22,
+    "sessions": [
+      {
+        "id": "OP-01",
+        "topic": "Projection, filtering and observation",
+        "discriminatorFocus": "Project versus select versus observe; suppress next versus run teardown.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "map",
+            "apiIds": [
+              "rxjs:map",
+              "rxjs/operators:map"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "filter",
+            "apiIds": [
+              "rxjs:filter",
+              "rxjs/operators:filter"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "tap",
+            "apiIds": [
+              "rxjs:tap",
+              "rxjs/operators:tap"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "ignoreElements",
+            "apiIds": [
+              "rxjs:ignoreElements",
+              "rxjs/operators:ignoreElements"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "finalize",
+            "apiIds": [
+              "rxjs:finalize",
+              "rxjs/operators:finalize"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 11
+      },
+      {
+        "id": "OP-02",
+        "topic": "Taking and early termination",
+        "discriminatorFocus": "Count, completion, notifier next, predicate and first match; distinguish empty-source outcomes.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "take",
+            "apiIds": [
+              "rxjs:take",
+              "rxjs/operators:take"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "takeLast",
+            "apiIds": [
+              "rxjs:takeLast",
+              "rxjs/operators:takeLast"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "takeUntil",
+            "apiIds": [
+              "rxjs:takeUntil",
+              "rxjs/operators:takeUntil"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "takeWhile",
+            "apiIds": [
+              "rxjs:takeWhile",
+              "rxjs/operators:takeWhile"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "first",
+            "apiIds": [
+              "rxjs:first",
+              "rxjs/operators:first"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 16
+      },
+      {
+        "id": "OP-03",
+        "topic": "Skipping and positional selection",
+        "discriminatorFocus": "Count, trailing exclusion, opening gate, predicate and index.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "skip",
+            "apiIds": [
+              "rxjs:skip",
+              "rxjs/operators:skip"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "skipLast",
+            "apiIds": [
+              "rxjs:skipLast",
+              "rxjs/operators:skipLast"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "skipUntil",
+            "apiIds": [
+              "rxjs:skipUntil",
+              "rxjs/operators:skipUntil"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "skipWhile",
+            "apiIds": [
+              "rxjs:skipWhile",
+              "rxjs/operators:skipWhile"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "elementAt",
+            "apiIds": [
+              "rxjs:elementAt",
+              "rxjs/operators:elementAt"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 21
+      },
+      {
+        "id": "OP-04",
+        "topic": "Memory, equality and adjacency",
+        "discriminatorFocus": "All-seen keys versus last emitted key versus consecutive pair versus sequence comparison.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "distinct",
+            "apiIds": [
+              "rxjs:distinct",
+              "rxjs/operators:distinct"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "distinctUntilChanged",
+            "apiIds": [
+              "rxjs:distinctUntilChanged",
+              "rxjs/operators:distinctUntilChanged"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "distinctUntilKeyChanged",
+            "apiIds": [
+              "rxjs:distinctUntilKeyChanged",
+              "rxjs/operators:distinctUntilKeyChanged"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "pairwise",
+            "apiIds": [
+              "rxjs:pairwise",
+              "rxjs/operators:pairwise"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "sequenceEqual",
+            "apiIds": [
+              "rxjs:sequenceEqual",
+              "rxjs/operators:sequenceEqual"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 26
+      },
+      {
+        "id": "OP-05",
+        "topic": "Search and terminal selection",
+        "discriminatorFocus": "First match, index, final match, uniqueness and emptiness; success, empty and error outcomes.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "find",
+            "apiIds": [
+              "rxjs:find",
+              "rxjs/operators:find"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "findIndex",
+            "apiIds": [
+              "rxjs:findIndex",
+              "rxjs/operators:findIndex"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "last",
+            "apiIds": [
+              "rxjs:last",
+              "rxjs/operators:last"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "single",
+            "apiIds": [
+              "rxjs:single",
+              "rxjs/operators:single"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "isEmpty",
+            "apiIds": [
+              "rxjs:isEmpty",
+              "rxjs/operators:isEmpty"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 31
+      },
+      {
+        "id": "OP-06",
+        "topic": "Terminal aggregation and predicates",
+        "discriminatorFocus": "Terminal result shape, short-circuiting, seed/empty behavior and retained memory; compare reduce and scan.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "count",
+            "apiIds": [
+              "rxjs:count",
+              "rxjs/operators:count"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "min",
+            "apiIds": [
+              "rxjs:min",
+              "rxjs/operators:min"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "max",
+            "apiIds": [
+              "rxjs:max",
+              "rxjs/operators:max"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "every",
+            "apiIds": [
+              "rxjs:every",
+              "rxjs/operators:every"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "toArray",
+            "apiIds": [
+              "rxjs:toArray",
+              "rxjs/operators:toArray"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 36
+      },
+      {
+        "id": "OP-07",
+        "topic": "Boundary values, empty inputs and timeout",
+        "discriminatorFocus": "Leading/trailing values, empty completion fallback/error, and elapsed-time boundaries.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "defaultIfEmpty",
+            "apiIds": [
+              "rxjs:defaultIfEmpty",
+              "rxjs/operators:defaultIfEmpty"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "throwIfEmpty",
+            "apiIds": [
+              "rxjs:throwIfEmpty",
+              "rxjs/operators:throwIfEmpty"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "startWith",
+            "apiIds": [
+              "rxjs:startWith",
+              "rxjs/operators:startWith"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "endWith",
+            "apiIds": [
+              "rxjs:endWith",
+              "rxjs/operators:endWith"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "timeout",
+            "apiIds": [
+              "rxjs:timeout",
+              "rxjs/operators:timeout"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 41
+      },
+      {
+        "id": "OP-08",
+        "topic": "Higher-order flattening",
+        "discriminatorFocus": "Already-described inners, connection policy and completion barrier; compare the four existing mapping RKUs.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "mergeAll",
+            "apiIds": [
+              "rxjs:mergeAll",
+              "rxjs/operators:mergeAll"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "switchAll",
+            "apiIds": [
+              "rxjs:switchAll",
+              "rxjs/operators:switchAll"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "concatAll",
+            "apiIds": [
+              "rxjs:concatAll",
+              "rxjs/operators:concatAll"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "exhaustAll",
+            "apiIds": [
+              "rxjs:exhaustAll",
+              "rxjs/operators:exhaustAll"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "combineLatestAll",
+            "apiIds": [
+              "rxjs:combineLatestAll",
+              "rxjs/operators:combineLatestAll"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 46
+      },
+      {
+        "id": "OP-09",
+        "topic": "Combination and coordination",
+        "discriminatorFocus": "Trigger ownership, readiness, positional pairing, overlap and sequential subscription.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "combineLatestWith",
+            "apiIds": [
+              "rxjs:combineLatestWith",
+              "rxjs/operators:combineLatestWith"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "withLatestFrom",
+            "apiIds": [
+              "rxjs:withLatestFrom",
+              "rxjs/operators:withLatestFrom"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "zipWith",
+            "apiIds": [
+              "rxjs:zipWith",
+              "rxjs/operators:zipWith"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "mergeWith",
+            "apiIds": [
+              "rxjs:mergeWith",
+              "rxjs/operators:mergeWith"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "concatWith",
+            "apiIds": [
+              "rxjs:concatWith",
+              "rxjs/operators:concatWith"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 51
+      },
+      {
+        "id": "OP-10",
+        "topic": "Higher-order state, grouping and expansion",
+        "discriminatorFocus": "State feedback, inner cancellation, recursive expansion, keyed groups and higher-order pairing.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "mergeScan",
+            "apiIds": [
+              "rxjs:mergeScan",
+              "rxjs/operators:mergeScan"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "switchScan",
+            "apiIds": [
+              "rxjs:switchScan",
+              "rxjs/operators:switchScan"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "expand",
+            "apiIds": [
+              "rxjs:expand",
+              "rxjs/operators:expand"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "groupBy",
+            "apiIds": [
+              "rxjs:groupBy",
+              "rxjs/operators:groupBy"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "zipAll",
+            "apiIds": [
+              "rxjs:zipAll",
+              "rxjs/operators:zipAll"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 56
+      },
+      {
+        "id": "OP-11",
+        "topic": "Buffering",
+        "discriminatorFocus": "Closing notifier, count/stride, duration, openings/closings, regenerated closing; array emission and flush semantics.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "buffer",
+            "apiIds": [
+              "rxjs:buffer",
+              "rxjs/operators:buffer"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "bufferCount",
+            "apiIds": [
+              "rxjs:bufferCount",
+              "rxjs/operators:bufferCount"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "bufferTime",
+            "apiIds": [
+              "rxjs:bufferTime",
+              "rxjs/operators:bufferTime"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "bufferToggle",
+            "apiIds": [
+              "rxjs:bufferToggle",
+              "rxjs/operators:bufferToggle"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "bufferWhen",
+            "apiIds": [
+              "rxjs:bufferWhen",
+              "rxjs/operators:bufferWhen"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 61
+      },
+      {
+        "id": "OP-12",
+        "topic": "Windowing",
+        "discriminatorFocus": "Live inner streams rather than arrays; opening, closing and downstream subscription timing.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "window",
+            "apiIds": [
+              "rxjs:window",
+              "rxjs/operators:window"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "windowCount",
+            "apiIds": [
+              "rxjs:windowCount",
+              "rxjs/operators:windowCount"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "windowTime",
+            "apiIds": [
+              "rxjs:windowTime",
+              "rxjs/operators:windowTime"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "windowToggle",
+            "apiIds": [
+              "rxjs:windowToggle",
+              "rxjs/operators:windowToggle"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "windowWhen",
+            "apiIds": [
+              "rxjs:windowWhen",
+              "rxjs/operators:windowWhen"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 66
+      },
+      {
+        "id": "OP-13",
+        "topic": "Temporal gating I",
+        "discriminatorFocus": "Silence versus suppression window versus trailing release; duration selector versus fixed duration.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "debounce",
+            "apiIds": [
+              "rxjs:debounce",
+              "rxjs/operators:debounce"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "debounceTime",
+            "apiIds": [
+              "rxjs:debounceTime",
+              "rxjs/operators:debounceTime"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "throttle",
+            "apiIds": [
+              "rxjs:throttle",
+              "rxjs/operators:throttle"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "throttleTime",
+            "apiIds": [
+              "rxjs:throttleTime",
+              "rxjs/operators:throttleTime"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "audit",
+            "apiIds": [
+              "rxjs:audit",
+              "rxjs/operators:audit"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 71
+      },
+      {
+        "id": "OP-14",
+        "topic": "Temporal gating II and delay",
+        "discriminatorFocus": "Window end, external sampling trigger, periodic sampling, fixed/dynamic notification delay.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "auditTime",
+            "apiIds": [
+              "rxjs:auditTime",
+              "rxjs/operators:auditTime"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "sample",
+            "apiIds": [
+              "rxjs:sample",
+              "rxjs/operators:sample"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "sampleTime",
+            "apiIds": [
+              "rxjs:sampleTime",
+              "rxjs/operators:sampleTime"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "delay",
+            "apiIds": [
+              "rxjs:delay",
+              "rxjs/operators:delay"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "delayWhen",
+            "apiIds": [
+              "rxjs:delayWhen",
+              "rxjs/operators:delayWhen"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 76
+      },
+      {
+        "id": "OP-15",
+        "topic": "Timing, scheduling and first notification",
+        "discriminatorFocus": "Annotate time versus schedule delivery versus schedule subscription versus select first-notifying source.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "timeInterval",
+            "apiIds": [
+              "rxjs:timeInterval",
+              "rxjs/operators:timeInterval"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "timestamp",
+            "apiIds": [
+              "rxjs:timestamp",
+              "rxjs/operators:timestamp"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "observeOn",
+            "apiIds": [
+              "rxjs:observeOn",
+              "rxjs/operators:observeOn"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "subscribeOn",
+            "apiIds": [
+              "rxjs:subscribeOn",
+              "rxjs/operators:subscribeOn"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "raceWith",
+            "apiIds": [
+              "rxjs:raceWith",
+              "rxjs/operators:raceWith"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 81
+      },
+      {
+        "id": "OP-16",
+        "topic": "Recovery and repetition",
+        "discriminatorFocus": "Replacement versus re-subscription, error versus completion triggers, notifier policy and sequential fallback; compatibility review for retryWhen.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "catchError",
+            "apiIds": [
+              "rxjs:catchError",
+              "rxjs/operators:catchError"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "retry",
+            "apiIds": [
+              "rxjs:retry",
+              "rxjs/operators:retry"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "repeat",
+            "apiIds": [
+              "rxjs:repeat",
+              "rxjs/operators:repeat"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "onErrorResumeNextWith",
+            "apiIds": [
+              "rxjs:onErrorResumeNextWith"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "retryWhen",
+            "apiIds": [
+              "rxjs:retryWhen",
+              "rxjs/operators:retryWhen"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 86
+      },
+      {
+        "id": "OP-17",
+        "topic": "Sharing and notification protocol",
+        "discriminatorFocus": "Connection ownership, replay/reset policy, scoped sharing and notification/value conversion.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "share",
+            "apiIds": [
+              "rxjs:share",
+              "rxjs/operators:share"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "shareReplay",
+            "apiIds": [
+              "rxjs:shareReplay",
+              "rxjs/operators:shareReplay"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "connect",
+            "apiIds": [
+              "rxjs:connect",
+              "rxjs/operators:connect"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "materialize",
+            "apiIds": [
+              "rxjs:materialize",
+              "rxjs/operators:materialize"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "dematerialize",
+            "apiIds": [
+              "rxjs:dematerialize",
+              "rxjs/operators:dematerialize"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 91
+      },
+      {
+        "id": "OP-18",
+        "topic": "Compatibility: projection and higher-order mapping",
+        "discriminatorFocus": "Deprecated/specialized forms, parameterization and migration to modern projections.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "mapTo",
+            "apiIds": [
+              "rxjs:mapTo",
+              "rxjs/operators:mapTo"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "pluck",
+            "apiIds": [
+              "rxjs:pluck",
+              "rxjs/operators:pluck"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "concatMapTo",
+            "apiIds": [
+              "rxjs:concatMapTo",
+              "rxjs/operators:concatMapTo"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "mergeMapTo",
+            "apiIds": [
+              "rxjs:mergeMapTo",
+              "rxjs/operators:mergeMapTo"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "switchMapTo",
+            "apiIds": [
+              "rxjs:switchMapTo",
+              "rxjs/operators:switchMapTo"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 96
+      },
+      {
+        "id": "OP-19",
+        "topic": "Compatibility: aliases, repetition and timeout",
+        "discriminatorFocus": "Resolve aliases to canonical behavior; document notifier repetition and timeout replacement migration.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "combineAll",
+            "apiIds": [
+              "rxjs:combineAll",
+              "rxjs/operators:combineAll"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "exhaust",
+            "apiIds": [
+              "rxjs:exhaust",
+              "rxjs/operators:exhaust"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "flatMap",
+            "apiIds": [
+              "rxjs:flatMap",
+              "rxjs/operators:flatMap"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "repeatWhen",
+            "apiIds": [
+              "rxjs:repeatWhen",
+              "rxjs/operators:repeatWhen"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "timeoutWith",
+            "apiIds": [
+              "rxjs:timeoutWith",
+              "rxjs/operators:timeoutWith"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 101
+      },
+      {
+        "id": "OP-20",
+        "topic": "Compatibility: legacy multicasting",
+        "discriminatorFocus": "Subject choice, connectable ownership, replay and migration to modern sharing/connection APIs.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "multicast",
+            "apiIds": [
+              "rxjs:multicast",
+              "rxjs/operators:multicast"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "publish",
+            "apiIds": [
+              "rxjs:publish",
+              "rxjs/operators:publish"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "publishBehavior",
+            "apiIds": [
+              "rxjs:publishBehavior",
+              "rxjs/operators:publishBehavior"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "publishLast",
+            "apiIds": [
+              "rxjs:publishLast",
+              "rxjs/operators:publishLast"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "publishReplay",
+            "apiIds": [
+              "rxjs:publishReplay",
+              "rxjs/operators:publishReplay"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 106
+      },
+      {
+        "id": "OP-21",
+        "topic": "Compatibility: legacy pipeable combinations",
+        "discriminatorFocus": "Qualify these rxjs/operators entries; distinguish same-name root creation/combinator functions and modern With forms.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "combineLatest",
+            "apiIds": [
+              "rxjs/operators:combineLatest"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "concat",
+            "apiIds": [
+              "rxjs/operators:concat"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "merge",
+            "apiIds": [
+              "rxjs/operators:merge"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "race",
+            "apiIds": [
+              "rxjs/operators:race"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "zip",
+            "apiIds": [
+              "rxjs/operators:zip"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 111
+      },
+      {
+        "id": "OP-22",
+        "topic": "Compatibility: connection, recovery and partition",
+        "discriminatorFocus": "Connection lifetime, alias or legacy recovery form, and partition topology; audit two starter RKUs to fill the five work slots.",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "refCount",
+            "apiIds": [
+              "rxjs:refCount",
+              "rxjs/operators:refCount"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "onErrorResumeNext",
+            "apiIds": [
+              "rxjs/operators:onErrorResumeNext"
+            ],
+            "status": "planned"
+          },
+          {
+            "name": "partition",
+            "apiIds": [
+              "rxjs/operators:partition"
+            ],
+            "status": "planned"
+          }
+        ],
+        "plannedCumulativeNameCoverage": 114,
+        "reviewExisting": [
+          "scan",
+          "reduce"
+        ]
+      }
+    ]
+  },
+  "sourceTrack": {
+    "functionCount": 31,
+    "constantCount": 2,
+    "entryCount": 33,
+    "sessions": [
+      {
+        "id": "SRC-01",
+        "topic": "Basic source creation",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "of",
+            "apiId": "rxjs:of",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "from",
+            "apiId": "rxjs:from",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "defer",
+            "apiId": "rxjs:defer",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "generate",
+            "apiId": "rxjs:generate",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "range",
+            "apiId": "rxjs:range",
+            "kind": "function",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "SRC-02",
+        "topic": "Event, callback and resource adapters",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "fromEvent",
+            "apiId": "rxjs:fromEvent",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "fromEventPattern",
+            "apiId": "rxjs:fromEventPattern",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "bindCallback",
+            "apiId": "rxjs:bindCallback",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "bindNodeCallback",
+            "apiId": "rxjs:bindNodeCallback",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "using",
+            "apiId": "rxjs:using",
+            "kind": "function",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "SRC-03",
+        "topic": "Time and conditional creation",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "interval",
+            "apiId": "rxjs:interval",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "timer",
+            "apiId": "rxjs:timer",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "animationFrames",
+            "apiId": "rxjs:animationFrames",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "scheduled",
+            "apiId": "rxjs:scheduled",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "iif",
+            "apiId": "rxjs:iif",
+            "kind": "function",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "SRC-04",
+        "topic": "Static coordination",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "combineLatest",
+            "apiId": "rxjs:combineLatest",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "forkJoin",
+            "apiId": "rxjs:forkJoin",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "zip",
+            "apiId": "rxjs:zip",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "merge",
+            "apiId": "rxjs:merge",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "concat",
+            "apiId": "rxjs:concat",
+            "kind": "function",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "SRC-05",
+        "topic": "Static routing, connection and error",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "race",
+            "apiId": "rxjs:race",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "partition",
+            "apiId": "rxjs:partition",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "onErrorResumeNext",
+            "apiId": "rxjs:onErrorResumeNext",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "connectable",
+            "apiId": "rxjs:connectable",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "throwError",
+            "apiId": "rxjs:throwError",
+            "kind": "function",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "SRC-06",
+        "topic": "External sources and legacy empty/never functions",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "ajax",
+            "apiId": "rxjs/ajax:ajax",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "fromFetch",
+            "apiId": "rxjs/fetch:fromFetch",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "webSocket",
+            "apiId": "rxjs/webSocket:webSocket",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "empty",
+            "apiId": "rxjs:empty",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "never",
+            "apiId": "rxjs:never",
+            "kind": "function",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "SRC-07",
+        "topic": "Compatibility and source constants",
+        "status": "planned",
+        "entries": [
+          {
+            "name": "pairs",
+            "apiId": "rxjs:pairs",
+            "kind": "function",
+            "status": "planned"
+          },
+          {
+            "name": "EMPTY",
+            "apiId": "rxjs:EMPTY",
+            "kind": "constant",
+            "status": "planned"
+          },
+          {
+            "name": "NEVER",
+            "apiId": "rxjs:NEVER",
+            "kind": "constant",
+            "status": "planned"
+          }
+        ]
+      }
+    ]
+  },
+  "statusVocabulary": {
+    "planned": "Not yet implemented",
+    "draft": "Semantic record or alias mapping drafted; validation incomplete",
+    "reviewed": "Implementation and evidence reviewed; runtime verification may still be pending",
+    "verified": "Scoped claims tested, provenance and results recorded",
+    "blocked": "Unresolved upstream or verification dependency; not counted as finished"
+  },
+  "progressRule": "Calculate coverage from actual reviewed or verified name-to-RKU/alias mappings. Do not count the planned cumulative values as completed. Verified coverage is a separate metric; aliases need resolution and evidence rather than a second canonical RKU."
+}

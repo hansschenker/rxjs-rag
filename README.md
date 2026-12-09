@@ -107,6 +107,12 @@ The structural checks and deterministic retrieval checks (30 named assertions) w
 | RAG-05 | RIM/RIL and Construction Engine integration | Planned |
 | RAG-06 | MCP tools, secure deployment and optional embedding evaluation | Planned |
 
+### Operator implementation sessions
+
+[Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
+
+The versioned source-derived plan covers 114 pipeable operator names, including the six reviewed starter RKUs, in 22 remaining sessions (21 × 5 new names, then 3 new names and 2 baseline reviews). A separate seven-session source/static-combinator track follows. The plan is a schedule, not a completed coverage claim. Next: OP-01 — map, filter, tap, ignoreElements, finalize.
+
 ## Related projects
 
 - [rxjs-ops](https://github.com/hansschenker/rxjs-ops) — inventory architecture and reusable Template.

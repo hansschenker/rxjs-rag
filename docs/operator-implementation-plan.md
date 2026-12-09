@@ -1,0 +1,129 @@
+# RxJS RAG — Five Operators per Session
+
+**Target:** RxJS 7.8.2 · **Plan created:** 2026-12-09
+
+> One operator. One canonical semantic identity. Seven perspectives. Discover by Similarity. Select by Semantics. Compose by Rules. Verify by Specification.
+
+## Purpose and scope
+
+Implement operator **knowledge** (not the RxJS runtime implementation): five public operator entries per working session using the [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md). Organize by related behavior so that neighbors and discriminators can be developed together.
+
+The pinned [root exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/index.ts) (Operators section) contain 107 function names; [rxjs/operators exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts) contain 113. Their union contains **114 public pipeable names**, including legacy and alias names. 6 reviewed starter RKUs already exist; 108 names remain. This is source-derived coverage, not the count of all RxJS API entities or unique behaviors. The rendered [official API Index](https://rxjs.dev/api/index) has not yet been fully reconciled.
+
+Modern operators are prioritized; compatibility entries are documented with their actual deprecation and migration evidence. Do not confuse a deprecated overload or import path with a deprecated operator. Resolve verified aliases to the existing canonical RKU instead of duplicating behavioral facts; count alias-name coverage separately from unique RKUs. Preserve distinct qualified API bindings for same-name creation and pipeable functions. Classes, members, types, sinks and utilities are outside the operator and source tracks.
+
+## Starting baseline
+
+Reviewed: `mergeMap`, `switchMap`, `concatMap`, `exhaustMap`, `scan`, `reduce`. The existing six records have not yet achieved full runtime verification. Before extending the corpus, run the existing Node retrieval tests, TypeScript checks and RxJS marble tests; record outcomes and resolve failures. The current suite assumes exactly six records and treats map as API-only: replace these fixed-corpus assertions with baseline-fixture tests or inventory-driven assertions without weakening ambiguity, incompatibility and missing-coverage tests.
+
+## Pipeable operator sessions
+
+| Session | Behavioral focus | Five operator entries | Planned cumulative names |
+| --- | --- | --- | ---: |
+| OP-01 | Projection, filtering and observation | `map`, `filter`, `tap`, `ignoreElements`, `finalize` | 11/114 |
+| OP-02 | Taking and early termination | `take`, `takeLast`, `takeUntil`, `takeWhile`, `first` | 16/114 |
+| OP-03 | Skipping and positional selection | `skip`, `skipLast`, `skipUntil`, `skipWhile`, `elementAt` | 21/114 |
+| OP-04 | Memory, equality and adjacency | `distinct`, `distinctUntilChanged`, `distinctUntilKeyChanged`, `pairwise`, `sequenceEqual` | 26/114 |
+| OP-05 | Search and terminal selection | `find`, `findIndex`, `last`, `single`, `isEmpty` | 31/114 |
+| OP-06 | Terminal aggregation and predicates | `count`, `min`, `max`, `every`, `toArray` | 36/114 |
+| OP-07 | Boundary values, empty inputs and timeout | `defaultIfEmpty`, `throwIfEmpty`, `startWith`, `endWith`, `timeout` | 41/114 |
+| OP-08 | Higher-order flattening | `mergeAll`, `switchAll`, `concatAll`, `exhaustAll`, `combineLatestAll` | 46/114 |
+| OP-09 | Combination and coordination | `combineLatestWith`, `withLatestFrom`, `zipWith`, `mergeWith`, `concatWith` | 51/114 |
+| OP-10 | Higher-order state, grouping and expansion | `mergeScan`, `switchScan`, `expand`, `groupBy`, `zipAll` | 56/114 |
+| OP-11 | Buffering | `buffer`, `bufferCount`, `bufferTime`, `bufferToggle`, `bufferWhen` | 61/114 |
+| OP-12 | Windowing | `window`, `windowCount`, `windowTime`, `windowToggle`, `windowWhen` | 66/114 |
+| OP-13 | Temporal gating I | `debounce`, `debounceTime`, `throttle`, `throttleTime`, `audit` | 71/114 |
+| OP-14 | Temporal gating II and delay | `auditTime`, `sample`, `sampleTime`, `delay`, `delayWhen` | 76/114 |
+| OP-15 | Timing, scheduling and first notification | `timeInterval`, `timestamp`, `observeOn`, `subscribeOn`, `raceWith` | 81/114 |
+| OP-16 | Recovery and repetition | `catchError`, `retry`, `repeat`, `onErrorResumeNextWith`, `retryWhen` | 86/114 |
+| OP-17 | Sharing and notification protocol | `share`, `shareReplay`, `connect`, `materialize`, `dematerialize` | 91/114 |
+| OP-18 | Compatibility: projection and higher-order mapping | `mapTo`, `pluck`, `concatMapTo`, `mergeMapTo`, `switchMapTo` | 96/114 |
+| OP-19 | Compatibility: aliases, repetition and timeout | `combineAll`, `exhaust`, `flatMap`, `repeatWhen`, `timeoutWith` | 101/114 |
+| OP-20 | Compatibility: legacy multicasting | `multicast`, `publish`, `publishBehavior`, `publishLast`, `publishReplay` | 106/114 |
+| OP-21 | Compatibility: legacy pipeable combinations | `combineLatest`, `concat`, `merge`, `race`, `zip` | 111/114 |
+| OP-22 | Compatibility: connection, recovery and partition | `refCount`, `onErrorResumeNext`, `partition` + re-review `scan`, `reduce` | 114/114 |
+
+OP-01 through OP-21 schedule five new names each. OP-22 schedules the remaining three new names and re-reviews scan and reduce to retain five work slots. The plan covers every name in the pinned export union exactly once, excluding the six existing names. Cumulative values are targets, not completed coverage.
+
+### Discriminator focus by session
+
+| Session | Questions to resolve |
+| --- | --- |
+| OP-01 | Project versus select versus observe; suppress next versus run teardown. |
+| OP-02 | Count, completion, notifier next, predicate and first match; distinguish empty-source outcomes. |
+| OP-03 | Count, trailing exclusion, opening gate, predicate and index. |
+| OP-04 | All-seen keys versus last emitted key versus consecutive pair versus sequence comparison. |
+| OP-05 | First match, index, final match, uniqueness and emptiness; success, empty and error outcomes. |
+| OP-06 | Terminal result shape, short-circuiting, seed/empty behavior and retained memory; compare reduce and scan. |
+| OP-07 | Leading/trailing values, empty completion fallback/error, and elapsed-time boundaries. |
+| OP-08 | Already-described inners, connection policy and completion barrier; compare the four existing mapping RKUs. |
+| OP-09 | Trigger ownership, readiness, positional pairing, overlap and sequential subscription. |
+| OP-10 | State feedback, inner cancellation, recursive expansion, keyed groups and higher-order pairing. |
+| OP-11 | Closing notifier, count/stride, duration, openings/closings, regenerated closing; array emission and flush semantics. |
+| OP-12 | Live inner streams rather than arrays; opening, closing and downstream subscription timing. |
+| OP-13 | Silence versus suppression window versus trailing release; duration selector versus fixed duration. |
+| OP-14 | Window end, external sampling trigger, periodic sampling, fixed/dynamic notification delay. |
+| OP-15 | Annotate time versus schedule delivery versus schedule subscription versus select first-notifying source. |
+| OP-16 | Replacement versus re-subscription, error versus completion triggers, notifier policy and sequential fallback; compatibility review for retryWhen. |
+| OP-17 | Connection ownership, replay/reset policy, scoped sharing and notification/value conversion. |
+| OP-18 | Deprecated/specialized forms, parameterization and migration to modern projections. |
+| OP-19 | Resolve aliases to canonical behavior; document notifier repetition and timeout replacement migration. |
+| OP-20 | Subject choice, connectable ownership, replay and migration to modern sharing/connection APIs. |
+| OP-21 | Qualify these rxjs/operators entries; distinguish same-name root creation/combinator functions and modern With forms. |
+| OP-22 | Connection lifetime, alias or legacy recovery form, and partition topology; audit two starter RKUs to fill the five work slots. |
+
+## Repeatable five-entry session workflow
+
+1. **Intuition:** choose the next pending session; describe the reactive responsibilities, source notifications and intended behavior in plain language. Inspect each pinned API declaration, implementation, tests and any existing semantic profiles. Identify deprecation/alias status and parameter-dependent variants.
+2. **Specification:** complete all seven Template perspectives (identity, vocabulary, intentions, domain examples, vector, neighbors, discriminators). Include at least three contextual intention formulations, one domain example, explicit scope and source references, at least one contrasting neighbor, and positive/exclusion/ambiguity rules.
+3. **Connection:** link the correct API binding(s), canonical vocabulary/strategy IDs, actual topology relationships and existing semantic profile. If a relationship/profile is missing, record the gap and resolve it in the authoritative repository or explicitly support unresolved evidence in the retrieval schema. Never manufacture a link just to satisfy validation.
+4. **Verification:** add exact lookup, intention discovery, positive constraint, incompatible constraint and ambiguity/discriminator tests. Add at least one observable behavior trace and relevant edge cases for each non-alias operator; test empty input, completion, errors, cancellation, scheduling, sharing, reentrancy or concurrency where relevant. For aliases, test canonical resolution and matching behavior. Use RxJS 7.8.2 TestScheduler where applicable. Run regression tests, type checking and RxJS tests; do not claim verification for unexecuted tests.
+5. **Delivery:** update versioned RKU data, the dimension registry if required, source references, test cases, plan status and README coverage. Validate the inventory and relationships, record test outcomes, and commit the session coherently with contributor attribution. If fewer than five pass the acceptance criteria, leave the others pending or blocked rather than marking the session complete.
+
+### Dimension registry and ownership
+
+The current dimension registry is provisional and scoped to six records. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
+
+### Definition of done for each operator name
+
+| Gate | Acceptance evidence |
+| --- | --- |
+| API Index | Correct qualified API identity, declaration, version, alias/deprecation status and import paths |
+| Semantic Knowledge | All applicable Template perspectives with scoped behavior, discriminators and provenance; or evidence-backed alias mapping to a canonical RKU |
+| Semantic Topology | Valid references, relationship direction and family/strategy mapping; unresolved gaps explicit |
+| Retrieval | Exact and intention discovery; compatible/incompatible constraints; ambiguity remains visible even with a result limit |
+| Behavioral verification | Pinned source and test evidence, passing applicable tests and recorded scope; otherwise reviewed/blocked, not verified |
+| Progress | Update status, actual coverage and commit reference; no duplicate canonical identities |
+
+Track **reviewed/verified name coverage**, **unique canonical RKUs**, and **runtime verification coverage** separately. A session can be reviewed while test execution is pending; it is not verified until the checks run successfully. Do not represent a semantic match as proof of a globally unique or correct workflow.
+
+## Separate source and static-combinator track
+
+After the pipeable track, apply the shared Entity Semantic Template (specialized for source creation or static combination) to the following pinned public functions and constants. These entries have different source topologies and must not be merged with the legacy pipeable functions of the same name. This track contains 31 functions and 2 constants, with six full batches and a final three-entry batch. It is additional to the 22 pipeable sessions.
+
+| Session | Behavioral focus | Public entries |
+| --- | --- | --- |
+| SRC-01 | Basic source creation | `of`, `from`, `defer`, `generate`, `range` |
+| SRC-02 | Event, callback and resource adapters | `fromEvent`, `fromEventPattern`, `bindCallback`, `bindNodeCallback`, `using` |
+| SRC-03 | Time and conditional creation | `interval`, `timer`, `animationFrames`, `scheduled`, `iif` |
+| SRC-04 | Static coordination | `combineLatest`, `forkJoin`, `zip`, `merge`, `concat` |
+| SRC-05 | Static routing, connection and error | `race`, `partition`, `onErrorResumeNext`, `connectable`, `throwError` |
+| SRC-06 | External sources and legacy empty/never functions | `ajax`, `fromFetch`, `webSocket`, `empty`, `never` |
+| SRC-07 | Compatibility and source constants | `pairs`, `EMPTY`, `NEVER` |
+
+## Progress and next session
+
+- Machine-readable schedule: [operator-implementation-plan.json](operator-implementation-plan.json).
+- Baseline: 6 reviewed pipeable records; runtime verification pending.
+- Next: **OP-01 — map, filter, tap, ignoreElements, finalize**. Start with the baseline test preflight, then add the five records and tests.
+- Planned: 22 pipeable sessions plus 7 source/static sessions. Session cadence is user-driven; no fixed calendar or background execution is assumed.
+
+## Related repositories
+
+- [rxjs-ops](https://github.com/hansschenker/rxjs-ops) — semantic Template and API/coverage architecture.
+- [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) — existing operator fingerprints.
+- [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) — canonical graph relationships.
+- [rxjs-vocabulary](https://github.com/hansschenker/rxjs-vocabulary) — canonical topology, families, strategies and parameterization.
+- [rxjs-construction-engine](https://github.com/hansschenker/rxjs-construction-engine) — downstream consumer of retrieved knowledge.
+
+**Contributors:** Hans Schenker — project direction and reactive domain concepts; OpenAI ChatGPT (GPT-6.2) — co-author, session planning and verification design.
