@@ -44,6 +44,12 @@ The existing projects remain authoritative. The upstream graph and profile files
 
 The starter records distinguish **mergeMap / switchMap / concatMap / exhaustMap** and **scan / reduce**. OP-01 adds **map / filter / tap / ignoreElements / finalize**. Registry 0.2.0 distinguishes primary value action and observation hook policy; the six starter records are migrated without changing their original behavior. The semantic vector consists of named, interpretable properties, not opaque embeddings. The canonical RST strategy `VAL.Accumulate` covers both scan and reduce; the emission discriminator distinguishes the variants.
 
+## Human-readable Reactive Knowledge Units
+
+[rxjs-rku](https://github.com/hansschenker/rxjs-rku) is the human-readable companion to the canonical [rkus.json](knowledge/rkus.json). Its [behavior catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) contains one card for every reviewed canonical RKU, with technology-neutral intention, topology, input, output, control, trigger, state, decision, lifetime, scheduling and sharing. RxJS 7.8.2 binding and source evidence are presented separately.
+
+For every new or changed canonical record, the operator session must update the matching human-readable card, review the neutral presentation facets, pin the exact JSON commit/blob and run the catalog consistency check. Verified aliases link to their existing canonical card. Report both repository commits and any synchronization or verification blocker. The initial 11-record catalog is published at [rxjs-rku commit de01539](https://github.com/hansschenker/rxjs-rku/commit/de0153940b08e86d3ae760b23fa0f984147379bc). The RKU JSON remains canonical; no schema change or runtime verification is implied by generating a card.
+
 ## Run
 
 Node.js 22.6+ for the optional TypeScript adapter. The JavaScript retrieval core and HTTP/CLI have no external runtime dependencies.
@@ -116,6 +122,7 @@ The source-derived inventory covers 114 public pipeable names. **11/114 reviewed
 ## Related projects
 
 - [rxjs-ops](https://github.com/hansschenker/rxjs-ops) — inventory architecture and reusable Template.
+- [rxjs-rku](https://github.com/hansschenker/rxjs-rku) — human-readable behavioral cards synchronized with canonical RKU JSON.
 - [rxjs-vocabulary](https://github.com/hansschenker/rxjs-vocabulary) — canonical Topology / Family / Strategy / Parameterization.
 - [rxjs-55-strategies](https://github.com/hansschenker/rxjs-55-strategies) — strategy contracts.
 - [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) — fingerprints and operator behaviors.

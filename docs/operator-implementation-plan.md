@@ -80,6 +80,8 @@ OP-01 through OP-21 schedule five new names each. OP-22 schedules the remaining 
 4. **Verification:** add exact lookup, intention discovery, positive constraint, incompatible constraint and ambiguity/discriminator tests. Add at least one observable behavior trace and relevant edge cases for each non-alias operator; test empty input, completion, errors, cancellation, scheduling, sharing, reentrancy or concurrency where relevant. For aliases, test canonical resolution and matching behavior. Use RxJS 7.8.2 TestScheduler where applicable. Run regression tests, type checking and RxJS tests; do not claim verification for unexecuted tests.
 5. **Delivery:** update versioned RKU data, the dimension registry if required, source references, test cases, plan status and README coverage. Validate the inventory and relationships, record test outcomes, and commit the session coherently with contributor attribution. If fewer than five pass the acceptance criteria, leave the others pending or blocked rather than marking the session complete.
 
+6. **Human-readable RKU delivery:** for every new or changed canonical RKU in `knowledge/rkus.json`, update its matching card in [rxjs-rku](https://github.com/hansschenker/rxjs-rku) as part of the same working session. Review neutral facets (intention, topology, input, output, control, trigger, state, behavior, decision, completion, failure, cancellation, scheduling, sharing), pin the canonical source commit/blob, render and check the catalog. Verified aliases link to the canonical card; do not duplicate behavioral facts. Link the cards in the session report and report both repository commits. If the card or consistency check is blocked, report the mismatch; do not mark dual-representation delivery complete. This applies to the source/static-combinator track as well. The catalog renderer may need topology/qualified-name adaptations when that track begins.
+
 ### Dimension registry and ownership
 
 The current dimension registry is provisional and scoped to six records. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
@@ -93,6 +95,7 @@ The current dimension registry is provisional and scoped to six records. Introdu
 | Semantic Topology | Valid references, relationship direction and family/strategy mapping; unresolved gaps explicit |
 | Retrieval | Exact and intention discovery; compatible/incompatible constraints; ambiguity remains visible even with a result limit |
 | Behavioral verification | Pinned source and test evidence, passing applicable tests and recorded scope; otherwise reviewed/blocked, not verified |
+| Human-readable RKU | Matching reviewed card or canonical alias link in rxjs-rku; exact source snapshot and consistency-check outcome recorded |
 | Progress | Update status, actual coverage and commit reference; no duplicate canonical identities |
 
 Track **reviewed/verified name coverage**, **unique canonical RKUs**, and **runtime verification coverage** separately. A session can be reviewed while test execution is pending; it is not verified until the checks run successfully. Do not represent a semantic match as proof of a globally unique or correct workflow.
@@ -114,6 +117,7 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 ## Progress and next session
 
 - Machine-readable schedule: [operator-implementation-plan.json](operator-implementation-plan.json).
+- Human-readable catalog: [11/11 canonical RKU cards](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) published for the reviewed baseline and OP-01; no additional runtime verification claimed.
 - Baseline: 6 reviewed pipeable records; runtime verification pending.
 - **OP-01 reviewed (2026-12-11):** 5 additional RKUs; 11/114 reviewed names. 30 baseline and 43 expanded retrieval assertions passed in the authoring JavaScript runtime; Node/TypeScript/RxJS runtime verification remains pending. See [OP-01 report](OP-01.md).
 - Next verification gate: install dependencies, run baseline and OP-01 tests; resolve outstanding failures before marking verified. Next scheduled new-name session: **OP-02 — take, takeLast, takeUntil, takeWhile, first**.
