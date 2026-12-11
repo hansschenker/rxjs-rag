@@ -69,10 +69,19 @@ export function validateKnowledge(kb){
   assert(r.semanticIdentity.apiIds.length&&r.semanticIdentity.apiIds.every(id=>apiIds.has(id)),`Missing API mapping: ${r.id}`);
   assert(ids.has(r.semanticIdentity.implementationId)&&ids.has(r.semanticIdentity.strategyId)&&ids.has(r.semanticIdentity.familyId),`Missing graph identity: ${r.id}`);
   assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="realizes"&&e.to===r.semanticIdentity.strategyId),`Missing strategy link: ${r.id}`);
-  assert(kb.profiles.some(p=>p.operator===r.semanticIdentity.operator),`Missing profile: ${r.id}`);
+  const profile=kb.profiles.find(p=>p.operator===r.semanticIdentity.operator);
+  if(profile)assert(r.evidence.profileOperator===r.semanticIdentity.operator&&r.evidence.profileStatus!=="missing-in-snapshot",`Incorrect profile evidence: ${r.id}`);
+  else assert(r.evidence.profileOperator===null&&r.evidence.profileStatus==="missing-in-snapshot",`Unacknowledged missing profile: ${r.id}`);
+  assert(r.evidence.topologyImplementation===r.semanticIdentity.implementationId,`Incorrect topology provenance: ${r.id}`);
+  assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.familyId&&e.relation==="contains"&&e.to===r.semanticIdentity.strategyId),`Missing family-strategy link: ${r.id}`);
+  for(const id of r.semanticIdentity.topologyIds)assert(ids.has(id)&&kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="hasTopology"&&e.to===id),`Missing topology link: ${r.id}`);
   for(const [id,definition] of Object.entries(kb.registry.dimensions))assert(Object.hasOwn(r.semanticVector.values,id)&&definition.values.includes(r.semanticVector.values[id]),`Invalid ${id}: ${r.id}`);
   assert(Object.keys(r.semanticVector.values).length===Object.keys(kb.registry.dimensions).length,`Extra dimensions: ${r.id}`);
   for(const neighbor of r.semanticNeighbors)assert(rkuIds.has(neighbor.id),`Unknown neighbor: ${r.id}`);
+  for(const cmp of r.semanticDiscriminators.comparisons){
+   assert(r.semanticNeighbors.some(n=>n.id===cmp.neighborId),`Unknown discriminator neighbor: ${r.id}`);
+   assert(Object.hasOwn(kb.registry.dimensions,cmp.dimensionId),`Unknown discriminator dimension: ${r.id}`);
+  }
  }
  return {apiExportBindings:kb.apiIndex.entries.length,declarationReferences:new Set(kb.apiIndex.entries.map(e=>e.declarationRef)).size,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length};
 }

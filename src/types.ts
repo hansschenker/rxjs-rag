@@ -42,7 +42,7 @@ export type RKU = {
     comparisons: { neighborId: string; selectWhen: string; selectAlternativeWhen: string; dimensionId: string }[];
     positiveSelectionRule: string; exclusionRule: string; ambiguityRule: string; verificationReference: string;
   };
-  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string; topologyImplementation: string; validationNote: string };
+  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string; validationNote: string };
 };
 export type Knowledge = {
   apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };

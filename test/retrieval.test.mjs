@@ -44,6 +44,52 @@ function runSuite(kb){
 }
 
 test('snapshot and deterministic retrieval checks', () => {
-  const passes = runSuite(loadKnowledge());
+  const kb = loadKnowledge();
+  const baseline = new Set(['mergeMap','switchMap','concatMap','exhaustMap','scan','reduce']);
+  const passes = runSuite({ ...kb, rkus: kb.rkus.filter(r => baseline.has(r.semanticIdentity.operator)) });
   if (passes.length < 25) throw Error('Unexpected test count');
 });
+
+function runExpandedSuite(kb){
+ const passes=[];
+ const check=(name,condition)=>{if(!condition)throw Error("Failed: "+name);passes.push(name);};
+ const cases=[
+  ["map","convert each temperature reading to fahrenheit","project","per-source-next","none-introduced"],
+  ["filter","retain only available products","select","per-matching-source-next","none-introduced"],
+  ["tap","log every order without changing it","pass-through","per-source-next","configurable-notification-and-lifecycle"],
+  ["ignoreElements","ignore all values but retain completion","suppress","no-next","none-introduced"],
+  ["finalize","release resources when the subscription ends","pass-through","per-source-next","subscription-teardown"]
+ ];
+ check("full snapshot validates",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,action,emission,hook] of cases){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" qualified API and RKU",exact.status==="candidate"&&exact.candidates[0]?.rku.id==="operator."+op&&exact.candidates[0].api.length===2);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const req={query:op,constraints:{"value.action":action,"value.emissionPolicy":emission,"observation.hookPolicy":hook}};
+  check(op+" compatible constraints",retrieve(kb,req).status==="constraint-match-within-corpus");
+  check(op+" incompatible constraints",retrieve(kb,{query:op,constraints:{"concurrency.innerPolicy":"only-latest"}}).status==="no-compatible-candidate");
+  check(op+" graph evidence",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId));
+  check(op+" pinned function binding",exact.candidates[0].api.every(e=>e.kind==="function"));
+  check(op+" scope and test evidence",exact.candidates[0].rku.validationStatus!=="draft"&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
+ }
+ const acc=retrieve(kb,{query:"accumulate values",constraints:{"value.action":"accumulate","value.emissionPolicy":"per-source-next"}});
+ check("accumulation discriminator within reviewed corpus",acc.candidates.some(c=>c.rku.id==="operator.scan")&&!acc.candidates.some(c=>c.rku.id==="operator.map"));
+ const broad=retrieve(kb,{query:"accumulate values",constraints:{"value.emissionPolicy":"per-source-next"},limit:1});
+ check("broad constraint remains ambiguous despite limit",broad.status==="ambiguous"&&broad.truncated);
+ const pass=retrieve(kb,{query:"pass through",constraints:{"value.action":"pass-through"},limit:1});
+ check("pass-through requires further discrimination",pass.status==="ambiguous"&&pass.truncated);
+ const cleanup=retrieve(kb,{query:"observe lifecycle",constraints:{"value.action":"pass-through","observation.hookPolicy":"subscription-teardown"}});
+ check("teardown action discoverable",cleanup.candidates.some(c=>c.rku.id==="operator.finalize")&&!cleanup.candidates.some(c=>c.rku.id==="operator.tap"));
+ const f=retrieve(kb,{query:"finalize"}).candidates[0];
+ if(!kb.profiles.some(p=>p.operator==="finalize")){
+  check("missing fingerprint explicitly retained",f.legacyProfile===null&&f.rku.evidence.profileStatus==="missing-in-snapshot");
+  const bad=JSON.parse(JSON.stringify(kb));
+  delete bad.rkus.find(r=>r.id==="operator.finalize").evidence.profileStatus;
+  let rejected=false;try{validateKnowledge(bad)}catch{rejected=true}
+  check("unacknowledged missing fingerprint rejected",rejected);
+ }
+ check("index is internal state",["map","filter"].every(op=>retrieve(kb,{query:op}).candidates[0].rku.semanticVector.values["state.retainsInternalState"]===true));
+ return passes;
+}
+
+test('OP-01 retrieval and expanded registry', () => { runExpandedSuite(loadKnowledge()); });

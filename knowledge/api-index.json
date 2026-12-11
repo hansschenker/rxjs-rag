@@ -551,7 +551,7 @@
       "declaredName": "filter",
       "sourcePath": "src/internal/operators/filter.ts",
       "declarationRef": "src/internal/operators/filter.ts#filter",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -561,7 +561,7 @@
       "declaredName": "finalize",
       "sourcePath": "src/internal/operators/finalize.ts",
       "declarationRef": "src/internal/operators/finalize.ts#finalize",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -621,7 +621,7 @@
       "declaredName": "ignoreElements",
       "sourcePath": "src/internal/operators/ignoreElements.ts",
       "declarationRef": "src/internal/operators/ignoreElements.ts#ignoreElements",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -651,7 +651,7 @@
       "declaredName": "map",
       "sourcePath": "src/internal/operators/map.ts",
       "declarationRef": "src/internal/operators/map.ts#map",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1151,7 +1151,7 @@
       "declaredName": "tap",
       "sourcePath": "src/internal/operators/tap.ts",
       "declarationRef": "src/internal/operators/tap.ts#tap",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2631,7 +2631,7 @@
       "declaredName": "filter",
       "sourcePath": "src/internal/operators/filter.ts",
       "declarationRef": "src/internal/operators/filter.ts#filter",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2641,7 +2641,7 @@
       "declaredName": "finalize",
       "sourcePath": "src/internal/operators/finalize.ts",
       "declarationRef": "src/internal/operators/finalize.ts#finalize",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2771,7 +2771,7 @@
       "declaredName": "ignoreElements",
       "sourcePath": "src/internal/operators/ignoreElements.ts",
       "declarationRef": "src/internal/operators/ignoreElements.ts#ignoreElements",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2841,7 +2841,7 @@
       "declaredName": "map",
       "sourcePath": "src/internal/operators/map.ts",
       "declarationRef": "src/internal/operators/map.ts#map",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3451,7 +3451,7 @@
       "declaredName": "tap",
       "sourcePath": "src/internal/operators/tap.ts",
       "declarationRef": "src/internal/operators/tap.ts#tap",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

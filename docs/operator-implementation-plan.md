@@ -115,7 +115,8 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 
 - Machine-readable schedule: [operator-implementation-plan.json](operator-implementation-plan.json).
 - Baseline: 6 reviewed pipeable records; runtime verification pending.
-- Next: **OP-01 — map, filter, tap, ignoreElements, finalize**. Start with the baseline test preflight, then add the five records and tests.
+- **OP-01 reviewed (2026-12-11):** 5 additional RKUs; 11/114 reviewed names. 30 baseline and 43 expanded retrieval assertions passed in the authoring JavaScript runtime; Node/TypeScript/RxJS runtime verification remains pending. See [OP-01 report](OP-01.md).
+- Next verification gate: install dependencies, run baseline and OP-01 tests; resolve outstanding failures before marking verified. Next scheduled new-name session: **OP-02 — take, takeLast, takeUntil, takeWhile, first**.
 - Planned: 22 pipeable sessions plus 7 source/static sessions. Session cadence is user-driven; no fixed calendar or background execution is assumed.
 
 ## Related repositories
@@ -124,6 +125,6 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 - [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) — existing operator fingerprints.
 - [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) — canonical graph relationships.
 - [rxjs-vocabulary](https://github.com/hansschenker/rxjs-vocabulary) — canonical topology, families, strategies and parameterization.
-- [rxjs-construction-engine](https://github.com/hansschenker/rxjs-construction-engine) — downstream consumer of retrieved knowledge.
+- [rxjs-cse](https://github.com/hansschenker/rxjs-cse) — downstream consumer of retrieved knowledge.
 
 **Contributors:** Hans Schenker — project direction and reactive domain concepts; OpenAI ChatGPT (GPT-6.2) — co-author, session planning and verification design.

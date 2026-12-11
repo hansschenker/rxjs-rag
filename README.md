@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**Version 0.1.0 · RxJS 7.8.2 · 2026-12-09**
+**RxJS 7.8.2 · Semantic registry 0.2.0 · OP-01 reviewed 2026-12-11**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -25,12 +25,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 6 seven-perspective RKUs; 111 imported operator fingerprints |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 11 reviewed seven-perspective RKUs; 111 imported operator fingerprints (finalize explicitly missing) |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The six RKUs are reviewed starter records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local six-record crosswalk until OPS-01 through OPS-04 mature.
+The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The eleven RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local eleven-record crosswalk until OPS-01 through OPS-04 mature.
 
 ## Seven semantic perspectives
 
@@ -42,7 +42,7 @@ The existing projects remain authoritative. The upstream graph and profile files
 6. Semantic Neighbors
 7. Semantic Discriminators
 
-The starter records distinguish **mergeMap / switchMap / concatMap / exhaustMap** and **scan / reduce**. The semantic vector consists of named, interpretable properties, not opaque embeddings. The canonical RST strategy `VAL.Accumulate` covers both scan and reduce; the emission discriminator distinguishes the variants.
+The starter records distinguish **mergeMap / switchMap / concatMap / exhaustMap** and **scan / reduce**. OP-01 adds **map / filter / tap / ignoreElements / finalize**. Registry 0.2.0 distinguishes primary value action and observation hook policy; the six starter records are migrated without changing their original behavior. The semantic vector consists of named, interpretable properties, not opaque embeddings. The canonical RST strategy `VAL.Accumulate` covers both scan and reduce; the emission discriminator distinguishes the variants.
 
 ## Run
 
@@ -51,7 +51,7 @@ Node.js 22.6+ for the optional TypeScript adapter. The JavaScript retrieval core
 ```sh
 npm test
 npm run query -- 'accumulate values'
-npm run query -- 'accumulate values' '{"value.emissionPolicy":"per-source-next"}'
+npm run query -- 'accumulate values' '{"value.action":"accumulate","value.emissionPolicy":"per-source-next"}'
 npm run query -- 'process requests' '{"concurrency.innerPolicy":"only-latest"}'
 npm run query -- 'rxjs/operators:merge'
 npm run serve
@@ -63,7 +63,7 @@ curl -s http://127.0.0.1:8787/retrieve \
   -d '{"query":"process requests","constraints":{"concurrency.innerPolicy":"only-latest"}}'
 ```
 
-Expected: the scoped switchMap record, API bindings, existing fingerprint, graph context including `CON.Latest`, and evidence. Without the constraint, the generic request must remain ambiguous. Exact API lookups outside the six records return API-only context, not fabricated RKU knowledge.
+Expected: the scoped switchMap record, API bindings, existing fingerprint, graph context including `CON.Latest`, and evidence. Without the constraint, the generic request must remain ambiguous. Exact API lookups outside the eleven records return API-only context, not fabricated RKU knowledge.
 
 For RxJS and the typed adapter:
 ```sh
@@ -94,13 +94,13 @@ See [LLM integration](docs/LLM.md) for request/response semantics. HTTP is local
 
 ## Validation and coverage
 
-The structural checks and deterministic retrieval checks (30 named assertions) were executed on the exact core functions and generated snapshot in the authoring JavaScript runtime before committing. The Node test suite reproduces those checks. The pinned implementations for all six starter operators were inspected; additional RxJS marble and lifecycle tests are supplied. Node integration, dependency installation, TypeScript compilation and RxJS runtime tests are not claimed as executed in this initial commit. Run the commands above in the checkout to establish that baseline. No behavioral verification claim is made for all 111 imported legacy profiles. For exhaustMap, the older fingerprint's "every incoming value" wording is qualified by the reviewed fact that busy events never invoke project.
+The six-record baseline (30 named assertions) passed on the exact retrieval core before OP-01. After migration, all 30 baseline assertions and 43 OP-01 assertions passed in the authoring JavaScript runtime against the expanded snapshot. The Node test suite reproduces them. See [OP-01 report](docs/OP-01.md). The pinned implementations and test cases for the five new operators were inspected; additional RxJS marble and lifecycle tests are supplied. Node integration, dependency installation, TypeScript compilation and RxJS runtime tests remain unverified; npm registry DNS was unavailable for OP-01. Run the commands above in the checkout to establish that baseline. No behavioral verification claim is made for all 111 imported legacy profiles. For exhaustMap, the older fingerprint's "every incoming value" wording is qualified by the reviewed fact that busy events never invoke project.
 
 ## Roadmap
 
 | Milestone | Deliverable | Status |
 | --- | --- | --- |
-| RAG-01 | Three-dimensional source snapshot and six template-aligned RKUs | Prototype |
+| RAG-01 | Three-dimensional source snapshot and six initial template-aligned RKUs | Prototype |
 | RAG-02 | Deterministic discovery, policy constraints, graph context and local CLI/HTTP | Prototype |
 | RAG-03 | Reconcile official API docs, versioned OPS registry and full declaration coverage; automate source synchronization | Planned |
 | RAG-04 | Expand and verify semantic coverage; benchmark ambiguous and adversarial intentions | Planned |
@@ -111,7 +111,7 @@ The structural checks and deterministic retrieval checks (30 named assertions) w
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The versioned source-derived plan covers 114 pipeable operator names, including the six reviewed starter RKUs, in 22 remaining sessions (21 × 5 new names, then 3 new names and 2 baseline reviews). A separate seven-session source/static-combinator track follows. The plan is a schedule, not a completed coverage claim. Next: OP-01 — map, filter, tap, ignoreElements, finalize.
+The source-derived inventory covers 114 public pipeable names. **11/114 reviewed; runtime verification pending.** OP-01 is reviewed, not verified. There are 103 remaining names, with OP-02 through OP-22 still scheduled (including two baseline reviews). Before proceeding to OP-02, attempt baseline and OP-01 runtime verification. OP-02: take, takeLast, takeUntil, takeWhile, first. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
@@ -121,8 +121,8 @@ The versioned source-derived plan covers 114 pipeable operator names, including 
 - [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) — fingerprints and operator behaviors.
 - [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) — connected knowledge and relationships.
 - [rxjs-rim](https://github.com/hansschenker/rxjs-rim) and [rxjs-ril](https://github.com/hansschenker/rxjs-ril) — structured intention.
-- [rxjs-construction-engine](https://github.com/hansschenker/rxjs-construction-engine) — knowledge-guided construction and verification.
-- [rxjs-construction-engine-plan](https://github.com/hansschenker/rxjs-construction-engine-plan) — wider architecture and milestones.
+- [rxjs-cse](https://github.com/hansschenker/rxjs-cse) — knowledge-guided construction and verification.
+- [rxjs-cse-plan](https://github.com/hansschenker/rxjs-cse-plan) — wider architecture and milestones.
 
 ## Contributors
 

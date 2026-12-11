@@ -54,14 +54,14 @@
         "status": "reviewed"
       }
     ],
-    "remainingNames": 108,
+    "remainingNames": 103,
     "sessionCount": 22,
     "sessions": [
       {
         "id": "OP-01",
         "topic": "Projection, filtering and observation",
         "discriminatorFocus": "Project versus select versus observe; suppress next versus run teardown.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "map",
@@ -69,7 +69,9 @@
               "rxjs:map",
               "rxjs/operators:map"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.map",
+            "runtimeVerification": "pending"
           },
           {
             "name": "filter",
@@ -77,7 +79,9 @@
               "rxjs:filter",
               "rxjs/operators:filter"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.filter",
+            "runtimeVerification": "pending"
           },
           {
             "name": "tap",
@@ -85,7 +89,9 @@
               "rxjs:tap",
               "rxjs/operators:tap"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.tap",
+            "runtimeVerification": "pending"
           },
           {
             "name": "ignoreElements",
@@ -93,7 +99,9 @@
               "rxjs:ignoreElements",
               "rxjs/operators:ignoreElements"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.ignoreElements",
+            "runtimeVerification": "pending"
           },
           {
             "name": "finalize",
@@ -101,10 +109,21 @@
               "rxjs:finalize",
               "rxjs/operators:finalize"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.finalize",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 11
+        "plannedCumulativeNameCoverage": 11,
+        "reviewedOn": "2026-12-11",
+        "verification": {
+          "baselineRetrievalAssertions": 30,
+          "expandedRetrievalAssertions": 43,
+          "executionEnvironment": "authoring JavaScript runtime (not Node integration)",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "blocker": "npm registry DNS unavailable"
+        }
       },
       {
         "id": "OP-02",
@@ -1115,7 +1134,14 @@
           "reduce"
         ]
       }
-    ]
+    ],
+    "progress": {
+      "reviewedNames": 11,
+      "verifiedNames": 0,
+      "remainingNames": 103,
+      "nextScheduledSession": "OP-02",
+      "verificationGate": "Baseline and OP-01 runtime tests pending"
+    }
   },
   "sourceTrack": {
     "functionCount": 31,

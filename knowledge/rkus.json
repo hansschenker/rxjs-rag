@@ -2,8 +2,8 @@
   {
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
-    "schemaVersion": "0.1.0",
-    "dimensionRegistryVersion": "0.1.0",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -102,10 +102,12 @@
         "termination.errorPolicy": "propagate-and-teardown",
         "sharing.introducesSharing": false,
         "sharing.replayPolicy": "none-introduced",
-        "lifetime.subscriptionScope": "per-subscription"
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "flatten-inner",
+        "observation.hookPolicy": "none-introduced"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
-      "registryVersion": "0.1.0"
+      "registryVersion": "0.2.0"
     },
     "semanticNeighbors": [
       {
@@ -167,8 +169,8 @@
   {
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
-    "schemaVersion": "0.1.0",
-    "dimensionRegistryVersion": "0.1.0",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -273,10 +275,12 @@
         "termination.errorPolicy": "propagate-and-teardown",
         "sharing.introducesSharing": false,
         "sharing.replayPolicy": "none-introduced",
-        "lifetime.subscriptionScope": "per-subscription"
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "flatten-inner",
+        "observation.hookPolicy": "none-introduced"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
-      "registryVersion": "0.1.0"
+      "registryVersion": "0.2.0"
     },
     "semanticNeighbors": [
       {
@@ -338,8 +342,8 @@
   {
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
-    "schemaVersion": "0.1.0",
-    "dimensionRegistryVersion": "0.1.0",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -443,10 +447,12 @@
         "termination.errorPolicy": "propagate-and-teardown",
         "sharing.introducesSharing": false,
         "sharing.replayPolicy": "none-introduced",
-        "lifetime.subscriptionScope": "per-subscription"
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "flatten-inner",
+        "observation.hookPolicy": "none-introduced"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
-      "registryVersion": "0.1.0"
+      "registryVersion": "0.2.0"
     },
     "semanticNeighbors": [
       {
@@ -508,8 +514,8 @@
   {
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
-    "schemaVersion": "0.1.0",
-    "dimensionRegistryVersion": "0.1.0",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -608,10 +614,12 @@
         "termination.errorPolicy": "propagate-and-teardown",
         "sharing.introducesSharing": false,
         "sharing.replayPolicy": "none-introduced",
-        "lifetime.subscriptionScope": "per-subscription"
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "flatten-inner",
+        "observation.hookPolicy": "none-introduced"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
-      "registryVersion": "0.1.0"
+      "registryVersion": "0.2.0"
     },
     "semanticNeighbors": [
       {
@@ -673,8 +681,8 @@
   {
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
-    "schemaVersion": "0.1.0",
-    "dimensionRegistryVersion": "0.1.0",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -795,10 +803,12 @@
         "termination.errorPolicy": "propagate-and-teardown",
         "sharing.introducesSharing": false,
         "sharing.replayPolicy": "none-introduced",
-        "lifetime.subscriptionScope": "per-subscription"
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "accumulate",
+        "observation.hookPolicy": "none-introduced"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
-      "registryVersion": "0.1.0"
+      "registryVersion": "0.2.0"
     },
     "semanticNeighbors": [
       {
@@ -838,8 +848,8 @@
   {
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
-    "schemaVersion": "0.1.0",
-    "dimensionRegistryVersion": "0.1.0",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -949,10 +959,12 @@
         "termination.errorPolicy": "propagate-and-teardown",
         "sharing.introducesSharing": false,
         "sharing.replayPolicy": "none-introduced",
-        "lifetime.subscriptionScope": "per-subscription"
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "accumulate",
+        "observation.hookPolicy": "none-introduced"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
-      "registryVersion": "0.1.0"
+      "registryVersion": "0.2.0"
     },
     "semanticNeighbors": [
       {
@@ -987,6 +999,752 @@
       "profileOperator": "reduce",
       "topologyImplementation": "implementation:reduce",
       "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.map",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "map",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Project",
+      "localBehaviorVariant": "Project each value",
+      "fundamentalConcept": "Projection",
+      "canonicalIntention": "Transform each incoming value into a result.",
+      "behavioralDefinition": "For each source next, invoke project(value, zero-based source index) and emit its returned value if the function succeeds. Forward terminal notifications; a thrown projection error terminates the stream.",
+      "parameterization": "Required project(value, index). The deprecated thisArg overload still exists in 7.8.2; prefer a closure. Operator is not deprecated; observable-valued results are not flattened.",
+      "apiIds": [
+        "rxjs/operators:map",
+        "rxjs:map"
+      ],
+      "implementationId": "implementation:map"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Projection",
+        "terms": [
+          "projection",
+          "transform each value",
+          "convert each value",
+          "derive a value",
+          "one result per input",
+          "value processing"
+        ],
+        "meaning": "Transform each incoming value into a result."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "MAP-I01",
+        "phrase": "convert each temperature reading to fahrenheit",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      },
+      {
+        "id": "MAP-I02",
+        "phrase": "extract the product name from each record",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      },
+      {
+        "id": "MAP-I03",
+        "phrase": "double every number",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      },
+      {
+        "id": "MAP-I04",
+        "phrase": "transform each value",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Temperature telemetry",
+        "businessIntention": "Convert Celsius readings to Fahrenheit",
+        "incoming": "Celsius readings",
+        "expected": "One projected Fahrenheit reading at each input next"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "project",
+        "observation.hookPolicy": "none-introduced"
+      },
+      "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced.",
+      "registryVersion": "0.2.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.filter",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both act on source next; projection differs from predicate gating."
+      },
+      {
+        "id": "operator.tap",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both normally emit once per source next; projection differs from observation."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "selectAlternativeWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.tap",
+          "selectWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "selectAlternativeWhen": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value.",
+          "dimensionId": "value.action"
+        }
+      ],
+      "positiveSelectionRule": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+      "exclusionRule": "Use filter for selecting original values, tap for observation, or a flattening strategy when an inner ObservableInput must be subscribed and flattened.",
+      "ambiguityRule": "Is a result computed for every value, are some original values selected, or is an effect performed without replacing the value?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/map.ts",
+        "blob": "fa7305daf15088e8438c8d4fd7262ad3f9b6ac96",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/map-spec.ts",
+        "blob": "67f43be539d7f57295232560281ef508620026b7",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts"
+      },
+      "profileOperator": "map",
+      "topologyImplementation": "implementation:map",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. Legacy profile is contextual evidence only."
+    }
+  },
+  {
+    "id": "operator.filter",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
+    "validationStatus": "reviewed",
+    "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "filter",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Select predicate matches",
+      "fundamentalConcept": "Selection",
+      "canonicalIntention": "Retain only values that satisfy a predicate.",
+      "behavioralDefinition": "For each source next, evaluate predicate(value, zero-based source index). Forward the original value only on a truthy result. Rejected values do not end the subscription. Complete/error follow the source; predicate throws enter the error path.",
+      "parameterization": "Required predicate; type-guard and Boolean overloads supported. Deprecated thisArg overloads remain in 7.8.2; prefer closure. Operator itself is not deprecated.",
+      "apiIds": [
+        "rxjs/operators:filter",
+        "rxjs:filter"
+      ],
+      "implementationId": "implementation:filter"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Selection",
+        "terms": [
+          "selection",
+          "predicate",
+          "retain matching values",
+          "drop nonmatching values",
+          "filter values",
+          "value processing"
+        ],
+        "meaning": "Retain only values that satisfy a predicate."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "FILTER-I01",
+        "phrase": "retain only available products",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      },
+      {
+        "id": "FILTER-I02",
+        "phrase": "accept only positive readings",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      },
+      {
+        "id": "FILTER-I03",
+        "phrase": "allow only authorized actions",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      },
+      {
+        "id": "FILTER-I04",
+        "phrase": "retain matching values",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Product catalog",
+        "businessIntention": "Display only available products",
+        "incoming": "Product records",
+        "expected": "Original available records forwarded at their arrival times"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-matching-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced"
+      },
+      "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value.",
+      "registryVersion": "0.2.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.map",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both act per source next with an index; selection does not project a replacement."
+      },
+      {
+        "id": "operator.ignoreElements",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both can suppress values; ignoreElements suppresses every next unconditionally."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.map",
+          "selectWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "selectAlternativeWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.ignoreElements",
+          "selectWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "selectAlternativeWhen": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+      "exclusionRule": "Do not choose when a replacement value must be produced, when a rejected value must terminate the stream, or when all values must be suppressed regardless of predicate.",
+      "ambiguityRule": "Is rejection a drop or an early termination? Should the accepted value remain unchanged or be projected?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/filter.ts",
+        "blob": "ccc1dec43b5e1f5e141c40cf92d7c77de9d713a9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/filter-spec.ts",
+        "blob": "5eb797fade21363b086b2f3765f5d22d158cae10",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts"
+      },
+      "profileOperator": "filter",
+      "topologyImplementation": "implementation:filter",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. Legacy profile is contextual evidence only."
+    }
+  },
+  {
+    "id": "operator.tap",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
+    "validationStatus": "reviewed",
+    "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "tap",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "OBS",
+      "strategyId": "OBS.Values",
+      "localBehaviorVariant": "Observe notifications and connection lifecycle",
+      "fundamentalConcept": "Observation",
+      "canonicalIntention": "Observe notifications or lifecycle events without intentionally replacing emitted values.",
+      "behavioralDefinition": "Invoke configured subscribe hook before connecting; next/error/complete hooks run before the corresponding downstream notification. Normal next forwards the original value when its hook succeeds. On local early teardown, unsubscribe runs before finalize; normal complete/error invokes finalize but not unsubscribe. No valid observer/handler gives identity.",
+      "parameterization": "Optional next function or Partial<TapObserver<T>> with next, error, complete, subscribe, unsubscribe, finalize. Separate positional next/error/complete callbacks are deprecated, not tap itself.",
+      "apiIds": [
+        "rxjs/operators:tap",
+        "rxjs:tap"
+      ],
+      "implementationId": "implementation:tap"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Observation",
+        "terms": [
+          "observation",
+          "diagnostics",
+          "inspect notifications",
+          "log values",
+          "observe side effects",
+          "pass through",
+          "observe lifecycle"
+        ],
+        "meaning": "Observe notifications or lifecycle events without intentionally replacing emitted values."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAP-I01",
+        "phrase": "log every order without changing it",
+        "qualification": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value."
+      },
+      {
+        "id": "TAP-I02",
+        "phrase": "inspect emitted values",
+        "qualification": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value."
+      },
+      {
+        "id": "TAP-I03",
+        "phrase": "record notifications for diagnostics",
+        "qualification": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value."
+      },
+      {
+        "id": "TAP-I04",
+        "phrase": "observe values without transforming them",
+        "qualification": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Diagnostics",
+        "businessIntention": "Log every order without changing it",
+        "incoming": "Order actions",
+        "expected": "Log each order in a next hook and forward the same value/reference"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-notifications-and-lifecycle",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "pass-through",
+        "observation.hookPolicy": "configurable-notification-and-lifecycle"
+      },
+      "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing.",
+      "registryVersion": "0.2.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.map",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both normally emit for every next; tap ignores the return value of its next hook."
+      },
+      {
+        "id": "operator.finalize",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both can observe teardown; tap additionally provides notification/opening/early-unsubscribe hooks."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.map",
+          "selectWhen": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value.",
+          "selectAlternativeWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.finalize",
+          "selectWhen": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value.",
+          "selectAlternativeWhen": "Use when an action must be performed at teardown regardless of how this subscription ends.",
+          "dimensionId": "observation.hookPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value.",
+      "exclusionRule": "Do not use as a projection or as an async flattening strategy. For cleanup alone prefer finalize; do not assume mutation-free or error-free hooks.",
+      "ambiguityRule": "Which event is observed: next, error, complete, subscribe, early unsubscribe, or any teardown? Must asynchronous work be owned by the stream?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/tap-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/tap.ts",
+        "blob": "bc6243e9ef5d3879d2a7eef7665545df6d7a9a1e",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/tap.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/tap-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/tap-spec.ts",
+        "blob": "9b65168f6f3149ab6c2381d2cbf2a6466e6a75",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/tap-spec.ts"
+      },
+      "profileOperator": "tap",
+      "topologyImplementation": "implementation:tap",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. Imported fingerprint exists but has empty coordinates/actions; not treated as behavioral verification."
+    }
+  },
+  {
+    "id": "operator.ignoreElements",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
+    "validationStatus": "reviewed",
+    "scope": "Unparameterized next suppression; source still executes.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "ignoreElements",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Suppress all next notifications",
+      "fundamentalConcept": "Value suppression",
+      "canonicalIntention": "Ignore all emitted values but retain the terminal notifications.",
+      "behavioralDefinition": "Subscribe to the source and suppress each next via noop. Forward complete or error. Unsubscribing tears down the source; it does not emit complete. A never-terminating source remains open.",
+      "parameterization": "No arguments. OperatorFunction<unknown, never>. Not deprecated in the pinned implementation.",
+      "apiIds": [
+        "rxjs/operators:ignoreElements",
+        "rxjs:ignoreElements"
+      ],
+      "implementationId": "implementation:ignoreElements"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Value suppression",
+        "terms": [
+          "suppress values",
+          "ignore all values",
+          "terminal signals only",
+          "discard every value",
+          "value processing"
+        ],
+        "meaning": "Ignore all emitted values but retain the terminal notifications."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "IGNOREELEMENTS-I01",
+        "phrase": "ignore all values but retain completion",
+        "qualification": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained."
+      },
+      {
+        "id": "IGNOREELEMENTS-I02",
+        "phrase": "wait for task completion without results",
+        "qualification": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained."
+      },
+      {
+        "id": "IGNOREELEMENTS-I03",
+        "phrase": "discard every progress update",
+        "qualification": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained."
+      },
+      {
+        "id": "IGNOREELEMENTS-I04",
+        "phrase": "observe only completion or failure",
+        "qualification": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "File processing",
+        "businessIntention": "Wait for task completion without results",
+        "incoming": "Progress notifications and terminal outcome",
+        "expected": "Suppress progress; propagate completion or failure"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": false,
+        "value.emissionPolicy": "no-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "suppress",
+        "observation.hookPolicy": "none-introduced"
+      },
+      "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects.",
+      "registryVersion": "0.2.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.filter",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "An always-false filter has matching notification behavior; ignoreElements has no predicate and a never output type."
+      },
+      {
+        "id": "operator.finalize",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both can be relevant to completion; suppression differs from cleanup on every teardown."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained.",
+          "selectAlternativeWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.finalize",
+          "selectWhen": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained.",
+          "selectAlternativeWhen": "Use when an action must be performed at teardown regardless of how this subscription ends.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained.",
+      "exclusionRule": "Do not use if any next must be preserved, if source execution should be prevented, or if downstream must complete immediately.",
+      "ambiguityRule": "Should values be ignored while work continues, should work be stopped, or should a cleanup action run on teardown?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/ignoreElements-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/ignoreElements.ts",
+        "blob": "d4977ac897d86800d0287d9c154980c297aacd2c",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/ignoreElements.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/ignoreElements-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/ignoreElements-spec.ts",
+        "blob": "2c1777fc048f4eb480c4043f0722434b33db985b",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/ignoreElements-spec.ts"
+      },
+      "profileOperator": "ignoreElements",
+      "topologyImplementation": "implementation:ignoreElements",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. Legacy profile is contextual evidence only."
+    }
+  },
+  {
+    "id": "operator.finalize",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.2.0",
+    "validationStatus": "reviewed",
+    "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "finalize",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "OBS",
+      "strategyId": "OBS.Connection",
+      "localBehaviorVariant": "Observe every subscription teardown",
+      "fundamentalConcept": "Lifecycle / teardown",
+      "canonicalIntention": "Perform cleanup when a subscription ends, including cancellation.",
+      "behavioralDefinition": "Pass through the source notifications. Register the callback as a subscriber teardown in a finally block around source subscription. It runs once per registered subscription on complete, error or unsubscribe, including synchronous termination before registration.",
+      "parameterization": "Required callback: () => void. Return value is not emitted or awaited. Operator itself is not deprecated.",
+      "apiIds": [
+        "rxjs/operators:finalize",
+        "rxjs:finalize"
+      ],
+      "implementationId": "implementation:finalize"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Lifecycle / teardown",
+        "terms": [
+          "cleanup",
+          "teardown",
+          "release resources",
+          "subscription ends",
+          "observe lifecycle",
+          "pass through"
+        ],
+        "meaning": "Perform cleanup when a subscription ends, including cancellation."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "FINALIZE-I01",
+        "phrase": "release resources when the subscription ends",
+        "qualification": "Use when an action must be performed at teardown regardless of how this subscription ends."
+      },
+      {
+        "id": "FINALIZE-I02",
+        "phrase": "stop the loading indicator even on cancellation",
+        "qualification": "Use when an action must be performed at teardown regardless of how this subscription ends."
+      },
+      {
+        "id": "FINALIZE-I03",
+        "phrase": "perform cleanup on completion error or unsubscribe",
+        "qualification": "Use when an action must be performed at teardown regardless of how this subscription ends."
+      },
+      {
+        "id": "FINALIZE-I04",
+        "phrase": "run an action on every teardown",
+        "qualification": "Use when an action must be performed at teardown regardless of how this subscription ends."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Loading indicator",
+        "businessIntention": "Stop the loading indicator even on cancellation",
+        "incoming": "Request results and connection lifecycle",
+        "expected": "Forward normal results; stop indicator on successful completion, failure or unsubscribe"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": false,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "subscription-teardown",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "pass-through",
+        "observation.hookPolicy": "subscription-teardown"
+      },
+      "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.",
+      "registryVersion": "0.2.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.tap",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "tap can also have a finalize hook; finalize directly expresses the all-teardown action."
+      },
+      {
+        "id": "operator.ignoreElements",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both relate to completion, but finalize preserves next and acts even on cancellation."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.tap",
+          "selectWhen": "Use when an action must be performed at teardown regardless of how this subscription ends.",
+          "selectAlternativeWhen": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value.",
+          "dimensionId": "observation.hookPolicy"
+        },
+        {
+          "neighborId": "operator.ignoreElements",
+          "selectWhen": "Use when an action must be performed at teardown regardless of how this subscription ends.",
+          "selectAlternativeWhen": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when an action must be performed at teardown regardless of how this subscription ends.",
+      "exclusionRule": "Do not use for success-only behavior, a replacement value, or cancellation itself. A cleanup action does not imply external work is physically aborted.",
+      "ambiguityRule": "Should the action run only on completion, only on early unsubscribe, or on all teardown paths? Which subscription scope owns cleanup?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/finalize-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/finalize.ts",
+        "blob": "12821fd23b49fcad09fc0797b132a478bfd0f2dd",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/finalize.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/finalize-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/finalize-spec.ts",
+        "blob": "e060be08aa5ed1846c58a92dfc1cb9eda42144c9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/finalize-spec.ts"
+      },
+      "profileOperator": null,
+      "profileStatus": "missing-in-snapshot",
+      "topologyImplementation": "implementation:finalize",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. No legacy fingerprint in the imported snapshot; absence explicitly retained."
     }
   }
 ]

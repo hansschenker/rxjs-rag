@@ -1,19 +1,21 @@
 {
-  "schemaVersion": "0.1.0",
-  "scope": "Provisional registry for the six curated RKUs; not a full RxJS dimension registry. Missing evidence is unknown; notApplicable differs from false. An absent query constraint is unspecified.",
+  "schemaVersion": "0.2.0",
+  "scope": "Provisional versioned registry for eleven reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
         true,
         false
       ],
-      "meaning": "Operator maintains execution-local information across notifications."
+      "meaning": "Operator-owned control or accumulated state retained across notifications, including source index or lifecycle flag. Excludes ordinary subscription plumbing and registration of a teardown callback; does not imply business state."
     },
     "value.emissionPolicy": {
       "values": [
         "per-source-next",
         "on-source-complete",
-        "per-inner-next"
+        "per-inner-next",
+        "per-matching-source-next",
+        "no-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases."
     },
@@ -21,7 +23,9 @@
       "values": [
         "source-next",
         "source-next-and-complete",
-        "source-and-inner"
+        "source-and-inner",
+        "source-notifications-and-lifecycle",
+        "subscription-teardown"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -61,7 +65,7 @@
       "values": [
         "propagate-and-teardown"
       ],
-      "meaning": "An unhandled source, inner, or computation error terminates the output and tears down active subscriptions."
+      "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications."
     },
     "sharing.introducesSharing": {
       "values": [
@@ -81,6 +85,25 @@
         "per-subscription"
       ],
       "meaning": "Internal control state is allocated per subscription; supplied objects and sources may be shared."
+    },
+    "value.action": {
+      "values": [
+        "project",
+        "select",
+        "suppress",
+        "pass-through",
+        "accumulate",
+        "flatten-inner"
+      ],
+      "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw."
+    },
+    "observation.hookPolicy": {
+      "values": [
+        "none-introduced",
+        "configurable-notification-and-lifecycle",
+        "subscription-teardown"
+      ],
+      "meaning": "Operator-introduced observation capability. Configurable hooks depend on supplied parameters; subscription-teardown runs the registered callback on completion, error or unsubscribe."
     }
   }
 }
