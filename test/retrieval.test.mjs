@@ -93,3 +93,32 @@ function runExpandedSuite(kb){
 }
 
 test('OP-01 retrieval and expanded registry', () => { runExpandedSuite(loadKnowledge()); });
+
+function runOP02Suite(kb){
+ const check=(name,condition)=>{if(!condition)throw Error("OP-02: "+name);};
+ const cases=[
+ ["take","stop after a specified number of readings","prefix-count","source-or-prefix-count","per-source-next"],
+ ["takeLast","collect the final readings","suffix-count","source-completion","on-source-complete"],
+ ["takeUntil","end collection when stop is clicked","notifier-next","source-or-notifier-next","per-source-next"],
+ ["takeWhile","continue while readings are safe","continuation-predicate","source-or-predicate-failure","per-matching-source-next"],
+ ["first","find the first matching record","first-eligible","first-eligible-or-source-empty-error","first-eligible-next"]
+ ];
+ check("knowledge integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,control,completion,emission] of cases){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const constraints={"boundary.control":control,"termination.completionPolicy":completion,"value.emissionPolicy":emission};
+  const selected=retrieve(kb,{query:"",constraints});
+  check(op+" scoped discriminator",selected.status==="constraint-match-within-corpus"&&selected.candidates[0].rku.id==="operator."+op);
+  check(op+" conflicting constraint",retrieve(kb,{query:op,constraints:{"concurrency.innerPolicy":"only-latest"}}).status==="no-compatible-candidate");
+  check(op+" pinned function bindings",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function"));
+  check(op+" graph and provenance",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
+ }
+ const broad=retrieve(kb,{query:"select",constraints:{"value.action":"select"},limit:1});
+ check("broad selection remains ambiguous",broad.status==="ambiguous"&&broad.truncated);
+ check("first absence distinct from take",retrieve(kb,{query:"first",constraints:{"termination.errorPolicy":"propagate-and-teardown"}}).status==="no-compatible-candidate");
+ check("takeUntil distinct from time duration",retrieve(kb,{query:"takeUntil",constraints:{"time.introducesScheduling":false}}).status==="constraint-match-within-corpus");
+ check("previous records not falsely classified",retrieve(kb,{query:"map",constraints:{"boundary.control":"prefix-count"}}).status==="no-compatible-candidate");
+}
+test('OP-02 boundary selection and lifetime retrieval',()=>runOP02Suite(loadKnowledge()));

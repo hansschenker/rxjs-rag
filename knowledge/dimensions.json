@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.2.0",
-  "scope": "Provisional versioned registry for eleven reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
+  "schemaVersion": "0.3.0",
+  "scope": "Provisional versioned registry for sixteen reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the boundary dimension was not classified for an earlier scope. Absent query constraints are unspecified. Scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -15,7 +15,8 @@
         "on-source-complete",
         "per-inner-next",
         "per-matching-source-next",
-        "no-next"
+        "no-next",
+        "first-eligible-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases."
     },
@@ -25,7 +26,8 @@
         "source-next-and-complete",
         "source-and-inner",
         "source-notifications-and-lifecycle",
-        "subscription-teardown"
+        "subscription-teardown",
+        "source-and-notifier"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -57,15 +59,20 @@
     "termination.completionPolicy": {
       "values": [
         "source-completion",
-        "source-and-inners-drained"
+        "source-and-inners-drained",
+        "source-or-prefix-count",
+        "source-or-notifier-next",
+        "source-or-predicate-failure",
+        "first-eligible-or-source-empty-error"
       ],
-      "meaning": "Normal completion condition; queued values must also drain when present."
+      "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope."
     },
     "termination.errorPolicy": {
       "values": [
-        "propagate-and-teardown"
+        "propagate-and-teardown",
+        "propagate-or-empty-error"
       ],
-      "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications."
+      "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default)."
     },
     "sharing.introducesSharing": {
       "values": [
@@ -104,6 +111,17 @@
         "subscription-teardown"
       ],
       "meaning": "Operator-introduced observation capability. Configurable hooks depend on supplied parameters; subscription-teardown runs the registered callback on completion, error or unsubscribe."
+    },
+    "boundary.control": {
+      "values": [
+        "not-classified",
+        "prefix-count",
+        "suffix-count",
+        "notifier-next",
+        "continuation-predicate",
+        "first-eligible"
+      ],
+      "meaning": "OP-02 boundary discriminator: prefix and suffix count, external next signal, predicate continuation, or first eligible value. Earlier RKUs are not-classified, not asserted to lack boundaries. Does not imply duration or physical cancellation."
     }
   }
 }

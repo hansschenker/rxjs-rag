@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -162,4 +162,105 @@ test('OP-01 finalize is per subscription on complete, error and cancellation', (
   trace.length=0;
   EMPTY.pipe(finalize(()=>trace.push('finalize'))).subscribe({complete:()=>trace.push('complete')});
   assert.deepEqual(trace,['complete','finalize']);
+});
+
+test('OP-02 prefix and suffix on the same virtual time axis',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|',{a:1,b:2,c:3,d:4});
+  expectObservable(s.pipe(take(2))).toBe('-a-(b|)',{a:1,b:2});
+  expectObservable(s.pipe(takeLast(2))).toBe('---------(cd|)',{c:3,d:4});
+  expectSubscriptions(s.subscriptions).toBe(['^--!','^--------!']);
+ });
+});
+test('OP-02 zero and negative count never connect; short/empty sources and per-connection state',()=>{
+ let connects=0;
+ const s=defer(()=>{connects++;return of(1,2,3)});
+ for(const op of [take(0),take(-1),takeLast(0),takeLast(-1)]){
+  const seen:unknown[]=[];s.pipe(op).subscribe({next:x=>seen.push(x),complete:()=>seen.push('complete')});
+  assert.deepEqual(seen,['complete']);
+ }
+ assert.equal(connects,0);
+ for(const op of [take(5),takeLast(5)]){
+  const a:unknown[]=[],b:unknown[]=[];
+  s.pipe(op).subscribe(x=>a.push(x));s.pipe(op).subscribe(x=>b.push(x));
+  assert.deepEqual(a,[1,2,3]);assert.deepEqual(b,a);
+  const empty:unknown[]=[];EMPTY.pipe(op).subscribe({next:x=>empty.push(x),complete:()=>empty.push('complete')});
+  assert.deepEqual(empty,['complete']);
+ }
+});
+test('OP-02 notifier next, empty completion, error and subscription ownership',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|');const stop=cold('----x|');
+  expectObservable(s.pipe(takeUntil(stop))).toBe('-a-b|');
+  expectSubscriptions(s.subscriptions).toBe('^---!');
+  expectSubscriptions(stop.subscriptions).toBe('^---!');
+  const s2=cold('-a-b-|');const empty=cold('--|');
+  expectObservable(s2.pipe(takeUntil(empty))).toBe('-a-b-|');
+  expectSubscriptions(s2.subscriptions).toBe('^----!');
+  expectSubscriptions(empty.subscriptions).toBe('^-!');
+  const s3=cold('-a-b-c-|');const err=cold('----#');
+  expectObservable(s3.pipe(takeUntil(err))).toBe('-a-b#');
+  expectSubscriptions(s3.subscriptions).toBe('^---!');
+  expectSubscriptions(err.subscriptions).toBe('^---!');
+  const s4=cold('-a-|');const late=cold('-------x|');
+  expectObservable(s4.pipe(takeUntil(late))).toBe('-a-|');
+  expectSubscriptions(late.subscriptions).toBe('^--!');
+ });
+ let connects=0;
+ const s=defer(()=>{connects++;return of(1)});
+ s.pipe(takeUntil(of(undefined))).subscribe();
+ assert.equal(connects,0);
+ s.pipe(takeUntil(EMPTY)).subscribe();
+ assert.equal(connects,1);
+ const error=new Error('notifier');let got:unknown;
+ s.pipe(takeUntil(throwError(()=>error))).subscribe({error:e=>got=e});
+ assert.equal(got,error);assert.equal(connects,1);
+});
+test('OP-02 takeWhile exclusive/inclusive boundary and predicate index',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|',{a:1,b:2,c:5,d:1});
+  expectObservable(s.pipe(takeWhile(v=>v<5))).toBe('-a-b-|',{a:1,b:2});
+  expectObservable(s.pipe(takeWhile(v=>v<5,true))).toBe('-a-b-(c|)',{a:1,b:2,c:5});
+  expectSubscriptions(s.subscriptions).toBe(['^----!','^----!']);
+ });
+ const seen:number[]=[];const out:unknown[]=[];
+ of(1,2,3).pipe(takeWhile((_,i)=>{seen.push(i);return i<1;})).subscribe(x=>out.push(x));
+ assert.deepEqual(seen,[0,1]);assert.deepEqual(out,[1]);
+});
+test('OP-02 first match, empty error, explicit undefined default and predicate failure',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-|',{a:1,b:2,c:3});
+  expectObservable(s.pipe(first(n=>n%2===0))).toBe('---(b|)',{b:2});
+  expectSubscriptions(s.subscriptions).toBe('^--!');
+ });
+ const errors:unknown[]=[];const values:unknown[]=[];
+ EMPTY.pipe(first()).subscribe({error:e=>errors.push(e)});
+ of(1,3).pipe(first(n=>n%2===0)).subscribe({error:e=>errors.push(e)});
+ assert.equal(errors.length,2);assert.ok(errors.every(e=>e instanceof EmptyError));
+ EMPTY.pipe(take(1)).subscribe({next:x=>values.push(x),complete:()=>values.push('complete')});
+ assert.deepEqual(values,['complete']);values.length=0;
+ EMPTY.pipe(first(null,undefined)).subscribe(x=>values.push(x));
+ of(1,3).pipe(first(n=>n%2===0,0)).subscribe(x=>values.push(x));
+ assert.deepEqual(values,[undefined,0]);
+ const error=new Error('predicate');
+ for(const op of [first<number>(()=>{throw error}),takeWhile<number>(()=>{throw error})]){
+  let got:unknown;of(1).pipe(op).subscribe({error:e=>got=e});assert.equal(got,error);
+ }
+});
+test('OP-02 failure, non-completion and cancellation do not flush suffix or invent a match',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const failed=cold('-a-b-#');
+  expectObservable(failed.pipe(takeLast(2))).toBe('-----#');
+  expectObservable(failed.pipe(first(()=>false,0))).toBe('-----#');
+  const s=cold('-a-b-c-----');
+  expectObservable(s.pipe(takeLast(2)),'------!').toBe('-------');
+  expectObservable(s.pipe(first(()=>false)),'------!').toBe('-------');
+  expectSubscriptions(s.subscriptions).toBe(['^-----!','^-----!']);
+  expectObservable(NEVER.pipe(takeLast(1)),'----!').toBe('-----');
+ });
+});
+test('OP-02 reentrant take never forwards beyond its count',()=>{
+ const s=new Subject<number>();const seen:number[]=[];let complete=0;
+ s.pipe(take(1)).subscribe({next:v=>{seen.push(v);s.next(2)},complete:()=>complete++});
+ s.next(1);s.next(3);assert.deepEqual(seen,[1]);assert.equal(complete,1);
 });

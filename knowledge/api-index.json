@@ -591,7 +591,7 @@
       "declaredName": "first",
       "sourcePath": "src/internal/operators/first.ts",
       "declarationRef": "src/internal/operators/first.ts#first",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1111,7 +1111,7 @@
       "declaredName": "take",
       "sourcePath": "src/internal/operators/take.ts",
       "declarationRef": "src/internal/operators/take.ts#take",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1121,7 +1121,7 @@
       "declaredName": "takeLast",
       "sourcePath": "src/internal/operators/takeLast.ts",
       "declarationRef": "src/internal/operators/takeLast.ts#takeLast",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1131,7 +1131,7 @@
       "declaredName": "takeUntil",
       "sourcePath": "src/internal/operators/takeUntil.ts",
       "declarationRef": "src/internal/operators/takeUntil.ts#takeUntil",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1141,7 +1141,7 @@
       "declaredName": "takeWhile",
       "sourcePath": "src/internal/operators/takeWhile.ts",
       "declarationRef": "src/internal/operators/takeWhile.ts#takeWhile",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2671,7 +2671,7 @@
       "declaredName": "first",
       "sourcePath": "src/internal/operators/first.ts",
       "declarationRef": "src/internal/operators/first.ts#first",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3411,7 +3411,7 @@
       "declaredName": "take",
       "sourcePath": "src/internal/operators/take.ts",
       "declarationRef": "src/internal/operators/take.ts#take",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3421,7 +3421,7 @@
       "declaredName": "takeLast",
       "sourcePath": "src/internal/operators/takeLast.ts",
       "declarationRef": "src/internal/operators/takeLast.ts#takeLast",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3431,7 +3431,7 @@
       "declaredName": "takeUntil",
       "sourcePath": "src/internal/operators/takeUntil.ts",
       "declarationRef": "src/internal/operators/takeUntil.ts#takeUntil",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3441,7 +3441,7 @@
       "declaredName": "takeWhile",
       "sourcePath": "src/internal/operators/takeWhile.ts",
       "declarationRef": "src/internal/operators/takeWhile.ts#takeWhile",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

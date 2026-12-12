@@ -54,7 +54,7 @@
         "status": "reviewed"
       }
     ],
-    "remainingNames": 103,
+    "remainingNames": 98,
     "sessionCount": 22,
     "sessions": [
       {
@@ -129,7 +129,7 @@
         "id": "OP-02",
         "topic": "Taking and early termination",
         "discriminatorFocus": "Count, completion, notifier next, predicate and first match; distinguish empty-source outcomes.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "take",
@@ -137,7 +137,9 @@
               "rxjs:take",
               "rxjs/operators:take"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.take",
+            "runtimeVerification": "pending"
           },
           {
             "name": "takeLast",
@@ -145,7 +147,9 @@
               "rxjs:takeLast",
               "rxjs/operators:takeLast"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.takeLast",
+            "runtimeVerification": "pending"
           },
           {
             "name": "takeUntil",
@@ -153,7 +157,9 @@
               "rxjs:takeUntil",
               "rxjs/operators:takeUntil"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.takeUntil",
+            "runtimeVerification": "pending"
           },
           {
             "name": "takeWhile",
@@ -161,7 +167,9 @@
               "rxjs:takeWhile",
               "rxjs/operators:takeWhile"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.takeWhile",
+            "runtimeVerification": "pending"
           },
           {
             "name": "first",
@@ -169,10 +177,19 @@
               "rxjs:first",
               "rxjs/operators:first"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.first",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 16
+        "plannedCumulativeNameCoverage": 16,
+        "reviewedOn": "2026-12-12",
+        "verification": {
+          "retrieval": "baseline, OP-01 and OP-02 assertions passed in authoring JavaScript runtime",
+          "rxjsRuntime": "pending CI",
+          "typecheck": "pending CI",
+          "note": "New verification workflow added for baseline and OP-01; OP-02 expands it."
+        }
       },
       {
         "id": "OP-03",

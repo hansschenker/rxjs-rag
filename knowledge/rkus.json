@@ -3,7 +3,7 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -104,10 +104,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -170,7 +171,7 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -277,10 +278,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -343,7 +345,7 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -449,10 +451,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -515,7 +518,7 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -616,10 +619,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -682,7 +686,7 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -805,10 +809,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "accumulate",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -849,7 +854,7 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -961,10 +966,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "accumulate",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -1005,7 +1011,7 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
@@ -1092,10 +1098,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "project",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -1154,7 +1161,7 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
@@ -1241,10 +1248,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -1303,7 +1311,7 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
@@ -1391,10 +1399,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "pass-through",
-        "observation.hookPolicy": "configurable-notification-and-lifecycle"
+        "observation.hookPolicy": "configurable-notification-and-lifecycle",
+        "boundary.control": "not-classified"
       },
       "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -1453,7 +1462,7 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
@@ -1539,10 +1548,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "suppress",
-        "observation.hookPolicy": "none-introduced"
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified"
       },
       "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -1601,7 +1611,7 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
@@ -1688,10 +1698,11 @@
         "sharing.replayPolicy": "none-introduced",
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "pass-through",
-        "observation.hookPolicy": "subscription-teardown"
+        "observation.hookPolicy": "subscription-teardown",
+        "boundary.control": "not-classified"
       },
       "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.",
-      "registryVersion": "0.2.0"
+      "registryVersion": "0.3.0"
     },
     "semanticNeighbors": [
       {
@@ -1745,6 +1756,835 @@
       "profileStatus": "missing-in-snapshot",
       "topologyImplementation": "implementation:finalize",
       "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. No legacy fingerprint in the imported snapshot; absence explicitly retained."
+    }
+  },
+  {
+    "id": "operator.take",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
+    "validationStatus": "reviewed",
+    "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "take",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Take",
+      "localBehaviorVariant": "Take a prefix",
+      "fundamentalConcept": "Count-bounded lifetime",
+      "canonicalIntention": "Retain the first N values and end the connection at the limit.",
+      "behavioralDefinition": "For positive integer N, count each source next, forward at most N values, then complete and release upstream when the limit is reached. Earlier source completion ends normally. N <= 0 returns an empty workflow without connecting to source.",
+      "parameterization": "Required count; finite positive integer in the vector. Nonpositive count completes without subscribing. Infinity, fractional and NaN counts are outside the reviewed vector.",
+      "apiIds": [
+        "rxjs/operators:take",
+        "rxjs:take"
+      ],
+      "implementationId": "implementation:take"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "retain the first n values",
+          "take a fixed number of values",
+          "stop after a specified number of readings",
+          "limit the sequence to a prefix"
+        ],
+        "meaning": "Retain the first N values and end the connection at the limit."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKE-I01",
+        "phrase": "retain the first n values",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      },
+      {
+        "id": "TAKE-I02",
+        "phrase": "take a fixed number of values",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      },
+      {
+        "id": "TAKE-I03",
+        "phrase": "stop after a specified number of readings",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      },
+      {
+        "id": "TAKE-I04",
+        "phrase": "limit the sequence to a prefix",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Telemetry",
+        "businessIntention": "stop after a specified number of readings",
+        "incoming": "Sensor readings",
+        "expected": "Forward the first N readings as they arrive, then end."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-or-prefix-count",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "prefix-count"
+      },
+      "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
+      "registryVersion": "0.3.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.takeLast",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeUntil",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeWhile",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.takeLast",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Retain the last N values and deliver them after normal completion.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeUntil",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Forward data until an independent control workflow emits a value.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeWhile",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Retain the first N values and end the connection at the limit. Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
+      "exclusionRule": "A suffix, notifier boundary, continuation predicate or required nonempty match is needed.",
+      "ambiguityRule": "Is the requested count a prefix or suffix? Must absence be an error?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/take.ts",
+        "blob": "b2054e78b2d4805f01b8f1fa8618ee3e7fe569b9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/take.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/take-spec.ts",
+        "blob": "1f4a36b1b38c7c570be69cc2d4246d9fa0f5d732",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts"
+      },
+      "profileOperator": "take",
+      "topologyImplementation": "implementation:take",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.takeLast",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
+    "validationStatus": "reviewed",
+    "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "takeLast",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Take",
+      "localBehaviorVariant": "Take a suffix",
+      "fundamentalConcept": "Completion-dependent suffix",
+      "canonicalIntention": "Retain the last N values and deliver them after normal completion.",
+      "behavioralDefinition": "For positive integer N, store incoming values in a bounded FIFO, evict oldest values beyond N. On normal source completion, emit the retained suffix in original order and complete. Error or downstream cancellation discards the buffer; N <= 0 returns empty without connecting.",
+      "parameterization": "Required count; finite positive integer in the vector. Nonpositive count skips subscription. Infinite or nonintegral counts outside reviewed vector.",
+      "apiIds": [
+        "rxjs/operators:takeLast",
+        "rxjs:takeLast"
+      ],
+      "implementationId": "implementation:takeLast"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "retain the last n values",
+          "take a fixed number of final values",
+          "collect the final readings",
+          "emit the suffix after completion"
+        ],
+        "meaning": "Retain the last N values and deliver them after normal completion."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKELAST-I01",
+        "phrase": "retain the last n values",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      },
+      {
+        "id": "TAKELAST-I02",
+        "phrase": "take a fixed number of final values",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      },
+      {
+        "id": "TAKELAST-I03",
+        "phrase": "collect the final readings",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      },
+      {
+        "id": "TAKELAST-I04",
+        "phrase": "emit the suffix after completion",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Batch telemetry",
+        "businessIntention": "collect the final readings",
+        "incoming": "Finite sensor log",
+        "expected": "At completion deliver up to N final readings in arrival order."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-source-complete",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "suffix-count"
+      },
+      "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
+      "registryVersion": "0.3.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.take",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.reduce",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.take",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Retain the first N values and end the connection at the limit.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.reduce",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Emit an accumulated summary rather than the retained original values.",
+          "dimensionId": "value.action"
+        }
+      ],
+      "positiveSelectionRule": "Retain the last N values and deliver them after normal completion. Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
+      "exclusionRule": "Values must arrive immediately, or work must end when N values arrive.",
+      "ambiguityRule": "Is the source guaranteed to complete, and is delayed delivery acceptable?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeLast-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/takeLast.ts",
+        "blob": "972d147062c5fb1aa33222028fbe6e0f3700e563",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeLast.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeLast-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/takeLast-spec.ts",
+        "blob": "64c661f618ab2f064180ec5c3b66a31bd00c69fc",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeLast-spec.ts"
+      },
+      "profileOperator": "takeLast",
+      "topologyImplementation": "implementation:takeLast",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.takeUntil",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "takeUntil",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation",
+        "topology:Combination"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Terminate",
+      "localBehaviorVariant": "Take until a signal",
+      "fundamentalConcept": "External termination signal",
+      "canonicalIntention": "Forward data until an independent control workflow emits a value.",
+      "behavioralDefinition": "Connect notifier before data source. First notifier next completes the output and tears down both connections. Notifier completion without next does not stop data; notifier error fails output. A synchronous notifier next or error prevents the data source connection. Source completion or failure also closes notifier.",
+      "parameterization": "Required notifier (ObservableInput); payload irrelevant, next is the boundary. Completion without next is ignored.",
+      "apiIds": [
+        "rxjs/operators:takeUntil",
+        "rxjs:takeUntil"
+      ],
+      "implementationId": "implementation:takeUntil"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "stop when a control signal arrives",
+          "retain values until a notifier emits",
+          "end collection when stop is clicked",
+          "terminate on external notification"
+        ],
+        "meaning": "Forward data until an independent control workflow emits a value."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKEUNTIL-I01",
+        "phrase": "stop when a control signal arrives",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      },
+      {
+        "id": "TAKEUNTIL-I02",
+        "phrase": "retain values until a notifier emits",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      },
+      {
+        "id": "TAKEUNTIL-I03",
+        "phrase": "end collection when stop is clicked",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      },
+      {
+        "id": "TAKEUNTIL-I04",
+        "phrase": "terminate on external notification",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "UI lifecycle",
+        "businessIntention": "end collection when stop is clicked",
+        "incoming": "Pointer events and stop signal",
+        "expected": "Forward pointer events until first stop signal."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": false,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-and-notifier",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-or-notifier-next",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "notifier-next"
+      },
+      "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
+      "registryVersion": "0.3.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.take",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeWhile",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.take",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Retain the first N values and end the connection at the limit.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeWhile",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Forward data until an independent control workflow emits a value. One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
+      "exclusionRule": "Stop is determined only by value count or a predicate on source data.",
+      "ambiguityRule": "Does the control stream emit a value, complete empty, or fail? Which signal should end execution?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeUntil-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/takeUntil.ts",
+        "blob": "177141d3563c061aebbb4dba5cbfca26baa43442",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeUntil-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/takeUntil-spec.ts",
+        "blob": "9859417ee05b585bf6362350143cf1dbdda06e3f",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeUntil-spec.ts"
+      },
+      "profileOperator": "takeUntil",
+      "topologyImplementation": "implementation:takeUntil",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.takeWhile",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
+    "validationStatus": "reviewed",
+    "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "takeWhile",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Take",
+      "localBehaviorVariant": "Take while a condition holds",
+      "fundamentalConcept": "Predicate-bounded lifetime",
+      "canonicalIntention": "Forward the initial contiguous run of values satisfying a continuation condition.",
+      "behavioralDefinition": "Evaluate predicate(value,index) on each next; forward truthy values. On first falsy result complete and close upstream; with inclusive=true forward the failing boundary value before completion. Unlike filter, later matching values are not selected. Predicate throws propagate as error.",
+      "parameterization": "Required predicate or Boolean; optional inclusive=false. Type guard may narrow exclusive output; inclusive true can include a failing value.",
+      "apiIds": [
+        "rxjs/operators:takeWhile",
+        "rxjs:takeWhile"
+      ],
+      "implementationId": "implementation:takeWhile"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "retain values while condition holds",
+          "stop at first failing value",
+          "continue while readings are safe",
+          "take a matching prefix"
+        ],
+        "meaning": "Forward the initial contiguous run of values satisfying a continuation condition."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKEWHILE-I01",
+        "phrase": "retain values while condition holds",
+        "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads."
+      },
+      {
+        "id": "TAKEWHILE-I02",
+        "phrase": "stop at first failing value",
+        "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads."
+      },
+      {
+        "id": "TAKEWHILE-I03",
+        "phrase": "continue while readings are safe",
+        "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads."
+      },
+      {
+        "id": "TAKEWHILE-I04",
+        "phrase": "take a matching prefix",
+        "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Monitoring",
+        "businessIntention": "continue while readings are safe",
+        "incoming": "Temperature readings",
+        "expected": "Forward initial safe readings; stop at first unsafe reading."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-matching-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-or-predicate-failure",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "continuation-predicate"
+      },
+      "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads.",
+      "registryVersion": "0.3.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.take",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeUntil",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.filter",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.take",
+          "selectWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "selectAlternativeWhen": "Retain the first N values and end the connection at the limit.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeUntil",
+          "selectWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "selectAlternativeWhen": "Forward data until an independent control workflow emits a value.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "selectAlternativeWhen": "Select every matching value, continuing after nonmatches.",
+          "dimensionId": "termination.completionPolicy"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Forward the initial contiguous run of values satisfying a continuation condition. Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads.",
+      "exclusionRule": "Later matching values must be retained after a failure, or only the first match is needed.",
+      "ambiguityRule": "Should the first failing boundary value also be emitted? Does a false predicate stop or merely reject?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeWhile-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/takeWhile.ts",
+        "blob": "b48e34c06e39955e6cfad9f9a8c27b07f0f59e23",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeWhile.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeWhile-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/takeWhile-spec.ts",
+        "blob": "3ff7af38cd8282babadea01a03501f43fad826e9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeWhile-spec.ts"
+      },
+      "profileOperator": "takeWhile",
+      "topologyImplementation": "implementation:takeWhile",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.first",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.3.0",
+    "validationStatus": "reviewed",
+    "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "first",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Select the first eligible value",
+      "fundamentalConcept": "Required first match",
+      "canonicalIntention": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+      "behavioralDefinition": "Optionally filter values by predicate(value,index,source); take the first match then complete. If normal source completion yields no match, emit explicitly supplied default and complete, otherwise signal EmptyError. Predicate and source failures propagate. A non-completing source with no match does not decide absence.",
+      "parameterization": "Optional predicate (null/omitted accepts all), optional default; presence detected by argument count, including explicit undefined. No-default vector; default changes empty outcome and may widen type.",
+      "apiIds": [
+        "rxjs/operators:first",
+        "rxjs:first"
+      ],
+      "implementationId": "implementation:first"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "select the first eligible value",
+          "find the first matching record",
+          "require the first available result",
+          "return first match or report absence"
+        ],
+        "meaning": "Find the first eligible value, requiring a result on normal completion unless a default is supplied."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "FIRST-I01",
+        "phrase": "select the first eligible value",
+        "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy."
+      },
+      {
+        "id": "FIRST-I02",
+        "phrase": "find the first matching record",
+        "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy."
+      },
+      {
+        "id": "FIRST-I03",
+        "phrase": "require the first available result",
+        "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy."
+      },
+      {
+        "id": "FIRST-I04",
+        "phrase": "return first match or report absence",
+        "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Inventory",
+        "businessIntention": "find the first matching record",
+        "incoming": "Product records",
+        "expected": "Forward first available product and close, or error on normal completion without match."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "first-eligible-next",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "first-eligible-or-source-empty-error",
+        "termination.errorPolicy": "propagate-or-empty-error",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "first-eligible"
+      },
+      "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.",
+      "registryVersion": "0.3.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.take",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeWhile",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.filter",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeLast",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.take",
+          "selectWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "selectAlternativeWhen": "Retain the first N values and end the connection at the limit.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeWhile",
+          "selectWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "selectAlternativeWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "selectAlternativeWhen": "Select every matching value, continuing after nonmatches.",
+          "dimensionId": "termination.completionPolicy"
+        },
+        {
+          "neighborId": "operator.takeLast",
+          "selectWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "selectAlternativeWhen": "Retain the last N values and deliver them after normal completion.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Find the first eligible value, requiring a result on normal completion unless a default is supplied. No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.",
+      "exclusionRule": "Empty completion must be silent without a fallback, or multiple matching values are required.",
+      "ambiguityRule": "Is a result required, should empty completion be silent, or should a default be supplied?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/first-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/first.ts",
+        "blob": "337aa59b04cdbdf42e05688f81c6029981cb02fd",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/first.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/first-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/first-spec.ts",
+        "blob": "553e32f602d627bc5c09fad982fa71da2b3088f8",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/first-spec.ts"
+      },
+      "profileOperator": "first",
+      "topologyImplementation": "implementation:first",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
     }
   }
 ]

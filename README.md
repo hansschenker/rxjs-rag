@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.2.0 · OP-01 reviewed 2026-12-11**
+**RxJS 7.8.2 · Semantic registry 0.3.0 · OP-02 reviewed 2026-12-12**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -25,12 +25,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 11 reviewed seven-perspective RKUs; 111 imported operator fingerprints (finalize explicitly missing) |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 16 reviewed seven-perspective RKUs; 111 imported operator fingerprints (finalize explicitly missing) |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The eleven RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local eleven-record crosswalk until OPS-01 through OPS-04 mature.
+The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The sixteen RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local sixteen-record crosswalk until OPS-01 through OPS-04 mature.
 
 ## Seven semantic perspectives
 
@@ -98,6 +98,10 @@ Exact API bindings and normalized phrase cues discover candidate records. With e
 
 See [LLM integration](docs/LLM.md) for request/response semantics. HTTP is local-only, not a hosted MCP deployment. The prototype uses a small dependency-free functional ECMAScript core with a TypeScript model and typed RxJS adapter, rather than introducing a vector engine or framework.
 
+## OP-02 — Taking and early termination
+
+OP-02 adds take, takeLast, takeUntil, takeWhile and first. Registry 0.3.0 adds `boundary.control` and scoped emission, trigger and termination values. Earlier records are explicitly not-classified for the new boundary dimension. The default/empty and inclusive variants are qualified rather than silently treated as identical. Canonical graph and profile snapshots are unchanged. [OP-02 report](docs/OP-02.md).
+
 ## Validation and coverage
 
 The six-record baseline (30 named assertions) passed on the exact retrieval core before OP-01. After migration, all 30 baseline assertions and 43 OP-01 assertions passed in the authoring JavaScript runtime against the expanded snapshot. The Node test suite reproduces them. See [OP-01 report](docs/OP-01.md). The pinned implementations and test cases for the five new operators were inspected; additional RxJS marble and lifecycle tests are supplied. Node integration, dependency installation, TypeScript compilation and RxJS runtime tests remain unverified; npm registry DNS was unavailable for OP-01. Run the commands above in the checkout to establish that baseline. No behavioral verification claim is made for all 111 imported legacy profiles. For exhaustMap, the older fingerprint's "every incoming value" wording is qualified by the reviewed fact that busy events never invoke project.
@@ -117,7 +121,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **11/114 reviewed; runtime verification pending.** OP-01 is reviewed, not verified. There are 103 remaining names, with OP-02 through OP-22 still scheduled (including two baseline reviews). Before proceeding to OP-02, attempt baseline and OP-01 runtime verification. OP-02: take, takeLast, takeUntil, takeWhile, first. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **16/114 reviewed; runtime verification pending CI.** There are 98 remaining names, with OP-03 through OP-22 still scheduled (including two baseline reviews). See [OP-02](docs/OP-02.md) for boundary semantics and verification evidence. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
