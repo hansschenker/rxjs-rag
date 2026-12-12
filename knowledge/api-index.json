@@ -451,7 +451,7 @@
       "declaredName": "distinct",
       "sourcePath": "src/internal/operators/distinct.ts",
       "declarationRef": "src/internal/operators/distinct.ts#distinct",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -461,7 +461,7 @@
       "declaredName": "distinctUntilChanged",
       "sourcePath": "src/internal/operators/distinctUntilChanged.ts",
       "declarationRef": "src/internal/operators/distinctUntilChanged.ts#distinctUntilChanged",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -471,7 +471,7 @@
       "declaredName": "distinctUntilKeyChanged",
       "sourcePath": "src/internal/operators/distinctUntilKeyChanged.ts",
       "declarationRef": "src/internal/operators/distinctUntilKeyChanged.ts#distinctUntilKeyChanged",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -791,7 +791,7 @@
       "declaredName": "pairwise",
       "sourcePath": "src/internal/operators/pairwise.ts",
       "declarationRef": "src/internal/operators/pairwise.ts#pairwise",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -971,7 +971,7 @@
       "declaredName": "sequenceEqual",
       "sourcePath": "src/internal/operators/sequenceEqual.ts",
       "declarationRef": "src/internal/operators/sequenceEqual.ts#sequenceEqual",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2521,7 +2521,7 @@
       "declaredName": "distinct",
       "sourcePath": "src/internal/operators/distinct.ts",
       "declarationRef": "src/internal/operators/distinct.ts#distinct",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2531,7 +2531,7 @@
       "declaredName": "distinctUntilChanged",
       "sourcePath": "src/internal/operators/distinctUntilChanged.ts",
       "declarationRef": "src/internal/operators/distinctUntilChanged.ts#distinctUntilChanged",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2541,7 +2541,7 @@
       "declaredName": "distinctUntilKeyChanged",
       "sourcePath": "src/internal/operators/distinctUntilKeyChanged.ts",
       "declarationRef": "src/internal/operators/distinctUntilKeyChanged.ts#distinctUntilKeyChanged",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3041,7 +3041,7 @@
       "declaredName": "pairwise",
       "sourcePath": "src/internal/operators/pairwise.ts",
       "declarationRef": "src/internal/operators/pairwise.ts#pairwise",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3271,7 +3271,7 @@
       "declaredName": "sequenceEqual",
       "sourcePath": "src/internal/operators/sequenceEqual.ts",
       "declarationRef": "src/internal/operators/sequenceEqual.ts#sequenceEqual",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

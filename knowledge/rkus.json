@@ -3,7 +3,7 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -105,10 +105,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -171,7 +173,7 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -279,10 +281,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -345,7 +349,7 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -452,10 +456,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -518,7 +524,7 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -620,10 +626,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "flatten-inner",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -686,7 +694,7 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -810,10 +818,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "accumulate",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -854,7 +864,7 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -967,10 +977,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "accumulate",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1011,7 +1023,7 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
@@ -1099,10 +1111,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "project",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1161,7 +1175,7 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
@@ -1249,10 +1263,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1311,7 +1327,7 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
@@ -1400,10 +1416,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "pass-through",
         "observation.hookPolicy": "configurable-notification-and-lifecycle",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1462,7 +1480,7 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
@@ -1549,10 +1567,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "suppress",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1611,7 +1631,7 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
@@ -1699,10 +1719,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "pass-through",
         "observation.hookPolicy": "subscription-teardown",
-        "boundary.control": "not-classified"
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1762,7 +1784,7 @@
     "id": "operator.take",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -1848,10 +1870,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "prefix-count"
+        "boundary.control": "prefix-count",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -1943,7 +1967,7 @@
     "id": "operator.takeLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2029,10 +2053,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "suffix-count"
+        "boundary.control": "suffix-count",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -2113,7 +2139,7 @@
     "id": "operator.takeUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
     "template": {
@@ -2200,10 +2226,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "notifier-next"
+        "boundary.control": "notifier-next",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -2284,7 +2312,7 @@
     "id": "operator.takeWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
     "template": {
@@ -2370,10 +2398,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "continuation-predicate"
+        "boundary.control": "continuation-predicate",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -2465,7 +2495,7 @@
     "id": "operator.first",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
     "template": {
@@ -2551,10 +2581,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "first-eligible"
+        "boundary.control": "first-eligible",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -2646,7 +2678,7 @@
     "id": "operator.skip",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive count behavior separately documented.",
     "template": {
@@ -2732,10 +2764,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "skip-prefix-count"
+        "boundary.control": "skip-prefix-count",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -2838,7 +2872,7 @@
     "id": "operator.skipLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive identity variant separately documented.",
     "template": {
@@ -2924,10 +2958,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "skip-suffix-count"
+        "boundary.control": "skip-suffix-count",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -3008,7 +3044,7 @@
     "id": "operator.skipUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier; ordinary event delivery; source and notifier lifecycle qualification for synchronous errors.",
     "template": {
@@ -3095,10 +3131,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "notifier-open"
+        "boundary.control": "notifier-open",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -3168,7 +3206,7 @@
     "id": "operator.skipWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant predicate evaluation; supported Boolean and always-true type overloads qualified.",
     "template": {
@@ -3254,10 +3292,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "predicate-open"
+        "boundary.control": "predicate-open",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -3338,7 +3378,7 @@
     "id": "operator.elementAt",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.4.0",
+    "dimensionRegistryVersion": "0.5.0",
     "validationStatus": "reviewed",
     "scope": "Finite nonnegative integer index; no-default vector; default variant and negative construction-time error separately documented.",
     "template": {
@@ -3424,10 +3464,12 @@
         "lifetime.subscriptionScope": "per-subscription",
         "value.action": "select",
         "observation.hookPolicy": "none-introduced",
-        "boundary.control": "positional-index"
+        "boundary.control": "positional-index",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified"
       },
       "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever.",
-      "registryVersion": "0.4.0"
+      "registryVersion": "0.5.0"
     },
     "semanticNeighbors": [
       {
@@ -3502,6 +3544,857 @@
       "profileOperator": "elementAt",
       "topologyImplementation": "implementation:elementAt",
       "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-03 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.distinct",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.5.0",
+    "validationStatus": "reviewed",
+    "scope": "Default identity key and no flush in vector; optional key selector and flush variants qualified.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "distinct",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Deduplicate",
+      "localBehaviorVariant": "Suppress previously seen keys",
+      "fundamentalConcept": "Historical uniqueness",
+      "canonicalIntention": "Forward the first occurrence of each key within the current history epoch.",
+      "behavioralDefinition": "For each source value derive its key, check membership in the remembered set, and add and forward only a new key. Optional flush notifier next clears the set; notifier completion alone does not clear or terminate. Source connects before flush notifier; errors from active inputs or selector fail output.",
+      "parameterization": "Optional key selector (identity by default); optional flushes ObservableInput. Set uses SameValueZero equality (NaN equals NaN, object identity; signed zeros equal). No comparator parameter.",
+      "apiIds": [
+        "rxjs/operators:distinct",
+        "rxjs:distinct"
+      ],
+      "implementationId": "implementation:distinct"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Memory, equality and adjacency",
+        "terms": [
+          "suppress previously seen keys",
+          "emit each unique value once",
+          "deduplicate across the entire history",
+          "ignore all previously encountered identifiers"
+        ],
+        "meaning": "Forward the first occurrence of each key within the current history epoch."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "DISTINCT-I01",
+        "phrase": "suppress previously seen keys",
+        "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced."
+      },
+      {
+        "id": "DISTINCT-I02",
+        "phrase": "emit each unique value once",
+        "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced."
+      },
+      {
+        "id": "DISTINCT-I03",
+        "phrase": "deduplicate across the entire history",
+        "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced."
+      },
+      {
+        "id": "DISTINCT-I04",
+        "phrase": "ignore all previously encountered identifiers",
+        "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Inventory",
+        "businessIntention": "ignore all previously encountered identifiers",
+        "incoming": "Product identifiers",
+        "expected": "Emit each identifier once per history epoch."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-novel-key-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "seen-key-set",
+        "comparison.policy": "historical-membership"
+      },
+      "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.",
+      "registryVersion": "0.5.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.distinctUntilChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.distinctUntilKeyChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.filter",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.distinctUntilChanged",
+          "selectWhen": "Forward the first occurrence of each key within the current history epoch.",
+          "selectAlternativeWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.distinctUntilKeyChanged",
+          "selectWhen": "Forward the first occurrence of each key within the current history epoch.",
+          "selectAlternativeWhen": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Forward the first occurrence of each key within the current history epoch.",
+          "selectAlternativeWhen": "Retain only values that satisfy a predicate.",
+          "dimensionId": "value.action"
+        }
+      ],
+      "positiveSelectionRule": "Forward the first occurrence of each key within the current history epoch. No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.",
+      "exclusionRule": "Only adjacent emitted keys should be compared, or equality across two ordered sequences is needed.",
+      "ambiguityRule": "Is uniqueness global within a connection, limited by a reset signal, or relative to the last emitted value? Which key defines identity?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinct-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/distinct.ts",
+        "blob": "70ed2c235a5ba293d00a0c568d00dc411e9e3c3e",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinct.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinct-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/distinct-spec.ts",
+        "blob": "8cc66537ad2d287a430ab486db08fc3477537528",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinct-spec.ts"
+      },
+      "profileOperator": "distinct",
+      "topologyImplementation": "implementation:distinct",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.distinctUntilChanged",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.5.0",
+    "validationStatus": "reviewed",
+    "scope": "Default strict equality and identity key vector; custom comparator/key selector behavior qualified; ordinary callback evaluation and downstream reentrancy.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "distinctUntilChanged",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Deduplicate",
+      "localBehaviorVariant": "Suppress unchanged emitted keys",
+      "fundamentalConcept": "Last-emitted-key change detection",
+      "canonicalIntention": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+      "behavioralDefinition": "Derive key for every source value, including the first. Emit first value without comparator. Later, call comparator(previous emitted key,current key); true suppresses, false emits. Update retained key and initialized flag before forwarding; suppressed arrivals do not replace the reference.",
+      "parameterization": "Optional comparator defaults to strict equality (undefined/null runtime fallback); optional keySelector defaults to identity. Custom comparator true means suppress, not accept; it need not be an equivalence relation.",
+      "apiIds": [
+        "rxjs/operators:distinctUntilChanged",
+        "rxjs:distinctUntilChanged"
+      ],
+      "implementationId": "implementation:distinctUntilChanged"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Memory, equality and adjacency",
+        "terms": [
+          "suppress unchanged emitted keys",
+          "ignore consecutive duplicate values",
+          "emit only when a value changes",
+          "compare to the last emitted key"
+        ],
+        "meaning": "Emit the first value, then only values not suppressed by comparison with the last emitted key."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "DISTINCTUNTILCHANGED-I01",
+        "phrase": "suppress unchanged emitted keys",
+        "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling."
+      },
+      {
+        "id": "DISTINCTUNTILCHANGED-I02",
+        "phrase": "ignore consecutive duplicate values",
+        "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling."
+      },
+      {
+        "id": "DISTINCTUNTILCHANGED-I03",
+        "phrase": "emit only when a value changes",
+        "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling."
+      },
+      {
+        "id": "DISTINCTUNTILCHANGED-I04",
+        "phrase": "compare to the last emitted key",
+        "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "UI",
+        "businessIntention": "emit only when a value changes",
+        "incoming": "Search text updates",
+        "expected": "Forward first query and changes relative to the last forwarded key."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "first-or-unsuppressed-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "last-emitted-key",
+        "comparison.policy": "last-emitted-key-comparison"
+      },
+      "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling.",
+      "registryVersion": "0.5.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.distinct",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.distinctUntilKeyChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.pairwise",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      },
+      {
+        "id": "operator.filter",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.distinct",
+          "selectWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "selectAlternativeWhen": "Forward the first occurrence of each key within the current history epoch.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.distinctUntilKeyChanged",
+          "selectWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "selectAlternativeWhen": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.pairwise",
+          "selectWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "selectAlternativeWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "selectAlternativeWhen": "Retain only values that satisfy a predicate.",
+          "dimensionId": "value.action"
+        }
+      ],
+      "positiveSelectionRule": "Emit the first value, then only values not suppressed by comparison with the last emitted key. Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling.",
+      "exclusionRule": "Must exclude all historical duplicates or specifically compare two sequences by position.",
+      "ambiguityRule": "Should a repeated value be accepted after an intervening emitted change? Is comparison based on the whole value, an extracted key, or a live property?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinctUntilChanged-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/distinctUntilChanged.ts",
+        "blob": "5db2f9872b65903414993d15de11a1391fa9e2f5",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilChanged.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinctUntilChanged-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/distinctUntilChanged-spec.ts",
+        "blob": "75a59d45e9b0d81179a6d73a3830f1fa89606f01",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinctUntilChanged-spec.ts"
+      },
+      "profileOperator": "distinctUntilChanged",
+      "topologyImplementation": "implementation:distinctUntilChanged",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.distinctUntilKeyChanged",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.5.0",
+    "validationStatus": "reviewed",
+    "scope": "Valid property lookup, default === in vector; custom property comparator and mutable reference behavior qualified.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "distinctUntilKeyChanged",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Deduplicate",
+      "localBehaviorVariant": "Suppress unchanged property values",
+      "fundamentalConcept": "Last-emitted-object property comparison",
+      "canonicalIntention": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+      "behavioralDefinition": "Delegate to last-emitted-value comparison. Store the full last emitted value. On each subsequent candidate, read property key from previous emitted object and current object, then compare. Comparator true suppresses; false emits. First value emits without property comparison. Original objects, not property values, flow downstream.",
+      "parameterization": "Required property key (keyof T); optional comparison of property values defaults to ===. Property lookup occurs at comparison time, not snapshot extraction.",
+      "apiIds": [
+        "rxjs/operators:distinctUntilKeyChanged",
+        "rxjs:distinctUntilKeyChanged"
+      ],
+      "implementationId": "implementation:distinctUntilKeyChanged"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Memory, equality and adjacency",
+        "terms": [
+          "suppress unchanged property values",
+          "emit only when a property changes",
+          "ignore repeated status properties",
+          "compare a property of the last emitted object"
+        ],
+        "meaning": "Forward the first object and later objects when comparison of a selected property does not suppress them."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "DISTINCTUNTILKEYCHANGED-I01",
+        "phrase": "suppress unchanged property values",
+        "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced."
+      },
+      {
+        "id": "DISTINCTUNTILKEYCHANGED-I02",
+        "phrase": "emit only when a property changes",
+        "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced."
+      },
+      {
+        "id": "DISTINCTUNTILKEYCHANGED-I03",
+        "phrase": "ignore repeated status properties",
+        "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced."
+      },
+      {
+        "id": "DISTINCTUNTILKEYCHANGED-I04",
+        "phrase": "compare a property of the last emitted object",
+        "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Inventory",
+        "businessIntention": "ignore repeated status properties",
+        "incoming": "Product status objects",
+        "expected": "Emit whole objects when selected status changes relative to previous emitted object."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "first-or-unsuppressed-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "last-emitted-value-property",
+        "comparison.policy": "last-emitted-property-comparison"
+      },
+      "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced.",
+      "registryVersion": "0.5.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.distinctUntilChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.distinct",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.pairwise",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.distinctUntilChanged",
+          "selectWhen": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+          "selectAlternativeWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.distinct",
+          "selectWhen": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+          "selectAlternativeWhen": "Forward the first occurrence of each key within the current history epoch.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.pairwise",
+          "selectWhen": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+          "selectAlternativeWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "dimensionId": "state.memoryPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Forward the first object and later objects when comparison of a selected property does not suppress them. Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced.",
+      "exclusionRule": "Need to snapshot the projected key at emission rather than reread a live object property, or require historical uniqueness.",
+      "ambiguityRule": "Is a property name enough, or is an arbitrary key projection needed? Can the emitted object be mutated later?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinctUntilKeyChanged-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/distinctUntilKeyChanged.ts",
+        "blob": "b7c45936e5d00d1d8680123389f3609ed4d5b206",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilKeyChanged.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinctUntilKeyChanged-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/distinctUntilKeyChanged-spec.ts",
+        "blob": "b25860e8f5beb520642e196db5072215fee4d2cb",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/distinctUntilKeyChanged-spec.ts"
+      },
+      "profileOperator": "distinctUntilKeyChanged",
+      "topologyImplementation": "implementation:distinctUntilKeyChanged",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.pairwise",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.5.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard adjacent pairs, including repeated equal values and downstream reentrant next; values retained by reference.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "pairwise",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Accumulate",
+      "localBehaviorVariant": "Pair adjacent values",
+      "fundamentalConcept": "Previous/current adjacency",
+      "canonicalIntention": "Expose each adjacent previous/current pair starting with the second source value.",
+      "behavioralDefinition": "Keep the previous incoming value and a presence flag; for each source next, capture old previous and replace it with current. Once initialized, emit a new two-element tuple [previous,current], including repeated equal values. No output on first next. No final flush.",
+      "parameterization": "No parameters; fixed adjacent-pair policy.",
+      "apiIds": [
+        "rxjs/operators:pairwise",
+        "rxjs:pairwise"
+      ],
+      "implementationId": "implementation:pairwise"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Memory, equality and adjacency",
+        "terms": [
+          "pair adjacent values",
+          "combine previous and current values",
+          "compare consecutive readings",
+          "provide previous and current input"
+        ],
+        "meaning": "Expose each adjacent previous/current pair starting with the second source value."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "PAIRWISE-I01",
+        "phrase": "pair adjacent values",
+        "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing."
+      },
+      {
+        "id": "PAIRWISE-I02",
+        "phrase": "combine previous and current values",
+        "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing."
+      },
+      {
+        "id": "PAIRWISE-I03",
+        "phrase": "compare consecutive readings",
+        "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing."
+      },
+      {
+        "id": "PAIRWISE-I04",
+        "phrase": "provide previous and current input",
+        "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Pointer telemetry",
+        "businessIntention": "combine previous and current values",
+        "incoming": "Pointer positions",
+        "expected": "Emit adjacent position pairs for downstream distance calculation."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next-after-first",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "pair-adjacent",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "previous-input",
+        "comparison.policy": "none-pair-construction"
+      },
+      "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing.",
+      "registryVersion": "0.5.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.distinctUntilChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      },
+      {
+        "id": "operator.distinctUntilKeyChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      },
+      {
+        "id": "operator.scan",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      },
+      {
+        "id": "operator.skipLast",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      },
+      {
+        "id": "operator.sequenceEqual",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.distinctUntilChanged",
+          "selectWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "selectAlternativeWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.distinctUntilKeyChanged",
+          "selectWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "selectAlternativeWhen": "Forward the first object and later objects when comparison of a selected property does not suppress them.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.scan",
+          "selectWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "selectAlternativeWhen": "Maintain accumulated state and emit each successive state as values arrive.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.skipLast",
+          "selectWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "selectAlternativeWhen": "Exclude the last N values while delivering earlier values as soon as they are known not to belong to that suffix.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.sequenceEqual",
+          "selectWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "selectAlternativeWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "dimensionId": "state.memoryPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Expose each adjacent previous/current pair starting with the second source value. Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing.",
+      "exclusionRule": "Need all historical values, deduplication, disjoint batches, or a single Boolean sequence comparison.",
+      "ambiguityRule": "Are adjacent overlapping pairs required, or non-overlapping groups or a comparison result?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/pairwise-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/pairwise.ts",
+        "blob": "e2b0eba00d6409aac4d5436c62f63522cbecc516",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pairwise.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/pairwise-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/pairwise-spec.ts",
+        "blob": "445c08a4d6a0a6dcaf41b7b255781a94abd916c7",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/pairwise-spec.ts"
+      },
+      "profileOperator": "pairwise",
+      "topologyImplementation": "implementation:pairwise",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.sequenceEqual",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.5.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant event delivery, symmetric equality comparator (default ===); asymmetric comparator orientation and subscription ordering separately qualified.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "sequenceEqual",
+      "externalTopology": "2 → 1",
+      "topologyIds": [
+        "topology:Combination",
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Compare",
+      "localBehaviorVariant": "Compare ordered sequences",
+      "fundamentalConcept": "Positional equality and length agreement",
+      "canonicalIntention": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+      "behavioralDefinition": "Connect source then compareTo. Buffer unmatched arrivals in two FIFO queues, compare corresponding values when both are available. False comparator result or a new value against completed peer with no unmatched values emits false and completes. On both normal completions, emit whether remaining unmatched queue is empty. Errors propagate; no Boolean on cancellation.",
+      "parameterization": "Required compareTo ObservableInput of T; optional comparator defaults to strict equality. Intended comparator symmetric. In 7.8.2 comparator receives newly arriving value first, buffered peer value second, so asymmetric comparators can depend on timing.",
+      "apiIds": [
+        "rxjs/operators:sequenceEqual",
+        "rxjs:sequenceEqual"
+      ],
+      "implementationId": "implementation:sequenceEqual"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Memory, equality and adjacency",
+        "terms": [
+          "compare ordered sequences",
+          "check whether two sequences are equal",
+          "compare expected and actual event traces",
+          "compare corresponding values and lengths"
+        ],
+        "meaning": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "SEQUENCEEQUAL-I01",
+        "phrase": "compare ordered sequences",
+        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+      },
+      {
+        "id": "SEQUENCEEQUAL-I02",
+        "phrase": "check whether two sequences are equal",
+        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+      },
+      {
+        "id": "SEQUENCEEQUAL-I03",
+        "phrase": "compare expected and actual event traces",
+        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+      },
+      {
+        "id": "SEQUENCEEQUAL-I04",
+        "phrase": "compare corresponding values and lengths",
+        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Verification",
+        "businessIntention": "compare expected and actual event traces",
+        "incoming": "Two sequences of test events",
+        "expected": "Emit false at detected mismatch, true only after both finish with equal ordered values."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-sequence-decision",
+        "time.trigger": "two-input-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "sequence-decision",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "compare-sequences",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "unmatched-pair-queues",
+        "comparison.policy": "ordered-sequence-comparison"
+      },
+      "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope.",
+      "registryVersion": "0.5.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.pairwise",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses remembered arrivals or keys; distinguish previous source input, last emitted reference and paired output."
+      },
+      {
+        "id": "operator.distinct",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.distinctUntilChanged",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      },
+      {
+        "id": "operator.reduce",
+        "relationship": "related memory, selection or comparison strategy",
+        "sharedBehavior": "Uses selection or comparison of incoming values; distinguish the retained reference, comparison and output policy."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.pairwise",
+          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectAlternativeWhen": "Expose each adjacent previous/current pair starting with the second source value.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.distinct",
+          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectAlternativeWhen": "Forward the first occurrence of each key within the current history epoch.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.distinctUntilChanged",
+          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectAlternativeWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
+          "dimensionId": "state.memoryPolicy"
+        },
+        {
+          "neighborId": "operator.reduce",
+          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectAlternativeWhen": "Accumulate values and emit the final result on normal source completion.",
+          "dimensionId": "value.action"
+        }
+      ],
+      "positiveSelectionRule": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths. Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope.",
+      "exclusionRule": "Need unordered set equality, elementwise output, matching by timestamp, or a guaranteed answer from nonterminating sources.",
+      "ambiguityRule": "Does equality mean order and multiplicity or only membership? Are both sources expected to complete? Can their arrival rates diverge? Is the comparator symmetric?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/sequenceEqual-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/sequenceEqual.ts",
+        "blob": "a6f9bec30888629c805fe7b58b8be98a6007a6de",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sequenceEqual.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/sequenceEqual-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/sequenceEqual-spec.ts",
+        "blob": "0564af95f412971dd2ce09667ef58a7b15dc865c",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/sequenceEqual-spec.ts"
+      },
+      "profileOperator": null,
+      "profileStatus": "missing-in-snapshot",
+      "topologyImplementation": "implementation:sequenceEqual",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile missing in imported snapshot; no fabricated fingerprint."
     }
   }
 ]

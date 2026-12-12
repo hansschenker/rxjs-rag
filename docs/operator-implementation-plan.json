@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 93,
+    "remainingNames": 88,
     "sessionCount": 22,
     "sessions": [
       {
@@ -286,7 +286,7 @@
         "id": "OP-04",
         "topic": "Memory, equality and adjacency",
         "discriminatorFocus": "All-seen keys versus last emitted key versus consecutive pair versus sequence comparison.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "distinct",
@@ -294,7 +294,9 @@
               "rxjs:distinct",
               "rxjs/operators:distinct"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.distinct",
+            "runtimeVerification": "pending"
           },
           {
             "name": "distinctUntilChanged",
@@ -302,7 +304,9 @@
               "rxjs:distinctUntilChanged",
               "rxjs/operators:distinctUntilChanged"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.distinctUntilChanged",
+            "runtimeVerification": "pending"
           },
           {
             "name": "distinctUntilKeyChanged",
@@ -310,7 +314,9 @@
               "rxjs:distinctUntilKeyChanged",
               "rxjs/operators:distinctUntilKeyChanged"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.distinctUntilKeyChanged",
+            "runtimeVerification": "pending"
           },
           {
             "name": "pairwise",
@@ -318,7 +324,9 @@
               "rxjs:pairwise",
               "rxjs/operators:pairwise"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.pairwise",
+            "runtimeVerification": "pending"
           },
           {
             "name": "sequenceEqual",
@@ -326,10 +334,19 @@
               "rxjs:sequenceEqual",
               "rxjs/operators:sequenceEqual"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.sequenceEqual",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 26
+        "plannedCumulativeNameCoverage": 26,
+        "reviewedOn": "2026-12-12",
+        "verification": {
+          "retrieval": "baseline and OP-01 through OP-04 assertions passed in authoring JavaScript runtime",
+          "rxjsRuntime": "pending CI",
+          "typecheck": "pending CI",
+          "scope": "Documented default and qualified key/comparator/flush variants; sequence comparison ordinary non-reentrant scope."
+        }
       },
       {
         "id": "OP-05",

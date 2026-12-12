@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.4.0",
-  "scope": "Provisional versioned registry for twenty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the boundary dimension was not classified for an earlier scope. Absent query constraints are unspecified. Scoped variants, not arbitrary user functions.",
+  "schemaVersion": "0.5.0",
+  "scope": "Provisional versioned registry for twenty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -19,9 +19,13 @@
         "first-eligible-next",
         "per-source-next-after-opening",
         "per-source-next-after-count-lag",
-        "positional-next"
+        "positional-next",
+        "per-novel-key-next",
+        "first-or-unsuppressed-next",
+        "per-source-next-after-first",
+        "on-sequence-decision"
       ],
-      "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time."
+      "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
     "time.trigger": {
       "values": [
@@ -30,7 +34,8 @@
         "source-and-inner",
         "source-notifications-and-lifecycle",
         "subscription-teardown",
-        "source-and-notifier"
+        "source-and-notifier",
+        "two-input-next-and-complete"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -67,9 +72,10 @@
         "source-or-notifier-next",
         "source-or-predicate-failure",
         "first-eligible-or-source-empty-error",
-        "position-or-source-range-error"
+        "position-or-source-range-error",
+        "sequence-decision"
       ],
-      "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope."
+      "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
     "termination.errorPolicy": {
       "values": [
@@ -105,9 +111,11 @@
         "suppress",
         "pass-through",
         "accumulate",
-        "flatten-inner"
+        "flatten-inner",
+        "pair-adjacent",
+        "compare-sequences"
       ],
-      "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw."
+      "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
     "observation.hookPolicy": {
       "values": [
@@ -132,6 +140,28 @@
         "positional-index"
       ],
       "meaning": "OP-02/03 boundary discriminator: retain prefix/suffix by count; close on notifier next or predicate failure; select first eligible; discard prefix/suffix by count; open on notifier next or predicate failure; select zero-based position. Earlier unclassified RKUs are not asserted to lack boundaries. Does not imply duration or physical cancellation."
+    },
+    "state.memoryPolicy": {
+      "values": [
+        "not-classified",
+        "seen-key-set",
+        "last-emitted-key",
+        "last-emitted-value-property",
+        "previous-input",
+        "unmatched-pair-queues"
+      ],
+      "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
+    },
+    "comparison.policy": {
+      "values": [
+        "not-classified",
+        "historical-membership",
+        "last-emitted-key-comparison",
+        "last-emitted-property-comparison",
+        "none-pair-construction",
+        "ordered-sequence-comparison"
+      ],
+      "meaning": "OP-04 comparison reference and purpose. Historical set membership, last emitted key/property, adjacent tuple construction without comparison, or equality of ordered sequences. Comparator parameterizations and equality semantics are scoped in each RKU."
     }
   }
 }

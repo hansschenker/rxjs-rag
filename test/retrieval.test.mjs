@@ -151,3 +151,38 @@ function runOP03Suite(kb){
  check("opening gate does not close on notifier next",retrieve(kb,{query:"skipUntil",constraints:{"termination.completionPolicy":"source-or-notifier-next"}}).status==="no-compatible-candidate");
 }
 test('OP-03 skipping and positional selection retrieval',()=>runOP03Suite(loadKnowledge()));
+
+function runOP04Suite(kb){
+ const check=(name,condition)=>{if(!condition)throw Error("OP-04: "+name);};
+ const cases=[
+ ["distinct","ignore all previously encountered identifiers","seen-key-set","historical-membership","per-novel-key-next"],
+ ["distinctUntilChanged","compare to the last emitted key","last-emitted-key","last-emitted-key-comparison","first-or-unsuppressed-next"],
+ ["distinctUntilKeyChanged","ignore repeated status properties","last-emitted-value-property","last-emitted-property-comparison","first-or-unsuppressed-next"],
+ ["pairwise","combine previous and current values","previous-input","none-pair-construction","per-source-next-after-first"],
+ ["sequenceEqual","compare expected and actual event traces","unmatched-pair-queues","ordered-sequence-comparison","on-sequence-decision"]
+ ];
+ check("knowledge integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,memory,comparison,emission] of cases){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const selected=retrieve(kb,{query:"",constraints:{"state.memoryPolicy":memory,"comparison.policy":comparison,"value.emissionPolicy":emission}});
+  check(op+" scoped discriminator",selected.status==="constraint-match-within-corpus"&&selected.candidates[0].rku.id==="operator."+op);
+  check(op+" incompatible policy",retrieve(kb,{query:op,constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
+  check(op+" pinned API functions",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function"));
+  check(op+" graph and provenance",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
+ }
+ const broad=retrieve(kb,{query:"",constraints:{"value.emissionPolicy":"first-or-unsuppressed-next"},limit:1});
+ check("change detection remains ambiguous",broad.status==="ambiguous"&&broad.candidateCount===2&&broad.truncated);
+ check("historical vs last emitted incompatible",retrieve(kb,{query:"distinct",constraints:{"state.memoryPolicy":"last-emitted-key"}}).status==="no-compatible-candidate");
+ check("adjacency uses input not emitted reference",retrieve(kb,{query:"pairwise",constraints:{"state.memoryPolicy":"last-emitted-value-property"}}).status==="no-compatible-candidate");
+ const s=retrieve(kb,{query:"sequenceEqual"}).candidates[0];
+ check("two data inputs",s.rku.semanticIdentity.externalTopology==="2 → 1");
+ if(!kb.profiles.some(p=>p.operator==="sequenceEqual")){
+  check("missing legacy profile explicit",s.legacyProfile===null&&s.rku.evidence.profileStatus==="missing-in-snapshot");
+  const bad=JSON.parse(JSON.stringify(kb));delete bad.rkus.find(r=>r.id==="operator.sequenceEqual").evidence.profileStatus;
+  let rejected=false;try{validateKnowledge(bad)}catch{rejected=true}check("unacknowledged missing profile rejected",rejected);
+ }
+ check("earlier record not falsely classified",retrieve(kb,{query:"scan",constraints:{"state.memoryPolicy":"seen-key-set"}}).status==="no-compatible-candidate");
+}
+test('OP-04 memory, equality and adjacency retrieval',()=>runOP04Suite(loadKnowledge()));
