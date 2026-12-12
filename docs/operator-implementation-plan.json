@@ -222,7 +222,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.skip",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "skipLast",
@@ -232,7 +232,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.skipLast",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "skipUntil",
@@ -242,7 +242,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.skipUntil",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "skipWhile",
@@ -252,7 +252,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.skipWhile",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "elementAt",
@@ -262,16 +262,24 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.elementAt",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 21,
         "reviewedOn": "2026-12-12",
         "verification": {
           "retrieval": "baseline and OP-01 through OP-03 assertions passed in authoring JavaScript runtime",
-          "rxjsRuntime": "pending CI",
-          "typecheck": "pending CI",
-          "scope": "Finite-count, ordinary predicate/notifier and nonnegative position scopes; variants qualified."
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Runtime-suite evidence for reviewed parameterizations; canonical status remains reviewed, not exhaustive claim-level verification.",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/48933986289",
+          "followupOn": "2026-12-12",
+          "retrievalSuitesPassed": 4,
+          "runtimeTestsPassed": 26,
+          "newRuntimeTests": 8,
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/4516dbb15340fc03a8857aa0467573d3c6ca29d0",
+          "catalogBuild": "passed",
+          "pagesDeployment": "blocked: Pages site not configured"
         }
       },
       {

@@ -108,6 +108,8 @@ OP-03 adds skip, skipLast, skipUntil, skipWhile and elementAt. Registry 0.4.0 ex
 
 ## Validation and coverage
 
+**OP-03 follow-up (2026-12-12):** [CI verification](https://github.com/hansschenker/rxjs-rag/actions/runs/48933986289) passed all four retrieval suites, 26 RxJS runtime tests (eight new OP-03 tests) and the TypeScript source check. [All 21 ten-field RKU cards](https://github.com/hansschenker/rxjs-rku/commit/4516dbb15340fc03a8857aa0467573d3c6ca29d0) are synchronized; [catalog navigation and VitePress build](https://github.com/hansschenker/rxjs-rku/actions/runs/48934086713) passed. Pages deployment remains blocked by site configuration. The canonical review status is retained; these results establish tested behavior, not exhaustive proof.
+
 **2026-12-12 update:** [Baseline/OP-01 preflight](https://github.com/hansschenker/rxjs-rag/actions/runs/48932642123) and [OP-02 CI](https://github.com/hansschenker/rxjs-rag/actions/runs/48932903464) passed. Three retrieval suites, 18 RxJS runtime tests (seven new OP-02 tests) and the source TypeScript check succeeded. Earlier local DNS blocker is resolved through CI. [All 16 RKU cards](https://github.com/hansschenker/rxjs-rku/commit/144385783810aad19b3ce82cf17757e429d4360b) are synchronized; [catalog build and navigation tests](https://github.com/hansschenker/rxjs-rku/actions/runs/48933029919) passed, with Pages deployment blocked by site configuration. Canonical review status is retained; these results establish tested behavior, not exhaustive proof.
 
 The six-record baseline (30 named assertions) passed on the exact retrieval core before OP-01. After migration, all 30 baseline assertions and 43 OP-01 assertions passed in the authoring JavaScript runtime against the expanded snapshot. The Node test suite reproduces them. See [OP-01 report](docs/OP-01.md). The pinned implementations and test cases for the five new operators were inspected; additional RxJS marble and lifecycle tests are supplied. Node integration, dependency installation, TypeScript compilation and RxJS runtime tests remain unverified; npm registry DNS was unavailable for OP-01. Run the commands above in the checkout to establish that baseline. No behavioral verification claim is made for all 111 imported legacy profiles. For exhaustMap, the older fingerprint's "every incoming value" wording is qualified by the reviewed fact that busy events never invoke project.
@@ -127,7 +129,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **21/114 reviewed; OP-03 runtime verification pending CI.** There are 93 remaining names, with OP-04 through OP-22 still scheduled (including two baseline reviews). See [OP-03](docs/OP-03.md) for skipping and positional selection. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **21/114 reviewed; runtime verification suite passed.** There are 93 remaining names, with OP-04 through OP-22 still scheduled (including two baseline reviews). See [OP-03](docs/OP-03.md) for skipping and positional selection. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
