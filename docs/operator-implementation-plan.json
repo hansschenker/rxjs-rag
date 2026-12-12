@@ -296,7 +296,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.distinct",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "distinctUntilChanged",
@@ -306,7 +306,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.distinctUntilChanged",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "distinctUntilKeyChanged",
@@ -316,7 +316,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.distinctUntilKeyChanged",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "pairwise",
@@ -326,7 +326,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.pairwise",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "sequenceEqual",
@@ -336,18 +336,28 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.sequenceEqual",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "characterization-passed",
+            "conformance": "known-discrepancy",
+            "knownLimitation": "False positive for unequal lengths when longer input has unmatched buffered values and completes last."
           }
         ],
         "plannedCumulativeNameCoverage": 26,
         "reviewedOn": "2026-12-12",
         "verification": {
           "retrieval": "baseline and OP-01 through OP-04 assertions passed in authoring JavaScript runtime",
-          "rxjsRuntime": "pending CI",
-          "typecheck": "pending CI",
-          "scope": "Documented default and qualified key/comparator/flush variants; sequence comparison ordinary non-reentrant scope.",
+          "rxjsRuntime": "passed (includes known-discrepancy characterization)",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Runtime evidence for reviewed scopes; sequenceEqual has known nonconformance, recorded rather than repaired. Canonical status remains reviewed.",
           "initialCiRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/48934773185",
-          "initialRuntimeFailure": "sequenceEqual returned true for unequal-length inputs with excess on last-completing side; known discrepancy recorded; characterization retest pending."
+          "initialRuntimeFailure": "sequenceEqual returned true for unequal-length inputs with excess on last-completing side; reproduced and retained as a characterization.",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/48934961961",
+          "followupOn": "2026-12-12",
+          "retrievalSuitesPassed": 5,
+          "runtimeTestsPassed": 36,
+          "newRuntimeTests": 10,
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/a7de13fd1a0aa99ad2044df2d29dc5d9f33d75df",
+          "catalogBuild": "passed",
+          "pagesDeployment": "blocked: Pages site not configured"
         }
       },
       {
