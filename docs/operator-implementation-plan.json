@@ -26,32 +26,38 @@
       {
         "name": "mergeMap",
         "rkuId": "operator.mergeMap",
-        "status": "reviewed"
+        "status": "reviewed",
+        "runtimeVerification": "passed"
       },
       {
         "name": "switchMap",
         "rkuId": "operator.switchMap",
-        "status": "reviewed"
+        "status": "reviewed",
+        "runtimeVerification": "passed"
       },
       {
         "name": "concatMap",
         "rkuId": "operator.concatMap",
-        "status": "reviewed"
+        "status": "reviewed",
+        "runtimeVerification": "passed"
       },
       {
         "name": "exhaustMap",
         "rkuId": "operator.exhaustMap",
-        "status": "reviewed"
+        "status": "reviewed",
+        "runtimeVerification": "passed"
       },
       {
         "name": "scan",
         "rkuId": "operator.scan",
-        "status": "reviewed"
+        "status": "reviewed",
+        "runtimeVerification": "passed"
       },
       {
         "name": "reduce",
         "rkuId": "operator.reduce",
-        "status": "reviewed"
+        "status": "reviewed",
+        "runtimeVerification": "passed"
       }
     ],
     "remainingNames": 98,
@@ -71,7 +77,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.map",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "filter",
@@ -81,7 +87,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.filter",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "tap",
@@ -91,7 +97,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.tap",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "ignoreElements",
@@ -101,7 +107,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.ignoreElements",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "finalize",
@@ -111,7 +117,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.finalize",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 11,
@@ -120,9 +126,12 @@
           "baselineRetrievalAssertions": 30,
           "expandedRetrievalAssertions": 43,
           "executionEnvironment": "authoring JavaScript runtime (not Node integration)",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "blocker": "npm registry DNS unavailable"
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/48932642123",
+          "followupOn": "2026-12-12",
+          "scope": "Runtime-suite evidence; canonical status remains reviewed, not exhaustive claim-level verification.",
+          "resolvedBlocker": "npm registry DNS unavailable"
         }
       },
       {
@@ -139,7 +148,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.take",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "takeLast",
@@ -149,7 +158,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.takeLast",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "takeUntil",
@@ -159,7 +168,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.takeUntil",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "takeWhile",
@@ -169,7 +178,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.takeWhile",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "first",
@@ -179,16 +188,24 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.first",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 16,
         "reviewedOn": "2026-12-12",
         "verification": {
           "retrieval": "baseline, OP-01 and OP-02 assertions passed in authoring JavaScript runtime",
-          "rxjsRuntime": "pending CI",
-          "typecheck": "pending CI",
-          "note": "New verification workflow added for baseline and OP-01; OP-02 expands it."
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/48932903464",
+          "followupOn": "2026-12-12",
+          "scope": "Runtime-suite evidence; canonical status remains reviewed, not exhaustive claim-level verification.",
+          "retrievalSuitesPassed": 3,
+          "runtimeTestsPassed": 18,
+          "newRuntimeTests": 7,
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/144385783810aad19b3ce82cf17757e429d4360b",
+          "catalogBuild": "passed",
+          "pagesDeployment": "blocked: Pages site not configured"
         }
       },
       {

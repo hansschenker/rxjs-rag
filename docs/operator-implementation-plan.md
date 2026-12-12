@@ -117,10 +117,10 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 ## Progress and next session
 
 - Machine-readable schedule: [operator-implementation-plan.json](operator-implementation-plan.json).
-- Human-readable catalog: [11/11 pre-OP-02 canonical RKU cards](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) published for the reviewed baseline and OP-01; no additional runtime verification claimed.
-- Baseline: 6 reviewed pipeable records; runtime verification pending.
-- **OP-01 reviewed (2026-12-11):** 5 additional RKUs; 11/114 reviewed names. 30 baseline and 43 expanded retrieval assertions passed in the authoring JavaScript runtime; Node/TypeScript/RxJS runtime verification remains pending. See [OP-01 report](OP-01.md).
-- **OP-02 reviewed (2026-12-12):** five additional RKUs; 16/114 reviewed names. Boundary registry 0.3.0 and retrieval regressions checked; runtime verification pending CI. See [OP-02 report](OP-02.md). Next scheduled new-name session: **OP-03 — skip, skipLast, skipUntil, skipWhile, elementAt**, after verification gate.
+- Human-readable catalog: [16/16 canonical RKU cards](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) published for the reviewed baseline, OP-01 and OP-02; [catalog commit](https://github.com/hansschenker/rxjs-rku/commit/144385783810aad19b3ce82cf17757e429d4360b).
+- Baseline: 6 reviewed pipeable records; runtime verification suite passed in CI.
+- **OP-01 reviewed (2026-12-11):** 5 additional RKUs; 11/114 reviewed names. 30 baseline and 43 expanded retrieval assertions passed in the authoring JavaScript runtime; Node/TypeScript/RxJS verification suite subsequently passed on 2026-12-12 ([preflight](https://github.com/hansschenker/rxjs-rag/actions/runs/48932642123)). See [OP-01 report](OP-01.md).
+- **OP-02 reviewed (2026-12-12):** five additional RKUs; 16/114 reviewed names. Boundary registry 0.3.0 and retrieval regressions checked; [CI passed](https://github.com/hansschenker/rxjs-rag/actions/runs/48932903464) (3 retrieval suites, 18 runtime tests, source typecheck); [catalog build passed](https://github.com/hansschenker/rxjs-rku/actions/runs/48933029919) but Pages deployment requires repository configuration. See [OP-02 report](OP-02.md). Next scheduled new-name session: **OP-03 — skip, skipLast, skipUntil, skipWhile, elementAt**, following the passed runtime verification gate.
 - Planned: 22 pipeable sessions plus 7 source/static sessions. Session cadence is user-driven; no fixed calendar or background execution is assumed.
 
 ## Related repositories

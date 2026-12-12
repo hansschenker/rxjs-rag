@@ -104,6 +104,8 @@ OP-02 adds take, takeLast, takeUntil, takeWhile and first. Registry 0.3.0 adds `
 
 ## Validation and coverage
 
+**2026-12-12 update:** [Baseline/OP-01 preflight](https://github.com/hansschenker/rxjs-rag/actions/runs/48932642123) and [OP-02 CI](https://github.com/hansschenker/rxjs-rag/actions/runs/48932903464) passed. Three retrieval suites, 18 RxJS runtime tests (seven new OP-02 tests) and the source TypeScript check succeeded. Earlier local DNS blocker is resolved through CI. [All 16 RKU cards](https://github.com/hansschenker/rxjs-rku/commit/144385783810aad19b3ce82cf17757e429d4360b) are synchronized; [catalog build and navigation tests](https://github.com/hansschenker/rxjs-rku/actions/runs/48933029919) passed, with Pages deployment blocked by site configuration. Canonical review status is retained; these results establish tested behavior, not exhaustive proof.
+
 The six-record baseline (30 named assertions) passed on the exact retrieval core before OP-01. After migration, all 30 baseline assertions and 43 OP-01 assertions passed in the authoring JavaScript runtime against the expanded snapshot. The Node test suite reproduces them. See [OP-01 report](docs/OP-01.md). The pinned implementations and test cases for the five new operators were inspected; additional RxJS marble and lifecycle tests are supplied. Node integration, dependency installation, TypeScript compilation and RxJS runtime tests remain unverified; npm registry DNS was unavailable for OP-01. Run the commands above in the checkout to establish that baseline. No behavioral verification claim is made for all 111 imported legacy profiles. For exhaustMap, the older fingerprint's "every incoming value" wording is qualified by the reviewed fact that busy events never invoke project.
 
 ## Roadmap
@@ -121,7 +123,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **16/114 reviewed; runtime verification pending CI.** There are 98 remaining names, with OP-03 through OP-22 still scheduled (including two baseline reviews). See [OP-02](docs/OP-02.md) for boundary semantics and verification evidence. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **16/114 reviewed; runtime verification suite passed.** There are 98 remaining names, with OP-03 through OP-22 still scheduled (including two baseline reviews). See [OP-02](docs/OP-02.md) for boundary semantics and verification evidence. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
