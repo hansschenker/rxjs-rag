@@ -3,7 +3,7 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -107,10 +107,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -173,7 +174,7 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -283,10 +284,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -349,7 +351,7 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -458,10 +460,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -524,7 +527,7 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -628,10 +631,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -694,7 +698,7 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -820,10 +824,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -864,7 +869,7 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -979,10 +984,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1023,7 +1029,7 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
@@ -1113,10 +1119,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1175,7 +1182,7 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
@@ -1265,10 +1272,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1327,7 +1335,7 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
@@ -1418,10 +1426,11 @@
         "observation.hookPolicy": "configurable-notification-and-lifecycle",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1480,7 +1489,7 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
@@ -1569,10 +1578,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1631,7 +1641,7 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
@@ -1721,10 +1731,11 @@
         "observation.hookPolicy": "subscription-teardown",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1784,7 +1795,7 @@
     "id": "operator.take",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -1872,10 +1883,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "prefix-count",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -1967,7 +1979,7 @@
     "id": "operator.takeLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2055,10 +2067,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "suffix-count",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -2139,7 +2152,7 @@
     "id": "operator.takeUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
     "template": {
@@ -2228,10 +2241,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "notifier-next",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -2312,7 +2326,7 @@
     "id": "operator.takeWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
     "template": {
@@ -2400,10 +2414,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "continuation-predicate",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -2495,7 +2510,7 @@
     "id": "operator.first",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
     "template": {
@@ -2583,10 +2598,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "first-eligible",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -2678,7 +2694,7 @@
     "id": "operator.skip",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive count behavior separately documented.",
     "template": {
@@ -2766,10 +2782,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "skip-prefix-count",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -2872,7 +2889,7 @@
     "id": "operator.skipLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive identity variant separately documented.",
     "template": {
@@ -2960,10 +2977,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "skip-suffix-count",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -3044,7 +3062,7 @@
     "id": "operator.skipUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard notifier; ordinary event delivery; source and notifier lifecycle qualification for synchronous errors.",
     "template": {
@@ -3133,10 +3151,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "notifier-open",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -3206,7 +3225,7 @@
     "id": "operator.skipWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant predicate evaluation; supported Boolean and always-true type overloads qualified.",
     "template": {
@@ -3294,10 +3313,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "predicate-open",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -3378,7 +3398,7 @@
     "id": "operator.elementAt",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Finite nonnegative integer index; no-default vector; default variant and negative construction-time error separately documented.",
     "template": {
@@ -3466,10 +3486,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "positional-index",
         "state.memoryPolicy": "not-classified",
-        "comparison.policy": "not-classified"
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified"
       },
       "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -3550,7 +3571,7 @@
     "id": "operator.distinct",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Default identity key and no flush in vector; optional key selector and flush variants qualified.",
     "template": {
@@ -3638,10 +3659,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "seen-key-set",
-        "comparison.policy": "historical-membership"
+        "comparison.policy": "historical-membership",
+        "comparison.lengthAgreement": "notApplicable"
       },
       "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -3711,7 +3733,7 @@
     "id": "operator.distinctUntilChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Default strict equality and identity key vector; custom comparator/key selector behavior qualified; ordinary callback evaluation and downstream reentrancy.",
     "template": {
@@ -3799,10 +3821,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "last-emitted-key",
-        "comparison.policy": "last-emitted-key-comparison"
+        "comparison.policy": "last-emitted-key-comparison",
+        "comparison.lengthAgreement": "notApplicable"
       },
       "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -3883,7 +3906,7 @@
     "id": "operator.distinctUntilKeyChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Valid property lookup, default === in vector; custom property comparator and mutable reference behavior qualified.",
     "template": {
@@ -3971,10 +3994,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "last-emitted-value-property",
-        "comparison.policy": "last-emitted-property-comparison"
+        "comparison.policy": "last-emitted-property-comparison",
+        "comparison.lengthAgreement": "notApplicable"
       },
       "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -4044,7 +4068,7 @@
     "id": "operator.pairwise",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
     "scope": "Standard adjacent pairs, including repeated equal values and downstream reentrant next; values retained by reference.",
     "template": {
@@ -4132,10 +4156,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "previous-input",
-        "comparison.policy": "none-pair-construction"
+        "comparison.policy": "none-pair-construction",
+        "comparison.lengthAgreement": "notApplicable"
       },
       "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing.",
-      "registryVersion": "0.5.0"
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -4227,9 +4252,9 @@
     "id": "operator.sequenceEqual",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.0",
+    "dimensionRegistryVersion": "0.5.1",
     "validationStatus": "reviewed",
-    "scope": "Ordinary non-reentrant event delivery, symmetric equality comparator (default ===); asymmetric comparator orientation and subscription ordering separately qualified.",
+    "scope": "Ordinary non-reentrant event delivery; default strict equality or symmetric comparator. Known unequal-length false positive in RxJS 7.8.2; asymmetric comparator and subscription ordering qualified.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
       "ref": "main (snapshot)",
@@ -4249,7 +4274,7 @@
       "localBehaviorVariant": "Compare ordered sequences",
       "fundamentalConcept": "Positional equality and length agreement",
       "canonicalIntention": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
-      "behavioralDefinition": "Connect source then compareTo. Buffer unmatched arrivals in two FIFO queues, compare corresponding values when both are available. False comparator result or a new value against completed peer with no unmatched values emits false and completes. On both normal completions, emit whether remaining unmatched queue is empty. Errors propagate; no Boolean on cancellation.",
+      "behavioralDefinition": "Connect source then compareTo; buffer unmatched arrivals, compare corresponding positions as pairs become available. Mismatching pair or a new value against completed peer with empty buffer emits false and completes. At the second normal completion the implementation emits whether the other (first-completing) input's queue is empty; it does not test the last-completing input's queue. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. Errors propagate; no Boolean on cancellation.",
       "parameterization": "Required compareTo ObservableInput of T; optional comparator defaults to strict equality. Intended comparator symmetric. In 7.8.2 comparator receives newly arriving value first, buffered peer value second, so asymmetric comparators can depend on timing.",
       "apiIds": [
         "rxjs/operators:sequenceEqual",
@@ -4273,22 +4298,22 @@
       {
         "id": "SEQUENCEEQUAL-I01",
         "phrase": "compare ordered sequences",
-        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+        "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope."
       },
       {
         "id": "SEQUENCEEQUAL-I02",
         "phrase": "check whether two sequences are equal",
-        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+        "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope."
       },
       {
         "id": "SEQUENCEEQUAL-I03",
         "phrase": "compare expected and actual event traces",
-        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+        "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope."
       },
       {
         "id": "SEQUENCEEQUAL-I04",
         "phrase": "compare corresponding values and lengths",
-        "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope."
+        "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope."
       }
     ],
     "domainExamples": [
@@ -4296,7 +4321,7 @@
         "domain": "Verification",
         "businessIntention": "compare expected and actual event traces",
         "incoming": "Two sequences of test events",
-        "expected": "Emit false at detected mismatch, true only after both finish with equal ordered values."
+        "expected": "Intended: false on unequal ordered values/lengths, true on equality. Actual 7.8.2 can return true for unequal lengths under skew; do not use this binding alone as a verification oracle."
       }
     ],
     "semanticVector": {
@@ -4316,10 +4341,11 @@
         "observation.hookPolicy": "none-introduced",
         "boundary.control": "not-classified",
         "state.memoryPolicy": "unmatched-pair-queues",
-        "comparison.policy": "ordered-sequence-comparison"
+        "comparison.policy": "ordered-sequence-comparison",
+        "comparison.lengthAgreement": "known-false-positive"
       },
-      "qualification": "Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope.",
-      "registryVersion": "0.5.0"
+      "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope.",
+      "registryVersion": "0.5.1"
     },
     "semanticNeighbors": [
       {
@@ -4347,31 +4373,31 @@
       "comparisons": [
         {
           "neighborId": "operator.pairwise",
-          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectWhen": "Intend ordered-sequence comparison; binding requires a validated length-agreement scope or independent length verification.",
           "selectAlternativeWhen": "Expose each adjacent previous/current pair starting with the second source value.",
           "dimensionId": "state.memoryPolicy"
         },
         {
           "neighborId": "operator.distinct",
-          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectWhen": "Intend ordered-sequence comparison; binding requires a validated length-agreement scope or independent length verification.",
           "selectAlternativeWhen": "Forward the first occurrence of each key within the current history epoch.",
           "dimensionId": "state.memoryPolicy"
         },
         {
           "neighborId": "operator.distinctUntilChanged",
-          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectWhen": "Intend ordered-sequence comparison; binding requires a validated length-agreement scope or independent length verification.",
           "selectAlternativeWhen": "Emit the first value, then only values not suppressed by comparison with the last emitted key.",
           "dimensionId": "state.memoryPolicy"
         },
         {
           "neighborId": "operator.reduce",
-          "selectWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "selectWhen": "Intend ordered-sequence comparison; binding requires a validated length-agreement scope or independent length verification.",
           "selectAlternativeWhen": "Accumulate values and emit the final result on normal source completion.",
           "dimensionId": "value.action"
         }
       ],
-      "positiveSelectionRule": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths. Two data inputs, no scheduler/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. True requires both normal completions with no unmatched values; false on mismatching pair, new next against completed empty peer, or both completions with unmatched values. If already buffered excess exists when peer completes, implementation can still wait for later next/second completion; do not promise earliest theoretically possible false. Comparator arguments are newly arriving then buffered peer, not fixed source/compareTo order. Source subscribes first; compareTo subscription is attempted even if source synchronously terminated, using closed child if output already closed. Error/cancellation tears down active connections, no equality result guaranteed. Symmetric comparator and non-reentrant notification scope.",
-      "exclusionRule": "Need unordered set equality, elementwise output, matching by timestamp, or a guaranteed answer from nonterminating sources.",
+      "positiveSelectionRule": "Candidate for ordered-sequence comparison only within a validated scope that rules out the known length discrepancy (or with independent length verification). Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope.",
+      "exclusionRule": "Need unordered set equality, elementwise output, matching by timestamp, or a guaranteed answer from nonterminating sources. Also exclude this binding alone when correct length-sensitive equality across arbitrary relative completion orders is required.",
       "ambiguityRule": "Does equality mean order and multiplicity or only membership? Are both sources expected to complete? Can their arrival rates diverge? Is the comparator symmetric?",
       "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/sequenceEqual-spec.ts"
     },
@@ -4394,7 +4420,7 @@
       "profileOperator": null,
       "profileStatus": "missing-in-snapshot",
       "topologyImplementation": "implementation:sequenceEqual",
-      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-04 runtime tests authored. CI verification pending at authoring. Legacy profile missing in imported snapshot; no fabricated fingerprint."
+      "validationNote": "Pinned source and upstream tests reviewed; missing legacy profile explicit. Initial OP-04 CI reproduced a mismatch against the intended equality contract: https://github.com/hansschenker/rxjs-rag/actions/runs/48934773185. Characterization test preserves the observed false positive rather than claiming intended correctness. Re-run pending."
     }
   }
 ]

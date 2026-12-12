@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.5.0 · OP-04 reviewed 2026-12-12**
+**RxJS 7.8.2 · Semantic registry 0.5.1 · OP-04 reviewed 2026-12-12**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -108,7 +108,7 @@ OP-03 adds skip, skipLast, skipUntil, skipWhile and elementAt. Registry 0.4.0 ex
 
 ## OP-04 — Memory, equality and adjacency
 
-OP-04 adds distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise and sequenceEqual. Registry 0.5.0 adds `state.memoryPolicy` and `comparison.policy`; earlier records are explicitly not-classified on these dimensions, with previous values intact. Set membership differs from strict equality. Last emitted comparison reference differs from previous source input. Sequence comparison pairs by index, not time, and requires both completions for true. The imported graph/profile snapshots remain unchanged; sequenceEqual's missing fingerprint is explicit. [OP-04 report](docs/OP-04.md).
+OP-04 adds distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise and sequenceEqual. Registry 0.5.1 adds `state.memoryPolicy`, `comparison.policy` and `comparison.lengthAgreement`; earlier records are explicitly not-classified on these dimensions, with previous values intact. Set membership differs from strict equality. Last emitted comparison reference differs from previous source input. Sequence comparison pairs by index, not time, and requires both completions for true, but the pinned 7.8.2 implementation can incorrectly report true for unequal lengths under particular completion order. See [counterexample and verification](docs/OP-04.md#known-implementation-discrepancy--sequenceequal). The imported graph/profile snapshots remain unchanged; sequenceEqual's missing fingerprint is explicit. [OP-04 report](docs/OP-04.md).
 
 ## Validation and coverage
 

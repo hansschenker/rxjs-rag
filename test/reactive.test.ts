@@ -486,7 +486,7 @@ test('OP-04 sequenceEqual true requires both completion; false on mismatch; subs
   expectSubscriptions(e.subscriptions).toBe('^--!');expectSubscriptions(g.subscriptions).toBe('^----!');
  });
 });
-test('OP-04 sequenceEqual skew, length and order, empty, pending and cancellation',()=>{
+test('OP-04 sequenceEqual length characterization (known 7.8.2 false positive), pending and cancellation',()=>{
  const outcomes:unknown[]=[];
  EMPTY.pipe(sequenceEqual(EMPTY)).subscribe(v=>outcomes.push(v));
  of(1,2).pipe(sequenceEqual(of(2,1))).subscribe(v=>outcomes.push(v));
@@ -495,8 +495,14 @@ test('OP-04 sequenceEqual skew, length and order, empty, pending and cancellatio
  assert.deepEqual(outcomes,[true,false,false,false]);
  new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
   const a=cold('-a-b-c----|');const b=cold('-----a-|');
-  // Excess was buffered before peer completed; false is decided when both complete.
-  expectObservable(a.pipe(sequenceEqual(b))).toBe('----------(f|)',{f:false});
+  // Intended contract: false (different lengths). Actual 7.8.2: true, because only
+  // the earlier-completing peer's queue is checked. Characterization, not conformance.
+  expectObservable(a.pipe(sequenceEqual(b))).toBe('----------(t|)',{t:true});
+  const longerFirst=cold('-a-b-c-|');const shorterLast=cold('-----a----|');
+  expectObservable(longerFirst.pipe(sequenceEqual(shorterLast))).toBe('----------(f|)',{f:false});
+  // The defect also occurs when compareTo, not source, is the longer last-completing input.
+  const shortSource=cold('-----a-|');const longPeer=cold('-a-b-c----|');
+  expectObservable(shortSource.pipe(sequenceEqual(longPeer))).toBe('----------(t|)',{t:true});
   expectSubscriptions(a.subscriptions).toBe('^---------!');expectSubscriptions(b.subscriptions).toBe('^------!');
   const c=cold('-a-b-c-----');const d=cold('-----a-|');
   expectObservable(c.pipe(sequenceEqual(d)),'----------!').toBe('-----------');

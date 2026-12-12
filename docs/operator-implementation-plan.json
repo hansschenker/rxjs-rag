@@ -345,7 +345,9 @@
           "retrieval": "baseline and OP-01 through OP-04 assertions passed in authoring JavaScript runtime",
           "rxjsRuntime": "pending CI",
           "typecheck": "pending CI",
-          "scope": "Documented default and qualified key/comparator/flush variants; sequence comparison ordinary non-reentrant scope."
+          "scope": "Documented default and qualified key/comparator/flush variants; sequence comparison ordinary non-reentrant scope.",
+          "initialCiRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/48934773185",
+          "initialRuntimeFailure": "sequenceEqual returned true for unequal-length inputs with excess on last-completing side; known discrepancy recorded; characterization retest pending."
         }
       },
       {

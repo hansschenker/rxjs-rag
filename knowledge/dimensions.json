@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.5.0",
+  "schemaVersion": "0.5.1",
   "scope": "Provisional versioned registry for twenty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
@@ -161,7 +161,15 @@
         "none-pair-construction",
         "ordered-sequence-comparison"
       ],
-      "meaning": "OP-04 comparison reference and purpose. Historical set membership, last emitted key/property, adjacent tuple construction without comparison, or equality of ordered sequences. Comparator parameterizations and equality semantics are scoped in each RKU."
+      "meaning": "OP-04 comparison reference and purpose. Historical set membership, last emitted key/property, adjacent tuple construction without comparison, or equality of ordered sequences. Comparator parameterizations and equality semantics are scoped in each RKU. The sequence-comparison policy names the intended strategy; it does not guarantee correct length agreement. Consult comparison.lengthAgreement and the pinned RKU qualification."
+    },
+    "comparison.lengthAgreement": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "known-false-positive"
+      ],
+      "meaning": "Explicit length-agreement evidence for sequence comparison. RxJS 7.8.2 sequenceEqual can emit true for unequal lengths if the last-completing side retains unmatched values. Not an assertion that all comparisons fail. NotApplicable for non-sequence comparisons; earlier records unclassified."
     }
   }
 }

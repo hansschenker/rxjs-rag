@@ -178,6 +178,8 @@ function runOP04Suite(kb){
  check("adjacency uses input not emitted reference",retrieve(kb,{query:"pairwise",constraints:{"state.memoryPolicy":"last-emitted-value-property"}}).status==="no-compatible-candidate");
  const s=retrieve(kb,{query:"sequenceEqual"}).candidates[0];
  check("two data inputs",s.rku.semanticIdentity.externalTopology==="2 → 1");
+ check("known length discrepancy queryable",retrieve(kb,{query:"",constraints:{"comparison.lengthAgreement":"known-false-positive"}}).candidates[0]?.rku.id==="operator.sequenceEqual");
+ check("length discrepancy explicit in selection exclusion",s.rku.semanticDiscriminators.exclusionRule.includes("correct length-sensitive equality"));
  if(!kb.profiles.some(p=>p.operator==="sequenceEqual")){
   check("missing legacy profile explicit",s.legacyProfile===null&&s.rku.evidence.profileStatus==="missing-in-snapshot");
   const bad=JSON.parse(JSON.stringify(kb));delete bad.rkus.find(r=>r.id==="operator.sequenceEqual").evidence.profileStatus;
