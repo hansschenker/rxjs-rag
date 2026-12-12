@@ -481,7 +481,7 @@
       "declaredName": "elementAt",
       "sourcePath": "src/internal/operators/elementAt.ts",
       "declarationRef": "src/internal/operators/elementAt.ts#elementAt",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1011,7 +1011,7 @@
       "declaredName": "skip",
       "sourcePath": "src/internal/operators/skip.ts",
       "declarationRef": "src/internal/operators/skip.ts#skip",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1021,7 +1021,7 @@
       "declaredName": "skipLast",
       "sourcePath": "src/internal/operators/skipLast.ts",
       "declarationRef": "src/internal/operators/skipLast.ts#skipLast",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1031,7 +1031,7 @@
       "declaredName": "skipUntil",
       "sourcePath": "src/internal/operators/skipUntil.ts",
       "declarationRef": "src/internal/operators/skipUntil.ts#skipUntil",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1041,7 +1041,7 @@
       "declaredName": "skipWhile",
       "sourcePath": "src/internal/operators/skipWhile.ts",
       "declarationRef": "src/internal/operators/skipWhile.ts#skipWhile",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2551,7 +2551,7 @@
       "declaredName": "elementAt",
       "sourcePath": "src/internal/operators/elementAt.ts",
       "declarationRef": "src/internal/operators/elementAt.ts#elementAt",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3311,7 +3311,7 @@
       "declaredName": "skip",
       "sourcePath": "src/internal/operators/skip.ts",
       "declarationRef": "src/internal/operators/skip.ts#skip",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3321,7 +3321,7 @@
       "declaredName": "skipLast",
       "sourcePath": "src/internal/operators/skipLast.ts",
       "declarationRef": "src/internal/operators/skipLast.ts#skipLast",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3331,7 +3331,7 @@
       "declaredName": "skipUntil",
       "sourcePath": "src/internal/operators/skipUntil.ts",
       "declarationRef": "src/internal/operators/skipUntil.ts#skipUntil",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3341,7 +3341,7 @@
       "declaredName": "skipWhile",
       "sourcePath": "src/internal/operators/skipWhile.ts",
       "declarationRef": "src/internal/operators/skipWhile.ts#skipWhile",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

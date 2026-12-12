@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -263,4 +263,125 @@ test('OP-02 reentrant take never forwards beyond its count',()=>{
  const s=new Subject<number>();const seen:number[]=[];let complete=0;
  s.pipe(take(1)).subscribe({next:v=>{seen.push(v);s.next(2)},complete:()=>complete++});
  s.next(1);s.next(3);assert.deepEqual(seen,[1]);assert.equal(complete,1);
+});
+
+test('OP-03 complementary prefix/suffix policies preserve distinct lifetimes',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|',{a:1,b:2,c:3,d:4});
+  expectObservable(s.pipe(skip(2))).toBe('-----c-d-|',{c:3,d:4});
+  expectObservable(s.pipe(skipLast(2))).toBe('-----a-b-|',{a:1,b:2});
+  expectObservable(s.pipe(take(2))).toBe('-a-(b|)',{a:1,b:2});
+  expectObservable(s.pipe(takeLast(2))).toBe('---------(cd|)',{c:3,d:4});
+  expectSubscriptions(s.subscriptions).toBe(['^--------!','^--------!','^--!','^--------!']);
+ });
+});
+test('OP-03 zero/negative counts, short/empty sources and state per connection',()=>{
+ let connections=0;const s=defer(()=>{connections++;return of(1,2,3)});
+ for(const op of [skip(0),skip(-1),skipLast(0),skipLast(-1)]){
+  const out:unknown[]=[];s.pipe(op).subscribe({next:v=>out.push(v),complete:()=>out.push('complete')});
+  assert.deepEqual(out,[1,2,3,'complete']);
+ }
+ assert.equal(connections,4);
+ assert.equal(s.pipe(skipLast(0)),s);
+ for(const op of [skip(3),skip(5),skipLast(3),skipLast(5)]){
+  const out:unknown[]=[];s.pipe(op).subscribe({next:v=>out.push(v),complete:()=>out.push('complete')});
+  assert.deepEqual(out,['complete']);
+  out.length=0;EMPTY.pipe(op).subscribe({next:v=>out.push(v),complete:()=>out.push('complete')});
+  assert.deepEqual(out,['complete']);
+ }
+ for(const [op,expected] of [[skip(1),[2,3]],[skipLast(1),[1,2]]] as const){
+  const a:unknown[]=[],b:unknown[]=[];s.pipe(op).subscribe(v=>a.push(v));s.pipe(op).subscribe(v=>b.push(v));
+  assert.deepEqual(a,expected);assert.deepEqual(b,expected);
+ }
+});
+test('OP-03 count lag emits on non-completing sources; no suffix flush on error or cancel',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-----');
+  expectObservable(s.pipe(skipLast(2)),'----------!').toBe('-----a-b---');
+  expectSubscriptions(s.subscriptions).toBe('^---------!');
+  const failed=cold('-a-b-c-#');
+  expectObservable(failed.pipe(skipLast(2))).toBe('-----a-#');
+  expectObservable(failed.pipe(skip(5))).toBe('-------#');
+  const shorter=cold('-a-b-|');
+  expectObservable(shorter.pipe(skipLast(3))).toBe('-----|');
+  expectObservable(NEVER.pipe(skipLast(1)),'----!').toBe('-----');
+ });
+});
+test('OP-03 skipLast ring update precedes reentrant output',()=>{
+ const s=new Subject<number>();const values:number[]=[];
+ s.pipe(skipLast(1)).subscribe(v=>{values.push(v);if(v===1)s.next(3)});
+ s.next(1);s.next(2);s.next(4);s.complete();
+ assert.deepEqual(values,[1,2,3]);
+});
+test('OP-03 skipUntil opens once and releases only notifier at the boundary',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|');const gate=cold('----x-y|');
+  expectObservable(s.pipe(skipUntil(gate))).toBe('-----c-d-|');
+  expectSubscriptions(s.subscriptions).toBe('^--------!');
+  expectSubscriptions(gate.subscriptions).toBe('^---!');
+  const s2=cold('-a-b-|');const empty=cold('--|');
+  expectObservable(s2.pipe(skipUntil(empty))).toBe('-----|');
+  expectSubscriptions(s2.subscriptions).toBe('^----!');
+  expectSubscriptions(empty.subscriptions).toBe('^-!');
+  const s3=cold('-a-b-c-|');const failed=cold('----#');
+  expectObservable(s3.pipe(skipUntil(failed))).toBe('----#');
+  expectSubscriptions(s3.subscriptions).toBe('^---!');
+  const s4=cold('-a-|');const late=cold('-------x|');
+  expectObservable(s4.pipe(skipUntil(late))).toBe('---|');
+  expectSubscriptions(late.subscriptions).toBe('^--!');
+  const s5=cold('-a-b-c-d-');const waiting=cold('----------x');
+  expectObservable(s5.pipe(skipUntil(waiting)),'------!').toBe('-------');
+  expectSubscriptions(s5.subscriptions).toBe('^-----!');
+  expectSubscriptions(waiting.subscriptions).toBe('^-----!');
+ });
+});
+test('OP-03 synchronous skipUntil and independent gate per connection',()=>{
+ const values:unknown[]=[];let connections=0;
+ const s=defer(()=>{connections++;return of(1,2,3)});
+ s.pipe(skipUntil(of(undefined))).subscribe(v=>values.push(v));assert.deepEqual(values,[1,2,3]);
+ values.length=0;s.pipe(skipUntil(EMPTY)).subscribe({next:v=>values.push(v),complete:()=>values.push('complete')});
+ assert.deepEqual(values,['complete']);assert.equal(connections,2);
+ const error=new Error('notifier');let failure:unknown;
+ s.pipe(skipUntil(throwError(()=>error))).subscribe({next:()=>assert.fail('unexpected value'),error:e=>failure=e});
+ assert.equal(failure,error);
+ const data=new Subject<number>(),gate=new Subject<void>();const flow=data.pipe(skipUntil(gate));
+ const a:number[]=[],b:number[]=[];const sa=flow.subscribe(v=>a.push(v));data.next(1);gate.next();data.next(2);
+ const sb=flow.subscribe(v=>b.push(v));data.next(3);gate.next();data.next(4);sa.unsubscribe();sb.unsubscribe();
+ assert.deepEqual(a,[2,3,4]);assert.deepEqual(b,[4]);
+});
+test('OP-03 skipWhile includes first false value and never retests after opening',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|',{a:1,b:2,c:5,d:1});
+  expectObservable(s.pipe(skipWhile(v=>v<5))).toBe('-----c-d-|',{c:5,d:1});
+  expectObservable(s.pipe(takeWhile(v=>v<5))).toBe('-a-b-|',{a:1,b:2});
+  expectSubscriptions(s.subscriptions).toBe(['^--------!','^----!']);
+ });
+ const indices:number[]=[];const values:number[]=[];
+ const flow=of(1,2,5,1,2).pipe(skipWhile((v,i)=>{indices.push(i);return v<5}));
+ flow.subscribe(v=>values.push(v));flow.subscribe(v=>values.push(v));
+ assert.deepEqual(indices,[0,1,2,0,1,2]);assert.deepEqual(values,[5,1,2,5,1,2]);
+ const error=new Error('predicate');let got:unknown;
+ of(1).pipe(skipWhile(()=>{throw error})).subscribe({error:e=>got=e});assert.equal(got,error);
+});
+test('OP-03 elementAt index, absence/default, construction error and early teardown',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const s=cold('-a-b-c-d-|');expectObservable(s.pipe(elementAt(2))).toBe('-----(c|)');
+  expectSubscriptions(s.subscriptions).toBe('^----!');
+  const nonending=cold('-a-b------');expectObservable(nonending.pipe(elementAt(5)),'------!').toBe('-------');
+  expectSubscriptions(nonending.subscriptions).toBe('^-----!');
+ });
+ assert.throws(()=>elementAt(-1),ArgumentOutOfRangeError);
+ assert.throws(()=>elementAt(-1,0),ArgumentOutOfRangeError);
+ const errors:unknown[]=[],values:unknown[]=[];
+ EMPTY.pipe(elementAt(0)).subscribe({error:e=>errors.push(e)});
+ of(1,2).pipe(elementAt(2)).subscribe({error:e=>errors.push(e)});
+ assert.equal(errors.length,2);assert.ok(errors.every(e=>e instanceof ArgumentOutOfRangeError));
+ EMPTY.pipe(elementAt(0,undefined)).subscribe(v=>values.push(v));
+ of(1,2).pipe(elementAt(4,0)).subscribe(v=>values.push(v));
+ of(1,2).pipe(elementAt(0)).subscribe(v=>values.push(v));assert.deepEqual(values,[undefined,0,1]);
+ const failure=new Error('source');let got:unknown;
+ throwError(()=>failure).pipe(elementAt(2,0)).subscribe({error:e=>got=e,next:()=>assert.fail('unexpected default')});
+ assert.equal(got,failure);
+ const flow=of(1,2,3).pipe(elementAt(1));const a:number[]=[],b:number[]=[];
+ flow.subscribe(v=>a.push(v));flow.subscribe(v=>b.push(v));assert.deepEqual(a,[2]);assert.deepEqual(b,[2]);
 });

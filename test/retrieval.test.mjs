@@ -122,3 +122,32 @@ function runOP02Suite(kb){
  check("previous records not falsely classified",retrieve(kb,{query:"map",constraints:{"boundary.control":"prefix-count"}}).status==="no-compatible-candidate");
 }
 test('OP-02 boundary selection and lifetime retrieval',()=>runOP02Suite(loadKnowledge()));
+
+function runOP03Suite(kb){
+ const check=(name,condition)=>{if(!condition)throw Error("OP-03: "+name);};
+ const cases=[
+ ["skip","ignore initial warmup readings","skip-prefix-count","source-completion","per-source-next-after-opening","take"],
+ ["skipLast","exclude trailing records","skip-suffix-count","source-completion","per-source-next-after-count-lag","takeLast"],
+ ["skipUntil","start forwarding when ready signal arrives","notifier-open","source-completion","per-source-next-after-opening","takeUntil"],
+ ["skipWhile","ignore readings until first safe reading","predicate-open","source-completion","per-source-next-after-opening","takeWhile"],
+ ["elementAt","return the third reading","positional-index","position-or-source-range-error","positional-next","first"]
+ ];
+ check("knowledge integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,control,completion,emission,dual] of cases){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const selected=retrieve(kb,{query:"",constraints:{"boundary.control":control,"termination.completionPolicy":completion,"value.emissionPolicy":emission}});
+  check(op+" scoped discriminator",selected.status==="constraint-match-within-corpus"&&selected.candidates[0].rku.id==="operator."+op);
+  check(op+" conflicting dual constraint",retrieve(kb,{query:dual,constraints:{"boundary.control":control}}).status==="no-compatible-candidate");
+  check(op+" pinned API functions",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function"));
+  check(op+" graph and provenance",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
+  check(op+" bidirectional neighbor",exact.candidates[0].rku.semanticNeighbors.some(n=>n.id==="operator."+dual)&&retrieve(kb,{query:dual}).candidates[0].rku.semanticNeighbors.some(n=>n.id==="operator."+op));
+ }
+ const broad=retrieve(kb,{query:"",constraints:{"value.emissionPolicy":"per-source-next-after-opening"},limit:1});
+ check("opening gate remains ambiguous",broad.status==="ambiguous"&&broad.candidateCount===3&&broad.truncated);
+ check("suffix lag is not scheduling",retrieve(kb,{query:"skipLast",constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
+ check("positional absence differs from first",retrieve(kb,{query:"elementAt",constraints:{"termination.errorPolicy":"propagate-or-empty-error"}}).status==="no-compatible-candidate");
+ check("opening gate does not close on notifier next",retrieve(kb,{query:"skipUntil",constraints:{"termination.completionPolicy":"source-or-notifier-next"}}).status==="no-compatible-candidate");
+}
+test('OP-03 skipping and positional selection retrieval',()=>runOP03Suite(loadKnowledge()));

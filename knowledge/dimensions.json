@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.3.0",
-  "scope": "Provisional versioned registry for sixteen reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the boundary dimension was not classified for an earlier scope. Absent query constraints are unspecified. Scoped variants, not arbitrary user functions.",
+  "schemaVersion": "0.4.0",
+  "scope": "Provisional versioned registry for twenty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the boundary dimension was not classified for an earlier scope. Absent query constraints are unspecified. Scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -16,9 +16,12 @@
         "per-inner-next",
         "per-matching-source-next",
         "no-next",
-        "first-eligible-next"
+        "first-eligible-next",
+        "per-source-next-after-opening",
+        "per-source-next-after-count-lag",
+        "positional-next"
       ],
-      "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases."
+      "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time."
     },
     "time.trigger": {
       "values": [
@@ -63,16 +66,18 @@
         "source-or-prefix-count",
         "source-or-notifier-next",
         "source-or-predicate-failure",
-        "first-eligible-or-source-empty-error"
+        "first-eligible-or-source-empty-error",
+        "position-or-source-range-error"
       ],
-      "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope."
+      "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope."
     },
     "termination.errorPolicy": {
       "values": [
         "propagate-and-teardown",
-        "propagate-or-empty-error"
+        "propagate-or-empty-error",
+        "propagate-or-range-error"
       ],
-      "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default)."
+      "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
     "sharing.introducesSharing": {
       "values": [
@@ -119,9 +124,14 @@
         "suffix-count",
         "notifier-next",
         "continuation-predicate",
-        "first-eligible"
+        "first-eligible",
+        "skip-prefix-count",
+        "skip-suffix-count",
+        "notifier-open",
+        "predicate-open",
+        "positional-index"
       ],
-      "meaning": "OP-02 boundary discriminator: prefix and suffix count, external next signal, predicate continuation, or first eligible value. Earlier RKUs are not-classified, not asserted to lack boundaries. Does not imply duration or physical cancellation."
+      "meaning": "OP-02/03 boundary discriminator: retain prefix/suffix by count; close on notifier next or predicate failure; select first eligible; discard prefix/suffix by count; open on notifier next or predicate failure; select zero-based position. Earlier unclassified RKUs are not asserted to lack boundaries. Does not imply duration or physical cancellation."
     }
   }
 }
