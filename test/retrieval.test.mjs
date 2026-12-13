@@ -386,3 +386,17 @@ test('OP-11 buffer boundaries, membership and flush retrieval',()=>{
  check("time scheduling only in this family",retrieve(kb,{query:"",constraints:{"value.action":"collect-batches","time.introducesScheduling":true}}).candidates[0]?.rku.id==="operator.bufferTime");
  check("terminal collection distinct",retrieve(kb,{query:"toArray",constraints:{"value.action":"collect-batches"}}).status==="no-compatible-candidate");
 });
+
+test('OP-11 systematic Batch semantic names are discovery vocabulary, not API exports',()=>{
+ const kb=loadKnowledge();
+ const check=(name,condition)=>{if(!condition)throw Error("OP-11 semantic naming: "+name);};
+ for(const [semanticName,apiName,release] of [["batchSignal","buffer","persistent-control-next"],["batchCount","bufferCount","count-threshold"],["batchTime","bufferTime","duration-or-max-count"],["batchToggle","bufferToggle","per-opening-control-next"],["batchWhen","bufferWhen","regenerated-control-next"],["bufferSignal","buffer","persistent-control-next"]]){
+  const result=retrieve(kb,{query:semanticName});
+  check(semanticName+" unique discovery",result.status==="candidate"&&result.candidateCount===1&&result.candidates[0].rku.id==="operator."+apiName);
+  check(semanticName+" real bindings",result.apiMatches.length===0&&result.candidates[0].api.length===2&&result.candidates[0].api.every(e=>e.name===apiName&&e.kind==="function"));
+  check(semanticName+" not API",lookupApi(kb,semanticName).length===0);
+  const resolved=retrieve(kb,{query:semanticName,constraints:{"value.action":"collect-batches","buffering.releasePolicy":release}});
+  check(semanticName+" scoped resolution",resolved.status==="constraint-match-within-corpus"&&resolved.candidates[0].rku.id==="operator."+apiName);
+ }
+ check("unreviewed Chunk semantic name stays unresolved",retrieve(kb,{query:"chunkSignal"}).status==="no-match");
+});

@@ -140,7 +140,7 @@ OP-10 adds mergeScan, switchScan, expand, groupBy and zipAll. Registry 0.12.0 di
 
 ## OP-11 — Buffering and batch construction
 
-OP-11 adds buffer, bufferCount, bufferTime, bufferToggle and bufferWhen. Registry 0.13.0 distinguishes opening, release, membership and empty-array behavior. Normal Data Source completion flushes active buffers; Control Source completion does not itself release. [OP-11 report](docs/OP-11.md).
+OP-11 adds buffer, bufferCount, bufferTime, bufferToggle and bufferWhen. Registry 0.13.0 distinguishes opening, release, membership and empty-array behavior. Normal Data Source completion flushes active buffers; Control Source completion does not itself release. Systematic semantic vocabulary: batchSignal, batchCount, batchTime, batchToggle, batchWhen (actual RxJS API bindings unchanged). [OP-11 report](docs/OP-11.md).
 
 ## Validation and coverage
 

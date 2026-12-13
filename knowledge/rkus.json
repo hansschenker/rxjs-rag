@@ -11578,7 +11578,7 @@
       ],
       "familyId": "BND",
       "strategyId": "BND.Signal",
-      "localBehaviorVariant": "Collect until an external release signal",
+      "localBehaviorVariant": "batchSignal — Collect until an external release signal",
       "fundamentalConcept": "Persistent external closing Control Source",
       "canonicalIntention": "Batch incoming values whenever an external control signal arrives.",
       "behavioralDefinition": "Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced.",
@@ -11598,6 +11598,14 @@
           "flush pending values on a save click"
         ],
         "meaning": "Batch incoming values whenever an external control signal arrives."
+      },
+      {
+        "cluster": "Systematic semantic names",
+        "terms": [
+          "batchSignal",
+          "bufferSignal"
+        ],
+        "meaning": "batchSignal is the technology-neutral Batch family + Strategy name for persistent external release signal. bufferSignal is an alternate mechanism-oriented semantic name. The concrete RxJS 7.8.2 binding remains buffer; these names are retrieval vocabulary, not public API exports."
       }
     ],
     "semanticIntentions": [
@@ -11790,7 +11798,7 @@
       ],
       "familyId": "BND",
       "strategyId": "BND.Count",
-      "localBehaviorVariant": "Collect values in count-based batches",
+      "localBehaviorVariant": "batchCount — Collect values in count-based batches",
       "fundamentalConcept": "Count-based allocation and release",
       "canonicalIntention": "Batch values by a fixed number of arrivals with a configurable starting stride.",
       "behavioralDefinition": "At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay.",
@@ -11810,6 +11818,13 @@
           "collect values in count-based batches"
         ],
         "meaning": "Batch values by a fixed number of arrivals with a configurable starting stride."
+      },
+      {
+        "cluster": "Systematic semantic names",
+        "terms": [
+          "batchCount"
+        ],
+        "meaning": "batchCount is the technology-neutral Batch family + Strategy name for count threshold with configured starting stride. The concrete RxJS 7.8.2 binding remains bufferCount; these names are retrieval vocabulary, not public API exports."
       }
     ],
     "semanticIntentions": [
@@ -12002,7 +12017,7 @@
       ],
       "familyId": "BND",
       "strategyId": "BND.Time",
-      "localBehaviorVariant": "Collect values in scheduled time batches",
+      "localBehaviorVariant": "batchTime — Collect values in scheduled time batches",
       "fundamentalConcept": "Scheduler-owned duration and optional count cap",
       "canonicalIntention": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
       "behavioralDefinition": "Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay.",
@@ -12022,6 +12037,13 @@
           "flush telemetry every five seconds"
         ],
         "meaning": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size."
+      },
+      {
+        "cluster": "Systematic semantic names",
+        "terms": [
+          "batchTime"
+        ],
+        "meaning": "batchTime is the technology-neutral Batch family + Strategy name for scheduled duration, optional interval and size cap. The concrete RxJS 7.8.2 binding remains bufferTime; these names are retrieval vocabulary, not public API exports."
       }
     ],
     "semanticIntentions": [
@@ -12216,7 +12238,7 @@
       ],
       "familyId": "BND",
       "strategyId": "BND.Toggle",
-      "localBehaviorVariant": "Collect between independently signaled openings and closings",
+      "localBehaviorVariant": "batchToggle — Collect between independently signaled openings and closings",
       "fundamentalConcept": "Independent opening and per-buffer closing Control Sources",
       "canonicalIntention": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
       "behavioralDefinition": "Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array.",
@@ -12236,6 +12258,13 @@
           "open and close multiple collection scopes"
         ],
         "meaning": "Open a separate collection on each opening signal and close it using a control input selected for that opening."
+      },
+      {
+        "cluster": "Systematic semantic names",
+        "terms": [
+          "batchToggle"
+        ],
+        "meaning": "batchToggle is the technology-neutral Batch family + Strategy name for independent opening signals and associated closing controls. The concrete RxJS 7.8.2 binding remains bufferToggle; these names are retrieval vocabulary, not public API exports."
       }
     ],
     "semanticIntentions": [
@@ -12429,7 +12458,7 @@
       ],
       "familyId": "BND",
       "strategyId": "BND.Closing",
-      "localBehaviorVariant": "Collect with a regenerated closing signal",
+      "localBehaviorVariant": "batchWhen — Collect with a regenerated closing signal",
       "fundamentalConcept": "Sequential regeneration of the closing Control Source",
       "canonicalIntention": "Maintain one collection and select a fresh closing input each time it is opened.",
       "behavioralDefinition": "Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced.",
@@ -12449,6 +12478,13 @@
           "choose a new closing signal for every batch"
         ],
         "meaning": "Maintain one collection and select a fresh closing input each time it is opened."
+      },
+      {
+        "cluster": "Systematic semantic names",
+        "terms": [
+          "batchWhen"
+        ],
+        "meaning": "batchWhen is the technology-neutral Batch family + Strategy name for regenerated closing control for each batch. The concrete RxJS 7.8.2 binding remains bufferWhen; these names are retrieval vocabulary, not public API exports."
       }
     ],
     "semanticIntentions": [
