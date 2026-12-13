@@ -211,7 +211,7 @@
       "declaredName": "auditTime",
       "sourcePath": "src/internal/operators/auditTime.ts",
       "declarationRef": "src/internal/operators/auditTime.ts#auditTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -421,7 +421,7 @@
       "declaredName": "delay",
       "sourcePath": "src/internal/operators/delay.ts",
       "declarationRef": "src/internal/operators/delay.ts#delay",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -431,7 +431,7 @@
       "declaredName": "delayWhen",
       "sourcePath": "src/internal/operators/delayWhen.ts",
       "declarationRef": "src/internal/operators/delayWhen.ts#delayWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -941,7 +941,7 @@
       "declaredName": "sample",
       "sourcePath": "src/internal/operators/sample.ts",
       "declarationRef": "src/internal/operators/sample.ts#sample",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -951,7 +951,7 @@
       "declaredName": "sampleTime",
       "sourcePath": "src/internal/operators/sampleTime.ts",
       "declarationRef": "src/internal/operators/sampleTime.ts#sampleTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2231,7 +2231,7 @@
       "declaredName": "auditTime",
       "sourcePath": "src/internal/operators/auditTime.ts",
       "declarationRef": "src/internal/operators/auditTime.ts#auditTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2491,7 +2491,7 @@
       "declaredName": "delay",
       "sourcePath": "src/internal/operators/delay.ts",
       "declarationRef": "src/internal/operators/delay.ts#delay",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2501,7 +2501,7 @@
       "declaredName": "delayWhen",
       "sourcePath": "src/internal/operators/delayWhen.ts",
       "declarationRef": "src/internal/operators/delayWhen.ts#delayWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3231,7 +3231,7 @@
       "declaredName": "sample",
       "sourcePath": "src/internal/operators/sample.ts",
       "declarationRef": "src/internal/operators/sample.ts#sample",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3241,7 +3241,7 @@
       "declaredName": "sampleTime",
       "sourcePath": "src/internal/operators/sampleTime.ts",
       "declarationRef": "src/internal/operators/sampleTime.ts#sampleTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

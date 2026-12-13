@@ -447,3 +447,31 @@ test('OP-13 temporal control, renewal, release and completion retrieval',()=>{
  check("control work not domain inner policy",retrieve(kb,{query:"debounce",constraints:{"concurrency.innerPolicy":"only-latest"}}).status==="no-compatible-candidate");
  check("dynamic duration does not introduce scheduler",retrieve(kb,{query:"debounce",constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
 });
+
+test('OP-14 gating versus shifting, trigger ownership and occurrence preservation retrieval',()=>{
+ const kb=loadKnowledge(), check=(n,c)=>{if(!c)throw Error("OP-14: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,form,behavior,pending,value,loss] of [
+ ["auditTime","fixed-scheduled-duration","gating","single-latest-slot","no","potentially-lossy"],
+ ["sample","persistent-observable-input","gating","single-latest-slot","no","potentially-lossy"],
+ ["sampleTime","periodic-scheduled-control","gating","single-latest-slot","no","potentially-lossy"],
+ ["delay","fixed-scheduled-duration-or-date","shifting","independent-per-value-controls","no","non-lossy-on-normal-drain"],
+ ["delayWhen","selected-observable-input","shifting","independent-per-value-controls","yes","control-dependent"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op}), c=exact.candidates[0];
+  check(op+" exact",exact.status==="candidate"&&c.rku.id==="operator."+op&&c.api.length===2&&c.api.every(a=>a.kind==="function"));
+  check(op+" evidence",c.rku.evidence.upstreamTest.ref==="7.8.2"&&c.legacyProfile!==null&&c.topology.edges.some(e=>e.relation==="realizes"&&e.to===c.rku.semanticIdentity.strategyId));
+  const constraints={"temporal.controlForm":form,"temporal.behavior":behavior,"temporal.pendingPolicy":pending,"sensitivity.value":value,"sensitivity.time":"yes","preservation.occurrences":loss};
+  // auditTime shares the fixed-duration gating form with other fixed gates.
+  if(op==="auditTime")constraints["temporal.releasePolicy"]="latest-on-active-boundary-next";
+  const scoped=retrieve(kb,{query:"",constraints});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:c.rku.semanticVocabulary[0].terms[0]}).candidates.some(x=>x.rku.id===c.rku.id));
+ }
+ const shifts=retrieve(kb,{query:"",constraints:{"temporal.behavior":"shifting"}});
+ check("shifting requires control form",shifts.status==="ambiguous"&&shifts.candidateCount===2);
+ check("preservation requirement selects fixed delay",retrieve(kb,{query:"",constraints:{"temporal.behavior":"shifting","preservation.occurrences":"non-lossy-on-normal-drain"}}).candidates[0]?.rku.id==="operator.delay");
+ check("no preservation guarantee for delayWhen",retrieve(kb,{query:"delayWhen",constraints:{"preservation.occurrences":"non-lossy-on-normal-drain"}}).status==="no-compatible-candidate");
+ check("sample control completion is not permission",retrieve(kb,{query:"sample",constraints:{"temporal.controlCompletionPolicy":"ignore-no-release"}}).status==="constraint-match-within-corpus");
+ check("dynamic timing need not schedule",retrieve(kb,{query:"delayWhen",constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
+ check("previously unclassified records are not false",retrieve(kb,{query:"map",constraints:{"sensitivity.value":"no"}}).status==="no-compatible-candidate");
+});

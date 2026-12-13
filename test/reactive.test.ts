@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1617,4 +1617,118 @@ test('OP-13 pending value presence is notification based and state is per subscr
  const out:unknown[]=[];of(undefined).pipe(debounce(()=>NEVER)).subscribe(v=>out.push(v));assert.deepEqual(out,[undefined]);
  const source=new Subject<number>(),control=new Subject<void>(),first:number[]=[],second:number[]=[],description=source.pipe(audit(()=>control));
  const s1=description.subscribe(v=>first.push(v));source.next(1);const s2=description.subscribe(v=>second.push(v));control.next();assert.deepEqual(first,[1]);assert.deepEqual(second,[]);source.next(2);control.next();assert.deepEqual(first,[1,2]);assert.deepEqual(second,[2]);s1.unsubscribe();s2.unsubscribe();
+});
+
+test('OP-14 auditTime starts at first idle arrival; sampleTime is periodic from connection',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),a:Array<[number,unknown]>=[],b:Array<[number,unknown]>=[];
+ s.run(({flush})=>{const src=new Subject<number>();
+  src.pipe(auditTime(5,s)).subscribe({next:v=>a.push([s.frame,v]),complete:()=>a.push([s.frame,'done'])});
+  src.pipe(sampleTime(5,s)).subscribe({next:v=>b.push([s.frame,v]),complete:()=>b.push([s.frame,'done'])});
+  for(const [t,v] of [[2,1],[4,2],[8,3],[12,4]])s.schedule(()=>src.next(v),t);
+  s.schedule(()=>src.complete(),14);flush();
+ });
+ assert.deepEqual(a,[[7,2],[13,4],[14,'done']]);
+ assert.deepEqual(b,[[5,2],[10,3],[14,'done']]);
+});
+test('OP-14 auditTime waits for pending timer on normal completion; no pending means immediate completion',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable})=>{
+  expectObservable(cold('-a-b-|').pipe(auditTime(5))).toBe('------(b|)');
+  expectObservable(cold('---|').pipe(auditTime(5))).toBe('---|');
+ });
+});
+test('OP-14 sample uses fresh occurrences, not distinct payload values, and never repeats stale values',()=>{
+ const src=new Subject<unknown>(), control=new Subject<void>(),out:unknown[]=[];let done=false;
+ src.pipe(sample(control)).subscribe({next:v=>out.push(v),complete:()=>done=true});
+ control.next();src.next(undefined);control.next();control.next();src.next(0);src.next(0);control.next();src.next(0);control.next();src.next(null);control.next();src.next(false);src.complete();control.next();
+ assert.deepEqual(out,[undefined,0,0,null]);assert.equal(done,true);
+});
+test('OP-14 sample connects data first; notifier completion does not release or terminate',()=>{
+ const order:string[]=[],src=new Subject<number>(),control=new Subject<void>(),out:number[]=[];let done=false,controlEnds=0;
+ defer(()=>{order.push('data');return src}).pipe(sample(defer(()=>{order.push('control');return control.pipe(finalize(()=>controlEnds++))}))).subscribe({next:v=>out.push(v),complete:()=>done=true});
+ assert.deepEqual(order,['data','control']);src.next(1);control.complete();assert.equal(done,false);assert.deepEqual(out,[]);assert.equal(controlEnds,1);src.next(2);src.complete();assert.equal(done,true);assert.deepEqual(out,[]);
+ const sync:number[]=[];of(1,2).pipe(sample(of(0))).subscribe(v=>sync.push(v));assert.deepEqual(sync,[]);
+});
+test('OP-14 sampleTime silent ticks and equal fresh values, completion drops unsampled value',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable})=>{
+  expectObservable(cold('--a----a------b-|',{a:3,b:4}).pipe(sampleTime(5))).toBe('-----a----a----b|',{a:3,b:4});
+  expectObservable(cold('--a-|').pipe(sampleTime(5))).toBe('----|');
+  expectObservable(cold('---|').pipe(sampleTime(5))).toBe('---|');
+ });
+});
+test('OP-14 sampling error and cancellation tear down owned sources without flush',()=>{
+ const failure=new Error('sample failure');
+ for(const mode of ['data','control','cancel']){
+  const src=new Subject<number>(),control=new Subject<void>(),out:number[]=[],errors:unknown[]=[];let done=false,dataEnds=0,controlEnds=0;
+  const sub=src.pipe(finalize(()=>dataEnds++),sample(control.pipe(finalize(()=>controlEnds++)))).subscribe({next:v=>out.push(v),error:e=>errors.push(e),complete:()=>done=true});
+  src.next(1);if(mode==='data')src.error(failure);else if(mode==='control')control.error(failure);else sub.unsubscribe();control.next();
+  assert.deepEqual(out,[]);assert.deepEqual(errors,mode==='cancel'?[]:[failure]);assert.equal(done,false);assert.equal(dataEnds,1);assert.equal(controlEnds,1);
+ }
+});
+test('OP-14 fixed delay preserves every occurrence and drains pending values on completion',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const src=cold('-a-b-c-|');
+  expectObservable(src.pipe(delay(5))).toBe('------a-b-(c|)');
+  expectSubscriptions(src.subscriptions).toBe('^------!');
+  expectObservable(cold('---|').pipe(delay(5))).toBe('---|');
+ });
+});
+test('OP-14 absolute Date delay coalesces earlier arrivals, late arrival has zero positive wait',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:Array<[number,unknown]>=[];
+ s.run(({flush})=>{const src=new Subject<number>();src.pipe(delay(new Date(10),s)).subscribe({next:v=>out.push([s.frame,v]),complete:()=>out.push([s.frame,'done'])});
+  s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),3);s.schedule(()=>src.next(3),12);s.schedule(()=>src.complete(),13);flush();
+ });
+ assert.deepEqual(out,[[10,1],[10,2],[12,3],[13,'done']]);
+});
+test('OP-14 fixed delay clamps negative duration and past date; source error is immediate',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable})=>{
+  expectObservable(cold('-a-b-|').pipe(delay(-3))).toBe('-a-b-|');
+  expectObservable(cold('-a-b-|').pipe(delay(new Date(-1)))).toBe('-a-b-|');
+  expectObservable(cold('-a-b-#').pipe(delay(10))).toBe('-----#');
+ });
+});
+test('OP-14 delayWhen independent controls can reorder, capture original payload and tear down after first next',()=>{
+ const src=new Subject<string>(),controls:Subject<number>[]=[],indices:number[]=[],closed:number[]=[],out:string[]=[];let done=false;
+ src.pipe(delayWhen((v,i)=>{indices.push(i);const c=new Subject<number>();controls.push(c);return c.pipe(finalize(()=>closed.push(i)))})).subscribe({next:v=>out.push(v),complete:()=>done=true});
+ src.next('a');src.next('b');src.next('c');src.complete();assert.equal(done,false);assert.deepEqual(indices,[0,1,2]);
+ controls[2].next(99);controls[2].next(100);controls[0].next(0);assert.equal(done,false);controls[1].next(1);
+ assert.deepEqual(out,['c','a','b']);assert.deepEqual(closed,[2,0,1]);assert.equal(done,true);
+});
+test('OP-14 delayWhen EMPTY drops only its own occurrence; NEVER holds output open',()=>{
+ const out:number[]=[];let done=false;
+ of(1,2,3).pipe(delayWhen(v=>v===2?EMPTY:of('permit'))).subscribe({next:v=>out.push(v),complete:()=>done=true});
+ assert.deepEqual(out,[1,3]);assert.equal(done,true);
+ const neverOut:number[]=[];let neverDone=false;const sub=of(1,2).pipe(delayWhen(v=>v===1?NEVER:of(0))).subscribe({next:v=>neverOut.push(v),complete:()=>neverDone=true});
+ assert.deepEqual(neverOut,[2]);assert.equal(neverDone,false);assert.equal(sub.closed,false);sub.unsubscribe();
+ const src=new Subject<number>(),c=new Subject<void>();let end=false;const dropped:number[]=[];
+ src.pipe(delayWhen(()=>c)).subscribe({next:v=>dropped.push(v),complete:()=>end=true});src.next(1);src.complete();assert.equal(end,false);c.complete();assert.equal(end,true);assert.deepEqual(dropped,[]);
+});
+test('OP-14 delayWhen errors and cancellation drop all pending values and release controls',()=>{
+ const failure=new Error('delayWhen failure');
+ for(const mode of ['data','control','selector','cancel']){
+  const src=new Subject<number>(),controls:Subject<void>[]=[],out:number[]=[],errors:unknown[]=[];let done=false,ended=0;
+  const sub=src.pipe(delayWhen(v=>{if(mode==='selector'&&v===3)throw failure;const c=new Subject<void>();controls.push(c);return c.pipe(finalize(()=>ended++))})).subscribe({next:v=>out.push(v),error:e=>errors.push(e),complete:()=>done=true});
+  src.next(1);src.next(2);
+  if(mode==='data')src.error(failure);else if(mode==='control')controls[0].error(failure);else if(mode==='selector')src.next(3);else sub.unsubscribe();
+  controls.forEach(c=>c.next());assert.deepEqual(out,[]);assert.deepEqual(errors,mode==='cancel'?[]:[failure]);assert.equal(ended,2);assert.equal(done,false);
+ }
+});
+test('OP-14 deprecated delayWhen subscription gate opens on next OR empty completion',()=>{
+ for(const mode of ['next','complete','error','cancel']){
+  const gate=new Subject<void>(),out:number[]=[],errors:unknown[]=[];let connects=0,done=false,gateEnds=0;const failure=new Error('gate failure');
+  const sub=defer(()=>{connects++;return of(1,2)}).pipe(delayWhen(()=>of(0),gate.pipe(finalize(()=>gateEnds++)))).subscribe({next:v=>out.push(v),error:e=>errors.push(e),complete:()=>done=true});
+  assert.equal(connects,0);
+  if(mode==='next')gate.next();else if(mode==='complete')gate.complete();else if(mode==='error')gate.error(failure);else sub.unsubscribe();
+  const open=mode==='next'||mode==='complete';assert.equal(connects,open?1:0);assert.deepEqual(out,open?[1,2]:[]);assert.equal(done,open);assert.deepEqual(errors,mode==='error'?[failure]:[]);assert.equal(gateEnds,1);
+ }
+});
+test('OP-14 scheduled gates and shifts cancel pending tasks; each sample connection has own freshness state',()=>{
+ for(const opName of ['auditTime','sampleTime','delay'])for(const mode of ['cancel','error']){
+  const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:unknown[]=[],errors:unknown[]=[],failure=new Error('stop');let ended=0,done=false;
+  s.run(({flush})=>{const src=new Subject<number>(),op=opName==='auditTime'?auditTime(5,s):opName==='sampleTime'?sampleTime(5,s):delay(5,s);
+   const sub=src.pipe(finalize(()=>ended++),op).subscribe({next:v=>out.push(v),error:e=>errors.push(e),complete:()=>done=true});
+   s.schedule(()=>src.next(1),1);s.schedule(()=>mode==='cancel'?sub.unsubscribe():src.error(failure),2);flush();
+  });assert.deepEqual(out,[]);assert.deepEqual(errors,mode==='error'?[failure]:[]);assert.equal(ended,1);assert.equal(done,false);
+ }
+ const src=new Subject<number>(),notifier=new Subject<void>(),description=src.pipe(sample(notifier)),a:number[]=[],b:number[]=[];
+ const first=description.subscribe(v=>a.push(v));src.next(1);const second=description.subscribe(v=>b.push(v));notifier.next();assert.deepEqual(a,[1]);assert.deepEqual(b,[]);src.next(2);notifier.next();assert.deepEqual(a,[1,2]);assert.deepEqual(b,[2]);first.unsubscribe();second.unsubscribe();
 });

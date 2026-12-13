@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 43,
+    "remainingNames": 38,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1083,7 +1083,7 @@
         "id": "OP-14",
         "topic": "Temporal gating II and delay",
         "discriminatorFocus": "Window end, external sampling trigger, periodic sampling, fixed/dynamic notification delay.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "auditTime",
@@ -1091,7 +1091,9 @@
               "rxjs:auditTime",
               "rxjs/operators:auditTime"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.auditTime",
+            "runtimeVerification": "pending"
           },
           {
             "name": "sample",
@@ -1099,7 +1101,9 @@
               "rxjs:sample",
               "rxjs/operators:sample"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.sample",
+            "runtimeVerification": "pending"
           },
           {
             "name": "sampleTime",
@@ -1107,7 +1111,9 @@
               "rxjs:sampleTime",
               "rxjs/operators:sampleTime"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.sampleTime",
+            "runtimeVerification": "pending"
           },
           {
             "name": "delay",
@@ -1115,7 +1121,9 @@
               "rxjs:delay",
               "rxjs/operators:delay"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.delay",
+            "runtimeVerification": "pending"
           },
           {
             "name": "delayWhen",
@@ -1123,10 +1131,21 @@
               "rxjs:delayWhen",
               "rxjs/operators:delayWhen"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.delayWhen",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 76
+        "plannedCumulativeNameCoverage": 76,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "passed in authoring JavaScript",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "retrievalSuitesPassed": 17,
+          "newRuntimeTests": 14,
+          "scope": "Ordinary non-reentrant, pinned 7.8.2, finite positive scheduled periods/durations plus Date and negative delay characterization, selected controls including EMPTY and NEVER."
+        }
       },
       {
         "id": "OP-15",
@@ -1502,11 +1521,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 71,
+      "reviewedNames": 76,
       "verifiedNames": 70,
-      "remainingNames": 43,
-      "nextScheduledSession": "OP-14",
-      "verificationGate": "OP-13 native CI passed; synchronized catalog and site build passed. Pages deployment blocked: Configure Pages returned Not Found. Prior scoped limitations retained."
+      "remainingNames": 38,
+      "nextScheduledSession": "OP-15",
+      "verificationGate": "OP-14 source reviewed and retrieval checked; native CI and catalog synchronization pending. Resolve verification before OP-15."
     }
   },
   "sourceTrack": {
