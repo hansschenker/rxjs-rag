@@ -84,7 +84,7 @@ OP-01 through OP-21 schedule five new names each. OP-22 schedules the remaining 
 
 ### Dimension registry and ownership
 
-The current dimension registry is provisional and scoped to thirty-one reviewed records. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
+The current dimension registry is provisional and scoped to thirty-six reviewed records. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
 
 ### Definition of done for each operator name
 
@@ -136,3 +136,5 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 **Contributors:** Hans Schenker — project direction and reactive domain concepts; OpenAI ChatGPT (GPT-6.2) — co-author, session planning and verification design.
 
 - **OP-05 reviewed (2026-12-13):** 31/114 reviewed names; registry 0.6.0. [CI passed](https://github.com/hansschenker/rxjs-rag/actions/runs/49069380082) (6 retrieval suites, 43 native runtime tests, source typecheck). [31-card catalog](https://github.com/hansschenker/rxjs-rku/commit/691a67160d3e6c496e779962708cfc801a4e18ce) synchronized; [navigation and build passed](https://github.com/hansschenker/rxjs-rku/actions/runs/49069343061), Pages deployment still requires site configuration. Initial error-stack assertion defect documented and fixed. See [OP-05](OP-05.md). Next OP-06. Complete OP-xx before SO-xx.
+
+- **OP-06 reviewed (2026-12-13):** 36/114 reviewed names; registry 0.7.0. Scoped runtime and catalog verification pending. See [OP-06](OP-06.md). Next OP-07. Complete OP-xx before SO-xx.

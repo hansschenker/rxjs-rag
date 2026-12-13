@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -603,4 +603,114 @@ test('OP-05 early decision stops synchronous predicate work',()=>{
  assert.equal(calls,2);assert.deepEqual(values,[2]);
  calls=0;let error:unknown;of(1,2,3,4).pipe(single(v=>{calls++;return v%2===0||v===1})).subscribe({error:e=>error=e});
  assert.equal(calls,2);assert.ok(error instanceof SequenceError);
+});
+
+test('OP-06 terminal aggregates and early counterexample on one time scale',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const source=()=>cold('-a-b-c-|',{a:3,b:1,c:2});
+  const a=source(),b=source(),c=source(),d=source(),e=source(),f=source();
+  expectObservable(a.pipe(count())).toBe('-------(n|)',{n:3});
+  expectObservable(b.pipe(count(v=>v>1))).toBe('-------(n|)',{n:2});
+  expectObservable(c.pipe(min())).toBe('-------(b|)',{b:1});
+  expectObservable(d.pipe(max())).toBe('-------(a|)',{a:3});
+  expectObservable(e.pipe(every(v=>v>1))).toBe('---(f|)',{f:false});
+  expectObservable(f.pipe(toArray())).toBe('-------(r|)',{r:[3,1,2]});
+  for(const s of [a,b,c,d,f])expectSubscriptions(s.subscriptions).toBe('^------!');
+  expectSubscriptions(e.subscriptions).toBe('^--!');
+ });
+});
+test('OP-06 empty outcomes and singleton presence are not interchangeable',()=>{
+ const read=(source:any)=>{const values:unknown[]=[];let completed=false;source.subscribe({next:(v:unknown)=>values.push(v),complete:()=>completed=true});return {values,completed}};
+ const done=(...values:unknown[])=>({values,completed:true});
+ assert.deepEqual(read(EMPTY.pipe(count())),done(0));
+ assert.deepEqual(read(of(1,2).pipe(count(()=>false))),done(0));
+ assert.deepEqual(read(EMPTY.pipe(min())),done());
+ assert.deepEqual(read(EMPTY.pipe(max())),done());
+ assert.deepEqual(read(EMPTY.pipe(every(Boolean))),done(true));
+ assert.deepEqual(read(EMPTY.pipe(toArray())),done([]));
+ assert.deepEqual(read(of(undefined).pipe(min())),done(undefined));
+ assert.deepEqual(read(of(undefined).pipe(max())),done(undefined));
+ assert.deepEqual(read(of(undefined).pipe(toArray())),done([undefined]));
+});
+test('OP-06 count indexes all arrivals and starts from zero per connection',()=>{
+ const calls:number[][]=[],values:number[]=[];
+ const out=of(2,3,4,5).pipe(count((v,i)=>{calls.push([v,i]);return v%2===0}));
+ out.subscribe(v=>values.push(v));out.subscribe(v=>values.push(v));
+ assert.deepEqual(values,[2,2]);
+ assert.deepEqual(calls,[[2,0],[3,1],[4,2],[5,3],[2,0],[3,1],[4,2],[5,3]]);
+});
+test('OP-06 extrema choose later tied references and compare candidate before incoming',()=>{
+ const a={key:2,id:'a'},b={key:1,id:'b'},c={key:1,id:'c'},d={key:2,id:'d'};
+ const calls:string[][]=[],lo:typeof a[]=[],hi:typeof a[]=[];
+ of(a,b,c,d).pipe(min((x,y)=>{calls.push([x.id,y.id]);return x.key-y.key})).subscribe(v=>lo.push(v));
+ assert.deepEqual(calls,[['a','b'],['b','c'],['c','d']]);assert.equal(lo[0],c);
+ calls.length=0;
+ of(a,b,c,d).pipe(max((x,y)=>{calls.push([x.id,y.id]);return x.key-y.key})).subscribe(v=>hi.push(v));
+ assert.deepEqual(calls,[['a','b'],['a','c'],['a','d']]);assert.equal(hi[0],d);
+ let comparisons=0;
+ of(a).pipe(min(()=>{comparisons++;return 0})).subscribe(v=>assert.equal(v,a));
+ of(a).pipe(max(()=>{comparisons++;return 0})).subscribe(v=>assert.equal(v,a));
+ assert.equal(comparisons,0);
+});
+test('OP-06 extrema are relational folds, not Math.min or Math.max with NaN',()=>{
+ const values:unknown[]=[];
+ of(1,NaN,2).pipe(min()).subscribe(v=>values.push(v));
+ of(1,NaN,2).pipe(max()).subscribe(v=>values.push(v));
+ of(2,NaN).pipe(min()).subscribe(v=>values.push(v));
+ of(2,NaN).pipe(max()).subscribe(v=>values.push(v));
+ of(1,3,2).pipe(min((x,y)=>y-x)).subscribe(v=>values.push(v));
+ of(1,3,2).pipe(max((x,y)=>y-x)).subscribe(v=>values.push(v));
+ assert.deepEqual(values,[2,2,NaN,NaN,3,1]);
+});
+test('OP-06 every tests indices and context, short-circuits, and waits for true',()=>{
+ const source=of(2,4,3,6),ctx={divisor:2},calls:number[]=[],values:boolean[]=[];
+ source.pipe(every(function(this:typeof ctx,v,i,s){assert.equal(this,ctx);assert.equal(s,source);calls.push(i);return v%this.divisor===0},ctx)).subscribe(v=>values.push(v));
+ assert.deepEqual(calls,[0,1,2]);assert.deepEqual(values,[false]);
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const all=cold('-a-b-|',{a:2,b:4});
+  expectObservable(all.pipe(every(v=>v%2===0))).toBe('-----(t|)',{t:true});
+  expectSubscriptions(all.subscriptions).toBe('^----!');
+ });
+});
+test('OP-06 toArray allocates a fresh container for each connection and preserves references',()=>{
+ const a={id:1},b={id:2};const output=of(a,b,a).pipe(toArray());const arrays:typeof a[][]=[];
+ output.subscribe(v=>arrays.push(v));output.subscribe(v=>arrays.push(v));
+ assert.deepEqual(arrays,[[a,b,a],[a,b,a]]);assert.notEqual(arrays[0],arrays[1]);
+ assert.equal(arrays[0][0],a);assert.equal(arrays[0][2],a);
+ arrays[0].pop();assert.equal(arrays[1].length,3);
+ const emptyArrays:unknown[][]=[];const empty=EMPTY.pipe(toArray());
+ empty.subscribe(v=>emptyArrays.push(v));empty.subscribe(v=>emptyArrays.push(v));
+ assert.deepEqual(emptyArrays,[[],[]]);assert.notEqual(emptyArrays[0],emptyArrays[1]);
+});
+test('OP-06 no terminal result on a pending or cancelled connection',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const ops=[count(),min(),max(),every(()=>true),toArray()];
+  for(const op of ops){
+   const s=cold('-a-b--------',{a:1,b:2});
+   expectObservable(s.pipe(op),'-----!').toBe('------');
+   expectSubscriptions(s.subscriptions).toBe('^----!');
+   expectObservable(NEVER.pipe(op),'-----!').toBe('------');
+  }
+ });
+});
+test('OP-06 source and user-function failures propagate without partial results',()=>{
+ const failure=new Error('source'),userError=new Error('user function');
+ for(const op of [count(),min(),max(),every(()=>true),toArray()]){
+  const subject=new Subject<number>(),values:unknown[]=[],errors:unknown[]=[];
+  subject.pipe(op).subscribe({next:v=>values.push(v),error:e=>errors.push(e)});
+  subject.next(1);subject.error(failure);assert.deepEqual(values,[]);assert.deepEqual(errors,[failure]);
+ }
+ for(const op of [count(()=>{throw userError}),min(()=>{throw userError}),max(()=>{throw userError}),every(()=>{throw userError})]){
+  const values:unknown[]=[],errors:unknown[]=[];
+  of(1,2).pipe(op).subscribe({next:v=>values.push(v),error:e=>errors.push(e)});
+  assert.deepEqual(values,[]);assert.deepEqual(errors,[userError]);
+ }
+});
+test('OP-06 generic fold seed and release differ from specialized terminal policies',()=>{
+ const source=of(3,1,2),running:number[]=[],final:number[]=[],seeded:number[]=[],unseeded:number[]=[];
+ source.pipe(scan((a,b)=>a+b,0)).subscribe(v=>running.push(v));
+ source.pipe(reduce((a,b)=>a+b,0)).subscribe(v=>final.push(v));
+ EMPTY.pipe(reduce((a:number,b:never)=>a+b,0)).subscribe(v=>seeded.push(v));
+ EMPTY.pipe(reduce((a:never,b:never)=>a+b)).subscribe(v=>unseeded.push(v));
+ assert.deepEqual(running,[3,4,6]);assert.deepEqual(final,[6]);assert.deepEqual(seeded,[0]);assert.deepEqual(unseeded,[]);
 });

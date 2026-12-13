@@ -381,7 +381,7 @@
       "declaredName": "count",
       "sourcePath": "src/internal/operators/count.ts",
       "declarationRef": "src/internal/operators/count.ts#count",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -501,7 +501,7 @@
       "declaredName": "every",
       "sourcePath": "src/internal/operators/every.ts",
       "declarationRef": "src/internal/operators/every.ts#every",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -681,7 +681,7 @@
       "declaredName": "max",
       "sourcePath": "src/internal/operators/max.ts",
       "declarationRef": "src/internal/operators/max.ts#max",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -751,7 +751,7 @@
       "declaredName": "min",
       "sourcePath": "src/internal/operators/min.ts",
       "declarationRef": "src/internal/operators/min.ts#min",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1231,7 +1231,7 @@
       "declaredName": "toArray",
       "sourcePath": "src/internal/operators/toArray.ts",
       "declarationRef": "src/internal/operators/toArray.ts#toArray",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2441,7 +2441,7 @@
       "declaredName": "count",
       "sourcePath": "src/internal/operators/count.ts",
       "declarationRef": "src/internal/operators/count.ts#count",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2581,7 +2581,7 @@
       "declaredName": "every",
       "sourcePath": "src/internal/operators/every.ts",
       "declarationRef": "src/internal/operators/every.ts#every",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2871,7 +2871,7 @@
       "declaredName": "max",
       "sourcePath": "src/internal/operators/max.ts",
       "declarationRef": "src/internal/operators/max.ts#max",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2941,7 +2941,7 @@
       "declaredName": "min",
       "sourcePath": "src/internal/operators/min.ts",
       "declarationRef": "src/internal/operators/min.ts#min",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3551,7 +3551,7 @@
       "declaredName": "toArray",
       "sourcePath": "src/internal/operators/toArray.ts",
       "declarationRef": "src/internal/operators/toArray.ts#toArray",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

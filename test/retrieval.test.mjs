@@ -210,3 +210,32 @@ test('OP-05 search and terminal selection retrieval',()=>{
  check("last does not assert uniqueness",retrieve(kb,{query:"last",constraints:{"selection.excessPolicy":"error-on-second"}}).status==="no-compatible-candidate");
  check("older record not falsely classified",retrieve(kb,{query:"scan",constraints:{"selection.resultShape":"boolean"}}).status==="no-compatible-candidate");
 });
+
+test('OP-06 terminal aggregation and predicate retrieval',()=>{
+ const kb=loadKnowledge();
+ const check=(name,condition)=>{if(!condition)throw Error("OP-06: "+name);};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ const cases=[["count","count all source values","count-eligible","zero-seed","emit-zero","numeric-count","completion-only"],["min","determine the minimum value","minimum","first-input","complete-without-next","original-value","completion-only"],["max","determine the maximum value","maximum","first-input","complete-without-next","original-value","completion-only"],["every","check whether every value satisfies a predicate","universal-predicate","no-result-accumulator","emit-true","boolean","first-counterexample-or-completion"],["toArray","collect all values into one array","collect-all","fresh-empty-array","emit-empty-array","array","completion-only"]];
+ for(const [op,phrase,operation,init,empty,shape,release] of cases){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" lexical discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const match=retrieve(kb,{query:"",constraints:{"aggregation.operation":operation,"aggregation.initialization":init,"aggregation.emptyOutcome":empty,"aggregation.resultShape":shape,"aggregation.releasePolicy":release}});
+  check(op+" scoped discriminator",match.status==="constraint-match-within-corpus"&&match.candidates[0].rku.id==="operator."+op);
+  check(op+" two function bindings",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function"));
+  check(op+" pinned evidence",exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2"&&exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId));
+  check(op+" no implicit sharing",retrieve(kb,{query:op,constraints:{"sharing.introducesSharing":true}}).status==="no-compatible-candidate");
+ }
+ const broad=retrieve(kb,{query:"",constraints:{"aggregation.releasePolicy":"completion-only"},limit:1});
+ check("terminal release alone ambiguous",broad.status==="ambiguous"&&broad.truncated);
+ for(const [op,release] of [["scan","per-source-next"],["reduce","completion-only"]]){
+  const r=retrieve(kb,{query:"",constraints:{"aggregation.operation":"general-fold","aggregation.releasePolicy":release}});
+  check(op+" generic fold release",r.status==="constraint-match-within-corpus"&&r.candidates[0].rku.id==="operator."+op);
+ }
+ const extrema=retrieve(kb,{query:"",constraints:{"aggregation.resultShape":"original-value","comparison.tiePolicy":"prefer-incoming-on-tie"}});
+ check("extrema need ordering direction",extrema.status==="ambiguous"&&extrema.candidates.some(c=>c.rku.id==="operator.min")&&extrema.candidates.some(c=>c.rku.id==="operator.max"));
+ check("empty count differs from extrema",retrieve(kb,{query:"min",constraints:{"aggregation.emptyOutcome":"emit-zero"}}).status==="no-compatible-candidate");
+ check("every false early is not existence",retrieve(kb,{query:"isEmpty",constraints:{"aggregation.releasePolicy":"first-counterexample-or-completion"}}).status==="no-compatible-candidate");
+ check("array collection canonical boundary family",retrieve(kb,{query:"toArray"}).candidates[0].rku.semanticIdentity.strategyId==="BND.Completion");
+ check("older record not falsely classified",retrieve(kb,{query:"map",constraints:{"aggregation.operation":"general-fold"}}).status==="no-compatible-candidate");
+});

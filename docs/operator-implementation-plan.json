@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 83,
+    "remainingNames": 78,
     "sessionCount": 22,
     "sessions": [
       {
@@ -441,7 +441,7 @@
         "id": "OP-06",
         "topic": "Terminal aggregation and predicates",
         "discriminatorFocus": "Terminal result shape, short-circuiting, seed/empty behavior and retained memory; compare reduce and scan.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "count",
@@ -449,7 +449,9 @@
               "rxjs:count",
               "rxjs/operators:count"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.count",
+            "runtimeVerification": "pending"
           },
           {
             "name": "min",
@@ -457,7 +459,9 @@
               "rxjs:min",
               "rxjs/operators:min"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.min",
+            "runtimeVerification": "pending"
           },
           {
             "name": "max",
@@ -465,7 +469,9 @@
               "rxjs:max",
               "rxjs/operators:max"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.max",
+            "runtimeVerification": "pending"
           },
           {
             "name": "every",
@@ -473,7 +479,9 @@
               "rxjs:every",
               "rxjs/operators:every"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.every",
+            "runtimeVerification": "pending"
           },
           {
             "name": "toArray",
@@ -481,10 +489,18 @@
               "rxjs:toArray",
               "rxjs/operators:toArray"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.toArray",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 36
+        "plannedCumulativeNameCoverage": 36,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-07",

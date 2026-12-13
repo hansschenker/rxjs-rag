@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.6.0",
-  "scope": "Provisional versioned registry for thirty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
+  "schemaVersion": "0.7.0",
+  "scope": "Provisional versioned registry for thirty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -26,7 +26,8 @@
         "on-sequence-decision",
         "first-match-or-absence",
         "on-unique-match-completion",
-        "on-emptiness-decision"
+        "on-emptiness-decision",
+        "on-universal-predicate-decision"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -123,7 +124,9 @@
         "pair-adjacent",
         "compare-sequences",
         "select-index",
-        "evaluate-emptiness"
+        "evaluate-emptiness",
+        "evaluate-universal-predicate",
+        "collect-array"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -150,7 +153,8 @@
         "positional-index",
         "last-eligible",
         "unique-eligible",
-        "first-next-or-complete"
+        "first-next-or-complete",
+        "first-counterexample"
       ],
       "meaning": "OP-02/03 boundary discriminator: retain prefix/suffix by count; close on notifier next or predicate failure; select first eligible; discard prefix/suffix by count; open on notifier next or predicate failure; select zero-based position. Earlier unclassified RKUs are not asserted to lack boundaries. Does not imply duration or physical cancellation."
     },
@@ -165,7 +169,10 @@
         "predicate-index",
         "last-eligible-value",
         "unique-candidate-and-presence",
-        "none-required"
+        "none-required",
+        "count-and-index",
+        "extreme-candidate",
+        "all-input-values"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -176,7 +183,9 @@
         "last-emitted-key-comparison",
         "last-emitted-property-comparison",
         "none-pair-construction",
-        "ordered-sequence-comparison"
+        "ordered-sequence-comparison",
+        "ordered-minimum",
+        "ordered-maximum"
       ],
       "meaning": "OP-04 comparison reference and purpose. Historical set membership, last emitted key/property, adjacent tuple construction without comparison, or equality of ordered sequences. Comparator parameterizations and equality semantics are scoped in each RKU. The sequence-comparison policy names the intended strategy; it does not guarantee correct length agreement. Consult comparison.lengthAgreement and the pinned RKU qualification."
     },
@@ -227,6 +236,68 @@
         "stop-on-any"
       ],
       "meaning": "Treatment of further qualifying values; an early result closes observation, while last retains the latest candidate and single rejects the second."
+    },
+    "aggregation.operation": {
+      "values": [
+        "not-classified",
+        "general-fold",
+        "count-eligible",
+        "minimum",
+        "maximum",
+        "universal-predicate",
+        "collect-all"
+      ],
+      "meaning": "Distinguish generic state folds, counting, extrema, universal predicates and collecting all values. Includes whole-sequence decisions that need not use an accumulator."
+    },
+    "aggregation.initialization": {
+      "values": [
+        "not-classified",
+        "optional-seed-or-first-input",
+        "zero-seed",
+        "first-input",
+        "no-result-accumulator",
+        "fresh-empty-array"
+      ],
+      "meaning": "Initial aggregate state. For every, no result accumulator is needed; the index is retained and a counterexample terminates. A seed may be an externally shared mutable reference; toArray creates its own array per connection."
+    },
+    "aggregation.emptyOutcome": {
+      "values": [
+        "not-classified",
+        "complete-without-next",
+        "emit-seed-if-supplied-otherwise-no-next",
+        "emit-zero",
+        "emit-true",
+        "emit-empty-array"
+      ],
+      "meaning": "Outcome on normal completion without any source next, not on cancellation, error or ongoing silence."
+    },
+    "aggregation.resultShape": {
+      "values": [
+        "not-classified",
+        "accumulator-state",
+        "numeric-count",
+        "original-value",
+        "boolean",
+        "array"
+      ],
+      "meaning": "Shape of a successful emitted result; cardinality and absence are separate. General unseeded folds may emit the first original value."
+    },
+    "aggregation.releasePolicy": {
+      "values": [
+        "not-classified",
+        "per-source-next",
+        "completion-only",
+        "first-counterexample-or-completion"
+      ],
+      "meaning": "Evidence boundary for releasing results. Completion-only is not a timer. Every may emit false before normal completion; true requires normal completion."
+    },
+    "comparison.tiePolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "prefer-incoming-on-tie"
+      ],
+      "meaning": "Choice of candidate on equal comparison. RxJS 7.8.2 min/max retain the old candidate only when the comparison is strictly negative/positive respectively; zero and unordered/NaN comparison outcomes select the incoming value."
     }
   }
 }
