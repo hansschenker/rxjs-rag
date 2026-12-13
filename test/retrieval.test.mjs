@@ -310,7 +310,7 @@ test('OP-08 higher-order input form, activation and readiness retrieval',()=>{
   const both=retrieve(kb,{query:"",constraints:{"concurrency.innerPolicy":policy}});
   check(policy+" remains ambiguous",both.status==="ambiguous"&&both.candidates.some(c=>c.rku.id==="operator."+all)&&both.candidates.some(c=>c.rku.id==="operator."+map));
   for(const [form,n] of [["already-described-inputs",all],["outer-values-with-project",map]]){
-   const r=retrieve(kb,{query:"",constraints:{"concurrency.innerPolicy":policy,"higherOrder.inputForm":form}});
+   const r=retrieve(kb,{query:"",constraints:{"concurrency.innerPolicy":policy,"higherOrder.inputForm":form,"feedback.policy":"none"}});
    check(n+" input form",r.status==="constraint-match-within-corpus"&&r.candidates[0].rku.id==="operator."+n);
   }
  }
@@ -334,7 +334,33 @@ test('OP-09 trigger ownership, readiness, retention and subscription retrieval',
  const latest=retrieve(kb,{query:"",constraints:{"coordination.triggerPolicy":"any-input-next-after-readiness","coordination.valueRetention":"latest-per-input"}});
  check("fixed and collected latest remain ambiguous",latest.status==="ambiguous"&&latest.candidates.some(c=>c.rku.id==="operator.combineLatestWith")&&latest.candidates.some(c=>c.rku.id==="operator.combineLatestAll"));
  check("source-only trigger excludes symmetric latest",retrieve(kb,{query:"combineLatestWith",constraints:{"coordination.triggerPolicy":"primary-next-after-readiness"}}).status==="no-compatible-candidate");
- check("zip completion exhaustion",retrieve(kb,{query:"",constraints:{"completion.knowledge":"no-further-complete-tuple-when-exhausted","coordination.valueRetention":"fifo-per-input"}}).candidates[0]?.rku.id==="operator.zipWith");
+ check("zip completion exhaustion",retrieve(kb,{query:"",constraints:{"completion.knowledge":"no-further-complete-tuple-when-exhausted","coordination.valueRetention":"fifo-per-input","coordination.inputSetPolicy":"fixed-source-plus-arguments"}}).candidates[0]?.rku.id==="operator.zipWith");
  check("merge does not serialize",retrieve(kb,{query:"mergeWith",constraints:{"coordination.subscriptionPolicy":"source-first-sequential"}}).status==="no-compatible-candidate");
  for(const n of ["combineLatestWith","zipWith","mergeWith","concatWith"]){const c=retrieve(kb,{query:n}).candidates[0];check(n+" missing fingerprint explicit",c.legacyProfile===null&&c.rku.evidence.profileStatus==="missing-in-snapshot");}
+});
+
+test('OP-10 feedback, group leases and collected pairing retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error("OP-10: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,feedback,action,policy] of [["mergeScan","accumulate state through overlapping inner computations","inner-result-state-feedback","accumulate-from-inner-results","allow-overlap"],["switchScan","accumulate state through the latest inner computation","inner-result-state-feedback","accumulate-from-inner-results","only-latest"],["expand","recursively expand emitted values","recursive-value-expansion","recursively-expand","allow-overlap"],["groupBy","distribute values into keyed live groups","none","route-keyed-groups","notApplicable"],["zipAll","collect inner inputs then pair their values by position","none","pair-positional-input-values","notApplicable"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const constraints={"feedback.policy":feedback,"value.action":action,"concurrency.innerPolicy":policy};
+  if(op==="zipAll")constraints["coordination.inputSetPolicy"]="collect-until-outer-completion";
+  const scoped=retrieve(kb,{query:"",constraints});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" API and evidence",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function")&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
+  check(op+" graph and completion",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&["origin","condition","action","knowledge"].every(k=>!["not-classified","notApplicable"].includes(exact.candidates[0].rku.semanticVector.values["completion."+k])));
+ }
+ const merge=retrieve(kb,{query:"",constraints:{"concurrency.innerPolicy":"allow-overlap","higherOrder.inputForm":"outer-values-with-project"}});
+ check("overlap with project is now ambiguous",merge.status==="ambiguous"&&["mergeMap","mergeScan","expand"].every(n=>merge.candidates.some(c=>c.rku.id==="operator."+n)));
+ const state=retrieve(kb,{query:"",constraints:{"feedback.policy":"inner-result-state-feedback"}});
+ check("state feedback needs admission policy",state.status==="ambiguous"&&["mergeScan","switchScan"].every(n=>state.candidates.some(c=>c.rku.id==="operator."+n)));
+ const group=retrieve(kb,{query:"",constraints:{"sharing.introducesSharing":true,"grouping.connectorPolicy":"group-local-live-subject","lifetime.subscriptionScope":"per-outer-with-active-group-leases"}});
+ check("group-local sharing and lease",group.status==="constraint-match-within-corpus"&&group.candidates[0].rku.id==="operator.groupBy");
+ const pairing=retrieve(kb,{query:"",constraints:{"coordination.inputSetPolicy":"collect-until-outer-completion","coordination.valueRetention":"fifo-per-input"}});
+ check("collected pairing",pairing.status==="constraint-match-within-corpus"&&pairing.candidates[0].rku.id==="operator.zipAll"&&pairing.candidates[0].legacyProfile===null);
+ const sync=retrieve(kb,{query:"",constraints:{"feedback.policy":"synchronous-state-fold"}});
+ check("synchronous fold unchanged",sync.status==="ambiguous"&&["scan","reduce"].every(n=>sync.candidates.some(c=>c.rku.id==="operator."+n)));
 });

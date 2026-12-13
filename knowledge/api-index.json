@@ -541,7 +541,7 @@
       "declaredName": "expand",
       "sourcePath": "src/internal/operators/expand.ts",
       "declarationRef": "src/internal/operators/expand.ts#expand",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -611,7 +611,7 @@
       "declaredName": "groupBy",
       "sourcePath": "src/internal/operators/groupBy.ts",
       "declarationRef": "src/internal/operators/groupBy.ts#groupBy",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -731,7 +731,7 @@
       "declaredName": "mergeScan",
       "sourcePath": "src/internal/operators/mergeScan.ts",
       "declarationRef": "src/internal/operators/mergeScan.ts#mergeScan",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1101,7 +1101,7 @@
       "declaredName": "switchScan",
       "sourcePath": "src/internal/operators/switchScan.ts",
       "declarationRef": "src/internal/operators/switchScan.ts#switchScan",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1311,7 +1311,7 @@
       "declaredName": "zipAll",
       "sourcePath": "src/internal/operators/zipAll.ts",
       "declarationRef": "src/internal/operators/zipAll.ts#zipAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2621,7 +2621,7 @@
       "declaredName": "expand",
       "sourcePath": "src/internal/operators/expand.ts",
       "declarationRef": "src/internal/operators/expand.ts#expand",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2751,7 +2751,7 @@
       "declaredName": "groupBy",
       "sourcePath": "src/internal/operators/groupBy.ts",
       "declarationRef": "src/internal/operators/groupBy.ts#groupBy",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2921,7 +2921,7 @@
       "declaredName": "mergeScan",
       "sourcePath": "src/internal/operators/mergeScan.ts",
       "declarationRef": "src/internal/operators/mergeScan.ts#mergeScan",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3401,7 +3401,7 @@
       "declaredName": "switchScan",
       "sourcePath": "src/internal/operators/switchScan.ts",
       "declarationRef": "src/internal/operators/switchScan.ts#switchScan",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3641,7 +3641,7 @@
       "declaredName": "zipAll",
       "sourcePath": "src/internal/operators/zipAll.ts",
       "declarationRef": "src/internal/operators/zipAll.ts#zipAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 63,
+    "remainingNames": 58,
     "sessionCount": 22,
     "sessions": [
       {
@@ -741,7 +741,7 @@
         "id": "OP-10",
         "topic": "Higher-order state, grouping and expansion",
         "discriminatorFocus": "State feedback, inner cancellation, recursive expansion, keyed groups and higher-order pairing.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "mergeScan",
@@ -749,7 +749,9 @@
               "rxjs:mergeScan",
               "rxjs/operators:mergeScan"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.mergeScan",
+            "runtimeVerification": "pending"
           },
           {
             "name": "switchScan",
@@ -757,7 +759,9 @@
               "rxjs:switchScan",
               "rxjs/operators:switchScan"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.switchScan",
+            "runtimeVerification": "pending"
           },
           {
             "name": "expand",
@@ -765,7 +769,9 @@
               "rxjs:expand",
               "rxjs/operators:expand"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.expand",
+            "runtimeVerification": "pending"
           },
           {
             "name": "groupBy",
@@ -773,7 +779,9 @@
               "rxjs:groupBy",
               "rxjs/operators:groupBy"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.groupBy",
+            "runtimeVerification": "pending"
           },
           {
             "name": "zipAll",
@@ -781,10 +789,18 @@
               "rxjs:zipAll",
               "rxjs/operators:zipAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.zipAll",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 56
+        "plannedCumulativeNameCoverage": 56,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-11",

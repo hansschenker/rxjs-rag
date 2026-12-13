@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.11.0",
-  "scope": "Provisional versioned registry for fifty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation.",
+  "schemaVersion": "0.12.0",
+  "scope": "Provisional versioned registry for fifty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -36,7 +36,9 @@
         "per-primary-next-after-auxiliaries-ready",
         "per-ready-tuple",
         "per-input-next",
-        "per-active-input-next"
+        "per-active-input-next",
+        "per-admitted-expansion-value",
+        "per-new-group-and-group-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -51,7 +53,8 @@
         "two-input-next-and-complete",
         "subscription-and-source-notifications",
         "source-notifications-and-deadline",
-        "multiple-input-notifications"
+        "multiple-input-notifications",
+        "source-and-group-lifecycle"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -99,7 +102,10 @@
         "all-inputs-complete",
         "primary-source-completion",
         "completed-input-queue-exhausted",
-        "all-sequential-inputs-drained"
+        "all-sequential-inputs-drained",
+        "source-and-recursive-work-drained",
+        "source-completes-groups-and-outer",
+        "outer-then-completed-inner-queue-exhausted"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -118,7 +124,7 @@
         true,
         false
       ],
-      "meaning": "Operator introduces shared execution."
+      "meaning": "Operator introduces shared execution. Group-local sharing is distinct from sharing the whole outer workflow across subscriptions; see grouping.connectorPolicy."
     },
     "sharing.replayPolicy": {
       "values": [
@@ -128,7 +134,8 @@
     },
     "lifetime.subscriptionScope": {
       "values": [
-        "per-subscription"
+        "per-subscription",
+        "per-outer-with-active-group-leases"
       ],
       "meaning": "Internal control state is allocated per subscription; supplied objects and sources may be shared."
     },
@@ -154,7 +161,10 @@
         "combine-latest-inner-values",
         "combine-latest-input-values",
         "pair-positional-input-values",
-        "forward-input-values"
+        "forward-input-values",
+        "accumulate-from-inner-results",
+        "recursively-expand",
+        "route-keyed-groups"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -214,7 +224,12 @@
         "auxiliary-latest-slots-and-readiness",
         "per-input-fifo-and-completion-flags",
         "active-input-count",
-        "sequential-input-queue"
+        "sequential-input-queue",
+        "accumulator-and-active-count-queue",
+        "accumulator-and-active-inner",
+        "recursive-frontier-and-active-count",
+        "keyed-connectors-and-group-leases",
+        "collected-inputs-and-fifo-queues"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -371,7 +386,9 @@
         "each-input-completion-check-all",
         "primary-completes-auxiliary-completion-ignored",
         "input-completion-and-buffer-exhaustion",
-        "active-input-completes-advance-until-drained"
+        "active-input-completes-advance-until-drained",
+        "outer-completes-and-recursive-work-drains",
+        "outer-completes-then-input-buffer-exhaustion"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -408,7 +425,10 @@
         "retain-auxiliary-latest-or-close-on-primary",
         "mark-completed-and-check-queue-exhaustion",
         "decrement-active-and-check-all-complete",
-        "connect-next-input-or-complete"
+        "connect-next-input-or-complete",
+        "release-expansion-capacity-and-check-drain",
+        "complete-groups-and-outer",
+        "connect-collected-inputs-and-check-queue-exhaustion"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -437,7 +457,10 @@
         "input-ended-or-all-inputs-ended",
         "primary-ended-or-auxiliary-ended",
         "no-further-complete-tuple-when-exhausted",
-        "current-input-ended-or-all-drained"
+        "current-input-ended-or-all-drained",
+        "recursive-frontier-exhausted-when-drained",
+        "data-ended-for-all-groups",
+        "inner-set-final-or-no-further-tuple-when-exhausted"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -532,7 +555,9 @@
         "next-completes-positional-tuple",
         "any-connected-input-next",
         "active-input-next",
-        "any-admitted-inner-next"
+        "any-admitted-inner-next",
+        "admitted-root-or-recursive-next",
+        "new-key-and-group-next"
       ],
       "meaning": "Which observed next may cause downstream next, conditional on readiness. Auxiliary updates alone do not trigger withLatestFrom. Positional pairing consumes queued values; latest sampling reuses them."
     },
@@ -555,7 +580,8 @@
         "auxiliaries-first-then-primary",
         "source-first-sequential",
         "after-outer-completion-in-collection-order",
-        "dynamic-admission"
+        "dynamic-admission",
+        "keyed-live-distribution"
       ],
       "meaning": "Order and temporal relationship of input connections. Source-first overlap allowed means connection attempts in declared order without waiting for normal completion; synchronous sources may finish before the next connects. It does not imply simultaneous starts or a guarantee of no later subscription attempt after synchronous failure. See scope qualifications."
     },
@@ -565,9 +591,49 @@
         "notApplicable",
         "fixed-source-plus-arguments",
         "collect-until-outer-completion",
-        "arrivals-over-time"
+        "arrivals-over-time",
+        "recursive-arrivals",
+        "dynamic-keyed-groups"
       ],
       "meaning": "How the group of potential input connections is established. Fixed inputs are declared before subscription; higher-order All collection establishes a fixed group only at outer completion; dynamic admission receives new inputs during execution."
+    },
+    "feedback.policy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "none",
+        "synchronous-state-fold",
+        "inner-result-state-feedback",
+        "recursive-value-expansion"
+      ],
+      "meaning": "Whether and how outputs influence later computation: scan/reduce synchronous fold state, mergeScan/switchScan state from inner next, expand recursively admits emitted values for projection. A plain Map/All flattening strategy does not itself feed results back."
+    },
+    "feedback.stateUpdatePolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "no-feedback-state",
+        "accumulator-return-on-next",
+        "last-inner-next-before-forwarding",
+        "recursive-value-readmitted"
+      ],
+      "meaning": "When and how remembered state or recursive work is updated. Inner result state is overwritten by each admitted inner next, before forwarding; cancellation does not roll back an already accepted result. Recursion is not a scalar fold."
+    },
+    "grouping.lifetimePolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "source-bound-with-active-group-leases"
+      ],
+      "meaning": "Default groupBy retains keyed groups until source termination. Active subscriptions to emitted groups can keep source connected after outer unsubscribe; last group lease release after outer close permits source teardown. Optional duration changes per-key lifetime (next or complete closes group; error from duration Observable can be group-local). Variants require qualifications."
+    },
+    "grouping.connectorPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "group-local-live-subject"
+      ],
+      "meaning": "Default groupBy allocates one live Subject per active key within a single outer subscription; subscribers of that emitted group share notifications with no replay. Custom connectors may alter replay or delivery semantics. This is not sharing between independent outer subscriptions."
     }
   }
 }
