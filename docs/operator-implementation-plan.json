@@ -1243,7 +1243,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.catchError",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "retry",
@@ -1253,7 +1253,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.retry",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "repeat",
@@ -1263,7 +1263,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.repeat",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "onErrorResumeNextWith",
@@ -1272,7 +1272,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.onErrorResumeNextWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "retryWhen",
@@ -1282,17 +1282,26 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.retryWhen",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 86,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "authored; CI pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "catalogBuild": "pending",
-          "scope": "Pinned 7.8.2 scoped ordinary execution; delayed variants, recovery and cancellation characterizations. No universal conformance claim."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Pinned 7.8.2, scoped ordinary execution, delayed variants, teardown-driven activation and unsolicited control overlap characterized; prior limitations retained.",
+          "retrievalSuitesPassed": 19,
+          "runtimeTestsPassed": 191,
+          "newRuntimeTests": 15,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49110968565",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/8c5d03bd82b4ed24e51cf67305ef1ab62ec53cd8",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49110906463",
+          "catalogBuild": "passed",
+          "catalogConsistency": "86 cards generated from exact pinned canonical blob; one-to-one renderer check; five new committed cards and index exactly compared. Full committed-catalog reread limited by connector call cap.",
+          "pagesDeployment": "blocked at Configure Pages"
         }
       },
       {
@@ -1573,10 +1582,10 @@
     ],
     "progress": {
       "reviewedNames": 86,
-      "verifiedNames": 80,
+      "verifiedNames": 85,
       "remainingNames": 28,
       "nextScheduledSession": "OP-17",
-      "verificationGate": "OP-16 source-reviewed; native CI and synchronized catalog verification pending. Do not mark complete until verified."
+      "verificationGate": "OP-16 native CI, catalog navigation and build passed; five new cards and index exact comparison passed. Full committed-card reread limited by connector call cap; Pages deployment blocked. OP-17 next."
     }
   },
   "sourceTrack": {

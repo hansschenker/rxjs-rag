@@ -156,7 +156,8 @@ OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 d
 
 ## OP-16 — Recovery and repetition
 
-OP-16 adds catchError, retry, repeat, onErrorResumeNextWith and retryWhen. Registry 0.18.0 separates trigger, target, permission and budget. [OP-16 report](docs/OP-16.md). Native CI and catalog synchronization pending.
+OP-16 adds catchError, retry, repeat, onErrorResumeNextWith and retryWhen. Registry 0.18.0 separates trigger, target, permission and budget. [OP-16 report](docs/OP-16.md). 
+**OP-16 follow-up (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49110968565) passed: 19/19 retrieval suites, 191/191 native tests (15 new OP-16 tests), source typecheck. Two characterization tests confirm teardown-triggered subsequent subscription effects with onErrorResumeNextWith and overlapping retryWhen attempts with unsolicited control next. [86 rendered cards](https://github.com/hansschenker/rxjs-rku/commit/8c5d03bd82b4ed24e51cf67305ef1ab62ec53cd8) pin canonical commit a5b041a81f44b7fc632ec0a86329badb16f1ca78, JSON blob e87b51158b9c87fc0130569ad47b6cce8097de96. Deterministic render checked one-to-one and the five new committed cards and catalog index compared exactly; full reread of all 86 committed card files was not completed because of connector call limits. [Catalog navigation/build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49110906463) passed; Pages deployment failed at Configure Pages. Prior known sequenceEqual discrepancy retained.
 
 ## OP-15 — Timing, scheduling and first notification
 
@@ -211,7 +212,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **86/114 reviewed; OP-16 native CI and catalog verification pending; prior limitations retained.** There are 28 remaining names, with OP-17 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **86/114 reviewed, 85 verified under existing scoped rule; OP-16 native CI and catalog build passed; prior limitations retained.** There are 28 remaining names, with OP-17 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
