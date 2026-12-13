@@ -826,7 +826,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.buffer",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "bufferCount",
@@ -836,7 +836,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.bufferCount",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "bufferTime",
@@ -846,7 +846,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.bufferTime",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "bufferToggle",
@@ -856,7 +856,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.bufferToggle",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "bufferWhen",
@@ -866,17 +866,27 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.bufferWhen",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 61,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
           "newRuntimeTests": 13,
-          "scope": "Ordinary non-reentrant delivery, positive count/duration and stride parameterizations; completion, membership, control and scheduled lifetime behavior. Repeated synchronous closing hazard source-inspected."
+          "scope": "Ordinary non-reentrant delivery, positive count/duration and stride parameterizations; completion, membership, control and scheduled lifetime behavior. Repeated synchronous closing hazard source-inspected.",
+          "retrievalSuitesPassed": 13,
+          "runtimeTestsPassed": 120,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49085009626",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/06fa02ecc4f665cccb7ee752f7e452ade8886af6",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49085113327",
+          "catalogRendererExactMatches": 62,
+          "catalogRendererCheck": "Exact repository renderCatalog output matched all 61 card blobs and catalog index; canonical source blob verified.",
+          "pagesDeployment": "Pages deployment blocked: Configure Pages returned Not Found."
         }
       },
       {
@@ -1401,10 +1411,10 @@
     ],
     "progress": {
       "reviewedNames": 61,
-      "verifiedNames": 55,
+      "verifiedNames": 60,
       "remainingNames": 53,
       "nextScheduledSession": "OP-12",
-      "verificationGate": "OP-11 native CI and synchronized catalog pending; prior scoped limitations retained."
+      "verificationGate": "OP-11 native CI passed; synchronized catalog verified and site build passed; Pages deployment blocked by existing site configuration. Prior scoped limitations retained."
     }
   },
   "sourceTrack": {
