@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 78,
+    "remainingNames": 73,
     "sessionCount": 22,
     "sessions": [
       {
@@ -516,7 +516,7 @@
         "id": "OP-07",
         "topic": "Boundary values, empty inputs and timeout",
         "discriminatorFocus": "Leading/trailing values, empty completion fallback/error, and elapsed-time boundaries.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "defaultIfEmpty",
@@ -524,7 +524,9 @@
               "rxjs:defaultIfEmpty",
               "rxjs/operators:defaultIfEmpty"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.defaultIfEmpty",
+            "runtimeVerification": "pending"
           },
           {
             "name": "throwIfEmpty",
@@ -532,7 +534,9 @@
               "rxjs:throwIfEmpty",
               "rxjs/operators:throwIfEmpty"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.throwIfEmpty",
+            "runtimeVerification": "pending"
           },
           {
             "name": "startWith",
@@ -540,7 +544,9 @@
               "rxjs:startWith",
               "rxjs/operators:startWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.startWith",
+            "runtimeVerification": "pending"
           },
           {
             "name": "endWith",
@@ -548,7 +554,9 @@
               "rxjs:endWith",
               "rxjs/operators:endWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.endWith",
+            "runtimeVerification": "pending"
           },
           {
             "name": "timeout",
@@ -556,10 +564,18 @@
               "rxjs:timeout",
               "rxjs/operators:timeout"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.timeout",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 41
+        "plannedCumulativeNameCoverage": 41,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-08",

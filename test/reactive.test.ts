@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -757,4 +757,129 @@ test('RCM completion hook differs from teardown cleanup',()=>{
   if(mode==='complete')s.complete();else if(mode==='error')s.error(new Error('failed'));else sub.unsubscribe();
  }
  assert.deepEqual(events,['complete:hook','complete:cleanup','error:cleanup','cancel:cleanup']);
+});
+
+test('OP-07 empty completion vs silent open source and payload presence',()=>{
+ const read=(source:any)=>{const values:unknown[]=[],errors:unknown[]=[];let completed=false;source.subscribe({next:(v:unknown)=>values.push(v),error:(e:unknown)=>errors.push(e),complete:()=>completed=true});return {values,errors,completed}};
+ assert.deepEqual(read(EMPTY.pipe(defaultIfEmpty('d'))),{values:['d'],errors:[],completed:true});
+ assert.deepEqual(read(EMPTY.pipe(defaultIfEmpty(undefined))),{values:[undefined],errors:[],completed:true});
+ const empty=read(EMPTY.pipe(throwIfEmpty()));assert.equal(empty.completed,false);assert.equal(empty.values.length,0);assert.ok(empty.errors[0] instanceof EmptyError);
+ for(const v of [undefined,null,false,0,[]]){
+  const expected={values:[v],errors:[],completed:true};
+  assert.deepEqual(read(of(v).pipe(defaultIfEmpty('d'))),expected);
+  assert.deepEqual(read(of(v).pipe(throwIfEmpty())),expected);
+ }
+ const scheduler=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ scheduler.run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('-----|'),b=cold('----------'),c=cold('----------');
+  expectObservable(a.pipe(defaultIfEmpty('d'))).toBe('-----(d|)');
+  expectObservable(b.pipe(defaultIfEmpty('d')),'----!').toBe('-----');
+  expectObservable(c.pipe(throwIfEmpty()),'----!').toBe('-----');
+  expectSubscriptions(a.subscriptions).toBe('^----!');expectSubscriptions(b.subscriptions).toBe('^---!');expectSubscriptions(c.subscriptions).toBe('^---!');
+ });
+});
+test('OP-07 empty contract factory is lazy, per connection, and never runs on source failure or cancellation',()=>{
+ const generated=new Error('empty'),sourceFailure=new Error('source'),factoryFailure=new Error('factory');
+ let calls=0;const op=throwIfEmpty(()=>{calls++;return generated}),errors:unknown[]=[];
+ assert.equal(calls,0);
+ EMPTY.pipe(op).subscribe({error:e=>errors.push(e)});EMPTY.pipe(op).subscribe({error:e=>errors.push(e)});
+ of(1).pipe(op).subscribe();
+ throwError(()=>sourceFailure).pipe(op).subscribe({error:e=>errors.push(e)});
+ const sub=NEVER.pipe(op).subscribe();sub.unsubscribe();
+ EMPTY.pipe(throwIfEmpty(()=>{throw factoryFailure})).subscribe({error:e=>errors.push(e)});
+ assert.equal(calls,2);assert.deepEqual(errors,[generated,generated,sourceFailure,factoryFailure]);
+});
+test('OP-07 default and suffix do not replace source errors or cancellation',()=>{
+ const failure=new Error('source');
+ for(const op of [defaultIfEmpty('d'),endWith('s')]){
+  const values:unknown[]=[],errors:unknown[]=[];let complete=false;
+  const s=new Subject<number>();s.pipe(op).subscribe({next:v=>values.push(v),error:e=>errors.push(e),complete:()=>complete=true});
+  s.error(failure);assert.deepEqual(values,[]);assert.deepEqual(errors,[failure]);assert.equal(complete,false);
+  const live=new Subject<number>(),out:unknown[]=[];const sub=live.pipe(op).subscribe(v=>out.push(v));sub.unsubscribe();live.complete();assert.deepEqual(out,[]);
+ }
+});
+test('OP-07 startWith prefix precedes source activation and may prevent it',()=>{
+ const events:string[]=[];
+ const source=defer(()=>{events.push('connect');return of('data')});
+ const out=source.pipe(startWith('p','q'));
+ assert.deepEqual(events,[]);
+ out.subscribe(v=>events.push(v));assert.deepEqual(events,['p','q','connect','data']);
+ events.length=0;
+ out.pipe(take(1)).subscribe(v=>events.push(v));assert.deepEqual(events,['p']);
+ events.length=0;out.subscribe(v=>events.push(v));assert.deepEqual(events,['p','q','connect','data']);
+ const arr=[1,2];const values:unknown[]=[];EMPTY.pipe(startWith(arr)).subscribe(v=>values.push(v));assert.equal(values[0],arr);
+});
+test('OP-07 endWith suffix activation follows normal completion, not every teardown',()=>{
+ const values:unknown[]=[],s=new Subject<number>();let done=false;
+ s.pipe(endWith('x','y')).subscribe({next:v=>values.push(v),complete:()=>done=true});
+ s.next(1);assert.deepEqual(values,[1]);assert.equal(done,false);
+ s.complete();assert.deepEqual(values,[1,'x','y']);assert.equal(done,true);
+ const empty:unknown[]=[];EMPTY.pipe(endWith('x','y')).subscribe(v=>empty.push(v));assert.deepEqual(empty,['x','y']);
+ const failure=new Error('failed'),events:unknown[]=[];
+ throwError(()=>failure).pipe(startWith('p')).subscribe({next:v=>events.push(v),error:e=>events.push(e)});assert.deepEqual(events,['p',failure]);
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('-a-b-|'),b=cold('-a-b-|');
+  expectObservable(a.pipe(startWith('p'))).toBe('pa-b-|');
+  expectObservable(b.pipe(endWith('s'))).toBe('-a-b-(s|)');
+  expectSubscriptions(a.subscriptions).toBe('^----!');expectSubscriptions(b.subscriptions).toBe('^----!');
+ });
+});
+test('OP-07 timeout each deadline resets, replacement starts after original teardown',()=>{
+ const scheduler=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ scheduler.run(({cold,expectObservable,expectSubscriptions})=>{
+  const original=cold('-a--------b-|'),fallback=cold('--x|');
+  expectObservable(original.pipe(timeout({each:5,scheduler,with:()=>fallback}))).toBe('-a------x|');
+  expectSubscriptions(original.subscriptions).toBe('^-----!');
+  expectSubscriptions(fallback.subscriptions).toBe('------^--!');
+ });
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),events:string[]=[];
+ s.run(({cold,expectObservable})=>{
+  const original=cold('-a----------').pipe(finalize(()=>events.push('source-teardown')));
+  expectObservable(original.pipe(timeout({each:4,scheduler:s,with:()=>{events.push('factory');return of('f')}}))).toBe('-a---(f|)');
+ });assert.deepEqual(events,['source-teardown','factory']);
+});
+test('OP-07 timeout first-only, absolute Date and separate first/each policies',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('-a--------b-|'),b=cold('-----a|'),c=cold('---a--------b-|');
+  expectObservable(a.pipe(timeout({first:3,scheduler:s,with:()=>of('f')}))).toBe('-a--------b-|');
+  expectObservable(b.pipe(timeout({first:new Date(3),scheduler:s,with:()=>of('f')}))).toBe('---(f|)');
+  expectObservable(c.pipe(timeout({first:4,each:3,scheduler:s,with:()=>of('f')}))).toBe('---a--(f|)');
+  expectSubscriptions(b.subscriptions).toBe('^--!');
+  expectSubscriptions(c.subscriptions).toBe('^-----!');
+ });
+ assert.throws(()=>timeout({}),TypeError);
+});
+test('OP-07 timeout completion, error and downstream cancellation cancel scheduled work',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),failure=new Error('source');let calls=0;
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('--|'),b=cold('--#',undefined,failure),c=cold('----------'),d=cold('-a-|');
+  const config={each:5,scheduler:s,with:()=>{calls++;return of('f')}};
+  expectObservable(a.pipe(timeout(config))).toBe('--|');
+  expectObservable(b.pipe(timeout(config))).toBe('--#',undefined,failure);
+  expectObservable(c.pipe(timeout(config)),'---!').toBe('----');
+  expectObservable(d.pipe(timeout(config))).toBe('-a-|');
+  expectSubscriptions(c.subscriptions).toBe('^--!');
+ });assert.equal(calls,0);
+ const values:unknown[]=[];of(1,2).pipe(timeout(10)).subscribe(v=>values.push(v));assert.deepEqual(values,[1,2]);
+});
+test('OP-07 timeout diagnostic characterization: lastValue cleared before reporting despite seen values',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),errors:unknown[]=[],infos:unknown[]=[],frames:number[]=[],values:unknown[]=[];
+ s.run(({cold})=>{
+  const a=cold('-a---------',{a:7}),b=cold('-a---------',{a:7});
+  a.pipe(timeout({each:4,scheduler:s,meta:'default'})).subscribe({next:v=>values.push(v),error:e=>{errors.push(e);frames.push(s.now())}});
+  b.pipe(timeout({each:4,scheduler:s,meta:'fallback',with:info=>{infos.push(info);return of(9)}})).subscribe(v=>values.push(v));
+ });
+ assert.equal(errors.length,1);assert.ok(errors[0] instanceof TimeoutError);assert.deepEqual(frames,[5]);
+ assert.deepEqual((errors[0] as TimeoutError).info,{meta:'default',seen:1,lastValue:null});
+ assert.deepEqual(infos,[{meta:'fallback',seen:1,lastValue:null}]);assert.deepEqual(values,[7,7,9]);
+});
+test('OP-07 replacement source is not monitored by original timeout; fallback factory failure propagates',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),failure=new Error('factory');
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('----------'),b=cold('------x|');
+  expectObservable(a.pipe(timeout({each:3,scheduler:s,with:()=>b}))).toBe('---------x|');
+  expectSubscriptions(a.subscriptions).toBe('^--!');expectSubscriptions(b.subscriptions).toBe('---^------!');
+  expectObservable(NEVER.pipe(timeout({first:3,scheduler:s,with:()=>{throw failure}}))).toBe('---#',undefined,failure);
+ });
 });

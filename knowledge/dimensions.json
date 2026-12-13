@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.8.0",
-  "scope": "Provisional versioned registry for thirty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown.",
+  "schemaVersion": "0.9.0",
+  "scope": "Provisional versioned registry for forty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -27,7 +27,10 @@
         "first-match-or-absence",
         "on-unique-match-completion",
         "on-emptiness-decision",
-        "on-universal-predicate-decision"
+        "on-universal-predicate-decision",
+        "per-source-next-or-empty-default",
+        "prefix-then-source-next",
+        "source-next-then-suffix"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -39,7 +42,9 @@
         "source-notifications-and-lifecycle",
         "subscription-teardown",
         "source-and-notifier",
-        "two-input-next-and-complete"
+        "two-input-next-and-complete",
+        "subscription-and-source-notifications",
+        "source-notifications-and-deadline"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -81,7 +86,9 @@
         "first-match-or-source-completion",
         "source-or-absence-error",
         "unique-match-or-contract-error",
-        "first-next-or-source-completion"
+        "first-next-or-source-completion",
+        "source-or-empty-error",
+        "source-and-suffix-drained"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -90,7 +97,8 @@
         "propagate-and-teardown",
         "propagate-or-empty-error",
         "propagate-or-range-error",
-        "propagate-or-single-contract-error"
+        "propagate-or-single-contract-error",
+        "propagate-or-timeout-error"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -126,7 +134,12 @@
         "select-index",
         "evaluate-emptiness",
         "evaluate-universal-predicate",
-        "collect-array"
+        "collect-array",
+        "introduce-default-if-empty",
+        "validate-nonempty",
+        "prepend-values",
+        "append-values",
+        "enforce-deadline"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -154,7 +167,11 @@
         "last-eligible",
         "unique-eligible",
         "first-next-or-complete",
-        "first-counterexample"
+        "first-counterexample",
+        "empty-completion",
+        "subscription-prefix",
+        "completion-suffix",
+        "scheduled-deadline"
       ],
       "meaning": "OP-02/03 boundary discriminator: retain prefix/suffix by count; close on notifier next or predicate failure; select first eligible; discard prefix/suffix by count; open on notifier next or predicate failure; select zero-based position. Earlier unclassified RKUs are not asserted to lack boundaries. Does not imply duration or physical cancellation."
     },
@@ -172,7 +189,9 @@
         "none-required",
         "count-and-index",
         "extreme-candidate",
-        "all-input-values"
+        "all-input-values",
+        "has-value-flag",
+        "deadline-handle-and-seen-count"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -306,7 +325,8 @@
         "outer-and-inner",
         "data-source",
         "data-and-control",
-        "multiple-data-sources"
+        "multiple-data-sources",
+        "data-and-introduced-sequence"
       ],
       "meaning": "Role of the connection(s) supplying incoming complete events in the reviewed scope. data-and-control explicitly distinguishes relevant data completion and ignored control completion in these profiles. Multiple origins are coupled cases, not interchangeable triggers. Future inner-only or control-only profiles may extend this vocabulary."
     },
@@ -320,7 +340,9 @@
         "source-completes-without-required-result",
         "input-completion-and-peer-state",
         "source-completes-without-next",
-        "source-completes-without-counterexample"
+        "source-completes-without-counterexample",
+        "prefix-completes-then-source-completes",
+        "source-completes-then-suffix-completes"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -346,7 +368,12 @@
         "emit-last-or-error",
         "emit-unique-or-error",
         "emit-true-and-complete",
-        "emit-final-and-complete"
+        "emit-final-and-complete",
+        "emit-default-if-empty-and-complete",
+        "error-if-empty-otherwise-propagate",
+        "connect-source-then-propagate",
+        "connect-suffix-then-complete",
+        "cancel-deadline-and-propagate"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -366,9 +393,48 @@
         "final-match-or-absence",
         "uniqueness-or-absence",
         "empty-sequence",
-        "no-counterexample"
+        "no-counterexample",
+        "empty-sequence-or-end-of-input",
+        "prefix-drained-or-data-ended",
+        "data-ended-or-suffix-drained",
+        "source-ended-before-deadline"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
+    },
+    "boundary.introductionPolicy": {
+      "values": [
+        "not-classified",
+        "default-on-empty-completion",
+        "reject-empty-completion",
+        "prepend-on-subscription",
+        "append-on-normal-completion",
+        "none-in-default-scope"
+      ],
+      "meaning": "How configured values or an empty-sequence validation action relate to observation boundaries. Does not imply a timed fallback or sharing."
+    },
+    "time.deadlinePolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "first-and-inter-next-relative"
+      ],
+      "meaning": "Scoped deadline strategy. timeout(number) or timeout({each: positive duration}) covers first arrival and each subsequent gap. First-only relative/absolute Date, or different first and each, are separately qualified variants, not silently equivalent."
+    },
+    "time.deadlineOutcome": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "error"
+      ],
+      "meaning": "Action on expiry within the scoped variant. Default timeout raises TimeoutError after closing the original source; with factory replaces it with another source, qualified separately."
+    },
+    "diagnostics.timeoutLastValue": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "cleared-before-report"
+      ],
+      "meaning": "Pinned 7.8.2 timeout calls originalSourceSubscription.unsubscribe() before constructing TimeoutInfo; normal original-source teardown clears lastValue. Thus timeout diagnostics can report null despite seen > 0. This is a known implementation discrepancy under ordinary teardown, not evidence that no value arrived."
     }
   }
 }

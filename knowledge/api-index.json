@@ -411,7 +411,7 @@
       "declaredName": "defaultIfEmpty",
       "sourcePath": "src/internal/operators/defaultIfEmpty.ts",
       "declarationRef": "src/internal/operators/defaultIfEmpty.ts#defaultIfEmpty",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -491,7 +491,7 @@
       "declaredName": "endWith",
       "sourcePath": "src/internal/operators/endWith.ts",
       "declarationRef": "src/internal/operators/endWith.ts#endWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1051,7 +1051,7 @@
       "declaredName": "startWith",
       "sourcePath": "src/internal/operators/startWith.ts",
       "declarationRef": "src/internal/operators/startWith.ts#startWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1181,7 +1181,7 @@
       "declaredName": "throwIfEmpty",
       "sourcePath": "src/internal/operators/throwIfEmpty.ts",
       "declarationRef": "src/internal/operators/throwIfEmpty.ts#throwIfEmpty",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1201,7 +1201,7 @@
       "declaredName": "timeout",
       "sourcePath": "src/internal/operators/timeout.ts",
       "declarationRef": "src/internal/operators/timeout.ts#timeout",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2471,7 +2471,7 @@
       "declaredName": "defaultIfEmpty",
       "sourcePath": "src/internal/operators/defaultIfEmpty.ts",
       "declarationRef": "src/internal/operators/defaultIfEmpty.ts#defaultIfEmpty",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2571,7 +2571,7 @@
       "declaredName": "endWith",
       "sourcePath": "src/internal/operators/endWith.ts",
       "declarationRef": "src/internal/operators/endWith.ts#endWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3351,7 +3351,7 @@
       "declaredName": "startWith",
       "sourcePath": "src/internal/operators/startWith.ts",
       "declarationRef": "src/internal/operators/startWith.ts#startWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3491,7 +3491,7 @@
       "declaredName": "throwIfEmpty",
       "sourcePath": "src/internal/operators/throwIfEmpty.ts",
       "declarationRef": "src/internal/operators/throwIfEmpty.ts#throwIfEmpty",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3511,7 +3511,7 @@
       "declaredName": "timeout",
       "sourcePath": "src/internal/operators/timeout.ts",
       "declarationRef": "src/internal/operators/timeout.ts#timeout",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
