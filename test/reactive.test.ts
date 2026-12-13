@@ -2383,8 +2383,8 @@ test('OP-22 refCount one active connection and last-release teardown',()=>{
  const a:number[]=[],b:number[]=[];assert.equal(starts,0);
  const sa=shared.subscribe(v=>a.push(v));input.next(1);const sb=shared.subscribe(v=>b.push(v));input.next(2);sa.unsubscribe();assert.equal(stops,0);input.next(3);sb.unsubscribe();assert.equal(starts,1);assert.equal(stops,1);assert.deepEqual(a,[1,2]);assert.deepEqual(b,[2,3]);const sc=shared.subscribe();assert.equal(starts,2);sc.unsubscribe();assert.equal(stops,2);
 });
-test('OP-22 refCount synchronous early take stops upstream',()=>{
- const seen:number[]=[],out:number[]=[];of(1,2,3).pipe(tap(v=>seen.push(v)),publish(),legacyOperators.refCount(),take(1)).subscribe(v=>out.push(v));assert.deepEqual(out,[1]);assert.deepEqual(seen,[1]);
+test('OP-22 characterization: refCount synchronous initial activation continues upstream after downstream take',()=>{
+ const seen:number[]=[],out:number[]=[];of(1,2,3).pipe(tap(v=>seen.push(v)),publish(),legacyOperators.refCount(),take(1)).subscribe(v=>out.push(v));assert.deepEqual(out,[1]);assert.deepEqual(seen,[1,2,3]);
 });
 test('OP-22 fixed versus factory connector terminal retention',()=>{
  let fs=0,ns=0;const fixed=defer(()=>of(++fs)).pipe(publish(),legacyOperators.refCount());const a:number[]=[],b:number[]=[];fixed.subscribe(v=>a.push(v));fixed.subscribe(v=>b.push(v));assert.deepEqual(a,[1]);assert.deepEqual(b,[]);assert.equal(fs,1);

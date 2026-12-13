@@ -1732,7 +1732,9 @@
           "rxjsRuntime": "pending",
           "typecheck": "pending",
           "catalogConsistency": "pending",
-          "scope": "Existing connection lifetime, exact alias, independent partition branches and shared fold initialization/release."
+          "scope": "Existing connection lifetime, exact alias, independent partition branches and shared fold initialization/release.",
+          "initialCi": "https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540",
+          "initialResult": "25 retrieval suites and typecheck passed; 271/272 runtime tests. Confirmed synchronous refCount activation caveat; revised characterization pending."
         }
       }
     ],
