@@ -371,7 +371,7 @@
       "declaredName": "connect",
       "sourcePath": "src/internal/operators/connect.ts",
       "declarationRef": "src/internal/operators/connect.ts#connect",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -441,7 +441,7 @@
       "declaredName": "dematerialize",
       "sourcePath": "src/internal/operators/dematerialize.ts",
       "declarationRef": "src/internal/operators/dematerialize.ts#dematerialize",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -671,7 +671,7 @@
       "declaredName": "materialize",
       "sourcePath": "src/internal/operators/materialize.ts",
       "declarationRef": "src/internal/operators/materialize.ts#materialize",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -981,7 +981,7 @@
       "declaredName": "share",
       "sourcePath": "src/internal/operators/share.ts",
       "declarationRef": "src/internal/operators/share.ts#share",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -991,7 +991,7 @@
       "declaredName": "shareReplay",
       "sourcePath": "src/internal/operators/shareReplay.ts",
       "declarationRef": "src/internal/operators/shareReplay.ts#shareReplay",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2421,7 +2421,7 @@
       "declaredName": "connect",
       "sourcePath": "src/internal/operators/connect.ts",
       "declarationRef": "src/internal/operators/connect.ts#connect",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2511,7 +2511,7 @@
       "declaredName": "dematerialize",
       "sourcePath": "src/internal/operators/dematerialize.ts",
       "declarationRef": "src/internal/operators/dematerialize.ts#dematerialize",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2861,7 +2861,7 @@
       "declaredName": "materialize",
       "sourcePath": "src/internal/operators/materialize.ts",
       "declarationRef": "src/internal/operators/materialize.ts#materialize",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3281,7 +3281,7 @@
       "declaredName": "share",
       "sourcePath": "src/internal/operators/share.ts",
       "declarationRef": "src/internal/operators/share.ts#share",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3291,7 +3291,7 @@
       "declaredName": "shareReplay",
       "sourcePath": "src/internal/operators/shareReplay.ts",
       "declarationRef": "src/internal/operators/shareReplay.ts#shareReplay",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

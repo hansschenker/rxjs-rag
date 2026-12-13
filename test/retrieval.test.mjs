@@ -520,3 +520,22 @@ test('OP-16 recovery trigger, target, permission and budget retrieval',()=>{
  check('repeat counts total executions',retrieve(kb,{query:'repeat',constraints:{'recovery.budget':'additional-reconnections'}}).status==='no-compatible-candidate');
  check('static resume distinct',retrieve(kb,{query:'rxjs:onErrorResumeNext'}).status==='api-only');
 });
+
+
+test('OP-17 sharing scope, connector, reset and notification representation retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-17: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,scope,connector,protocol] of [["share","across-output-subscribers","live-subject","notApplicable"],["shareReplay","across-output-subscribers","replay-subject","notApplicable"],["connect","within-selector-scope","live-subject","notApplicable"],["materialize","notApplicable","notApplicable","encode-notification-as-data"],["dematerialize","notApplicable","notApplicable","decode-data-as-notification"]]){
+ const exact=retrieve(kb,{query:'rxjs:'+op}),c=exact.candidates[0];
+ check(op+' exact',exact.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===2&&c.api.every(a=>a.kind==='function'));
+ check(op+' evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.topology.edges.some(e=>e.relation==='realizes'&&e.to===c.rku.semanticIdentity.strategyId));
+ check(op+' discover',retrieve(kb,{query:c.rku.semanticVocabulary[0].terms[0]}).candidates.some(x=>x.rku.id===c.rku.id));
+ const selected=retrieve(kb,{query:'',constraints:{'sharing.scope':scope,'sharing.connectorPolicy':connector,'protocol.representationPolicy':protocol}});
+ check(op+' discriminated',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
+ }
+ const ambiguous=retrieve(kb,{query:'',constraints:{'sharing.scope':'across-output-subscribers'},limit:1});
+ check('cross-subscriber sharing requires connector choice',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===2&&ambiguous.truncated);
+ check('shareReplay default not reset on zero consumers',retrieve(kb,{query:'shareReplay',constraints:{'sharing.zeroConsumerPolicy':'reset-and-disconnect'}}).status==='no-compatible-candidate');
+ check('connect scope not cross-subscriber',retrieve(kb,{query:'connect',constraints:{'sharing.scope':'across-output-subscribers'}}).status==='no-compatible-candidate');
+ check('materialize does not decode',retrieve(kb,{query:'materialize',constraints:{'protocol.representationPolicy':'decode-data-as-notification'}}).status==='no-compatible-candidate');
+});

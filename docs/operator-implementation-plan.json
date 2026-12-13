@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 28,
+    "remainingNames": 23,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1308,7 +1308,7 @@
         "id": "OP-17",
         "topic": "Sharing and notification protocol",
         "discriminatorFocus": "Connection ownership, replay/reset policy, scoped sharing and notification/value conversion.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "share",
@@ -1316,7 +1316,9 @@
               "rxjs:share",
               "rxjs/operators:share"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.share",
+            "runtimeVerification": "pending"
           },
           {
             "name": "shareReplay",
@@ -1324,7 +1326,9 @@
               "rxjs:shareReplay",
               "rxjs/operators:shareReplay"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.shareReplay",
+            "runtimeVerification": "pending"
           },
           {
             "name": "connect",
@@ -1332,7 +1336,9 @@
               "rxjs:connect",
               "rxjs/operators:connect"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.connect",
+            "runtimeVerification": "pending"
           },
           {
             "name": "materialize",
@@ -1340,7 +1346,9 @@
               "rxjs:materialize",
               "rxjs/operators:materialize"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.materialize",
+            "runtimeVerification": "pending"
           },
           {
             "name": "dematerialize",
@@ -1348,10 +1356,20 @@
               "rxjs:dematerialize",
               "rxjs/operators:dematerialize"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.dematerialize",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 91
+        "plannedCumulativeNameCoverage": 91,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "authored; CI pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "catalogBuild": "pending",
+          "scope": "Pinned 7.8.2 default and qualified connector/reset/replay variants, selector-scoped distribution, valid protocol and malformed kind characterization."
+        }
       },
       {
         "id": "OP-18",
@@ -1581,11 +1599,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 86,
+      "reviewedNames": 91,
       "verifiedNames": 85,
-      "remainingNames": 28,
-      "nextScheduledSession": "OP-17",
-      "verificationGate": "OP-16 native CI, catalog navigation and build passed; five new cards and index exact comparison passed. Full committed-card reread limited by connector call cap; Pages deployment blocked. OP-17 next."
+      "remainingNames": 23,
+      "nextScheduledSession": "OP-18",
+      "verificationGate": "OP-17 reviewed; native CI and synchronized catalog verification pending."
     }
   },
   "sourceTrack": {

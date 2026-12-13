@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1898,4 +1898,101 @@ test('OP-16 characterization: independent retryWhen permissions can overlap acti
  permission.next();assert.equal(active,1);
  permission.next();assert.equal(active,2);assert.equal(peak,2);assert.equal(attempts,3);
  sub.unsubscribe();assert.equal(active,0);permission.next();assert.equal(attempts,3);
+});
+
+
+test('OP-17 share lazy first activation, live-only delivery and last consumer reset',()=>{
+ const producer=new Subject<number>();let starts=0,ends=0;
+ const shared=defer(()=>{starts++;return producer.pipe(finalize(()=>ends++))}).pipe(share());
+ const a:number[]=[],b:number[]=[],c:number[]=[];assert.equal(starts,0);
+ const sa=shared.subscribe(v=>a.push(v));producer.next(1);const sb=shared.subscribe(v=>b.push(v));producer.next(2);
+ assert.equal(starts,1);sa.unsubscribe();assert.equal(ends,0);sb.unsubscribe();assert.equal(ends,1);
+ const sc=shared.subscribe(v=>c.push(v));producer.next(3);sc.unsubscribe();
+ assert.deepEqual([a,b,c],[[1,2],[2],[3]]);assert.equal(starts,2);assert.equal(ends,2);
+});
+test('OP-17 share default terminal reset versus retained completed connector',()=>{
+ let starts=0;const src=defer(()=>of(++starts));const a:number[]=[],b:number[]=[];
+ const x=src.pipe(share());x.subscribe(v=>a.push(v));x.subscribe(v=>a.push(v));assert.deepEqual(a,[1,2]);
+ const y=src.pipe(share({resetOnComplete:false}));y.subscribe(v=>b.push(v));y.subscribe(v=>b.push(v));assert.deepEqual(b,[3]);assert.equal(starts,3);
+});
+test('OP-17 share resets after error; retained error is delivered to late subscribers',()=>{
+ let starts=0;const src=defer(()=>throwError(()=>++starts));const errs:unknown[]=[];
+ const a=src.pipe(share());a.subscribe({error:e=>errs.push(e)});a.subscribe({error:e=>errs.push(e)});
+ const b=src.pipe(share({resetOnError:false}));b.subscribe({error:e=>errs.push(e)});b.subscribe({error:e=>errs.push(e)});
+ assert.deepEqual(errs,[1,2,3,3]);assert.equal(starts,3);
+});
+test('OP-17 share delayed zero-consumer reset is cancelled by new consumer; next triggers reset',()=>{
+ const permission=new Subject<void>();let starts=0,ends=0;
+ const src=defer(()=>{starts++;return NEVER.pipe(finalize(()=>ends++))}).pipe(share({resetOnRefCountZero:()=>permission}));
+ const a=src.subscribe();a.unsubscribe();assert.equal(ends,0);
+ const b=src.subscribe();permission.next();assert.equal(ends,0);assert.equal(starts,1);
+ b.unsubscribe();permission.next();assert.equal(ends,1);const c=src.subscribe();assert.equal(starts,2);c.unsubscribe();permission.next();assert.equal(ends,2);
+});
+test('OP-17 share empty reset notifier does not reset, custom replay connector retains latest',()=>{
+ const src=new Subject<number>();let starts=0,ends=0;
+ const x=defer(()=>{starts++;return src.pipe(finalize(()=>ends++))}).pipe(share({connector:()=>new ReplaySubject<number>(1),resetOnRefCountZero:()=>EMPTY}));
+ const a=x.subscribe();src.next(1);a.unsubscribe();assert.equal(ends,0);
+ const out:number[]=[];const b=x.subscribe(v=>out.push(v));assert.deepEqual(out,[1]);assert.equal(starts,1);b.unsubscribe();src.complete();assert.equal(ends,1);
+});
+test('OP-17 shareReplay default keeps active producer at zero and replays retained values',()=>{
+ const source=new Subject<number>();let starts=0,ends=0;
+ const x=defer(()=>{starts++;return source.pipe(finalize(()=>ends++))}).pipe(shareReplay(1));
+ const a=x.subscribe();source.next(1);a.unsubscribe();assert.equal(ends,0);source.next(2);
+ const out:number[]=[];const b=x.subscribe(v=>out.push(v));source.next(3);assert.deepEqual(out,[2,3]);assert.equal(starts,1);b.unsubscribe();source.complete();assert.equal(ends,1);
+});
+test('OP-17 shareReplay refCount true resets nonterminal execution at zero',()=>{
+ let starts=0,ends=0;const x=defer(()=>{starts++;return NEVER.pipe(startWith(starts),finalize(()=>ends++))}).pipe(shareReplay({bufferSize:1,refCount:true}));
+ const out:number[]=[];const a=x.subscribe(v=>out.push(v));a.unsubscribe();const b=x.subscribe(v=>out.push(v));b.unsubscribe();
+ assert.deepEqual(out,[1,2]);assert.equal(ends,2);
+});
+test('OP-17 shareReplay retains completed history even with refCount true and resets errors',()=>{
+ let starts=0;const x=defer(()=>of(++starts,10)).pipe(shareReplay({bufferSize:1,refCount:true}));
+ const out:unknown[]=[];x.subscribe({next:v=>out.push(v),complete:()=>out.push('done')});x.subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
+ assert.deepEqual(out,[10,'done',10,'done']);assert.equal(starts,1);
+ let fails=0;const y=defer(()=>throwError(()=>++fails)).pipe(shareReplay(1));y.subscribe({error:e=>out.push(e)});y.subscribe({error:e=>out.push(e)});assert.equal(fails,2);assert.deepEqual(out.slice(-2),[1,2]);
+});
+test('OP-17 shareReplay time window uses clock, trims at expiry and delivers synchronously',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),src=new Subject<number>(),out:unknown[]=[];
+ s.run(({flush})=>{const x=src.pipe(shareReplay(2,5,s));const first=x.subscribe();s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),3);s.schedule(()=>{const late=x.subscribe(v=>out.push([v,s.frame]));assert.deepEqual(out,[[2,6]]);late.unsubscribe();first.unsubscribe();src.complete()},6);flush()});
+ assert.deepEqual(out,[[2,6]]);
+});
+test('OP-17 shareReplay zero buffer is clamped to one',()=>{
+ const x=of(1,2).pipe(shareReplay(0));x.subscribe();const late:number[]=[];x.subscribe(v=>late.push(v));assert.deepEqual(late,[2]);
+});
+test('OP-17 connect wires synchronous branches first; separate outer scopes are independent',()=>{
+ let starts=0;const src=defer(()=>{starts++;return of(1,2)});const x=src.pipe(connect(shared=>merge(shared.pipe(map(v=>'a'+v)),shared.pipe(map(v=>'b'+v)))));
+ const a:string[]=[],b:string[]=[];x.subscribe(v=>a.push(v));x.subscribe(v=>b.push(v));assert.deepEqual(a,['a1','b1','a2','b2']);assert.deepEqual(b,a);assert.equal(starts,2);
+});
+test('OP-17 connect selector controls output and owns source cancellation',()=>{
+ let starts=0,ends=0;const source=new Subject<number>();
+ const x=defer(()=>{starts++;return source.pipe(finalize(()=>ends++))}).pipe(connect(shared=>shared.pipe(map(v=>v*2))));
+ const out:number[]=[];const sub=x.subscribe(v=>out.push(v));source.next(2);sub.unsubscribe();source.next(3);assert.deepEqual(out,[4]);assert.equal(starts,1);assert.equal(ends,1);
+});
+test('OP-17 characterization: connect activates upstream despite synchronous empty selector result',()=>{
+ let starts=0,ends=0;const source=defer(()=>{starts++;return NEVER.pipe(finalize(()=>ends++))});let complete=false;
+ source.pipe(connect(()=>EMPTY)).subscribe({complete:()=>complete=true});
+ assert.equal(complete,true);assert.equal(starts,1);assert.equal(ends,1);
+});
+test('OP-17 materialize turns next and source terminal into values followed by completion',()=>{
+ const a:unknown[]=[],b:unknown[]=[];
+ of(1).pipe(materialize()).subscribe({next:n=>a.push([n.kind,n.value]),complete:()=>a.push('done')});
+ throwError(()=> 'failure').pipe(materialize()).subscribe({next:n=>b.push([n.kind,n.error]),complete:()=>b.push('done')});
+ assert.deepEqual(a,[['N',1],['C',undefined],'done']);assert.deepEqual(b,[['E','failure'],'done']);
+});
+test('OP-17 materialize cancellation is not encoded completion',()=>{
+ const source=new Subject<number>(),out:unknown[]=[];const sub=source.pipe(materialize()).subscribe({next:n=>out.push(n.kind),complete:()=>out.push('done')});source.next(1);sub.unsubscribe();source.complete();assert.deepEqual(out,['N']);
+});
+test('OP-17 dematerialize decodes plain records and stops at encoded terminal',()=>{
+ const out:unknown[]=[];of({kind:'N',value:1} as const,{kind:'C'} as const,{kind:'N',value:2} as const).pipe(dematerialize()).subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
+ of({kind:'E',error:'failure'} as const).pipe(dematerialize()).subscribe({error:e=>out.push(e)});
+ assert.deepEqual(out,[1,'done','failure']);
+});
+test('OP-17 materialize and dematerialize round trip values and terminal',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable})=>{expectObservable(cold('-a-b-|').pipe(materialize(),dematerialize())).toBe('-a-b-|');expectObservable(cold('-a-b-#').pipe(materialize(),dematerialize())).toBe('-a-b-#')});
+});
+test('OP-17 characterization: invalid string kind completes, missing kind errors',()=>{
+ const out:unknown[]=[];
+ of({kind:'unexpected'} as any).pipe(dematerialize()).subscribe({complete:()=>out.push('complete')});
+ of({value:1} as any).pipe(dematerialize()).subscribe({error:e=>out.push(e instanceof TypeError)});
+ assert.deepEqual(out,['complete',true]);
 });
