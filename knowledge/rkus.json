@@ -3,15 +3,15 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "mergeMap",
@@ -118,10 +118,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "outer-and-inner",
+        "completion.condition": "inner-completion-or-outer-completion-with-drain-check",
+        "completion.action": "release-capacity-and-check-drain",
+        "completion.knowledge": "work-finished-or-outer-ended"
       },
-      "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
-      "registryVersion": "0.7.0"
+      "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap. Completion profile (0.8.0): Outer completion stops new arrivals but does not cancel admitted work. Each normal inner completion releases its active slot; a finite concurrency cap can then admit queued outer values. Complete only after outer completion, no active inner and no queued work. Default unlimited concurrency has no capacity-induced queue.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -184,15 +188,15 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "switchMap",
@@ -305,10 +309,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "outer-and-inner",
+        "completion.condition": "inner-completion-or-outer-completion-with-drain-check",
+        "completion.action": "clear-active-inner-and-check-drain",
+        "completion.knowledge": "work-finished-or-outer-ended"
       },
-      "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
-      "registryVersion": "0.7.0"
+      "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect. Completion profile (0.8.0): Outer completion waits for the current active inner, if any. Normal completion of that inner clears the active reference and permits output completion when outer is complete. Supersession is unsubscription, not inner completion; it does not establish successful finality of the replaced work.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -371,15 +379,15 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "concatMap",
@@ -491,10 +499,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "outer-and-inner",
+        "completion.condition": "inner-completion-or-outer-completion-with-drain-check",
+        "completion.action": "advance-queue-and-check-drain",
+        "completion.knowledge": "work-finished-or-outer-ended"
       },
-      "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
-      "registryVersion": "0.7.0"
+      "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution. Completion profile (0.8.0): Inner completion enables the next queued projection/connection. Outer completion stops new work but does not discard the queue. Complete only when outer is complete and admitted work, including the queue, has drained.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -557,15 +569,15 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "exhaustMap",
@@ -672,10 +684,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "outer-and-inner",
+        "completion.condition": "inner-completion-or-outer-completion-with-drain-check",
+        "completion.action": "reopen-admission-and-check-drain",
+        "completion.knowledge": "work-finished-or-outer-ended"
       },
-      "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
-      "registryVersion": "0.7.0"
+      "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification. Completion profile (0.8.0): Normal completion of the accepted inner reopens admission while outer remains active; if outer has completed, the last inner completion permits output completion. Busy arrivals were discarded, not queued.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -738,15 +754,15 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "scan",
@@ -875,10 +891,14 @@
         "aggregation.emptyOutcome": "complete-without-next",
         "aggregation.resultShape": "accumulator-state",
         "aggregation.releasePolicy": "per-source-next",
-        "comparison.tiePolicy": "notApplicable"
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
-      "registryVersion": "0.7.0"
+      "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate. Completion profile (0.8.0): Forward normal completion without emitting a final state or seed. Accumulated states were already emitted on next.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -919,15 +939,15 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "reduce",
@@ -1045,10 +1065,14 @@
         "aggregation.emptyOutcome": "emit-seed-if-supplied-otherwise-no-next",
         "aggregation.resultShape": "accumulator-state",
         "aggregation.releasePolicy": "completion-only",
-        "comparison.tiePolicy": "notApplicable"
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-final-if-present-and-complete",
+        "completion.knowledge": "final-aggregate"
       },
-      "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
-      "registryVersion": "0.7.0"
+      "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate. Completion profile (0.8.0): Normal completion releases accumulated state if initialized. Seeded empty input emits the seed; unseeded empty input completes without next. Error/cancellation do not release the aggregate.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -1089,15 +1113,15 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "map",
@@ -1190,10 +1214,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced.",
-      "registryVersion": "0.7.0"
+      "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced. Completion profile (0.8.0): Forward normal completion; no extra projection or result is triggered.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -1252,15 +1280,15 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "filter",
@@ -1353,10 +1381,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value.",
-      "registryVersion": "0.7.0"
+      "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value. Completion profile (0.8.0): Forward normal completion; no extra predicate evaluation or value is triggered.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -1415,15 +1447,15 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "tap",
@@ -1517,10 +1549,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "observe-and-propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing.",
-      "registryVersion": "0.7.0"
+      "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing. Completion profile (0.8.0): Run the configured complete hook, if present, before forwarding completion. A throwing hook can turn completion into error. The finalize hook concerns teardown, not exclusively completion.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -1579,15 +1615,15 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "ignoreElements",
@@ -1679,10 +1715,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects.",
-      "registryVersion": "0.7.0"
+      "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects. Completion profile (0.8.0): Forward the terminal notification despite suppressing all next notifications. Completion is not converted into a value.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -1741,15 +1781,15 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "finalize",
@@ -1842,10 +1882,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate-and-teardown-cleanup",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.",
-      "registryVersion": "0.7.0"
+      "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises. Completion profile (0.8.0): Normal completion is forwarded and causes teardown. Cleanup is registered on teardown and also runs after error or unsubscribe; it is not a completion-only action.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -1905,15 +1949,15 @@
     "id": "operator.take",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "take",
@@ -2004,10 +2048,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
-      "registryVersion": "0.7.0"
+      "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing. Completion profile (0.8.0): If source completes before the count boundary, complete without filling the missing count. Reaching the count may complete output earlier; nonpositive count skips source connection.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -2099,15 +2147,15 @@
     "id": "operator.takeLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "takeLast",
@@ -2198,10 +2246,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-retained-suffix-and-complete",
+        "completion.knowledge": "final-suffix"
       },
-      "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
-      "registryVersion": "0.7.0"
+      "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription. Completion profile (0.8.0): Completion establishes the final suffix; emit the retained values in order then complete. Empty input has no suffix values. Nonpositive count skips source connection; error/cancellation do not flush.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -2282,15 +2334,15 @@
     "id": "operator.takeUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "takeUntil",
@@ -2382,10 +2434,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-and-control",
+        "completion.condition": "data-completes-control-completion-ignored",
+        "completion.action": "propagate-and-release-control",
+        "completion.knowledge": "data-ended-not-control-trigger"
       },
-      "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
-      "registryVersion": "0.7.0"
+      "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected. Completion profile (0.8.0): Source completion completes output and releases an active notifier. A notifier's completion without next does not terminate the data source. Notifier next is the separate stop event.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -2466,15 +2522,15 @@
     "id": "operator.takeWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "takeWhile",
@@ -2565,10 +2621,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads.",
-      "registryVersion": "0.7.0"
+      "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads. Completion profile (0.8.0): If source completes before predicate failure, forward completion; no additional boundary value. Predicate failure can terminate earlier, with optional inclusive boundary behavior.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -2660,15 +2720,15 @@
     "id": "operator.first",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "first",
@@ -2759,10 +2819,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes-without-required-result",
+        "completion.action": "error-on-absence",
+        "completion.knowledge": "absence-of-match"
       },
-      "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.",
-      "registryVersion": "0.7.0"
+      "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy. Completion profile (0.8.0): If still active, completion establishes no eligible value was found. No-default profile signals EmptyError. Explicit default, including undefined, replaces absence error with a value and completion. A first match already completes earlier.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -2854,15 +2918,15 @@
     "id": "operator.skip",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive count behavior separately documented.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "skip",
@@ -2953,10 +3017,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing.",
-      "registryVersion": "0.7.0"
+      "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing. Completion profile (0.8.0): Forward normal completion even if the prefix count has not been exceeded; no extra value is produced.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -3059,15 +3127,15 @@
     "id": "operator.skipLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive identity variant separately documented.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "skipLast",
@@ -3158,10 +3226,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "discard-retained-suffix-and-complete",
+        "completion.knowledge": "excluded-suffix"
       },
-      "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity.",
-      "registryVersion": "0.7.0"
+      "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity. Completion profile (0.8.0): Normal completion establishes the buffered suffix to exclude. Complete without flushing; error and cancellation also discard retained values.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -3242,15 +3314,15 @@
     "id": "operator.skipUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier; ordinary event delivery; source and notifier lifecycle qualification for synchronous errors.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "skipUntil",
@@ -3342,10 +3414,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-and-control",
+        "completion.condition": "data-completes-control-completion-ignored",
+        "completion.action": "propagate-and-release-control",
+        "completion.knowledge": "data-ended-not-control-trigger"
       },
-      "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing.",
-      "registryVersion": "0.7.0"
+      "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing. Completion profile (0.8.0): Source completion ends output and releases an active notifier even if the gate never opened. Notifier completion without next leaves the gate closed; only its next opens it.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -3415,15 +3491,15 @@
     "id": "operator.skipWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant predicate evaluation; supported Boolean and always-true type overloads qualified.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "skipWhile",
@@ -3514,10 +3590,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases.",
-      "registryVersion": "0.7.0"
+      "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases. Completion profile (0.8.0): Forward completion whether or not the gate opened; no boundary predicate evaluation or extra result on complete.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -3598,15 +3678,15 @@
     "id": "operator.elementAt",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Finite nonnegative integer index; no-default vector; default variant and negative construction-time error separately documented.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "elementAt",
@@ -3697,10 +3777,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes-without-required-result",
+        "completion.action": "error-on-absence",
+        "completion.knowledge": "absence-of-position"
       },
-      "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever.",
-      "registryVersion": "0.7.0"
+      "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever. Completion profile (0.8.0): If still active, completion proves the specified position was not observed. No-default profile signals ArgumentOutOfRangeError; explicit default produces a value instead. A negative index throws at construction, independently of completion.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -3781,15 +3865,15 @@
     "id": "operator.distinct",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Default identity key and no flush in vector; optional key selector and flush variants qualified.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "distinct",
@@ -3880,10 +3964,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.",
-      "registryVersion": "0.7.0"
+      "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced. Completion profile (0.8.0): Forward source completion without a final value. Vector is the no-flush profile. If optional flush control is supplied, its completion without next neither clears keys nor completes the output.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -3953,15 +4041,15 @@
     "id": "operator.distinctUntilChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Default strict equality and identity key vector; custom comparator/key selector behavior qualified; ordinary callback evaluation and downstream reentrancy.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "distinctUntilChanged",
@@ -4052,10 +4140,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling.",
-      "registryVersion": "0.7.0"
+      "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling. Completion profile (0.8.0): Forward source completion without flushing the last emitted key or evaluating the comparator.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -4136,15 +4228,15 @@
     "id": "operator.distinctUntilKeyChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Valid property lookup, default === in vector; custom property comparator and mutable reference behavior qualified.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "distinctUntilKeyChanged",
@@ -4235,10 +4327,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced.",
-      "registryVersion": "0.7.0"
+      "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced. Completion profile (0.8.0): Forward source completion without another property comparison or last-value emission.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -4308,15 +4404,15 @@
     "id": "operator.pairwise",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Standard adjacent pairs, including repeated equal values and downstream reentrant next; values retained by reference.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "pairwise",
@@ -4407,10 +4503,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input"
       },
-      "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing.",
-      "registryVersion": "0.7.0"
+      "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing. Completion profile (0.8.0): Forward source completion without constructing a new pair from an unmatched last or first value.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -4502,15 +4602,15 @@
     "id": "operator.sequenceEqual",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant event delivery; default strict equality or symmetric comparator. Known unequal-length false positive in RxJS 7.8.2; asymmetric comparator and subscription ordering qualified.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "sequenceEqual",
@@ -4602,10 +4702,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "multiple-data-sources",
+        "completion.condition": "input-completion-and-peer-state",
+        "completion.action": "mark-completed-and-evaluate-when-both-complete",
+        "completion.knowledge": "sequence-comparison-evidence"
       },
-      "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope.",
-      "registryVersion": "0.7.0"
+      "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope. Completion profile (0.8.0): Each input completion marks that input closed. A subsequent next against an already completed peer with empty queue can establish false. At second completion 7.8.2 checks only the first-completing peer's queue; unequal lengths can incorrectly produce true. Completion is relevant evidence, not proof of equality; preserve comparison.lengthAgreement=known-false-positive.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -4687,15 +4791,15 @@
     "id": "operator.find",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "find",
@@ -4780,10 +4884,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes-without-required-result",
+        "completion.action": "emit-undefined-and-complete",
+        "completion.knowledge": "absence-of-match"
       },
-      "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
-      "registryVersion": "0.7.0"
+      "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value. Completion profile (0.8.0): If still active, completion establishes no match; emit undefined and complete. A matching undefined is not distinguishable from absence by payload alone. An earlier match completes immediately.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -4875,15 +4983,15 @@
     "id": "operator.findIndex",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "findIndex",
@@ -4968,10 +5076,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes-without-required-result",
+        "completion.action": "emit-minus-one-and-complete",
+        "completion.knowledge": "absence-of-match"
       },
-      "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
-      "registryVersion": "0.7.0"
+      "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg. Completion profile (0.8.0): If still active, completion establishes no match; emit -1 and complete. A matching index is emitted earlier; no result on error/cancellation.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -5041,15 +5153,15 @@
     "id": "operator.last",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "last",
@@ -5134,10 +5246,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-last-or-error",
+        "completion.knowledge": "final-match-or-absence"
       },
-      "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
-      "registryVersion": "0.7.0"
+      "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified. Completion profile (0.8.0): Completion establishes the final eligible candidate or its absence. No-default vector emits candidate if present or EmptyError otherwise. An explicit default replaces the absence error.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -5218,15 +5334,15 @@
     "id": "operator.single",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "single",
@@ -5311,10 +5427,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-unique-or-error",
+        "completion.knowledge": "uniqueness-or-absence"
       },
-      "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
-      "registryVersion": "0.7.0"
+      "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present. Completion profile (0.8.0): Completion can confirm exactly one qualifying candidate, emit it, and complete; empty input signals EmptyError, nonempty no-match input NotFoundError. A second match errors immediately, before completion.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -5395,15 +5515,15 @@
     "id": "operator.isEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "isEmpty",
@@ -5488,10 +5608,14 @@
         "aggregation.emptyOutcome": "not-classified",
         "aggregation.resultShape": "not-classified",
         "aggregation.releasePolicy": "not-classified",
-        "comparison.tiePolicy": "not-classified"
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes-without-next",
+        "completion.action": "emit-true-and-complete",
+        "completion.knowledge": "empty-sequence"
       },
-      "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
-      "registryVersion": "0.7.0"
+      "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection. Completion profile (0.8.0): If still active, completion proves no next was observed and emits true. The first next would have emitted false and completed earlier regardless of payload.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -5572,15 +5696,15 @@
     "id": "operator.count",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "count",
@@ -5665,10 +5789,14 @@
         "aggregation.emptyOutcome": "emit-zero",
         "aggregation.resultShape": "numeric-count",
         "aggregation.releasePolicy": "completion-only",
-        "comparison.tiePolicy": "notApplicable"
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-final-and-complete",
+        "completion.knowledge": "final-aggregate"
       },
-      "qualification": "Initialize a numeric accumulator to zero per subscription. For each source next, increment by one if no predicate is supplied or predicate(value,index) is truthy; otherwise keep the count. The index counts all source arrivals, not just matches. Emit the accumulated count on normal completion, including zero for empty input or no matches. Source/predicate failure propagates without a partial count; cancellation produces no result. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation.",
-      "registryVersion": "0.7.0"
+      "qualification": "Initialize a numeric accumulator to zero per subscription. For each source next, increment by one if no predicate is supplied or predicate(value,index) is truthy; otherwise keep the count. The index counts all source arrivals, not just matches. Emit the accumulated count on normal completion, including zero for empty input or no matches. Source/predicate failure propagates without a partial count; cancellation produces no result. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation. Completion profile (0.8.0): Normal completion releases the final count, including zero for empty input or no matches. No partial count on error/cancellation.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -5760,15 +5888,15 @@
     "id": "operator.min",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "min",
@@ -5853,10 +5981,14 @@
         "aggregation.emptyOutcome": "complete-without-next",
         "aggregation.resultShape": "original-value",
         "aggregation.releasePolicy": "completion-only",
-        "comparison.tiePolicy": "prefer-incoming-on-tie"
+        "comparison.tiePolicy": "prefer-incoming-on-tie",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-final-if-present-and-complete",
+        "completion.knowledge": "final-aggregate"
       },
-      "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate < incoming by JavaScript relational comparison, or if comparer(candidate,incoming) < 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
-      "registryVersion": "0.7.0"
+      "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate < incoming by JavaScript relational comparison, or if comparer(candidate,incoming) < 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers. Completion profile (0.8.0): Normal completion releases the retained minimum candidate if present; empty input completes silently. The usual extremum guarantee requires the stated ordering assumptions.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -5937,15 +6069,15 @@
     "id": "operator.max",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "max",
@@ -6030,10 +6162,14 @@
         "aggregation.emptyOutcome": "complete-without-next",
         "aggregation.resultShape": "original-value",
         "aggregation.releasePolicy": "completion-only",
-        "comparison.tiePolicy": "prefer-incoming-on-tie"
+        "comparison.tiePolicy": "prefer-incoming-on-tie",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-final-if-present-and-complete",
+        "completion.knowledge": "final-aggregate"
       },
-      "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate > incoming by JavaScript relational comparison, or if comparer(candidate,incoming) > 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
-      "registryVersion": "0.7.0"
+      "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate > incoming by JavaScript relational comparison, or if comparer(candidate,incoming) > 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers. Completion profile (0.8.0): Normal completion releases the retained maximum candidate if present; empty input completes silently. The usual extremum guarantee requires the stated ordering assumptions.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -6114,15 +6250,15 @@
     "id": "operator.every",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "every",
@@ -6207,10 +6343,14 @@
         "aggregation.emptyOutcome": "emit-true",
         "aggregation.resultShape": "boolean",
         "aggregation.releasePolicy": "first-counterexample-or-completion",
-        "comparison.tiePolicy": "notApplicable"
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes-without-counterexample",
+        "completion.action": "emit-true-and-complete",
+        "completion.knowledge": "no-counterexample"
       },
-      "qualification": "Evaluate predicate(value,index,source) on each arrival with zero-based index and optional thisArg. On first falsy predicate result emit false and complete, closing upstream. If source completes normally without a counterexample emit true and complete, including empty input (vacuous truth). An indefinitely open source without a counterexample cannot establish true. Source/predicate failure propagates rather than producing false. Cancellation produces no Boolean. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources.",
-      "registryVersion": "0.7.0"
+      "qualification": "Evaluate predicate(value,index,source) on each arrival with zero-based index and optional thisArg. On first falsy predicate result emit false and complete, closing upstream. If source completes normally without a counterexample emit true and complete, including empty input (vacuous truth). An indefinitely open source without a counterexample cannot establish true. Source/predicate failure propagates rather than producing false. Cancellation produces no Boolean. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources. Completion profile (0.8.0): If still active, completion establishes no counterexample was observed and emits true, even for empty input. First failed predicate would have emitted false and completed earlier.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {
@@ -6302,15 +6442,15 @@
     "id": "operator.toArray",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.7.0",
+    "dimensionRegistryVersion": "0.8.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.",
     "template": {
       "repository": "hansschenker/rxjs-ops",
-      "ref": "main (snapshot)",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
       "path": "templates/operator-semantic-template.md",
-      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
     },
     "semanticIdentity": {
       "operator": "toArray",
@@ -6395,10 +6535,14 @@
         "aggregation.emptyOutcome": "emit-empty-array",
         "aggregation.resultShape": "array",
         "aggregation.releasePolicy": "completion-only",
-        "comparison.tiePolicy": "notApplicable"
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-final-and-complete",
+        "completion.knowledge": "final-aggregate"
       },
-      "qualification": "Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.",
-      "registryVersion": "0.7.0"
+      "qualification": "Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention. Completion profile (0.8.0): Normal completion establishes the complete observed collection and releases its fresh array, including empty array for empty input. No partial array on error/cancellation.",
+      "registryVersion": "0.8.0"
     },
     "semanticNeighbors": [
       {

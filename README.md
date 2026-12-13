@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.7.0 · OP-06 reviewed 2026-12-13**
+**RxJS 7.8.2 · Semantic registry 0.8.0 · OP-06 reviewed 2026-12-13**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -117,6 +117,10 @@ OP-05 adds find, findIndex, last, single and isEmpty. Registry 0.6.0 distinguish
 ## OP-06 — Terminal aggregation and predicates
 
 OP-06 adds count, min, max, every and toArray. Registry 0.7.0 distinguishes aggregate operation, initialization, empty outcome, result shape, release policy and comparator tie policy. The generic scan/reduce fold profiles receive the new classifications. [OP-06 report](docs/OP-06.md).
+
+## Reactive Completion Model (registry 0.8.0)
+
+Before OP-07, all 36 reviewed RKUs were classified across four completion dimensions: origin, condition, action and knowledge. These distinguish the incoming completion event from output termination, preserve multiple-origin qualifications, and expose finality, absence, progression and ordinary forwarding. Previous vector values remain unchanged; the shared OPS template is updated. See [Reactive Completion Model](docs/reactive-completion-model.md).
 
 ## Validation and coverage
 

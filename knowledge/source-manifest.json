@@ -6,10 +6,10 @@
   "documentationReconciled": false,
   "template": {
     "repository": "hansschenker/rxjs-ops",
-    "ref": "main (snapshot)",
+    "ref": "85c8649876f50bce1304187245bea064693fd314",
     "path": "templates/operator-semantic-template.md",
-    "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
-    "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+    "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
   },
   "profiles": {
     "repository": "hansschenker/rxjs-operator-semantics",

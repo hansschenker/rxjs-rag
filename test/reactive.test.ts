@@ -714,3 +714,47 @@ test('OP-06 generic fold seed and release differ from specialized terminal polic
  EMPTY.pipe(reduce((a:never,b:never)=>a+b)).subscribe(v=>unseeded.push(v));
  assert.deepEqual(running,[3,4,6]);assert.deepEqual(final,[6]);assert.deepEqual(seeded,[0]);assert.deepEqual(unseeded,[]);
 });
+
+test('RCM local normal completion establishes scoped finality; error and cancellation do not',()=>{
+ const observed=()=>{const values:unknown[]=[],errors:unknown[]=[];let completed=false;return {values,errors,get completed(){return completed},observer:{next:(v:unknown)=>values.push(v),error:(e:unknown)=>errors.push(e),complete:()=>completed=true}}};
+ const source=new Subject<number>(),result=observed();
+ source.pipe(reduce((a,b)=>a+b,0)).subscribe(result.observer);
+ source.next(2);source.next(3);assert.deepEqual(result.values,[]);source.complete();
+ assert.deepEqual(result.values,[5]);assert.equal(result.completed,true);
+ const cancel=new Subject<number>(),r=observed();const sub=cancel.pipe(reduce((a,b)=>a+b,0)).subscribe(r.observer);
+ cancel.next(2);sub.unsubscribe();cancel.complete();assert.deepEqual(r.values,[]);assert.equal(r.completed,false);
+ const broken=new Subject<number>(),bad=observed(),failure=new Error('failed');
+ broken.pipe(reduce((a,b)=>a+b,0)).subscribe(bad.observer);
+ broken.next(2);broken.error(failure);assert.deepEqual(bad.values,[]);assert.deepEqual(bad.errors,[failure]);assert.equal(bad.completed,false);
+ // Local take boundary establishes finality of the observed prefix, not the producer.
+ const live=new Subject<number>(),prefix=observed(),outside:number[]=[];
+ live.subscribe(v=>outside.push(v));live.pipe(take(2),reduce((a,b)=>a+b,0)).subscribe(prefix.observer);
+ live.next(2);live.next(3);live.next(99);
+ assert.deepEqual(prefix.values,[5]);assert.equal(prefix.completed,true);assert.deepEqual(outside,[2,3,99]);live.complete();
+});
+test('RCM outer completion preserves admitted work and inner completion advances queue',()=>{
+ const outer=new Subject<number>(),a=new Subject<string>(),b=new Subject<string>();
+ const projects:number[]=[],values:string[]=[],done:string[]=[];
+ outer.pipe(concatMap(n=>{projects.push(n);return n===1?a:b})).subscribe({next:v=>values.push(v),complete:()=>done.push('complete')});
+ outer.next(1);outer.next(2);outer.complete();assert.deepEqual(projects,[1]);assert.deepEqual(done,[]);
+ a.next('a');a.complete();assert.deepEqual(projects,[1,2]);assert.deepEqual(done,[]);
+ b.next('b');b.complete();assert.deepEqual(values,['a','b']);assert.deepEqual(done,['complete']);
+});
+test('RCM notifier completion without next does not stop or open a gate',()=>{
+ const data=new Subject<number>(),control=new Subject<void>();
+ const taken:number[]=[],skipped:number[]=[],done:string[]=[];
+ data.pipe(takeUntil(control)).subscribe({next:v=>taken.push(v),complete:()=>done.push('take')});
+ data.pipe(skipUntil(control)).subscribe({next:v=>skipped.push(v),complete:()=>done.push('skip')});
+ data.next(1);control.complete();data.next(2);
+ assert.deepEqual(taken,[1,2]);assert.deepEqual(skipped,[]);assert.deepEqual(done,[]);
+ data.complete();assert.deepEqual(done,['take','skip']);
+});
+test('RCM completion hook differs from teardown cleanup',()=>{
+ const events:string[]=[];
+ for(const mode of ['complete','error','cancel']){
+  const s=new Subject<number>();
+  const sub=s.pipe(tap({complete:()=>events.push(mode+':hook')}),finalize(()=>events.push(mode+':cleanup'))).subscribe({error:()=>{}});
+  if(mode==='complete')s.complete();else if(mode==='error')s.error(new Error('failed'));else sub.unsubscribe();
+ }
+ assert.deepEqual(events,['complete:hook','complete:cleanup','error:cleanup','cancel:cleanup']);
+});
