@@ -156,7 +156,8 @@ OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 d
 
 ## OP-17 — Sharing and Notification Protocol
 
-OP-17 adds share, shareReplay, connect, materialize and dematerialize. Registry 0.19.0 separates sharing scope, connector, activation, zero-consumer and terminal reset policies, and protocol representation. [OP-17 report](docs/OP-17.md). Native CI and catalog synchronization pending.
+OP-17 adds share, shareReplay, connect, materialize and dematerialize. Registry 0.19.0 separates sharing scope, connector, activation, zero-consumer and terminal reset policies, and protocol representation. [OP-17 report](docs/OP-17.md). 
+**OP-17 follow-up (2026-12-13):** [Initial CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49111529669) passed 20 retrieval suites and source typecheck, with 208/209 runtime tests passing; one shareReplay assertion incorrectly expected a live subscriber to receive only the retained last value. [Corrected CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49111661073) passed: 20/20 retrieval suites, 209/209 native tests (18 new OP-17 tests), source typecheck. The connect early-selector-close activation and dematerialize unknown-string-kind completion characterizations passed. [91 rendered cards](https://github.com/hansschenker/rxjs-rku/commit/12a39bb0424863efa236292d669666bb14d550ec) pin canonical commit a8f060d5f2f2379afd2455623f87f93f06faf635, JSON blob 863dc9ad8174a5513bd95557e3a9a82ede97342a. All 91 cards plus the catalog index were deterministically regenerated from the pinned JSON and committed presentation facets; rebuilding the tree with the 92 generated files returned exactly the original tree dd69c7ef6357cacc63fb892db139fd77e98c2743. [Catalog navigation/build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49111607802) passed; Pages deployment failed at Configure Pages. Prior known sequenceEqual discrepancy retained.
 
 ## OP-16 — Recovery and repetition
 
@@ -216,7 +217,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **91/114 reviewed; OP-17 native CI and catalog verification pending; prior limitations retained.** There are 23 remaining names, with OP-18 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **91/114 reviewed, 90 verified under existing scoped rule; OP-17 native CI, catalog build and deterministic tree equality passed; prior limitations retained.** There are 23 remaining names, with OP-18 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 

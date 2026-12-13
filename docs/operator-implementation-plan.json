@@ -1318,7 +1318,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.share",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "shareReplay",
@@ -1328,7 +1328,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.shareReplay",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "connect",
@@ -1338,7 +1338,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.connect",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "materialize",
@@ -1348,7 +1348,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.materialize",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "dematerialize",
@@ -1358,17 +1358,27 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.dematerialize",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 91,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "authored; CI pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "catalogBuild": "pending",
-          "scope": "Pinned 7.8.2 default and qualified connector/reset/replay variants, selector-scoped distribution, valid protocol and malformed kind characterization."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Pinned 7.8.2 default and qualified connector/reset/replay variants, selector-scoped distribution, valid protocol and malformed kind characterization. Previous limitations retained.",
+          "retrievalSuitesPassed": 20,
+          "runtimeTestsPassed": 209,
+          "newRuntimeTests": 18,
+          "initialCiRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49111529669",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49111661073",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/12a39bb0424863efa236292d669666bb14d550ec",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49111607802",
+          "catalogBuild": "passed",
+          "catalogConsistency": "All 91 cards and catalog index deterministically regenerated from exact pinned JSON and committed presentation facets; identical Git tree dd69c7ef6357cacc63fb892db139fd77e98c2743.",
+          "pagesDeployment": "blocked at Configure Pages"
         }
       },
       {
@@ -1600,10 +1610,10 @@
     ],
     "progress": {
       "reviewedNames": 91,
-      "verifiedNames": 85,
+      "verifiedNames": 90,
       "remainingNames": 23,
       "nextScheduledSession": "OP-18",
-      "verificationGate": "OP-17 reviewed; native CI and synchronized catalog verification pending."
+      "verificationGate": "OP-17 native CI, catalog navigation/build and complete deterministic catalog tree equality passed. Pages deployment blocked. OP-18 next."
     }
   },
   "sourceTrack": {
