@@ -50,7 +50,9 @@ test('snapshot and deterministic retrieval checks', () => {
   const projected = kb.rkus.filter(r => baseline.has(r.semanticIdentity.operator));
   const ids = new Set(projected.map(r => r.id));
   const rkus = projected.map(r => ({ ...r, semanticNeighbors: r.semanticNeighbors.filter(n => ids.has(n.id)), semanticDiscriminators: { ...r.semanticDiscriminators, comparisons: r.semanticDiscriminators.comparisons.filter(c => ids.has(c.neighborId)) } }));
-  const passes = runSuite({ ...kb, rkus });
+  // Preserve only alias bindings whose canonical targets belong to the historical projection.
+  const apiIndex = { ...kb.apiIndex, entries: kb.apiIndex.entries.filter(e => !e.canonicalRkuId || ids.has(e.canonicalRkuId)) };
+  const passes = runSuite({ ...kb, rkus, apiIndex });
   if (passes.length < 25) throw Error('Unexpected test count');
 });
 
