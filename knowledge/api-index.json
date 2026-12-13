@@ -201,7 +201,7 @@
       "declaredName": "audit",
       "sourcePath": "src/internal/operators/audit.ts",
       "declarationRef": "src/internal/operators/audit.ts#audit",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -391,7 +391,7 @@
       "declaredName": "debounce",
       "sourcePath": "src/internal/operators/debounce.ts",
       "declarationRef": "src/internal/operators/debounce.ts#debounce",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -401,7 +401,7 @@
       "declaredName": "debounceTime",
       "sourcePath": "src/internal/operators/debounceTime.ts",
       "declarationRef": "src/internal/operators/debounceTime.ts#debounceTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1161,7 +1161,7 @@
       "declaredName": "throttle",
       "sourcePath": "src/internal/operators/throttle.ts",
       "declarationRef": "src/internal/operators/throttle.ts#throttle",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1171,7 +1171,7 @@
       "declaredName": "throttleTime",
       "sourcePath": "src/internal/operators/throttleTime.ts",
       "declarationRef": "src/internal/operators/throttleTime.ts#throttleTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2221,7 +2221,7 @@
       "declaredName": "audit",
       "sourcePath": "src/internal/operators/audit.ts",
       "declarationRef": "src/internal/operators/audit.ts#audit",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2451,7 +2451,7 @@
       "declaredName": "debounce",
       "sourcePath": "src/internal/operators/debounce.ts",
       "declarationRef": "src/internal/operators/debounce.ts#debounce",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2461,7 +2461,7 @@
       "declaredName": "debounceTime",
       "sourcePath": "src/internal/operators/debounceTime.ts",
       "declarationRef": "src/internal/operators/debounceTime.ts#debounceTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3461,7 +3461,7 @@
       "declaredName": "throttle",
       "sourcePath": "src/internal/operators/throttle.ts",
       "declarationRef": "src/internal/operators/throttle.ts#throttle",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3471,7 +3471,7 @@
       "declaredName": "throttleTime",
       "sourcePath": "src/internal/operators/throttleTime.ts",
       "declarationRef": "src/internal/operators/throttleTime.ts#throttleTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

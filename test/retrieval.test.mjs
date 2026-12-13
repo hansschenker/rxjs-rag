@@ -425,3 +425,25 @@ test('OP-12 Chunk naming, shared boundary strategy and live lifetime retrieval',
  check("alias windowSignal",retrieve(kb,{query:"windowSignal"}).candidates[0]?.rku.id==="operator.window"&&lookupApi(kb,"windowSignal").length===0);
  check("window cancellation forms",retrieve(kb,{query:"",constraints:{"windowing.cancellationPolicy":"dispose-active-subjects-without-terminal"}}).candidateCount===2&&retrieve(kb,{query:"",constraints:{"windowing.cancellationPolicy":"detach-source-without-inner-terminal"}}).candidateCount===3);
 });
+
+test('OP-13 temporal control, renewal, release and completion retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error("OP-13: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,form,start,busy,release,cc] of [["debounce","release the latest value after its selected quiet boundary","selected-observable-input","quiet-boundary-from-each-data-next","replace-latest-and-renew-quiet-boundary","latest-on-quiet-boundary-or-data-complete","ignore-no-release"],["debounceTime","release the latest value after fixed silence","fixed-scheduled-duration","quiet-boundary-from-each-data-next","replace-latest-and-renew-quiet-boundary","latest-on-quiet-boundary-or-data-complete","scheduled-expiry-not-completion-trigger"],["throttle","limit emissions with a selected suppression interval","selected-observable-input","idle-data-next-starts-duration","suppress-without-renewal","leading-at-idle","clear-active-without-release"],["throttleTime","limit emissions with a fixed suppression duration","fixed-scheduled-duration","idle-data-next-starts-duration","suppress-without-renewal","leading-at-idle","scheduled-expiry-not-completion-trigger"],["audit","release latest value at the active interval boundary","selected-observable-input","idle-data-next-starts-duration","replace-latest-without-renewal","latest-on-active-boundary-next","clear-active-without-release"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op}),c=exact.candidates[0];
+  check(op+" exact",exact.status==="candidate"&&c.rku.id==="operator."+op&&c.api.length===2&&c.api.every(a=>a.kind==="function"));
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(x=>x.rku.id==="operator."+op));
+  const scoped=retrieve(kb,{query:"",constraints:{"temporal.controlForm":form,"temporal.startPolicy":start,"temporal.activeArrivalPolicy":busy,"temporal.releasePolicy":release,"temporal.controlCompletionPolicy":cc}});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" evidence",c.rku.evidence.upstreamTest.ref==="7.8.2"&&c.legacyProfile!==null&&c.topology.edges.some(e=>e.relation==="realizes"&&e.to===c.rku.semanticIdentity.strategyId));
+  check(op+" completion",["origin","condition","action","knowledge"].every(k=>!["not-classified","notApplicable"].includes(c.rku.semanticVector.values["completion."+k])));
+ }
+ const quiet=retrieve(kb,{query:"",constraints:{"temporal.startPolicy":"quiet-boundary-from-each-data-next"}});
+ check("quiet family requires control form",quiet.status==="ambiguous"&&quiet.candidateCount===2);
+ const leading=retrieve(kb,{query:"",constraints:{"temporal.releasePolicy":"leading-at-idle"}});
+ check("default leading family ambiguous",leading.status==="ambiguous"&&leading.candidateCount===2);
+ check("audit not throttle default",retrieve(kb,{query:"throttle",constraints:{"temporal.releasePolicy":"latest-on-active-boundary-next"}}).status==="no-compatible-candidate");
+ check("audit wait distinct from debounce flush",retrieve(kb,{query:"audit",constraints:{"completion.action":"flush-pending-latest-and-complete"}}).status==="no-compatible-candidate");
+ check("control work not domain inner policy",retrieve(kb,{query:"debounce",constraints:{"concurrency.innerPolicy":"only-latest"}}).status==="no-compatible-candidate");
+ check("dynamic duration does not introduce scheduler",retrieve(kb,{query:"debounce",constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
+});

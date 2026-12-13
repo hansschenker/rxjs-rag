@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 48,
+    "remainingNames": 43,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1008,7 +1008,7 @@
         "id": "OP-13",
         "topic": "Temporal gating I",
         "discriminatorFocus": "Silence versus suppression window versus trailing release; duration selector versus fixed duration.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "debounce",
@@ -1016,7 +1016,9 @@
               "rxjs:debounce",
               "rxjs/operators:debounce"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.debounce",
+            "runtimeVerification": "pending"
           },
           {
             "name": "debounceTime",
@@ -1024,7 +1026,9 @@
               "rxjs:debounceTime",
               "rxjs/operators:debounceTime"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.debounceTime",
+            "runtimeVerification": "pending"
           },
           {
             "name": "throttle",
@@ -1032,7 +1036,9 @@
               "rxjs:throttle",
               "rxjs/operators:throttle"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.throttle",
+            "runtimeVerification": "pending"
           },
           {
             "name": "throttleTime",
@@ -1040,7 +1046,9 @@
               "rxjs:throttleTime",
               "rxjs/operators:throttleTime"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.throttleTime",
+            "runtimeVerification": "pending"
           },
           {
             "name": "audit",
@@ -1048,10 +1056,18 @@
               "rxjs:audit",
               "rxjs/operators:audit"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.audit",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 71
+        "plannedCumulativeNameCoverage": 71,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-14",
@@ -1476,11 +1492,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 66,
+      "reviewedNames": 71,
       "verifiedNames": 65,
-      "remainingNames": 48,
-      "nextScheduledSession": "OP-13",
-      "verificationGate": "OP-12 native CI passed; synchronized catalog and site build passed. Pages deployment blocked: Configure Pages returned Not Found. Prior scoped limitations retained."
+      "remainingNames": 43,
+      "nextScheduledSession": "OP-14",
+      "verificationGate": "OP-13 source reviewed; native and catalog CI pending."
     }
   },
   "sourceTrack": {

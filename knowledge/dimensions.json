@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.14.0",
-  "scope": "Provisional versioned registry for sixty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions.",
+  "schemaVersion": "0.15.0",
+  "scope": "Provisional versioned registry for seventy-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -40,7 +40,11 @@
         "per-admitted-expansion-value",
         "per-new-group-and-group-next",
         "on-buffer-release-or-source-completion",
-        "on-window-opening-and-live-window-next"
+        "on-window-opening-and-live-window-next",
+        "latest-on-duration-next-or-source-complete",
+        "latest-on-quiet-expiry-or-source-complete",
+        "leading-when-idle",
+        "latest-on-active-duration-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -62,7 +66,10 @@
         "data-and-opening-and-closing-next",
         "data-and-window-control-next",
         "source-and-scheduled-window-boundaries",
-        "data-and-regenerated-control-next-or-complete"
+        "data-and-regenerated-control-next-or-complete",
+        "data-and-selected-duration-notifications",
+        "data-and-scheduled-quiet-deadline",
+        "data-and-scheduled-throttle-boundary"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -87,7 +94,8 @@
       "values": [
         "supersede-inner-on-source-next",
         "no-supersession",
-        "notApplicable"
+        "notApplicable",
+        "supersede-control-on-source-next"
       ],
       "meaning": "Whether an active inner is replaced on source next; not a claim of physical abort. Downstream teardown is separate."
     },
@@ -114,7 +122,8 @@
         "source-and-recursive-work-drained",
         "source-completes-groups-and-outer",
         "outer-then-completed-inner-queue-exhausted",
-        "source-completes-windows-and-outer"
+        "source-completes-windows-and-outer",
+        "source-or-pending-duration-drained"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -177,7 +186,8 @@
         "recursively-expand",
         "route-keyed-groups",
         "collect-batches",
-        "expose-live-chunks"
+        "expose-live-chunks",
+        "gate-temporal-values"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -252,7 +262,11 @@
         "active-windows-and-source-index",
         "active-windows-and-scheduled-handles",
         "active-windows-and-per-window-controls",
-        "one-window-and-regenerated-control"
+        "one-window-and-regenerated-control",
+        "pending-latest-and-duration",
+        "pending-latest-and-last-time-task",
+        "leading-gate-and-latest-slot",
+        "pending-latest-duration-and-source-complete"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -412,7 +426,9 @@
         "active-input-completes-advance-until-drained",
         "outer-completes-and-recursive-work-drains",
         "outer-completes-then-input-buffer-exhaustion",
-        "data-completes-or-regenerated-control-completes"
+        "data-completes-or-regenerated-control-completes",
+        "data-completes-or-control-completes",
+        "data-completes-or-pending-control-completes"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -455,7 +471,10 @@
         "connect-collected-inputs-and-check-queue-exhaustion",
         "flush-active-buffers-and-complete",
         "complete-active-windows-and-outer",
-        "renew-window-on-control-complete-or-complete-all-on-data"
+        "renew-window-on-control-complete-or-complete-all-on-data",
+        "flush-pending-latest-and-complete",
+        "reopen-gate-on-control-complete-or-complete-on-data",
+        "wait-pending-duration-on-data-complete-or-drop-on-control-complete"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -490,7 +509,10 @@
         "inner-set-final-or-no-further-tuple-when-exhausted",
         "data-ended-active-batches-final",
         "data-ended-active-chunks-final",
-        "control-ended-chunk-boundary-or-data-ended"
+        "control-ended-chunk-boundary-or-data-ended",
+        "data-ended-final-pending-value",
+        "control-ended-not-release-or-data-ended",
+        "data-ended-pending-release-may-remain"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -769,6 +791,54 @@
         "detach-source-without-inner-terminal"
       ],
       "meaning": "Pinned RxJS 7.8.2 outer cancellation stops owned source/control/timer connections without completing or erroring independently subscribed active windows. window/windowToggle unsubscribe active Subject(s), so late subscription can throw ObjectUnsubscribedError; windowCount/windowTime/windowWhen drop references without terminating active Subject(s), leaving independently observed chunks silent and open. Does not imply those consumers have unsubscribed. Downstream flattening can own and tear down its own inner subscriptions."
+    },
+    "temporal.controlForm": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "selected-observable-input",
+        "fixed-scheduled-duration"
+      ],
+      "meaning": "Source of a temporal gate boundary. Selected ObservableInput may emit synchronously, on external events or according to a scheduler; operator itself need not introduce scheduling. Fixed duration uses a scheduler. This dimension does not classify every conceivable time-aware operator."
+    },
+    "temporal.startPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "quiet-boundary-from-each-data-next",
+        "idle-data-next-starts-duration"
+      ],
+      "meaning": "Which data event starts or renews a control interval in the scoped variant. Debounce uses latest arrival; audit and leading-only throttle start from idle data next. Trailing throttle can additionally start a duration from an emitted trailing value, explicitly qualified."
+    },
+    "temporal.activeArrivalPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "replace-latest-and-renew-quiet-boundary",
+        "suppress-without-renewal",
+        "replace-latest-without-renewal"
+      ],
+      "meaning": "Disposition of data arrivals while a temporal interval is active. Quiet gating moves the boundary; leading-only suppression does not emit or renew on busy arrivals; trailing collection overwrites one pending value without renewal. Suppression need not mean no internal retention."
+    },
+    "temporal.releasePolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "latest-on-quiet-boundary-or-data-complete",
+        "leading-at-idle",
+        "latest-on-active-boundary-next"
+      ],
+      "meaning": "Scoped ordinary next release and completion override. Quiet gating releases latest at control next/scheduled silence or data completion; leading throttle releases when idle; audit releases latest on active control next. Throttle configuration variants must be specialized explicitly and are not silently represented by its default leading-only vector."
+    },
+    "temporal.controlCompletionPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "ignore-no-release",
+        "clear-active-without-release",
+        "scheduled-expiry-not-completion-trigger"
+      ],
+      "meaning": "Meaning of control complete without a preceding next. Debounce retains pending value and does not emit; throttle/audit clear active gate without trailing release (if source already complete, end output as specified). Fixed scheduled expiry is a scheduler action or timer next, not control complete. Scope and completion.* qualify source completion and trailing variants."
     }
   }
 }

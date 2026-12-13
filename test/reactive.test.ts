@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1490,4 +1490,131 @@ test('OP-12 source failure errors active chunks and outer; selector failure does
  }
  const e1:unknown[]=[],e2:unknown[]=[];NEVER.pipe(windowWhen(()=>{throw fail})).subscribe({next:w=>w.subscribe({error:e=>e1.push(e)}),error:e=>e2.push(e)});
  assert.deepEqual(e1,[fail]);assert.deepEqual(e2,[fail]);
+});
+
+test('OP-13 comparative virtual-time trace: quiet, leading, audit and trailing-only throttle',()=>{
+ const run=(kind:string)=>{const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),events:Array<[number,string]>=[];s.run(({flush})=>{
+  const src=new Subject<string>(),d=()=>timer(4,s);
+  const op=kind==='debounce'?debounce(d):kind==='debounceTime'?debounceTime(4,s):kind==='throttle'?throttle(d):kind==='throttleTime'?throttleTime(4,s):kind==='audit'?audit(d):throttleTime(4,s,{leading:false,trailing:true});
+  src.pipe(op).subscribe({next:v=>events.push([s.frame,v]),complete:()=>events.push([s.frame,'done'])});
+  s.schedule(()=>src.next('a'),1);s.schedule(()=>src.next('b'),3);s.schedule(()=>src.next('c'),6);s.schedule(()=>src.complete(),12);flush();
+ });return events};
+ assert.deepEqual(run('debounce'),[[10,'c'],[12,'done']]);
+ assert.deepEqual(run('debounceTime'),run('debounce'));
+ assert.deepEqual(run('throttle'),[[1,'a'],[6,'c'],[12,'done']]);
+ assert.deepEqual(run('throttleTime'),run('throttle'));
+ assert.deepEqual(run('audit'),[[5,'b'],[10,'c'],[12,'done']]);
+ assert.deepEqual(run('trailing'),[[5,'b'],[9,'c'],[12,'done']]);
+});
+test('OP-13 debounce replaces duration and pending value; control completion does not release',()=>{
+ const src=new Subject<number>(),controls:Subject<void>[]=[],teardown:number[]=[],seen:number[]=[],out:number[]=[];let done=false;
+ src.pipe(debounce(v=>{seen.push(v);const c=new Subject<void>();controls.push(c);return c.pipe(finalize(()=>teardown.push(v)))})).subscribe({next:v=>out.push(v),complete:()=>done=true});
+ src.next(1);src.next(2);assert.deepEqual(teardown,[1]);controls[0].next();assert.deepEqual(out,[]);
+ controls[1].complete();assert.deepEqual(out,[]);src.next(3);controls[2].next();assert.deepEqual(out,[3]);src.next(4);src.complete();
+ assert.deepEqual(out,[3,4]);assert.deepEqual(seen,[1,2,3,4]);assert.deepEqual(teardown,[1,2,3,4]);assert.equal(done,true);
+});
+test('OP-13 debounceTime rechecks latest deadline and cancels scheduled work on completion or cancellation',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:Array<[number,unknown]>=[];
+ s.run(({flush})=>{const src=new Subject<number>();src.pipe(debounceTime(5,s)).subscribe({next:v=>out.push([s.frame,v]),complete:()=>out.push([s.frame,'done'])});
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),4);s.schedule(()=>src.next(3),8);s.schedule(()=>src.next(4),15);s.schedule(()=>src.complete(),17);flush();
+ assert.deepEqual(out,[[13,3],[17,4],[17,'done']]);});
+ const s2=new TestScheduler((a,b)=>assert.deepEqual(a,b)),values:number[]=[];s2.run(({flush})=>{const src=new Subject<number>();const sub=src.pipe(debounceTime(5,s2)).subscribe(v=>values.push(v));s2.schedule(()=>src.next(1),1);s2.schedule(()=>sub.unsubscribe(),2);flush();});assert.deepEqual(values,[]);
+});
+test('OP-13 Data Source completion flushes debounce but waits for audit and trailing throttle',()=>{
+ const run=(kind:string)=>{const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),events:Array<[number,unknown]>=[];s.run(({flush})=>{
+  const src=new Subject<number>(),d=()=>timer(4,s);
+  const op=kind==='debounce'?debounce(d):kind==='debounceTime'?debounceTime(4,s):kind==='audit'?audit(d):kind==='leading'?throttleTime(4,s):kind==='trailing'?throttle(d,{leading:false,trailing:true}):throttleTime(4,s,{leading:true,trailing:true});
+  src.pipe(op).subscribe({next:v=>events.push([s.frame,v]),complete:()=>events.push([s.frame,'done'])});
+  s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),2);s.schedule(()=>src.complete(),3);flush();
+ });return events};
+ assert.deepEqual(run('debounce'),[[3,2],[3,'done']]);assert.deepEqual(run('debounceTime'),run('debounce'));
+ assert.deepEqual(run('audit'),[[5,2],[5,'done']]);assert.deepEqual(run('trailing'),run('audit'));
+ assert.deepEqual(run('leading'),[[1,1],[3,'done']]);assert.deepEqual(run('both'),[[1,1],[5,2],[5,'done']]);
+});
+test('OP-13 audit starts duration only on idle data; busy next replaces pending without selector call',()=>{
+ const src=new Subject<number>(),controls:Subject<void>[]=[],selected:number[]=[],out:number[]=[];let done=false;
+ src.pipe(audit(v=>{selected.push(v);const c=new Subject<void>();controls.push(c);return c})).subscribe({next:v=>out.push(v),complete:()=>done=true});
+ src.next(1);src.next(2);assert.deepEqual(selected,[1]);controls[0].next();assert.deepEqual(out,[2]);assert.deepEqual(selected,[1]);
+ src.next(3);src.next(4);src.complete();assert.equal(done,false);controls[1].next();assert.deepEqual(out,[2,4]);assert.deepEqual(selected,[1,3]);assert.equal(done,true);
+});
+test('OP-13 trailing throttle re-arms on emitted value; audit waits for data',()=>{
+ const run=(kind:string)=>{const src=new Subject<number>(),selected:number[]=[],out:number[]=[],controls:Subject<void>[]=[];
+ const selector=(v:number)=>{selected.push(v);const c=new Subject<void>();controls.push(c);return c};
+ const sub=src.pipe(kind==='audit'?audit(selector):throttle(selector,{leading:false,trailing:true})).subscribe(v=>out.push(v));
+ src.next(1);src.next(2);controls[0].next();const afterFirst=[...selected];src.next(3);const afterData=[...selected];controls[1].next();const afterSecond=[...selected];sub.unsubscribe();return {out,afterFirst,afterData,afterSecond};};
+ assert.deepEqual(run('audit'),{out:[2,3],afterFirst:[1],afterData:[1,3],afterSecond:[1,3]});
+ assert.deepEqual(run('throttle'),{out:[2,3],afterFirst:[1,2],afterData:[1,2],afterSecond:[1,2,3]});
+});
+test('OP-13 throttle four flag combinations with fixed and selected control',()=>{
+ const run=(fixed:boolean,leading:boolean,trailing:boolean)=>{const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),events:Array<[number,unknown]>=[];s.run(({flush})=>{
+ const src=new Subject<number>(),cfg={leading,trailing};const op=fixed?throttleTime(4,s,cfg):throttle(()=>timer(4,s),cfg);
+ src.pipe(op).subscribe({next:v=>events.push([s.frame,v]),complete:()=>events.push([s.frame,'done'])});
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),3);s.schedule(()=>src.next(3),6);s.schedule(()=>src.complete(),8);flush();
+ });return events};
+ for(const fixed of [true,false]){
+  assert.deepEqual(run(fixed,true,false),[[1,1],[6,3],[8,'done']]);
+  assert.deepEqual(run(fixed,false,true),[[5,2],[9,3],[9,'done']]);
+  assert.deepEqual(run(fixed,true,true),[[1,1],[5,2],[9,3],[9,'done']]);
+  assert.deepEqual(run(fixed,false,false),[[8,'done']]);
+ }
+});
+test('OP-13 control completion without next reopens throttle and audit, does not release trailing values',()=>{
+ for(const op of [audit, (d:any)=>throttle(d,{leading:false,trailing:true})]){
+  const src=new Subject<number>(),controls:Subject<void>[]=[],out:number[]=[];let done=false;
+  src.pipe(op(()=>{const c=new Subject<void>();controls.push(c);return c})).subscribe({next:v=>out.push(v),complete:()=>done=true});
+  src.next(1);src.next(2);controls[0].complete();assert.deepEqual(out,[]);src.next(3);assert.equal(controls.length,2);
+  src.complete();assert.equal(done,false);controls[1].complete();assert.equal(done,true);assert.deepEqual(out,[]);
+ }
+ const src=new Subject<number>(),controls:Subject<void>[]=[],out:number[]=[];
+ src.pipe(throttle(()=>{const c=new Subject<void>();controls.push(c);return c})).subscribe(v=>out.push(v));
+ src.next(1);src.next(2);controls[0].complete();src.next(3);src.complete();assert.deepEqual(out,[1,3]);
+});
+test('OP-13 EMPTY and immediate-next controls give different releases; empty data invokes no selector',()=>{
+ const read=(op:any)=>{const out:unknown[]=[];let done=false;of(1,2,3).pipe(op).subscribe({next:v=>out.push(v),complete:()=>done=true});return {out,done}};
+ assert.deepEqual(read(debounce(()=>EMPTY)),{out:[3],done:true});
+ assert.deepEqual(read(audit(()=>EMPTY)),{out:[],done:true});
+ assert.deepEqual(read(throttle(()=>EMPTY)),{out:[1,2,3],done:true});
+ assert.deepEqual(read(throttle(()=>EMPTY,{leading:false,trailing:true})),{out:[],done:true});
+ for(const op of [debounce(()=>of(0)),audit(()=>of(0)),throttle(()=>of(0))])assert.deepEqual(read(op),{out:[1,2,3],done:true});
+ let selected=0;for(const make of [debounce,throttle,audit])EMPTY.pipe(make(()=>{selected++;return NEVER})).subscribe();assert.equal(selected,0);
+});
+test('OP-13 NEVER control and pending source completion distinguish flush, drop and wait',()=>{
+ const read=(op:any)=>{const out:unknown[]=[];let done=false;const sub=of(1,2).pipe(op).subscribe({next:v=>out.push(v),complete:()=>done=true});const result={out,done,closed:sub.closed};sub.unsubscribe();return result};
+ assert.deepEqual(read(debounce(()=>NEVER)),{out:[2],done:true,closed:true});
+ assert.deepEqual(read(throttle(()=>NEVER)),{out:[1],done:true,closed:true});
+ assert.deepEqual(read(throttle(()=>NEVER,{trailing:true})),{out:[1],done:false,closed:false});
+ assert.deepEqual(read(audit(()=>NEVER)),{out:[],done:false,closed:false});
+ assert.deepEqual(read(throttle(()=>NEVER,{leading:false,trailing:false})),{out:[],done:true,closed:true});
+});
+test('OP-13 trailing throttle does not wait when no pending value exists',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),events:Array<[number,unknown]>=[];s.run(({flush})=>{
+ const src=new Subject<number>();src.pipe(throttleTime(20,s,{leading:true,trailing:true})).subscribe({next:v=>events.push([s.frame,v]),complete:()=>events.push([s.frame,'done'])});
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.complete(),2);flush();});assert.deepEqual(events,[[1,1],[2,'done']]);
+});
+test('OP-13 errors and explicit cancellation discard pending latest and release controls',()=>{
+ const failure=new Error('failed');for(const make of [debounce,audit,(d:any)=>throttle(d,{leading:false,trailing:true})]){
+  for(const mode of ['source','control','cancel']){
+   const src=new Subject<number>(),control=new Subject<void>(),out:unknown[]=[],errors:unknown[]=[];let finalized=0,done=false;
+   const sub=src.pipe(make(()=>control.pipe(finalize(()=>finalized++)))).subscribe({next:v=>out.push(v),error:e=>errors.push(e),complete:()=>done=true});
+   src.next(1);if(mode==='source')src.error(failure);else if(mode==='control')control.error(failure);else sub.unsubscribe();control.next();
+   assert.deepEqual(out,[]);assert.deepEqual(errors,mode==='cancel'?[]:[failure]);assert.equal(finalized,1);assert.equal(done,false);assert.equal(sub.closed,true);
+  }
+  const errors:unknown[]=[];of(1).pipe(make(()=>{throw failure})).subscribe({error:e=>errors.push(e)});assert.deepEqual(errors,[failure]);
+ }
+});
+test('OP-13 scheduled gates cancel timers without trailing flush on error or cancel',()=>{
+ for(const kind of ['debounce','throttle'])for(const mode of ['error','cancel']){
+  const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:unknown[]=[],errors:unknown[]=[],failure=new Error('failed');let done=false,closed=0;
+  s.run(({flush})=>{const src=new Subject<number>(),op=kind==='debounce'?debounceTime(5,s):throttleTime(5,s,{leading:false,trailing:true});
+   const sub=src.pipe(finalize(()=>closed++),op).subscribe({next:v=>out.push(v),error:e=>errors.push(e),complete:()=>done=true});
+   s.schedule(()=>src.next(1),1);s.schedule(()=>mode==='error'?src.error(failure):sub.unsubscribe(),2);flush();
+  });assert.deepEqual(out,[]);assert.deepEqual(errors,mode==='error'?[failure]:[]);assert.equal(done,false);assert.equal(closed,1);
+ }
+});
+test('OP-13 pending value presence is notification based and state is per subscription',()=>{
+ const op=debounce(()=>EMPTY),a:unknown[]=[],b:unknown[]=[];
+ const src=of(undefined,null,false,0).pipe(op);src.subscribe(v=>a.push(v));src.subscribe(v=>b.push(v));assert.deepEqual(a,[0]);assert.deepEqual(b,[0]);
+ const out:unknown[]=[];of(undefined).pipe(debounce(()=>NEVER)).subscribe(v=>out.push(v));assert.deepEqual(out,[undefined]);
+ const source=new Subject<number>(),control=new Subject<void>(),first:number[]=[],second:number[]=[],description=source.pipe(audit(()=>control));
+ const s1=description.subscribe(v=>first.push(v));source.next(1);const s2=description.subscribe(v=>second.push(v));control.next();assert.deepEqual(first,[1]);assert.deepEqual(second,[]);source.next(2);control.next();assert.deepEqual(first,[1,2]);assert.deepEqual(second,[2]);s1.unsubscribe();s2.unsubscribe();
 });
