@@ -1472,7 +1472,7 @@
             "status": "reviewed",
             "rkuId": "operator.combineLatestAll",
             "aliasOf": "combineLatestAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "exhaust",
@@ -1483,7 +1483,7 @@
             "status": "reviewed",
             "rkuId": "operator.exhaustAll",
             "aliasOf": "exhaustAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "flatMap",
@@ -1494,7 +1494,7 @@
             "status": "reviewed",
             "rkuId": "operator.mergeMap",
             "aliasOf": "mergeMap",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "repeatWhen",
@@ -1504,7 +1504,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.repeatWhen",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "timeoutWith",
@@ -1514,16 +1514,28 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.timeoutWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 101,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "pending CI",
-          "rxjsRuntime": "pending CI",
-          "typecheck": "pending CI",
-          "scope": "Three exact aliases, persistent completion-correlated repetition and qualified unsolicited control overlap; numeric and Date fixed replacement, teardown and terminal behavior. Prior limitations retained."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Three exact aliases, persistent completion-correlated repetition and qualified unsolicited control overlap; numeric and Date fixed replacement, teardown and terminal behavior. Prior limitations retained.",
+          "retrievalSuitesPassed": 22,
+          "runtimeTestsPassed": 236,
+          "newRuntimeTests": 13,
+          "initialCiRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49115283886",
+          "initialFailure": "Historical six-record projection retained alias bindings targeting omitted records; corrected fixture to retain only alias bindings whose canonical targets are in the projection. No operator behavior changed.",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49115320914",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/6c8f0dce427858e1d18d1ddcbd443b7101999752",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49115398835",
+          "catalogBuild": "passed",
+          "catalogConsistency": "All 98 cards and catalog index deterministically regenerated from exact pinned JSON and presentation facets; identical Git tree a596f5a090fb85e77ee80b14acea383a4509fbb3.",
+          "pagesDeployment": "blocked at Configure Pages"
         }
       },
       {
@@ -1657,10 +1669,10 @@
     ],
     "progress": {
       "reviewedNames": 101,
-      "verifiedNames": 95,
+      "verifiedNames": 100,
       "remainingNames": 13,
       "nextScheduledSession": "OP-20",
-      "verificationGate": "OP-19 reviewed; runtime CI and synchronized catalog pending. Do not proceed past verification gate until results are recorded."
+      "verificationGate": "OP-19 native CI, catalog navigation/build and full deterministic catalog tree equality passed. Pages deployment blocked at Configure Pages. Existing sequenceEqual discrepancy retained. OP-20 next."
     }
   },
   "sourceTrack": {

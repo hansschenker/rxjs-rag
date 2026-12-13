@@ -156,7 +156,7 @@ OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 d
 
 ## OP-19 — Compatibility: aliases, repetition and timeout
 
-Three exact API aliases resolve to existing canonical RKUs; repeatWhen and timeoutWith add two canonical variants. Registry 0.21.0 extends persistent completion permission and fixed deadline replacement. [OP-19 report](docs/OP-19.md). Native verification and synchronized catalog pending.
+Three exact API aliases resolve to existing canonical RKUs; repeatWhen and timeoutWith add two canonical variants. Registry 0.21.0 extends persistent completion permission and fixed deadline replacement. [OP-19 report](docs/OP-19.md). [Initial CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49115283886) passed 21/22 retrieval suites; the historical six-record projection still contained alias bindings pointing to omitted canonical records. The fixture was corrected to retain aliases whose canonical targets belong to the projection; no behavior vectors changed. [Corrected CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49115320914) passed all 22 retrieval suites, 236/236 native RxJS tests (13 new OP-19 tests), and source TypeScript check. The persistent unsolicited repeatWhen permission overlap and timeout teardown-order characterizations passed. [98 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/6c8f0dce427858e1d18d1ddcbd443b7101999752) pin canonical commit dedf67d8b571dc9ca16c94e32538bafb46ec390a, JSON blob b2e1d8b569603b2e8a6c8ee3380cc6fe7dcc083d. Deterministic regeneration of all 98 cards and catalog index reproduced exact committed tree a596f5a090fb85e77ee80b14acea383a4509fbb3. [Catalog navigation/build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49115398835) passed; deployment remains blocked at Configure Pages. Prior sequenceEqual and timeout diagnostic limitations retained.
 
 ## OP-18 — Specialized projection and higher-order mapping
 
@@ -226,7 +226,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **101/114 reviewed names, 98 canonical RKUs, 95 previously verified names; OP-19 verification and catalog synchronization pending.** There are 13 remaining names, with OP-20 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **101/114 reviewed names, 98 canonical RKUs, 100 verified names under existing scoped rule; OP-19 native CI, catalog build and deterministic tree equality passed.** There are 13 remaining names, with OP-20 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
