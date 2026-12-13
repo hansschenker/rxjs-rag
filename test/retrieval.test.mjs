@@ -46,7 +46,11 @@ function runSuite(kb){
 test('snapshot and deterministic retrieval checks', () => {
   const kb = loadKnowledge();
   const baseline = new Set(['mergeMap','switchMap','concatMap','exhaustMap','scan','reduce']);
-  const passes = runSuite({ ...kb, rkus: kb.rkus.filter(r => baseline.has(r.semanticIdentity.operator)) });
+  // The six-record historical projection must retain only edges internal to its induced subgraph.
+  const projected = kb.rkus.filter(r => baseline.has(r.semanticIdentity.operator));
+  const ids = new Set(projected.map(r => r.id));
+  const rkus = projected.map(r => ({ ...r, semanticNeighbors: r.semanticNeighbors.filter(n => ids.has(n.id)), semanticDiscriminators: { ...r.semanticDiscriminators, comparisons: r.semanticDiscriminators.comparisons.filter(c => ids.has(c.neighborId)) } }));
+  const passes = runSuite({ ...kb, rkus });
   if (passes.length < 25) throw Error('Unexpected test count');
 });
 
