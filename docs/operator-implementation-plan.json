@@ -1018,7 +1018,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.debounce",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "debounceTime",
@@ -1028,7 +1028,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.debounceTime",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "throttle",
@@ -1038,7 +1038,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.throttle",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "throttleTime",
@@ -1048,7 +1048,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.throttleTime",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "audit",
@@ -1058,15 +1058,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.audit",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 71,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 16,
+          "runtimeTestsPassed": 148,
+          "newRuntimeTests": 14,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49087785182",
+          "followupOn": "2026-12-13",
+          "scope": "Ordinary non-reentrant delivery, selected finite synchronous or asynchronous controls, positive finite scheduled durations; comparative temporal traces, all throttle flags and control next/complete behavior, completion and teardown. Throttle vectors default leading-only; variants qualified.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/2f5563d84b76ea7a2d51b4f0eaa2ccd616183b04",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49087859819",
+          "pagesDeployment": "Pages deployment blocked: Configure Pages returned Not Found."
         }
       },
       {
@@ -1493,10 +1503,10 @@
     ],
     "progress": {
       "reviewedNames": 71,
-      "verifiedNames": 65,
+      "verifiedNames": 70,
       "remainingNames": 43,
       "nextScheduledSession": "OP-14",
-      "verificationGate": "OP-13 source reviewed; native and catalog CI pending."
+      "verificationGate": "OP-13 native CI passed; synchronized catalog and site build passed. Pages deployment blocked: Configure Pages returned Not Found. Prior scoped limitations retained."
     }
   },
   "sourceTrack": {
