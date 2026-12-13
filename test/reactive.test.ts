@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1799,4 +1799,82 @@ test('OP-15 raceWith synchronous first notification prevents later connection; z
 });
 test('OP-15 raceWith silent contenders remain pending and cancellation disconnects both',()=>{
  let ended=0;const a=NEVER.pipe(finalize(()=>ended++)),b=NEVER.pipe(finalize(()=>ended++));const sub=a.pipe(raceWith(b)).subscribe();assert.equal(sub.closed,false);sub.unsubscribe();assert.equal(ended,2);
+});
+
+
+test('OP-16 catchError preserves prefix, releases failed source before fallback and does not catch fallback error',()=>{
+ const out:unknown[]=[];let selections=0;
+ const src=defer(()=>{out.push('connect');return of(1).pipe(endWith(2),map(x=>{if(x===2)throw 'primary';return x}),finalize(()=>out.push('teardown')));});
+ src.pipe(catchError(e=>{selections++;assert.equal(e,'primary');return defer(()=>{out.push('fallback');return throwError(()=> 'secondary')})})).subscribe({next:x=>out.push(x),error:e=>out.push(e)});
+ assert.deepEqual(out,['connect',1,'teardown','fallback','secondary']);assert.equal(selections,1);
+});
+test('OP-16 catchError normal completion does not select fallback; returning caught re-enters recovery',()=>{
+ let calls=0,attempts=0;const out:number[]=[];
+ of(1).pipe(catchError(()=>{calls++;return of(2)})).subscribe(x=>out.push(x));
+ defer(()=>++attempts<3?throwError(()=> 'fail'):of(3)).pipe(catchError((e,caught)=>caught)).subscribe(x=>out.push(x));
+ assert.deepEqual(out,[1,3]);assert.equal(calls,0);assert.equal(attempts,3);
+});
+test('OP-16 retry count is additional subscriptions and emitted prefixes remain',()=>{
+ const seen:number[]=[];let attempts=0,err:unknown,finalized=0;
+ defer(()=>{const n=++attempts;return of(n,0).pipe(map(v=>{if(v===0)throw n;return v}),finalize(()=>finalized++));}).pipe(retry(2)).subscribe({next:x=>seen.push(x),error:e=>err=e});
+ assert.deepEqual(seen,[1,2,3]);assert.equal(attempts,3);assert.equal(finalized,3);assert.equal(err,3);
+});
+test('OP-16 retry resetOnSuccess resets on next, not completion',()=>{
+ let n=0;const out:number[]=[];
+ defer(()=>{n++;return n<4?of(n,0).pipe(map(v=>{if(v===0)throw 'fail';return v})):of(4)}).pipe(retry({count:1,resetOnSuccess:true})).subscribe(x=>out.push(x));
+ assert.deepEqual(out,[1,2,3,4]);
+});
+test('OP-16 retry per-error delay first next grants permission and empty completion ends',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+ const src=cold('-a-#'),control=cold('--x-y|');expectObservable(src.pipe(retry({count:1,delay:()=>control}))).toBe('-a----a-#');
+ expectSubscriptions(src.subscriptions).toBe(['^--!','-----^--!']);expectSubscriptions(control.subscriptions).toBe('---^-!');
+ const src2=cold('-a-#');expectObservable(src2.pipe(retry({count:2,delay:()=>EMPTY}))).toBe('-a-|');
+ });
+});
+test('OP-16 retry cancellation during waiting prevents subsequent attempt',()=>{
+ let n=0;const control=new Subject<void>();let closed=0;const sub=defer(()=>{n++;return throwError(()=> 'fail')}).pipe(retry({count:3,delay:()=>control.pipe(finalize(()=>closed++))})).subscribe();
+ sub.unsubscribe();control.next();assert.equal(n,1);assert.equal(closed,1);
+});
+test('OP-16 repeat counts total executions, zero never connects, errors terminate',()=>{
+ let n=0;const src=defer(()=>of(++n));const out:number[]=[];
+ src.pipe(repeat(0)).subscribe(x=>out.push(x));assert.equal(n,0);
+ src.pipe(repeat(3)).subscribe(x=>out.push(x));assert.deepEqual(out,[1,2,3]);assert.equal(n,3);
+ let failures=0;defer(()=>{failures++;return throwError(()=> 'fail')}).pipe(repeat(5)).subscribe({error:e=>assert.equal(e,'fail')});assert.equal(failures,1);
+});
+test('OP-16 repeat delay is per completion and cancellation detaches permission',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+ const src=cold('-a|'),control=cold('--x-y|');expectObservable(src.pipe(repeat({count:2,delay:()=>control}))).toBe('-a---a|');
+ expectSubscriptions(src.subscriptions).toBe(['^-!','----^-!']);expectSubscriptions(control.subscriptions).toBe('--^-!');
+ const src2=cold('-a|');expectObservable(src2.pipe(repeat({count:2,delay:()=>EMPTY}))).toBe('-a|');
+ });
+});
+test('OP-16 resume advances after error and normal completion, including last error',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+ const a=cold('-a-#'),b=cold('-b|'),c=cold('-c#');expectObservable(a.pipe(onErrorResumeNextWith(b,c))).toBe('-a--b-c|');
+ expectSubscriptions(a.subscriptions).toBe('^--!');expectSubscriptions(b.subscriptions).toBe('---^-!');expectSubscriptions(c.subscriptions).toBe('-----^-!');
+ });
+});
+test('OP-16 resume zero extras suppresses source error; invalid input skipped; NEVER blocks',()=>{
+ const out:unknown[]=[];throwError(()=> 'fail').pipe(onErrorResumeNextWith()).subscribe({complete:()=>out.push('done')});
+ of(1).pipe(onErrorResumeNextWith(null as never,of(2))).subscribe(x=>out.push(x));let connected=0;
+ const sub=NEVER.pipe(onErrorResumeNextWith(defer(()=>{connected++;return of(3)}))).subscribe();assert.equal(connected,0);sub.unsubscribe();
+ assert.deepEqual(out,['done',1,2]);
+ // No assertion of zero later subscription attempts on explicit cancellation: teardown callback can advance a closed output.
+});
+test('OP-16 retryWhen notifier instantiated once after error, uses persistent error stream',()=>{
+ let attempts=0,calls=0;const errors:unknown[]=[],out:number[]=[];
+ defer(()=>++attempts<3?throwError(()=>attempts):of(9)).pipe(retryWhen(err$=>{calls++;return err$.pipe(tap(e=>errors.push(e)))})).subscribe(x=>out.push(x));
+ assert.equal(calls,1);assert.equal(attempts,3);assert.deepEqual(errors,[1,2]);assert.deepEqual(out,[9]);
+});
+test('OP-16 retryWhen empty control completes and failed control errors; normal source does not call notifier',()=>{
+ let calls=0;const out:unknown[]=[];
+ of(1).pipe(retryWhen(()=>{calls++;return EMPTY})).subscribe(x=>out.push(x));assert.equal(calls,0);
+ throwError(()=> 'source').pipe(retryWhen(()=>EMPTY)).subscribe({complete:()=>out.push('done')});
+ throwError(()=> 'source').pipe(retryWhen(()=>throwError(()=> 'control'))).subscribe({error:e=>out.push(e)});
+ assert.deepEqual(out,[1,'done','control']);
+});
+test('OP-16 retryWhen cancellation disconnects persistent control',()=>{
+ const control=new Subject<void>();let attempts=0,closed=0;
+ const sub=defer(()=>{attempts++;return throwError(()=> 'fail')}).pipe(retryWhen(()=>control.pipe(finalize(()=>closed++)))).subscribe();
+ control.next();assert.equal(attempts,2);sub.unsubscribe();control.next();assert.equal(attempts,2);assert.equal(closed,1);
 });

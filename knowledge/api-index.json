@@ -271,7 +271,7 @@
       "declaredName": "catchError",
       "sourcePath": "src/internal/operators/catchError.ts",
       "declarationRef": "src/internal/operators/catchError.ts#catchError",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -901,7 +901,7 @@
       "declaredName": "repeat",
       "sourcePath": "src/internal/operators/repeat.ts",
       "declarationRef": "src/internal/operators/repeat.ts#repeat",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -921,7 +921,7 @@
       "declaredName": "retry",
       "sourcePath": "src/internal/operators/retry.ts",
       "declarationRef": "src/internal/operators/retry.ts#retry",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -931,7 +931,7 @@
       "declaredName": "retryWhen",
       "sourcePath": "src/internal/operators/retryWhen.ts",
       "declarationRef": "src/internal/operators/retryWhen.ts#retryWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2311,7 +2311,7 @@
       "declaredName": "catchError",
       "sourcePath": "src/internal/operators/catchError.ts",
       "declarationRef": "src/internal/operators/catchError.ts#catchError",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3021,7 +3021,7 @@
       "declaredName": "onErrorResumeNextWith",
       "sourcePath": "src/internal/operators/onErrorResumeNextWith.ts",
       "declarationRef": "src/internal/operators/onErrorResumeNextWith.ts#onErrorResumeNextWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3191,7 +3191,7 @@
       "declaredName": "repeat",
       "sourcePath": "src/internal/operators/repeat.ts",
       "declarationRef": "src/internal/operators/repeat.ts#repeat",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3211,7 +3211,7 @@
       "declaredName": "retry",
       "sourcePath": "src/internal/operators/retry.ts",
       "declarationRef": "src/internal/operators/retry.ts#retry",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3221,7 +3221,7 @@
       "declaredName": "retryWhen",
       "sourcePath": "src/internal/operators/retryWhen.ts",
       "declarationRef": "src/internal/operators/retryWhen.ts#retryWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

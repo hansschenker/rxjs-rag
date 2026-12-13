@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 33,
+    "remainingNames": 28,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1233,7 +1233,7 @@
         "id": "OP-16",
         "topic": "Recovery and repetition",
         "discriminatorFocus": "Replacement versus re-subscription, error versus completion triggers, notifier policy and sequential fallback; compatibility review for retryWhen.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "catchError",
@@ -1241,7 +1241,9 @@
               "rxjs:catchError",
               "rxjs/operators:catchError"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.catchError",
+            "runtimeVerification": "pending"
           },
           {
             "name": "retry",
@@ -1249,7 +1251,9 @@
               "rxjs:retry",
               "rxjs/operators:retry"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.retry",
+            "runtimeVerification": "pending"
           },
           {
             "name": "repeat",
@@ -1257,14 +1261,18 @@
               "rxjs:repeat",
               "rxjs/operators:repeat"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.repeat",
+            "runtimeVerification": "pending"
           },
           {
             "name": "onErrorResumeNextWith",
             "apiIds": [
               "rxjs:onErrorResumeNextWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.onErrorResumeNextWith",
+            "runtimeVerification": "pending"
           },
           {
             "name": "retryWhen",
@@ -1272,10 +1280,20 @@
               "rxjs:retryWhen",
               "rxjs/operators:retryWhen"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.retryWhen",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 86
+        "plannedCumulativeNameCoverage": 86,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "authored; CI pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "catalogBuild": "pending",
+          "scope": "Pinned 7.8.2 scoped ordinary execution; delayed variants, recovery and cancellation characterizations. No universal conformance claim."
+        }
       },
       {
         "id": "OP-17",
@@ -1554,11 +1572,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 81,
+      "reviewedNames": 86,
       "verifiedNames": 80,
-      "remainingNames": 33,
-      "nextScheduledSession": "OP-16",
-      "verificationGate": "OP-15 native CI passed; synchronized catalog and site build passed. Pages deployment blocked at Configure Pages. Prior scoped limitations retained."
+      "remainingNames": 28,
+      "nextScheduledSession": "OP-17",
+      "verificationGate": "OP-16 source-reviewed; native CI and synchronized catalog verification pending. Do not mark complete until verified."
     }
   },
   "sourceTrack": {

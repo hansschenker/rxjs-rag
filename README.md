@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.17.0 · OP-15 reviewed 2026-12-13**
+**RxJS 7.8.2 · Semantic registry 0.18.0 · OP-16 reviewed 2026-12-13**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -25,12 +25,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 81 reviewed seven-perspective RKUs; 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll and raceWith explicitly missing from the snapshot) |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 86 reviewed seven-perspective RKUs; 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll, raceWith, repeat and onErrorResumeNextWith explicitly missing from the snapshot) |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The eighty-one RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local eighty-one-record crosswalk until OPS-01 through OPS-04 mature.
+The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The eighty-six RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local eighty-six-record crosswalk until OPS-01 through OPS-04 mature.
 
 ## Seven semantic perspectives
 
@@ -154,6 +154,10 @@ OP-13 adds debounce, debounceTime, throttle, throttleTime and audit. Registry 0.
 
 OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 distinguishes data-activated versus periodic/external gating and independent per-value shifting, sensitivity and scoped occurrence preservation. [OP-14 report](docs/OP-14.md).
 
+## OP-16 — Recovery and repetition
+
+OP-16 adds catchError, retry, repeat, onErrorResumeNextWith and retryWhen. Registry 0.18.0 separates trigger, target, permission and budget. [OP-16 report](docs/OP-16.md). Native CI and catalog synchronization pending.
+
 ## OP-15 — Timing, scheduling and first notification
 
 OP-15 adds timeInterval, timestamp, observeOn, subscribeOn and raceWith. Registry 0.17.0 distinguishes clock measurement, scheduling target, first-notification precedence and connected occurrence preservation. [OP-15 report](docs/OP-15.md).
@@ -207,7 +211,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **81/114 reviewed; OP-15 native CI and catalog build passed; prior limitations retained.** There are 33 remaining names, with OP-16 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **86/114 reviewed; OP-16 native CI and catalog verification pending; prior limitations retained.** There are 28 remaining names, with OP-17 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 

@@ -501,3 +501,22 @@ test('OP-15 time measurement, scheduling targets, source selection and occurrenc
  check('clock read is not scheduling',retrieve(kb,{query:'timestamp',constraints:{'time.introducesScheduling':true}}).status==='no-compatible-candidate');
  check('raceWith missing fingerprint explicit',retrieve(kb,{query:'raceWith'}).candidates[0].rku.evidence.profileStatus==='missing-in-snapshot');
 });
+
+
+test('OP-16 recovery trigger, target, permission and budget retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-16: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,trigger,target,permission,budget] of [["catchError","error","selected-replacement","selector","notApplicable"],["retry","error","same-source","budget-immediate","additional-reconnections"],["repeat","complete","same-source","budget-immediate","total-executions"],["onErrorResumeNextWith","error-or-complete","next-declared-source","sequence-position","fixed-input-list"],["retryWhen","error","same-source","persistent-error-notifier","control-defined"]]){
+ const exact=retrieve(kb,{query:'rxjs:'+op}),c=exact.candidates[0];
+ check(op+' exact',exact.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===(op==='onErrorResumeNextWith'?1:2)&&c.api.every(a=>a.kind==='function'));
+ check(op+' evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.topology.edges.some(e=>e.relation==='realizes'&&e.to===c.rku.semanticIdentity.strategyId));
+ check(op+' discover',retrieve(kb,{query:c.rku.semanticVocabulary[0].terms[0]}).candidates.some(x=>x.rku.id===c.rku.id));
+ const selected=retrieve(kb,{query:'',constraints:{'recovery.trigger':trigger,'recovery.target':target,'recovery.permission':permission,'recovery.budget':budget}});
+ check(op+' discriminated',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
+ }
+ const ambiguous=retrieve(kb,{query:'',constraints:{'recovery.trigger':'error','recovery.target':'same-source'},limit:1});
+ check('retry policy ambiguous until permission chosen',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===2&&ambiguous.truncated);
+ check('retry does not repeat normal completion',retrieve(kb,{query:'retry',constraints:{'recovery.trigger':'complete'}}).status==='no-compatible-candidate');
+ check('repeat counts total executions',retrieve(kb,{query:'repeat',constraints:{'recovery.budget':'additional-reconnections'}}).status==='no-compatible-candidate');
+ check('static resume distinct',retrieve(kb,{query:'rxjs:onErrorResumeNext'}).status==='api-only');
+});

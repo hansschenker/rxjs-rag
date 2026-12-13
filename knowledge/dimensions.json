@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.17.0",
-  "scope": "Provisional versioned registry for eighty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved.",
+  "schemaVersion": "0.18.0",
+  "scope": "Provisional versioned registry for eighty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -47,7 +47,8 @@
         "latest-on-active-duration-next",
         "fresh-latest-on-persistent-control-next",
         "each-value-on-own-control-next",
-        "winner-next"
+        "winner-next",
+        "per-active-execution-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -80,7 +81,8 @@
         "data-and-per-value-selected-control-notifications",
         "subscription-and-source-next",
         "source-notifications-and-scheduled-delivery",
-        "subscription-and-scheduled-connection"
+        "subscription-and-scheduled-connection",
+        "source-terminal-and-continuation-policy"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -108,7 +110,9 @@
         "notApplicable",
         "supersede-control-on-source-next",
         "cancel-pending-scheduled-actions",
-        "cancel-losing-sources"
+        "cancel-losing-sources",
+        "detach-active-execution-and-control",
+        "detach-with-teardown-advance-caveat"
       ],
       "meaning": "Whether an active inner is replaced on source next; not a claim of physical abort. Downstream teardown is separate."
     },
@@ -139,7 +143,12 @@
         "source-or-pending-duration-drained",
         "source-and-value-controls-drained",
         "scheduled-source-completion",
-        "first-terminal-before-winner-or-winner-completion"
+        "first-terminal-before-winner-or-winner-completion",
+        "primary-or-replacement-completes",
+        "source-or-empty-delay-completion",
+        "repeat-until-total-budget-or-empty-delay",
+        "all-inputs-terminated-or-skipped",
+        "source-or-persistent-control-completes"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -152,7 +161,11 @@
         "propagate-or-timeout-error",
         "propagate-to-windows-and-outer",
         "opening-error-outer-only-other-errors-propagate-to-windows",
-        "schedule-error-and-teardown"
+        "schedule-error-and-teardown",
+        "replace-on-error-or-propagate-unhandled",
+        "retry-until-budget-exhausted",
+        "swallow-and-advance-until-exhausted",
+        "send-error-to-control-or-propagate-control-error"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -207,7 +220,8 @@
         "gate-temporal-values",
         "shift-temporal-values",
         "annotate-time",
-        "select-winning-source"
+        "select-winning-source",
+        "pass-through-with-continuation"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -292,7 +306,12 @@
         "previous-clock-reading",
         "pending-scheduled-notifications",
         "scheduled-connection-handle",
-        "active-racers-and-winner"
+        "active-racers-and-winner",
+        "active-source-and-selected-replacement",
+        "retry-count-and-active-attempt",
+        "completed-count-and-active-execution",
+        "current-input-index",
+        "persistent-error-subject-and-control"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -428,7 +447,8 @@
         "data-and-control",
         "multiple-data-sources",
         "data-and-introduced-sequence",
-        "primary-and-auxiliary-data-sources"
+        "primary-and-auxiliary-data-sources",
+        "data-and-replacement"
       ],
       "meaning": "Role of the connection(s) supplying incoming complete events in the reviewed scope. data-and-control explicitly distinguishes relevant data completion and ignored control completion in these profiles. Multiple origins are coupled cases, not interchangeable triggers. Future inner-only or control-only profiles may extend this vocabulary."
     },
@@ -456,7 +476,10 @@
         "data-completes-or-control-completes",
         "data-completes-or-pending-control-completes",
         "data-completes-or-per-value-control-completes",
-        "any-source-completes-before-winner-or-winner-completes"
+        "any-source-completes-before-winner-or-winner-completes",
+        "active-primary-or-replacement-completes",
+        "source-completes-check-execution-budget",
+        "current-input-completes-check-list"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -507,7 +530,8 @@
         "drop-pending-latest-and-complete-on-data",
         "mark-data-ended-or-release-wait-and-check-drain",
         "schedule-completion-delivery",
-        "propagate-and-release-racers"
+        "propagate-and-release-racers",
+        "reconnect-or-complete"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -547,7 +571,11 @@
         "control-ended-not-release-or-data-ended",
         "data-ended-pending-release-may-remain",
         "data-ended-or-value-wait-ended",
-        "race-ended-without-winner-or-winner-ended"
+        "race-ended-without-winner-or-winner-ended",
+        "active-execution-ended",
+        "execution-ended-not-necessarily-workflow-ended",
+        "current-input-ended-or-list-exhausted",
+        "data-ended-or-control-ended"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -934,9 +962,10 @@
         "potentially-lossy",
         "non-lossy-on-normal-drain",
         "control-dependent",
-        "non-lossy-after-connection"
+        "non-lossy-after-connection",
+        "observed-next-preserved-across-executions"
       ],
-      "meaning": "Scoped occurrence delivery guarantee, not invertibility, order, duplication or cardinality. Non-lossy assumes normal uninterrupted execution and progressing waits; errors/cancellation may discard pending work. Control-dependent requires per-value release next; NEVER can leave pending. Non-lossy-after-connection is scoped to observed values; independently live emissions before a scheduled connection may be missed."
+      "meaning": "Scoped occurrence delivery guarantee, not invertibility, order, duplication or cardinality. Non-lossy assumes normal uninterrupted execution and progressing waits; errors/cancellation may discard pending work. Control-dependent requires per-value release next; NEVER can leave pending. Non-lossy-after-connection is scoped to observed values; independently live emissions before a scheduled connection may be missed. observed-next-preserved-across-executions concerns values already received from active connections, not exactly-once logical events, missed live values, suppressed errors or future activation."
     },
     "time.measurementPolicy": {
       "values": [
@@ -955,6 +984,48 @@
         "upstream-connection"
       ],
       "meaning": "Explicit observeOn/subscribeOn scheduling boundary; not a classification of all scheduler-using gates/shifts."
+    },
+    "recovery.trigger": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "error",
+        "complete",
+        "error-or-complete"
+      ],
+      "meaning": "Terminal event that permits continuation, distinct from ordinary data next."
+    },
+    "recovery.target": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "selected-replacement",
+        "same-source",
+        "next-declared-source"
+      ],
+      "meaning": "Source description selected for the next execution."
+    },
+    "recovery.permission": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "selector",
+        "budget-immediate",
+        "sequence-position",
+        "persistent-error-notifier"
+      ],
+      "meaning": "Policy controlling whether/when continuation is allowed in the scoped variant."
+    },
+    "recovery.budget": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "additional-reconnections",
+        "total-executions",
+        "fixed-input-list",
+        "control-defined"
+      ],
+      "meaning": "What is counted or what determines exhaustion; not a promise of successful completion."
     }
   }
 }
