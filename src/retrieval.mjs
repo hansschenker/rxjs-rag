@@ -43,12 +43,13 @@ export function retrieve(kb,request){
  const qualified=/^(rxjs(?:\/[A-Za-z]+)?):([A-Za-z_$][\w$]*)$/.exec(query);
  const apiMatches=qualified?lookupApi(kb,qualified[2],qualified[1]):lookupApi(kb,query);
  const exactScope=apiMatches.length>0;
- const pool=kb.rkus.filter(r=>!exactScope||r.semanticIdentity.apiIds.some(id=>apiMatches.some(e=>e.id===id)));
+ const matchesBinding=(r,e)=>r.semanticIdentity.apiIds.includes(e.id)||e.canonicalRkuId===r.id;
+ const pool=kb.rkus.filter(r=>!exactScope||apiMatches.some(e=>matchesBinding(r,e)));
  const discovered=pool.map(rku=>({rku,matchedPhrases:lexicalMatches(rku,query)})).filter(c=>exactScope||requested.length||c.matchedPhrases.length);
  const eligible=discovered.filter(c=>requested.every(([id,value])=>Object.hasOwn(c.rku.semanticVector.values,id)&&c.rku.semanticVector.values[id]===value));
  eligible.sort((a,b)=>b.matchedPhrases.length-a.matchedPhrases.length||(a.rku.id<b.rku.id?-1:a.rku.id>b.rku.id?1:0));
  const candidates=eligible.slice(0,limit).map(c=>({...c,api:kb.apiIndex.entries.filter(e=>c.rku.semanticIdentity.apiIds.includes(e.id)),legacyProfile:kb.profiles.find(p=>p.operator===c.rku.semanticIdentity.operator)??null,topology:expandTopology(kb,c.rku.semanticIdentity.implementationId),matchedConstraints:Object.fromEntries(requested)}));
- const uncoveredApi=apiMatches.filter(e=>!pool.some(r=>r.semanticIdentity.apiIds.includes(e.id)));
+ const uncoveredApi=apiMatches.filter(e=>!pool.some(r=>matchesBinding(r,e)));
  const status=eligible.length>1?"ambiguous":eligible.length===1?(requested.length?"constraint-match-within-corpus":"candidate"):(uncoveredApi.length?(requested.length?"unresolved-api-only":"api-only"):discovered.length&&requested.length?"no-compatible-candidate":"no-match");
  const matchedName=apiMatches.length?apiMatches[0].name:null;
  return {schemaVersion:"0.1.0",rxjsVersion:kb.apiIndex.rxjsVersion,query,constraints,status,candidateCount:eligible.length,truncated:eligible.length>limit,apiMatches,uncoveredApi,candidates,nameMatchedContext:matchedName?{warning:"Name-only legacy/graph match is contextual evidence, not a verified mapping to a declaration. In particular, same-name entry-point exports may differ.",profile:kb.profiles.find(p=>p.operator===matchedName)??null,topology:expandTopology(kb,"implementation:"+matchedName)}:null,coverage:{apiExportBindings:kb.apiIndex.entries.length,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length,apiDocumentationReconciled:kb.apiIndex.documentationReconciled},provenance:{template:kb.manifest.template,profiles:kb.manifest.profiles,topology:kb.manifest.topology,apiSources:kb.manifest.apiSources},caution:"Lexical matches are discovery cues, not probabilities or interpreted requirements. Negation and business context are not inferred. Structured constraints are compared against curated scoped variants only; a match is not proof or a unique global operator selection. API-only and legacy records do not imply complete semantic coverage."};
@@ -63,6 +64,13 @@ export function validateKnowledge(kb){
  unique(kb.graph.nodes.map(n=>n.id),"graph IDs");
  const ids=new Set(kb.graph.nodes.map(n=>n.id)),apiIds=new Set(kb.apiIndex.entries.map(e=>e.id)),rkuIds=new Set(kb.rkus.map(r=>r.id));
  for(const edge of kb.graph.edges)assert(ids.has(edge.from)&&ids.has(edge.to),"Dangling graph edge");
+ for(const e of kb.apiIndex.entries.filter(e=>e.canonicalRkuId!==undefined)){
+  const target=kb.rkus.find(r=>r.id===e.canonicalRkuId);
+  assert(target&&e.aliasOf===target.semanticIdentity.operator,"Invalid canonical alias target: "+e.id);
+  assert(!kb.rkus.some(r=>r.semanticIdentity.apiIds.includes(e.id)),"Alias must not duplicate canonical mapping: "+e.id);
+  assert(target.evidence.apiAliases?.some(a=>a.name===e.name&&a.canonicalRkuId===target.id&&a.relationship==="same-function-reference"&&a.apiIds.includes(e.id)&&a.implementation.blob===e.aliasEvidence?.blob),"Missing alias identity evidence: "+e.id);
+ }
+ for(const r of kb.rkus)for(const a of r.evidence.apiAliases??[])for(const id of a.apiIds)assert(kb.apiIndex.entries.some(e=>e.id===id&&e.canonicalRkuId===r.id),"Missing reciprocal API alias mapping: "+id);
  for(const r of kb.rkus){
   assert(r.rxjsVersion==="7.8.2"&&r.dimensionRegistryVersion===kb.registry.schemaVersion,`Version mismatch: ${r.id}`);
   for(const part of ["semanticIdentity","semanticVocabulary","semanticIntentions","domainExamples","semanticVector","semanticNeighbors","semanticDiscriminators"])assert(r[part]!==undefined,`Missing ${part}: ${r.id}`);

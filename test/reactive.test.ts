@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo, combineAll, exhaust, flatMap, repeatWhen, timeoutWith } from 'rxjs';
+import * as legacyOperators from 'rxjs/operators';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -2095,4 +2096,104 @@ test('OP-18 inner error tears down other active subscriptions and pending queue'
  const outer=new Subject<void>(),inner=new Subject<number>();let teardown=0;const out:unknown[]=[];
  outer.pipe(mergeMapTo(inner.pipe(finalize(()=>teardown++)),2)).subscribe({next:v=>out.push(v),error:e=>out.push(e)});
  outer.next();outer.next();outer.next();inner.next(1);inner.error('fail');assert.deepEqual(out,[1,1,'fail']);assert.equal(teardown,2);assert.equal(outer.observed,false);
+});
+
+test('OP-19 aliases are exact function identities at both public entry points',()=>{
+ for(const [a,b] of [[combineAll,combineLatestAll],[exhaust,exhaustAll],[flatMap,mergeMap],[legacyOperators.combineAll,combineLatestAll],[legacyOperators.exhaust,exhaustAll],[legacyOperators.flatMap,mergeMap]])assert.equal(a,b);
+});
+test('OP-19 combineAll waits for outer completion and inner readiness',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('-x---y|'),b=cold('--z-|'),outer=cold('-a-b-|',{a,b});
+  expectObservable(outer.pipe(combineAll())).toBe('-------u--v|',{u:['x','z'],v:['y','z']});
+  expectSubscriptions(a.subscriptions).toBe('-----^-----!');
+  expectSubscriptions(b.subscriptions).toBe('-----^---!');
+ });
+});
+test('OP-19 exhaust ignores arrivals while active and drains current inner',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('--x--|'),b=cold('-y|'),outer=cold('-a-b|',{a,b});
+  expectObservable(outer.pipe(exhaust())).toBe('---x--|');
+  expectSubscriptions(a.subscriptions).toBe('-^----!');
+  expectSubscriptions(b.subscriptions).toBe([]);
+ });
+});
+test('OP-19 flatMap finite concurrency matches mergeMap',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable})=>{
+  const outer=cold('-a-b-|',{a:1,b:2});
+  const project=(n:number)=>cold('--x|',{x:n});
+  expectObservable(outer.pipe(flatMap(project,1))).toBe('---x--y|',{x:1,y:2});
+  expectObservable(outer.pipe(mergeMap(project,1))).toBe('---x--y|',{x:1,y:2});
+ });
+});
+test('OP-19 repeatWhen notifier is lazy and persistent across cycles',()=>{
+ const permission=new Subject<void>();let starts=0,calls=0,signals=0;const out:unknown[]=[];
+ const source=defer(()=>of(++starts));
+ const result=source.pipe(repeatWhen(completions=>{calls++;return merge(completions.pipe(tap(()=>signals++),ignoreElements()),permission)}));
+ assert.equal(calls,0);const sub=result.subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
+ assert.equal(calls,1);assert.equal(signals,1);permission.next();permission.next();assert.equal(calls,1);assert.equal(signals,3);permission.complete();
+ // Completion subject intentionally remains open in merge; explicit cancellation is needed.
+ assert.deepEqual(out,[1,2,3]);sub.unsubscribe();assert.equal(permission.observed,false);
+});
+test('OP-19 repeatWhen control completion waits for active permitted execution',()=>{
+ const control=new Subject<void>(),active=new Subject<number>();let starts=0;const out:unknown[]=[];
+ defer(()=>++starts===1?of(1):active).pipe(repeatWhen(()=>control)).subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
+ control.next();control.complete();assert.deepEqual(out,[1]);active.next(2);active.complete();assert.deepEqual(out,[1,2,'done']);
+});
+test('OP-19 repeatWhen source error bypasses notifier, notifier error propagates',()=>{
+ let calls=0;const out:unknown[]=[];
+ throwError(()=> 'source').pipe(repeatWhen(()=>{calls++;return NEVER})).subscribe({error:e=>out.push(e)});
+ assert.equal(calls,0);of(1).pipe(repeatWhen(()=>throwError(()=> 'control'))).subscribe({next:v=>out.push(v),error:e=>out.push(e)});
+ assert.deepEqual(out,['source',1,'control']);
+});
+test('OP-19 repeatWhen empty control completes, never control waits, cancellation detaches control',()=>{
+ const out:unknown[]=[];of(1).pipe(repeatWhen(()=>EMPTY)).subscribe({next:v=>out.push(v),complete:()=>out.push('done')});assert.deepEqual(out,[1,'done']);
+ const control=new Subject<void>();const sub=of(1).pipe(repeatWhen(()=>control)).subscribe();assert.equal(control.observed,true);sub.unsubscribe();assert.equal(control.observed,false);
+});
+test('OP-19 characterization: persistent unsolicited permissions can overlap, unlike one-shot delay',()=>{
+ const c=new Subject<void>();let starts=0,ends=0;
+ const s=defer(()=>++starts===1?of(0):NEVER.pipe(finalize(()=>ends++))).pipe(repeatWhen(()=>c)).subscribe();
+ c.next();c.next();assert.equal(starts,3);s.unsubscribe();assert.equal(ends,2);
+ const d=new Subject<void>();let modern=0;
+ const m=defer(()=>++modern===1?of(0):NEVER).pipe(repeat({delay:()=>d})).subscribe();
+ d.next();d.next();assert.equal(modern,2);m.unsubscribe();
+});
+test('OP-19 timeoutWith number switches once and does not monitor replacement',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const source=cold('-a-------b|'),fallback=cold('-----x---|');
+  expectObservable(source.pipe(timeoutWith(3,fallback,s))).toBe('-a-------x---|');
+  expectSubscriptions(source.subscriptions).toBe('^---!');
+  expectSubscriptions(fallback.subscriptions).toBe('----^--------!');
+ });
+});
+test('OP-19 timeoutWith Date is first-only and numeric migration matches source and fallback lifetimes',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('-a--------b|'),b=cold('------a|'),fallback=cold('--x|');
+  expectObservable(a.pipe(timeoutWith(new Date(4),fallback,s))).toBe('-a--------b|');
+  expectObservable(b.pipe(timeoutWith(new Date(4),fallback,s))).toBe('------x|');
+  expectSubscriptions(b.subscriptions).toBe('^---!');
+  expectSubscriptions(fallback.subscriptions).toBe('----^--!');
+  expectObservable(cold('-a-----b|').pipe(timeoutWith(3,cold('--x|'),s))).toBe('-a----x|');
+  expectObservable(cold('-a-----b|').pipe(timeout({each:3,with:()=>cold('--x|'),scheduler:s}))).toBe('-a----x|');
+ });
+});
+test('OP-19 timeoutWith forwards early terminal and cancels without starting fallback',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));let starts=0;
+ s.run(({cold,expectObservable})=>{
+  const fallback=defer(()=>{starts++;return of('x')});
+  expectObservable(cold('-a|').pipe(timeoutWith(5,fallback,s))).toBe('-a|');
+  expectObservable(cold('-a#').pipe(timeoutWith(5,fallback,s))).toBe('-a#');
+  expectObservable(cold('-------a|').pipe(timeoutWith(5,fallback,s)),'---!').toBe('---');
+ });
+ assert.equal(starts,0);
+});
+test('OP-19 timeoutWith tears down primary before replacement activation',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));const order:string[]=[];
+ s.run(({flush})=>{
+  NEVER.pipe(finalize(()=>order.push('primary closed')),timeoutWith(2,defer(()=>{order.push('fallback connected');return of(1)}),s)).subscribe();
+  flush();
+ });
+ assert.deepEqual(order,['primary closed','fallback connected']);
 });

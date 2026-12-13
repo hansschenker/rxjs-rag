@@ -281,8 +281,23 @@
       "declaredName": "combineAll",
       "sourcePath": "src/internal/operators/combineAll.ts",
       "declarationRef": "src/internal/operators/combineAll.ts#combineAll",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineAll.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      },
+      "aliasOf": "combineLatestAll",
+      "canonicalRkuId": "operator.combineLatestAll",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/combineAll.ts",
+        "blob": "c24157e08b2975904a69acb6d533928209b871b6",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineAll.ts"
+      }
     },
     {
       "id": "rxjs/operators:combineLatest",
@@ -517,8 +532,23 @@
       "declaredName": "exhaust",
       "sourcePath": "src/internal/operators/exhaust.ts",
       "declarationRef": "src/internal/operators/exhaust.ts#exhaust",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaust.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      },
+      "aliasOf": "exhaustAll",
+      "canonicalRkuId": "operator.exhaustAll",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/exhaust.ts",
+        "blob": "a4410dbfdf384b24a0b05bae31fe596f8a85fe53",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaust.ts"
+      }
     },
     {
       "id": "rxjs/operators:exhaustAll",
@@ -607,8 +637,23 @@
       "declaredName": "flatMap",
       "sourcePath": "src/internal/operators/flatMap.ts",
       "declarationRef": "src/internal/operators/flatMap.ts#flatMap",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/flatMap.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      },
+      "aliasOf": "mergeMap",
+      "canonicalRkuId": "operator.mergeMap",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/flatMap.ts",
+        "blob": "817917cd76b1d04b5289d652ce85da1cb2dd9f6a",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/flatMap.ts"
+      }
     },
     {
       "id": "rxjs/operators:groupBy",
@@ -935,8 +980,14 @@
       "declaredName": "repeatWhen",
       "sourcePath": "src/internal/operators/repeatWhen.ts",
       "declarationRef": "src/internal/operators/repeatWhen.ts#repeatWhen",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeatWhen.ts",
+        "plannedRemoval": "v9 or v10",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:retry",
@@ -1241,8 +1292,14 @@
       "declaredName": "timeoutWith",
       "sourcePath": "src/internal/operators/timeoutWith.ts",
       "declarationRef": "src/internal/operators/timeoutWith.ts#timeoutWith",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeoutWith.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:timestamp",
@@ -2351,8 +2408,23 @@
       "declaredName": "combineAll",
       "sourcePath": "src/internal/operators/combineAll.ts",
       "declarationRef": "src/internal/operators/combineAll.ts#combineAll",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineAll.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      },
+      "aliasOf": "combineLatestAll",
+      "canonicalRkuId": "operator.combineLatestAll",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/combineAll.ts",
+        "blob": "c24157e08b2975904a69acb6d533928209b871b6",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineAll.ts"
+      }
     },
     {
       "id": "rxjs:combineLatest",
@@ -2627,8 +2699,23 @@
       "declaredName": "exhaust",
       "sourcePath": "src/internal/operators/exhaust.ts",
       "declarationRef": "src/internal/operators/exhaust.ts#exhaust",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaust.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      },
+      "aliasOf": "exhaustAll",
+      "canonicalRkuId": "operator.exhaustAll",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/exhaust.ts",
+        "blob": "a4410dbfdf384b24a0b05bae31fe596f8a85fe53",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaust.ts"
+      }
     },
     {
       "id": "rxjs:exhaustAll",
@@ -2727,8 +2814,23 @@
       "declaredName": "flatMap",
       "sourcePath": "src/internal/operators/flatMap.ts",
       "declarationRef": "src/internal/operators/flatMap.ts#flatMap",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/flatMap.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      },
+      "aliasOf": "mergeMap",
+      "canonicalRkuId": "operator.mergeMap",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/flatMap.ts",
+        "blob": "817917cd76b1d04b5289d652ce85da1cb2dd9f6a",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/flatMap.ts"
+      }
     },
     {
       "id": "rxjs:forkJoin",
@@ -3255,8 +3357,14 @@
       "declaredName": "repeatWhen",
       "sourcePath": "src/internal/operators/repeatWhen.ts",
       "declarationRef": "src/internal/operators/repeatWhen.ts#repeatWhen",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeatWhen.ts",
+        "plannedRemoval": "v9 or v10",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:retry",
@@ -3581,8 +3689,14 @@
       "declaredName": "timeoutWith",
       "sourcePath": "src/internal/operators/timeoutWith.ts",
       "declarationRef": "src/internal/operators/timeoutWith.ts#timeoutWith",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeoutWith.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:timer",

@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 18,
+    "remainingNames": 13,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1461,7 +1461,7 @@
         "id": "OP-19",
         "topic": "Compatibility: aliases, repetition and timeout",
         "discriminatorFocus": "Resolve aliases to canonical behavior; document notifier repetition and timeout replacement migration.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "combineAll",
@@ -1469,7 +1469,10 @@
               "rxjs:combineAll",
               "rxjs/operators:combineAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.combineLatestAll",
+            "aliasOf": "combineLatestAll",
+            "runtimeVerification": "pending"
           },
           {
             "name": "exhaust",
@@ -1477,7 +1480,10 @@
               "rxjs:exhaust",
               "rxjs/operators:exhaust"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.exhaustAll",
+            "aliasOf": "exhaustAll",
+            "runtimeVerification": "pending"
           },
           {
             "name": "flatMap",
@@ -1485,7 +1491,10 @@
               "rxjs:flatMap",
               "rxjs/operators:flatMap"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.mergeMap",
+            "aliasOf": "mergeMap",
+            "runtimeVerification": "pending"
           },
           {
             "name": "repeatWhen",
@@ -1493,7 +1502,9 @@
               "rxjs:repeatWhen",
               "rxjs/operators:repeatWhen"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.repeatWhen",
+            "runtimeVerification": "pending"
           },
           {
             "name": "timeoutWith",
@@ -1501,10 +1512,19 @@
               "rxjs:timeoutWith",
               "rxjs/operators:timeoutWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.timeoutWith",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 101
+        "plannedCumulativeNameCoverage": 101,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "pending CI",
+          "rxjsRuntime": "pending CI",
+          "typecheck": "pending CI",
+          "scope": "Three exact aliases, persistent completion-correlated repetition and qualified unsolicited control overlap; numeric and Date fixed replacement, teardown and terminal behavior. Prior limitations retained."
+        }
       },
       {
         "id": "OP-20",
@@ -1636,11 +1656,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 96,
+      "reviewedNames": 101,
       "verifiedNames": 95,
-      "remainingNames": 18,
-      "nextScheduledSession": "OP-19",
-      "verificationGate": "OP-18 native CI, catalog navigation/build and full deterministic catalog tree equality passed. Pages deployment blocked at Configure Pages. OP-19 next."
+      "remainingNames": 13,
+      "nextScheduledSession": "OP-20",
+      "verificationGate": "OP-19 reviewed; runtime CI and synchronized catalog pending. Do not proceed past verification gate until results are recorded."
     }
   },
   "sourceTrack": {

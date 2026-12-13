@@ -560,3 +560,26 @@ test('OP-18 projection specialization and delegation retrieval',()=>{
  check('general map not fixed constant',retrieve(kb,{query:'map',constraints:{'projection.mode':'constant-value'}}).status==='no-compatible-candidate');
  check('switchMapTo is not queue',retrieve(kb,{query:'switchMapTo',constraints:{'concurrency.innerPolicy':'queue'}}).status==='no-compatible-candidate');
 });
+
+test('OP-19 canonical alias resolution, repetition permission and timeout replacement',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-19: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [alias,canonical] of [['combineAll','combineLatestAll'],['exhaust','exhaustAll'],['flatMap','mergeMap']]){
+  for(const entry of ['rxjs','rxjs/operators']){
+   const result=retrieve(kb,{query:entry+':'+alias});
+   check(alias+' canonical '+entry,result.status==='candidate'&&result.candidateCount===1&&result.candidates[0].rku.id==='operator.'+canonical&&result.uncoveredApi.length===0);
+   check(alias+' binding evidence',result.apiMatches[0].canonicalRkuId==='operator.'+canonical&&result.apiMatches[0].aliasOf===canonical&&result.apiMatches[0].deprecation.status==='deprecated-in-7.8.2');
+  }
+  check(alias+' no duplicate vector',!kb.rkus.some(x=>x.id==='operator.'+alias));
+  check(alias+' identical canonical vector',JSON.stringify(retrieve(kb,{query:alias}).candidates[0].rku.semanticVector)===JSON.stringify(retrieve(kb,{query:canonical}).candidates[0].rku.semanticVector));
+ }
+ for(const [op,dimension,value] of [['repeatWhen','recovery.permission','persistent-completion-notifier'],['timeoutWith','time.deadlineOutcome','fixed-replacement']]){
+  const exact=retrieve(kb,{query:'rxjs:'+op}),c=exact.candidates[0];
+  check(op+' exact',exact.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===2&&c.api.every(a=>a.kind==='function'));
+  check(op+' evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.rku.evidence.relatedImplementation.ref==='7.8.2');
+  const selected=retrieve(kb,{query:'',constraints:{[dimension]:value}});
+  check(op+' unique policy',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id==='operator.'+op);
+ }
+ check('completion repetition requires permission choice',retrieve(kb,{query:'',constraints:{'recovery.trigger':'complete','recovery.target':'same-source'}}).candidateCount===2);
+ check('timeout replacement not default error',retrieve(kb,{query:'timeoutWith',constraints:{'time.deadlineOutcome':'error'}}).status==='no-compatible-candidate');
+});

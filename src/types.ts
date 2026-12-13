@@ -13,6 +13,9 @@ export type ApiBinding = {
   declarationRef: string;
   kind: string;
   exportSource: string;
+  aliasOf?: string;
+  canonicalRkuId?: string;
+  aliasEvidence?: SourceRef;
 };
 export type SourceRef = { repository: string; ref: string; path: string; blob: string; url: string };
 export type GraphNode = { id: string; name: string; kind: string } & Record<string, unknown>;
@@ -42,7 +45,7 @@ export type RKU = {
     comparisons: { neighborId: string; selectWhen: string; selectAlternativeWhen: string; dimensionId: string }[];
     positiveSelectionRule: string; exclusionRule: string; ambiguityRule: string; verificationReference: string;
   };
-  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string; validationNote: string };
+  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
 };
 export type Knowledge = {
   apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };

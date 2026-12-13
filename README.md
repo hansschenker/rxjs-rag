@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.20.0 · OP-18 reviewed 2026-12-13**
+**RxJS 7.8.2 · Semantic registry 0.21.0 · OP-19 reviewed 2026-12-13**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -25,7 +25,7 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 96 reviewed seven-perspective RKUs; 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll, raceWith, repeat, onErrorResumeNextWith, shareReplay and connect explicitly missing from the snapshot) |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 98 reviewed seven-perspective RKUs (101 reviewed public names, including three exact aliases); 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll, raceWith, repeat, onErrorResumeNextWith, shareReplay, connect and repeatWhen explicitly missing from the snapshot) |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
@@ -154,6 +154,10 @@ OP-13 adds debounce, debounceTime, throttle, throttleTime and audit. Registry 0.
 
 OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 distinguishes data-activated versus periodic/external gating and independent per-value shifting, sensitivity and scoped occurrence preservation. [OP-14 report](docs/OP-14.md).
 
+## OP-19 — Compatibility: aliases, repetition and timeout
+
+Three exact API aliases resolve to existing canonical RKUs; repeatWhen and timeoutWith add two canonical variants. Registry 0.21.0 extends persistent completion permission and fixed deadline replacement. [OP-19 report](docs/OP-19.md). Native verification and synchronized catalog pending.
+
 ## OP-18 — Specialized projection and higher-order mapping
 
 OP-18 adds mapTo, pluck, concatMapTo, mergeMapTo and switchMapTo. Registry 0.20.0 separates projection mode, output role and legacy result-selector availability. [OP-18 report](docs/OP-18.md). 
@@ -222,7 +226,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **96/114 reviewed, 95 verified under existing scoped rule; OP-18 native CI, catalog build and deterministic tree equality passed; prior limitations retained.** There are 18 remaining names, with OP-19 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **101/114 reviewed names, 98 canonical RKUs, 95 previously verified names; OP-19 verification and catalog synchronization pending.** There are 13 remaining names, with OP-20 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
