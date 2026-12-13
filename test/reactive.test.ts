@@ -1878,3 +1878,24 @@ test('OP-16 retryWhen cancellation disconnects persistent control',()=>{
  const sub=defer(()=>{attempts++;return throwError(()=> 'fail')}).pipe(retryWhen(()=>control.pipe(finalize(()=>closed++)))).subscribe();
  control.next();assert.equal(attempts,2);sub.unsubscribe();control.next();assert.equal(attempts,2);assert.equal(closed,1);
 });
+
+test('OP-16 characterization: resume can attempt later source activation during explicit cancellation',()=>{
+ let laterStarts=0;const out:unknown[]=[];
+ const sub=NEVER.pipe(onErrorResumeNextWith(defer(()=>{laterStarts++;return of(42)}))).subscribe(x=>out.push(x));
+ assert.equal(laterStarts,0);
+ sub.unsubscribe();
+ assert.equal(laterStarts,1); // 7.8.2 progresses via inner teardown even though output is closed.
+ assert.deepEqual(out,[]);
+});
+test('OP-16 characterization: independent retryWhen permissions can overlap active attempts',()=>{
+ const permission=new Subject<void>();let attempts=0,active=0,peak=0;
+ const source=defer(()=>{
+  if(++attempts===1)return throwError(()=> 'first failure');
+  active++;peak=Math.max(peak,active);
+  return NEVER.pipe(finalize(()=>active--));
+ });
+ const sub=source.pipe(retryWhen(()=>permission)).subscribe();
+ permission.next();assert.equal(active,1);
+ permission.next();assert.equal(active,2);assert.equal(peak,2);assert.equal(attempts,3);
+ sub.unsubscribe();assert.equal(active,0);permission.next();assert.equal(attempts,3);
+});
