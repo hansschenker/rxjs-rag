@@ -1395,7 +1395,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.mapTo",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "pluck",
@@ -1405,7 +1405,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.pluck",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "concatMapTo",
@@ -1415,7 +1415,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.concatMapTo",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "mergeMapTo",
@@ -1425,7 +1425,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.mergeMapTo",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "switchMapTo",
@@ -1435,17 +1435,26 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.switchMapTo",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 96,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "authored; CI pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "catalogBuild": "pending",
-          "scope": "Pinned 7.8.2 specializations, fixed reference, missing paths, concurrency and legacy result selector under ordinary execution."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Pinned 7.8.2 fixed projection variants, ordinary delivery, concurrency, qualified legacy selector and ObservableInput variants. Prior limitations retained.",
+          "retrievalSuitesPassed": 21,
+          "runtimeTestsPassed": 223,
+          "newRuntimeTests": 14,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49114495904",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/f96a562c8ef695ac8c859bb8a024c46493cac64a",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49114570583",
+          "catalogBuild": "passed",
+          "catalogConsistency": "All 96 cards and index deterministically regenerated from exact pinned JSON; identical Git tree 1444149c9ea5fd99df93f924e261f88aa290959f.",
+          "pagesDeployment": "blocked at Configure Pages"
         }
       },
       {
@@ -1628,10 +1637,10 @@
     ],
     "progress": {
       "reviewedNames": 96,
-      "verifiedNames": 90,
+      "verifiedNames": 95,
       "remainingNames": 18,
       "nextScheduledSession": "OP-19",
-      "verificationGate": "OP-18 reviewed; native CI and synchronized catalog verification pending."
+      "verificationGate": "OP-18 native CI, catalog navigation/build and full deterministic catalog tree equality passed. Pages deployment blocked at Configure Pages. OP-19 next."
     }
   },
   "sourceTrack": {

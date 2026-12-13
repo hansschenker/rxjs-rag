@@ -156,7 +156,8 @@ OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 d
 
 ## OP-18 — Specialized projection and higher-order mapping
 
-OP-18 adds mapTo, pluck, concatMapTo, mergeMapTo and switchMapTo. Registry 0.20.0 separates projection mode, output role and legacy result-selector availability. [OP-18 report](docs/OP-18.md). Native CI and catalog synchronization pending.
+OP-18 adds mapTo, pluck, concatMapTo, mergeMapTo and switchMapTo. Registry 0.20.0 separates projection mode, output role and legacy result-selector availability. [OP-18 report](docs/OP-18.md). 
+**OP-18 follow-up (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49114495904) passed on the first run: 21/21 retrieval suites, 223/223 native tests (14 new OP-18 tests), and source TypeScript check. Fixed identity, nullish paths, subscription lifetimes, legacy result-selector arguments, live observation and Promise reuse are verified within the stated scope. [96 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/f96a562c8ef695ac8c859bb8a024c46493cac64a) pin canonical commit 8b9db015d2276b208d4131001dfb41b687cee0c2, JSON blob 034d0cb51278ce16ca2959d3037e47b626ca6ede. Deterministic regeneration of all 96 cards and catalog index reproduced the exact committed tree 1444149c9ea5fd99df93f924e261f88aa290959f. [Catalog navigation/build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49114570583) passed; Pages deployment blocked at Configure Pages. Prior known sequenceEqual discrepancy retained.
 
 ## OP-17 — Sharing and Notification Protocol
 
@@ -221,7 +222,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **96/114 reviewed; OP-18 native CI and catalog verification pending; prior limitations retained.** There are 18 remaining names, with OP-19 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **96/114 reviewed, 95 verified under existing scoped rule; OP-18 native CI, catalog build and deterministic tree equality passed; prior limitations retained.** There are 18 remaining names, with OP-19 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
