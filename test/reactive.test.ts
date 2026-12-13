@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1290,4 +1290,87 @@ test('OP-10 zipAll collection cancellation/error prevent activation; projection 
  of(of(1),of(2)).pipe(zipAll(()=>{throw failure})).subscribe({error:e=>errors.push(e)});
  let closed=0;of(NEVER.pipe(finalize(()=>closed++)),throwError(()=>failure)).pipe(zipAll()).subscribe({error:e=>errors.push(e)});
  assert.deepEqual(errors,[failure,failure,failure]);assert.equal(closed,1);
+});
+
+
+test('OP-11 buffer: control next releases empty or populated batch; complete alone does not',()=>{
+ const src=new Subject<number>(),close=new Subject<void>(),batches:number[][]=[];let done=false;
+ src.pipe(buffer(close)).subscribe({next:b=>batches.push(b),complete:()=>done=true});
+ close.next();src.next(1);close.next();src.next(2);close.complete();assert.deepEqual(batches,[[],[1]]);assert.equal(done,false);
+ src.complete();assert.deepEqual(batches,[[],[1],[2]]);assert.equal(done,true);
+});
+test('OP-11 buffer: synchronous data connects first and normal completion flushes even empty',()=>{
+ const out:number[][]=[];of(1,2).pipe(buffer(of(0))).subscribe(b=>out.push(b));assert.deepEqual(out,[[1,2]]);
+ const empty:unknown[]=[];EMPTY.pipe(buffer(NEVER)).subscribe(b=>empty.push(b));assert.deepEqual(empty,[[]]);
+});
+test('OP-11 bufferCount: adjacent batches and partial final, no phantom empty',()=>{
+ const collect=(values:number[],n:number,s?:number)=>{const out:number[][]=[];from(values).pipe(bufferCount(n,s)).subscribe(b=>out.push(b));return out};
+ assert.deepEqual(collect([1,2,3,4,5],2),[[1,2],[3,4],[5]]);
+ assert.deepEqual(collect([1,2,3,4],2),[[1,2],[3,4]]);
+ assert.deepEqual(collect([],2),[]);
+});
+test('OP-11 bufferCount: overlap and gaps are membership policies',()=>{
+ const collect=(size:number,stride:number)=>{const out:number[][]=[];of(1,2,3,4,5).pipe(bufferCount(size,stride)).subscribe(b=>out.push(b));return out};
+ assert.deepEqual(collect(3,2),[[1,2,3],[3,4,5],[5]]);
+ assert.deepEqual(collect(2,3),[[1,2],[4,5]]);
+});
+test('OP-11 bufferTime: scheduled overlap and final active arrays including empty',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({flush})=>{const src=new Subject<number>(),out:Array<[number,number[]]>=[];src.pipe(bufferTime(5,3,Infinity,s)).subscribe(b=>out.push([s.frame,b]));
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),4);s.schedule(()=>src.next(3),7);s.schedule(()=>src.complete(),10);flush();
+ assert.deepEqual(out,[[5,[1,2]],[8,[2,3]],[10,[3]],[10,[]]]);});
+});
+test('OP-11 bufferTime: max-size restarts duration in default mode',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({flush})=>{const src=new Subject<number>(),out:Array<[number,number[]]>=[];src.pipe(bufferTime(5,null,2,s)).subscribe(b=>out.push([s.frame,b]));
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),2);s.schedule(()=>src.next(3),6);s.schedule(()=>src.complete(),8);flush();
+ assert.deepEqual(out,[[2,[1,2]],[7,[3]],[8,[]]]);});
+});
+test('OP-11 bufferTime: independent creation and size cap can leave a gap',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({flush})=>{const src=new Subject<number>(),out:Array<[number,number[]]>=[];src.pipe(bufferTime(5,10,2,s)).subscribe(b=>out.push([s.frame,b]));
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),2);s.schedule(()=>src.next(3),3);s.schedule(()=>src.next(4),11);s.schedule(()=>src.complete(),12);flush();
+ assert.deepEqual(out,[[2,[1,2]],[12,[4]]]);});
+});
+test('OP-11 bufferTime: cancellation removes timer and discards unfinished batch',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({flush})=>{const src=new Subject<number>(),out:number[][]=[];let teardown=0;const sub=src.pipe(finalize(()=>teardown++),bufferTime(5,s)).subscribe(b=>out.push(b));
+ s.schedule(()=>src.next(1),1);s.schedule(()=>sub.unsubscribe(),2);flush();assert.deepEqual(out,[]);assert.equal(teardown,1);});
+});
+test('OP-11 bufferToggle: opening scopes overlap, close independently, ignore complete and gaps',()=>{
+ const src=new Subject<number>(),open=new Subject<string>(),a=new Subject<void>(),b=new Subject<void>(),out:number[][]=[];
+ src.pipe(bufferToggle(open,k=>k==='a'?a:b)).subscribe(x=>out.push(x));
+ src.next(0);open.next('a');src.next(1);open.next('b');src.next(2);a.next();src.next(3);b.complete();open.complete();
+ assert.deepEqual(out,[[1,2]]);src.next(4);src.complete();assert.deepEqual(out,[[1,2],[2,3,4]]);
+});
+test('OP-11 bufferToggle: zero active buffers, empty closing completion, synchronous closing next',()=>{
+ const none:unknown[]=[],pending:unknown[]=[],immediate:unknown[]=[];
+ of(1,2).pipe(bufferToggle(EMPTY,()=>NEVER)).subscribe(b=>none.push(b));
+ of(1,2).pipe(bufferToggle(of(1),()=>EMPTY)).subscribe(b=>pending.push(b));
+ of(1,2).pipe(bufferToggle(of(1),()=>of(0))).subscribe(b=>immediate.push(b));
+ assert.deepEqual(none,[]);assert.deepEqual(pending,[[1,2]]);assert.deepEqual(immediate,[[]]);
+});
+test('OP-11 bufferWhen: regenerate control, ignore closing completion without next',()=>{
+ const src=new Subject<number>(),controls:Subject<void>[]=[],out:number[][]=[];
+ src.pipe(bufferWhen(()=>{const c=new Subject<void>();controls.push(c);return c})).subscribe(b=>out.push(b));
+ assert.equal(controls.length,1);src.next(1);controls[0].next();assert.equal(controls.length,2);controls[0].next();
+ src.next(2);controls[1].complete();src.next(3);assert.deepEqual(out,[[1]]);src.complete();assert.deepEqual(out,[[1],[2,3]]);
+});
+test('OP-11 bufferWhen: bounded synchronous renewals before data and EMPTY closer',()=>{
+ let calls=0;const out:number[][]=[],empty:number[][]=[];
+ of(1,2).pipe(bufferWhen(()=>++calls<=2?of(0):NEVER)).subscribe(b=>out.push(b));
+ of(1,2).pipe(bufferWhen(()=>EMPTY)).subscribe(b=>empty.push(b));
+ assert.equal(calls,3);assert.deepEqual(out,[[],[],[1,2]]);assert.deepEqual(empty,[[1,2]]);
+});
+test('OP-11 buffering: errors and explicit cancellation do not flush; subscriptions own independent arrays',()=>{
+ const fail=new Error('failure');const src=new Subject<number>(),ctrl=new Subject<void>(),errs:unknown[]=[],out:number[][]=[];let closed=0;
+ src.pipe(buffer(ctrl.pipe(finalize(()=>closed++)))).subscribe({next:b=>out.push(b),error:e=>errs.push(e)});
+ src.next(1);ctrl.error(fail);assert.deepEqual(out,[]);assert.deepEqual(errs,[fail]);assert.equal(closed,1);
+ const src2=new Subject<number>(),ctl2=new Subject<void>();const sub=src2.pipe(buffer(ctl2)).subscribe(b=>out.push(b));src2.next(2);sub.unsubscribe();ctl2.next();src2.complete();assert.deepEqual(out,[]);
+ const a:number[][]=[],b:number[][]=[],description=of(1,2).pipe(bufferCount(3));description.subscribe(v=>a.push(v));description.subscribe(v=>b.push(v));assert.deepEqual(a,b);assert.notEqual(a[0],b[0]);
+ const sourceError:unknown[]=[],selectorError:unknown[]=[];
+ const src3=new Subject<number>();src3.pipe(bufferCount(3)).subscribe({next:v=>out.push(v),error:e=>sourceError.push(e)});src3.next(3);src3.error(fail);
+ of(1).pipe(bufferWhen(()=>{throw fail})).subscribe({error:e=>selectorError.push(e)});
+ of(1).pipe(bufferToggle(of(0),()=>{throw fail})).subscribe({error:e=>selectorError.push(e)});
+ assert.deepEqual(out,[]);assert.deepEqual(sourceError,[fail]);assert.deepEqual(selectorError,[fail,fail]);
 });

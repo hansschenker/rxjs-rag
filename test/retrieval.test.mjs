@@ -364,3 +364,25 @@ test('OP-10 feedback, group leases and collected pairing retrieval',()=>{
  const sync=retrieve(kb,{query:"",constraints:{"feedback.policy":"synchronous-state-fold"}});
  check("synchronous fold unchanged",sync.status==="ambiguous"&&["scan","reduce"].every(n=>sync.candidates.some(c=>c.rku.id==="operator."+n)));
 });
+
+
+test('OP-11 buffer boundaries, membership and flush retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error("OP-11: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,release] of [["buffer","batch values on an external signal","persistent-control-next"],["bufferCount","batch values by count","count-threshold"],["bufferTime","batch values by elapsed time","duration-or-max-count"],["bufferToggle","collect between independently signaled openings and closings","per-opening-control-next"],["bufferWhen","collect with a regenerated closing signal","regenerated-control-next"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const scoped=retrieve(kb,{query:"",constraints:{"buffering.releasePolicy":release,"value.action":"collect-batches"}});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" evidence",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function")&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2"&&exact.candidates[0].legacyProfile!==null);
+  check(op+" graph and completion",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&exact.candidates[0].rku.semanticVector.values["completion.action"]==="flush-active-buffers-and-complete");
+ }
+ const broad=retrieve(kb,{query:"",constraints:{"value.action":"collect-batches"}});
+ check("five variants ambiguous without release policy",broad.status==="ambiguous"&&broad.candidateCount===5);
+ const contiguous=retrieve(kb,{query:"",constraints:{"buffering.membershipPolicy":"single-contiguous-buffer"}});
+ check("persistent vs regenerated control",contiguous.status==="ambiguous"&&contiguous.candidateCount===2);
+ check("count cannot claim empty array emission",retrieve(kb,{query:"bufferCount",constraints:{"buffering.emptyPolicy":"emit-active-even-empty"}}).status==="no-compatible-candidate");
+ check("time scheduling only in this family",retrieve(kb,{query:"",constraints:{"value.action":"collect-batches","time.introducesScheduling":true}}).candidates[0]?.rku.id==="operator.bufferTime");
+ check("terminal collection distinct",retrieve(kb,{query:"toArray",constraints:{"value.action":"collect-batches"}}).status==="no-compatible-candidate");
+});

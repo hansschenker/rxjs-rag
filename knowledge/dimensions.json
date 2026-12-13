@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.12.0",
-  "scope": "Provisional versioned registry for fifty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators.",
+  "schemaVersion": "0.13.0",
+  "scope": "Provisional versioned registry for sixty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -38,7 +38,8 @@
         "per-input-next",
         "per-active-input-next",
         "per-admitted-expansion-value",
-        "per-new-group-and-group-next"
+        "per-new-group-and-group-next",
+        "on-buffer-release-or-source-completion"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -54,7 +55,10 @@
         "subscription-and-source-notifications",
         "source-notifications-and-deadline",
         "multiple-input-notifications",
-        "source-and-group-lifecycle"
+        "source-and-group-lifecycle",
+        "data-and-buffer-control-next",
+        "source-and-scheduled-buffer-boundaries",
+        "data-and-opening-and-closing-next"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -164,7 +168,8 @@
         "forward-input-values",
         "accumulate-from-inner-results",
         "recursively-expand",
-        "route-keyed-groups"
+        "route-keyed-groups",
+        "collect-batches"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -229,7 +234,12 @@
         "accumulator-and-active-inner",
         "recursive-frontier-and-active-count",
         "keyed-connectors-and-group-leases",
-        "collected-inputs-and-fifo-queues"
+        "collected-inputs-and-fifo-queues",
+        "one-buffer-and-persistent-control",
+        "active-buffers-and-source-index",
+        "active-buffers-and-scheduled-handles",
+        "active-buffers-and-per-buffer-controls",
+        "one-buffer-and-regenerated-control"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -428,7 +438,8 @@
         "connect-next-input-or-complete",
         "release-expansion-capacity-and-check-drain",
         "complete-groups-and-outer",
-        "connect-collected-inputs-and-check-queue-exhaustion"
+        "connect-collected-inputs-and-check-queue-exhaustion",
+        "flush-active-buffers-and-complete"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -460,7 +471,8 @@
         "current-input-ended-or-all-drained",
         "recursive-frontier-exhausted-when-drained",
         "data-ended-for-all-groups",
-        "inner-set-final-or-no-further-tuple-when-exhausted"
+        "inner-set-final-or-no-further-tuple-when-exhausted",
+        "data-ended-active-batches-final"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -634,6 +646,45 @@
         "group-local-live-subject"
       ],
       "meaning": "Default groupBy allocates one live Subject per active key within a single outer subscription; subscribers of that emitted group share notifications with no replay. Custom connectors may alter replay or delivery semantics. This is not sharing between independent outer subscriptions."
+    },
+    "buffering.openPolicy": {
+      "values": [
+        "not-classified",
+        "on-connect-and-after-release",
+        "on-index-stride",
+        "on-connect-then-scheduled-or-restart",
+        "on-external-opening-next"
+      ],
+      "meaning": "Event that allocates a new collection scope. Opening and closing policies are distinct; initial allocation and renewal are explicitly classified."
+    },
+    "buffering.releasePolicy": {
+      "values": [
+        "not-classified",
+        "persistent-control-next",
+        "count-threshold",
+        "duration-or-max-count",
+        "per-opening-control-next",
+        "regenerated-control-next"
+      ],
+      "meaning": "Ordinary trigger releasing a batch before Data Source completion; source completion flushes active buffers separately."
+    },
+    "buffering.membershipPolicy": {
+      "values": [
+        "not-classified",
+        "single-contiguous-buffer",
+        "count-stride-configurable",
+        "scheduled-interval-configurable",
+        "external-openings-multiple-active"
+      ],
+      "meaning": "How values can belong to active collections. Configurable count/interval policies are families of parameterized adjacent, overlapping or gapped scopes; independent max-size release may create gaps. Not a guarantee of exactly-once membership for all parameters."
+    },
+    "buffering.emptyPolicy": {
+      "values": [
+        "not-classified",
+        "emit-active-even-empty",
+        "only-active-nonempty-buffers"
+      ],
+      "meaning": "Empty array emission depends on allocated active buffers. emit-active-even-empty does not manufacture a buffer if none is active; count opens only upon data next."
     }
   }
 }

@@ -3,7 +3,7 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -138,10 +138,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap. Completion profile (0.8.0): Outer completion stops new arrivals but does not cancel admitted work. Each normal inner completion releases its active slot; a finite concurrency cap can then admit queued outer values. Complete only after outer completion, no active inner and no queued work. Default unlimited concurrency has no capacity-induced queue. Higher-order profile (0.10.0): project is invoked at admission; finite capacity queues outer values and defers project; unlimited is the default vector.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -204,7 +208,7 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -345,10 +349,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect. Completion profile (0.8.0): Outer completion waits for the current active inner, if any. Normal completion of that inner clears the active reference and permits output completion when outer is complete. Supersession is unsubscription, not inner completion; it does not establish successful finality of the replaced work. Higher-order profile (0.10.0): project is invoked at admission; the previous inner is unsubscribed before invoking project.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -411,7 +419,7 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -551,10 +559,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution. Completion profile (0.8.0): Inner completion enables the next queued projection/connection. Outer completion stops new work but does not discard the queue. Complete only when outer is complete and admitted work, including the queue, has drained. Higher-order profile (0.10.0): project is invoked at admission; the queue retains outer values, not precomputed inner descriptions.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -617,7 +629,7 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -752,10 +764,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification. Completion profile (0.8.0): Normal completion of the accepted inner reopens admission while outer remains active; if outer has completed, the last inner completion permits output completion. Busy arrivals were discarded, not queued. Higher-order profile (0.10.0): project is invoked at admission; ignored busy values never invoke project.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -818,7 +834,7 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -975,10 +991,14 @@
         "feedback.policy": "synchronous-state-fold",
         "feedback.stateUpdatePolicy": "accumulator-return-on-next",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate. Completion profile (0.8.0): Forward normal completion without emitting a final state or seed. Accumulated states were already emitted on next.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -1019,7 +1039,7 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -1165,10 +1185,14 @@
         "feedback.policy": "synchronous-state-fold",
         "feedback.stateUpdatePolicy": "accumulator-return-on-next",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate. Completion profile (0.8.0): Normal completion releases accumulated state if initialized. Seeded empty input emits the seed; unseeded empty input completes without next. Error/cancellation do not release the aggregate.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -1209,7 +1233,7 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
@@ -1330,10 +1354,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced. Completion profile (0.8.0): Forward normal completion; no extra projection or result is triggered.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -1392,7 +1420,7 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
@@ -1513,10 +1541,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value. Completion profile (0.8.0): Forward normal completion; no extra predicate evaluation or value is triggered.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -1575,7 +1607,7 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
@@ -1697,10 +1729,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing. Completion profile (0.8.0): Run the configured complete hook, if present, before forwarding completion. A throwing hook can turn completion into error. The finalize hook concerns teardown, not exclusively completion.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -1759,7 +1795,7 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
@@ -1879,10 +1915,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects. Completion profile (0.8.0): Forward the terminal notification despite suppressing all next notifications. Completion is not converted into a value.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -1941,7 +1981,7 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
@@ -2062,10 +2102,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises. Completion profile (0.8.0): Normal completion is forwarded and causes teardown. Cleanup is registered on teardown and also runs after error or unsubscribe; it is not a completion-only action.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -2125,7 +2169,7 @@
     "id": "operator.take",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2244,10 +2288,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing. Completion profile (0.8.0): If source completes before the count boundary, complete without filling the missing count. Reaching the count may complete output earlier; nonpositive count skips source connection.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -2339,7 +2387,7 @@
     "id": "operator.takeLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2458,10 +2506,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription. Completion profile (0.8.0): Completion establishes the final suffix; emit the retained values in order then complete. Empty input has no suffix values. Nonpositive count skips source connection; error/cancellation do not flush.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -2542,7 +2594,7 @@
     "id": "operator.takeUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
     "template": {
@@ -2662,10 +2714,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected. Completion profile (0.8.0): Source completion completes output and releases an active notifier. A notifier's completion without next does not terminate the data source. Notifier next is the separate stop event.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -2746,7 +2802,7 @@
     "id": "operator.takeWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
     "template": {
@@ -2865,10 +2921,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads. Completion profile (0.8.0): If source completes before predicate failure, forward completion; no additional boundary value. Predicate failure can terminate earlier, with optional inclusive boundary behavior.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -2960,7 +3020,7 @@
     "id": "operator.first",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
     "template": {
@@ -3079,10 +3139,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy. Completion profile (0.8.0): If still active, completion establishes no eligible value was found. No-default profile signals EmptyError. Explicit default, including undefined, replaces absence error with a value and completion. A first match already completes earlier.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -3174,7 +3238,7 @@
     "id": "operator.skip",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive count behavior separately documented.",
     "template": {
@@ -3293,10 +3357,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing. Completion profile (0.8.0): Forward normal completion even if the prefix count has not been exceeded; no extra value is produced.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -3399,7 +3467,7 @@
     "id": "operator.skipLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive identity variant separately documented.",
     "template": {
@@ -3518,10 +3586,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity. Completion profile (0.8.0): Normal completion establishes the buffered suffix to exclude. Complete without flushing; error and cancellation also discard retained values.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -3602,7 +3674,7 @@
     "id": "operator.skipUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier; ordinary event delivery; source and notifier lifecycle qualification for synchronous errors.",
     "template": {
@@ -3722,10 +3794,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing. Completion profile (0.8.0): Source completion ends output and releases an active notifier even if the gate never opened. Notifier completion without next leaves the gate closed; only its next opens it.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -3795,7 +3871,7 @@
     "id": "operator.skipWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant predicate evaluation; supported Boolean and always-true type overloads qualified.",
     "template": {
@@ -3914,10 +3990,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases. Completion profile (0.8.0): Forward completion whether or not the gate opened; no boundary predicate evaluation or extra result on complete.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -3998,7 +4078,7 @@
     "id": "operator.elementAt",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Finite nonnegative integer index; no-default vector; default variant and negative construction-time error separately documented.",
     "template": {
@@ -4117,10 +4197,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever. Completion profile (0.8.0): If still active, completion proves the specified position was not observed. No-default profile signals ArgumentOutOfRangeError; explicit default produces a value instead. A negative index throws at construction, independently of completion.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -4201,7 +4285,7 @@
     "id": "operator.distinct",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Default identity key and no flush in vector; optional key selector and flush variants qualified.",
     "template": {
@@ -4320,10 +4404,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced. Completion profile (0.8.0): Forward source completion without a final value. Vector is the no-flush profile. If optional flush control is supplied, its completion without next neither clears keys nor completes the output.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -4393,7 +4481,7 @@
     "id": "operator.distinctUntilChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Default strict equality and identity key vector; custom comparator/key selector behavior qualified; ordinary callback evaluation and downstream reentrancy.",
     "template": {
@@ -4512,10 +4600,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling. Completion profile (0.8.0): Forward source completion without flushing the last emitted key or evaluating the comparator.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -4596,7 +4688,7 @@
     "id": "operator.distinctUntilKeyChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Valid property lookup, default === in vector; custom property comparator and mutable reference behavior qualified.",
     "template": {
@@ -4715,10 +4807,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced. Completion profile (0.8.0): Forward source completion without another property comparison or last-value emission.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -4788,7 +4884,7 @@
     "id": "operator.pairwise",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Standard adjacent pairs, including repeated equal values and downstream reentrant next; values retained by reference.",
     "template": {
@@ -4907,10 +5003,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing. Completion profile (0.8.0): Forward source completion without constructing a new pair from an unmatched last or first value.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -5002,7 +5102,7 @@
     "id": "operator.sequenceEqual",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant event delivery; default strict equality or symmetric comparator. Known unequal-length false positive in RxJS 7.8.2; asymmetric comparator and subscription ordering qualified.",
     "template": {
@@ -5122,10 +5222,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope. Completion profile (0.8.0): Each input completion marks that input closed. A subsequent next against an already completed peer with empty queue can establish false. At second completion 7.8.2 checks only the first-completing peer's queue; unequal lengths can incorrectly produce true. Completion is relevant evidence, not proof of equality; preserve comparison.lengthAgreement=known-false-positive.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -5207,7 +5311,7 @@
     "id": "operator.find",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
     "template": {
@@ -5320,10 +5424,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value. Completion profile (0.8.0): If still active, completion establishes no match; emit undefined and complete. A matching undefined is not distinguishable from absence by payload alone. An earlier match completes immediately.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -5415,7 +5523,7 @@
     "id": "operator.findIndex",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
     "template": {
@@ -5528,10 +5636,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg. Completion profile (0.8.0): If still active, completion establishes no match; emit -1 and complete. A matching index is emitted earlier; no result on error/cancellation.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -5601,7 +5713,7 @@
     "id": "operator.last",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
     "template": {
@@ -5714,10 +5826,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified. Completion profile (0.8.0): Completion establishes the final eligible candidate or its absence. No-default vector emits candidate if present or EmptyError otherwise. An explicit default replaces the absence error.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -5798,7 +5914,7 @@
     "id": "operator.single",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
     "template": {
@@ -5911,10 +6027,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present. Completion profile (0.8.0): Completion can confirm exactly one qualifying candidate, emit it, and complete; empty input signals EmptyError, nonempty no-match input NotFoundError. A second match errors immediately, before completion.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -5995,7 +6115,7 @@
     "id": "operator.isEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
     "template": {
@@ -6108,10 +6228,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection. Completion profile (0.8.0): If still active, completion proves no next was observed and emits true. The first next would have emitted false and completed earlier regardless of payload.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -6192,7 +6316,7 @@
     "id": "operator.count",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation.",
     "template": {
@@ -6305,10 +6429,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Initialize a numeric accumulator to zero per subscription. For each source next, increment by one if no predicate is supplied or predicate(value,index) is truthy; otherwise keep the count. The index counts all source arrivals, not just matches. Emit the accumulated count on normal completion, including zero for empty input or no matches. Source/predicate failure propagates without a partial count; cancellation produces no result. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation. Completion profile (0.8.0): Normal completion releases the final count, including zero for empty input or no matches. No partial count on error/cancellation.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -6400,7 +6528,7 @@
     "id": "operator.min",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
     "template": {
@@ -6513,10 +6641,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate < incoming by JavaScript relational comparison, or if comparer(candidate,incoming) < 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers. Completion profile (0.8.0): Normal completion releases the retained minimum candidate if present; empty input completes silently. The usual extremum guarantee requires the stated ordering assumptions.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -6597,7 +6729,7 @@
     "id": "operator.max",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
     "template": {
@@ -6710,10 +6842,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate > incoming by JavaScript relational comparison, or if comparer(candidate,incoming) > 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers. Completion profile (0.8.0): Normal completion releases the retained maximum candidate if present; empty input completes silently. The usual extremum guarantee requires the stated ordering assumptions.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -6794,7 +6930,7 @@
     "id": "operator.every",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources.",
     "template": {
@@ -6907,10 +7043,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Evaluate predicate(value,index,source) on each arrival with zero-based index and optional thisArg. On first falsy predicate result emit false and complete, closing upstream. If source completes normally without a counterexample emit true and complete, including empty input (vacuous truth). An indefinitely open source without a counterexample cannot establish true. Source/predicate failure propagates rather than producing false. Cancellation produces no Boolean. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources. Completion profile (0.8.0): If still active, completion establishes no counterexample was observed and emits true, even for empty input. First failed predicate would have emitted false and completed earlier.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -7002,7 +7142,7 @@
     "id": "operator.toArray",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.",
     "template": {
@@ -7115,10 +7255,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention. Completion profile (0.8.0): Normal completion establishes the complete observed collection and releases its fresh array, including empty array for empty input. No partial array on error/cancellation.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -7140,6 +7284,31 @@
         "id": "operator.takeLast",
         "relationship": "contrast aggregation, result or decision policy",
         "sharedBehavior": "Distinguish initial state, retained memory, result shape, release condition and empty-input behavior."
+      },
+      {
+        "id": "operator.buffer",
+        "relationship": "periodic/controlled batch contrast",
+        "sharedBehavior": "Collect ordered source values into arrays; toArray releases one result only on normal source completion."
+      },
+      {
+        "id": "operator.bufferCount",
+        "relationship": "periodic/controlled batch contrast",
+        "sharedBehavior": "Collect ordered source values into arrays; toArray releases one result only on normal source completion."
+      },
+      {
+        "id": "operator.bufferTime",
+        "relationship": "periodic/controlled batch contrast",
+        "sharedBehavior": "Collect ordered source values into arrays; toArray releases one result only on normal source completion."
+      },
+      {
+        "id": "operator.bufferToggle",
+        "relationship": "periodic/controlled batch contrast",
+        "sharedBehavior": "Collect ordered source values into arrays; toArray releases one result only on normal source completion."
+      },
+      {
+        "id": "operator.bufferWhen",
+        "relationship": "periodic/controlled batch contrast",
+        "sharedBehavior": "Collect ordered source values into arrays; toArray releases one result only on normal source completion."
       }
     ],
     "semanticDiscriminators": {
@@ -7167,6 +7336,36 @@
           "selectWhen": "Collect all source values into one ordered array and emit it on normal completion.",
           "selectAlternativeWhen": "Retain the last N values and deliver them after normal completion.",
           "dimensionId": "aggregation.operation"
+        },
+        {
+          "neighborId": "operator.buffer",
+          "selectWhen": "Collect all source values into one ordered array and emit it on normal completion.",
+          "selectAlternativeWhen": "Batch incoming values whenever an external control signal arrives.",
+          "dimensionId": "value.emissionPolicy"
+        },
+        {
+          "neighborId": "operator.bufferCount",
+          "selectWhen": "Collect all source values into one ordered array and emit it on normal completion.",
+          "selectAlternativeWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "dimensionId": "value.emissionPolicy"
+        },
+        {
+          "neighborId": "operator.bufferTime",
+          "selectWhen": "Collect all source values into one ordered array and emit it on normal completion.",
+          "selectAlternativeWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "dimensionId": "value.emissionPolicy"
+        },
+        {
+          "neighborId": "operator.bufferToggle",
+          "selectWhen": "Collect all source values into one ordered array and emit it on normal completion.",
+          "selectAlternativeWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "dimensionId": "value.emissionPolicy"
+        },
+        {
+          "neighborId": "operator.bufferWhen",
+          "selectWhen": "Collect all source values into one ordered array and emit it on normal completion.",
+          "selectAlternativeWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "dimensionId": "value.emissionPolicy"
         }
       ],
       "positiveSelectionRule": "Collect all source values into one ordered array and emit it on normal completion. Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.",
@@ -7199,7 +7398,7 @@
     "id": "operator.defaultIfEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; fixed supplied default; no scheduling or implicit sharing.",
     "template": {
@@ -7312,10 +7511,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Set a per-connection presence flag before forwarding every source next. On normal completion emit the configured default only if no next occurred, then complete. A next containing undefined, null, false, zero or an empty collection is still a value. Errors propagate without default; cancellation and ongoing silence do not prove emptiness. Ordinary non-reentrant delivery; fixed supplied default; no scheduling or implicit sharing. Completion profile (0.9.0): Empty completion proves no next occurred and enables the default; nonempty completion only propagates.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -7407,7 +7610,7 @@
     "id": "operator.throwIfEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; default factory profile, custom factory qualified; no scheduling or implicit sharing.",
     "template": {
@@ -7520,10 +7723,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Track presence per connection and forward all next values. If source completes after any next, forward completion. If no next occurred, invoke errorFactory at that time and error with its return value (or propagate its thrown error). Default factory produces EmptyError. Error or cancellation of the source does not invoke the absence factory. A non-completing source with no values stays undecided. Ordinary non-reentrant delivery; default factory profile, custom factory qualified; no scheduling or implicit sharing. Completion profile (0.9.0): Empty normal completion enables the contract error; nonempty completion propagates. Source error is a distinct event.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -7605,7 +7812,7 @@
     "id": "operator.startWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing.",
     "template": {
@@ -7719,10 +7926,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "For the unscheduled variant, concatenate a synchronous finite sequence of supplied values with the source. Prefix values are emitted in argument order before source subscription. Completion of the prefix enables source subscription if downstream remains open. A downstream early close during the prefix can prevent source activation. If source later errors, prefix values are not undone. Source normal completion completes output. No supplied values means an empty prefix. Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing. Completion profile (0.9.0): Internal prefix completion permits source connection, not output completion. Original source completion ends output. Downstream cancellation during prefix prevents further work.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -7803,7 +8014,7 @@
     "id": "operator.endWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing.",
     "template": {
@@ -7917,10 +8128,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Concatenate source with a finite sequence constructed from configured suffix values. Observe source first; normal completion activates suffix. In the unscheduled variant suffix values emit synchronously in argument order then complete. Empty source still produces suffix. Source error, ongoing noncompletion or downstream cancellation before suffix prevent its activation; downstream may close during the suffix. Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing. Completion profile (0.9.0): Source completion activates suffix; suffix completion establishes output finality. Source error/cancel does not emit configured suffix.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -8013,7 +8228,7 @@
     "id": "operator.timeout",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; positive finite relative each duration, default error outcome, compatible asynchronous or virtual scheduler. First, Date and with variants separately qualified/tested. TimeoutInfo.lastValue discrepancy under ordinary teardown; no guarantee of physical cancellation.",
     "template": {
@@ -8128,10 +8343,14 @@
         "feedback.policy": "not-classified",
         "feedback.stateUpdatePolicy": "not-classified",
         "grouping.lifetimePolicy": "not-classified",
-        "grouping.connectorPolicy": "not-classified"
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Connect original source and schedule initial deadline if no synchronous next has arrived. On each next cancel prior timer, increment seen, forward the value, and schedule a new each timer when each > 0. On timer expiry unsubscribe original source and invoke with factory (default throws TimeoutError). Optional fallback is connected once and is not monitored by the original timeout. Original source normal completion propagates and cancels pending timer on teardown; errors propagate and cancel timer. Cancellation closes source and timer. In ordinary teardown, 7.8.2 clears lastValue before building TimeoutInfo, so lastValue is null even after values were seen. This is a diagnostic discrepancy, not failure of the deadline policy. Ordinary non-reentrant delivery; positive finite relative each duration, default error outcome, compatible asynchronous or virtual scheduler. First, Date and with variants separately qualified/tested. TimeoutInfo.lastValue discrepancy under ordinary teardown; no guarantee of physical cancellation. Completion profile (0.9.0): Original normal completion cancels the deadline through teardown and propagates; timer expiry is not source complete. In fallback variant, fallback completion ends output after source replacement. No claim that expiry establishes original sequence emptiness.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -8223,7 +8442,7 @@
     "id": "operator.mergeAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; default unbounded concurrency; finite positive integer capacity tested separately. Already-described ObservableInputs; no guarantees of physical abort or deferred external production.",
     "template": {
@@ -8336,10 +8555,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Accept each outer ObservableInput and connect immediately when active count is below the concurrency cap. Forward every admitted inner next without a global readiness barrier. At a finite positive integer cap, store excess inner inputs in a FIFO; release capacity only after normal inner completion and start pending work. Default cap Infinity admits all arrivals without capacity-induced queuing. Outer completion stops arrivals but waits for active and queued work. Outer or active inner error fails output and tears down connections; explicit downstream cancellation abandons pending inputs. No scheduling or sharing introduced. Ordinary non-reentrant delivery; default unbounded concurrency; finite positive integer capacity tested separately. Already-described ObservableInputs; no guarantees of physical abort or deferred external production. Completion profile (0.10.0): Normal inner completion releases capacity (finite cap may start FIFO inputs). Outer completion stops new inputs but does not close admitted work; output completes once all admitted work drains.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -8431,7 +8654,7 @@
     "id": "operator.switchAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery of already-described ObservableInputs; no implicit sharing. Physical cancellation depends on producer teardown.",
     "template": {
@@ -8544,10 +8767,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "On each outer next, unsubscribe the previous active inner before converting/connecting the new ObservableInput. Forward inner next notifications. Normal active inner completion clears the active reference; outer completion waits for the last active inner if any. Unhandled outer or active inner failure ends output; downstream cancellation closes outer and active inner. Replaced inner values no longer flow, but actual external work may continue unless teardown stops it. No queue, scheduling or implicit sharing. Ordinary non-reentrant delivery of already-described ObservableInputs; no implicit sharing. Physical cancellation depends on producer teardown. Completion profile (0.10.0): Inner normal completion clears the active reference. Outer normal completion waits for remaining active inner. Supersession unsubscribes, and is not evidence of successful prior completion.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -8639,7 +8866,7 @@
     "id": "operator.concatAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; one active inner connection, FIFO admission; already-described ObservableInputs.",
     "template": {
@@ -8752,10 +8979,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Use mergeAll(1). Connect one inner at a time; retain already-described outer ObservableInputs in FIFO while busy. On normal inner completion, release capacity and connect next queued input. Forward all next values of each connected inner in subscription order. Outer completion stops arrivals but does not abandon admitted work. A never-completing inner blocks queued inputs; queue can grow without bound. Outer or active inner error terminates output and abandons the queue. Downstream cancellation closes active connections and abandons pending inputs. No scheduling or sharing introduced. Ordinary non-reentrant delivery; one active inner connection, FIFO admission; already-described ObservableInputs. Completion profile (0.10.0): Inner completion advances FIFO. Outer completion waits for all admitted work. An infinite active inner can indefinitely prevent subsequent connections.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -8847,7 +9078,7 @@
     "id": "operator.exhaustAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; already-described ObservableInputs, one admitted active connection; no queue or physical abort guarantee.",
     "template": {
@@ -8960,10 +9191,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "When idle, convert/connect incoming ObservableInput and forward its next values. While busy, ignore further outer arrivals without subscribing to or queueing them. Normal completion of accepted inner reopens admission; outer completion waits for an accepted active inner. A never-completing accepted inner keeps the gate closed indefinitely. Outer or accepted inner failure terminates output and releases owned connections. Downstream cancellation closes outer and accepted inner. Dropping an already-created input does not undo its earlier construction or external work. No scheduling or implicit sharing. Ordinary non-reentrant delivery; already-described ObservableInputs, one admitted active connection; no queue or physical abort guarantee. Completion profile (0.10.0): Accepted inner completion reopens admission or permits final output completion if outer ended. Busy arrivals were discarded, not retained for later execution.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -9055,7 +9290,7 @@
     "id": "operator.combineLatestAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite outer for activation, no explicit scheduler. Latest-value coordination after outer completion, not forkJoin and not dynamically expanding latest combinations. Empty-inner completion behavior is pinned 7.8.2.",
     "template": {
@@ -9169,10 +9404,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Collect outer ObservableInputs in arrival order using toArray; no inner subscription is created during collection. Normal outer completion activates a combineLatest of the collected array; subscribe to inputs in order, not atomically. Each inner next updates its slot. No output until every inner has emitted at least once; after readiness, any inner next emits a fresh ordered latest-value array (or supplied projection). A completed nonempty inner retains its latest value for subsequent combinations. Zero collected inputs completes without next. An empty inner makes readiness impossible; pinned RxJS 7.8.2 still waits for all inner completions, so an empty plus never pair remains silent and open. Errors propagate and tear down owned connections; outer error before the barrier prevents inner connection; downstream cancellation abandons collection or cancels active connections. A never-completing outer never activates the group and can retain unbounded inputs. No scheduling or implicit sharing introduced. Ordinary non-reentrant delivery; finite outer for activation, no explicit scheduler. Latest-value coordination after outer completion, not forkJoin and not dynamically expanding latest combinations. Empty-inner completion behavior is pinned 7.8.2. Completion profile (0.10.0): Outer completion freezes the collected input set and activates latest coordination. Inner completion retains last value when present and decrements active count; output completes when all connected inputs complete. Empty input prevents readiness but 7.8.2 does not short-circuit completion; EMPTY + NEVER remains pending.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -9264,7 +9503,7 @@
     "id": "operator.combineLatestWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing.",
     "template": {
@@ -9377,10 +9616,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure. Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing. Completion profile (0.11.0): Normal completion retains the last value if present and decrements active input count. Complete after all input completions; an empty input prevents readiness but does not short-circuit remaining lifetimes.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -9473,7 +9716,7 @@
     "id": "operator.withLatestFrom",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing.",
     "template": {
@@ -9586,10 +9829,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination. Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing. Completion profile (0.11.0): Auxiliary normal completion does not terminate output; cached values remain usable. Empty auxiliary means readiness cannot be achieved. Primary normal completion ends output and releases active auxiliaries.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -9670,7 +9917,7 @@
     "id": "operator.zipWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing.",
     "template": {
@@ -9783,10 +10030,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time. Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing. Completion profile (0.11.0): Input completion establishes a finite remaining supply, not necessarily output termination. Consume buffered values as peers arrive; as soon as a completed input queue is empty no further full tuple is possible and output completes, closing remaining connections.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -9879,7 +10130,7 @@
     "id": "operator.mergeWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified.",
     "template": {
@@ -9992,10 +10243,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection. Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Each normal completion decreases active count. Fixed list is already known; complete after all connections finish. No output emitted solely by completion.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -10077,7 +10332,7 @@
     "id": "operator.concatWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified.",
     "template": {
@@ -10190,10 +10445,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work. Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Normal completion establishes current input finished and enables next connection. Final input completion establishes output finality. Failure or cancellation is not progression evidence.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -10286,7 +10545,7 @@
     "id": "operator.mergeScan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; default unbounded and finite positive integer concurrency qualified. State update on each inner next, not on inner completion. No guarantee of serial updates at overlapping capacity.",
     "template": {
@@ -10401,10 +10660,14 @@
         "feedback.policy": "inner-result-state-feedback",
         "feedback.stateUpdatePolicy": "last-inner-next-before-forwarding",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Initialize state from required seed per connection (the seed reference is not cloned). At each admitted outer value invoke accumulator(currentState,value,index) and connect its ObservableInput. Each active inner next replaces remembered state before forwarding that same result. Default Infinity allows overlap; finite positive integer cap queues outer values, not accumulator results, and invokes accumulator only when capacity is available. Several overlapping accumulators can observe the same state and later results can overwrite earlier results, so this is not guaranteed serial accumulation or an atomic update. Multiple inner next values each commit state; empty inner leaves state unchanged. Seed is not emitted on its own; empty outer completes without next. Normal outer completion waits for active/queued work, inner normal completion frees capacity. Error/cancel releases active owned work and abandons queue; no final aggregate flush. No scheduler or implicit sharing introduced. Ordinary non-reentrant delivery; default unbounded and finite positive integer concurrency qualified. State update on each inner next, not on inner completion. No guarantee of serial updates at overlapping capacity. Completion profile (0.12.0): Inner next commits state. Normal inner completion releases capacity; it does not commit a new state by itself. Outer completion waits for active and queued work.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -10496,7 +10759,7 @@
     "id": "operator.switchScan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; standard seed/accumulator, compatible state and result type. Supersession is not rollback. Mutable seed is not copied.",
     "template": {
@@ -10611,10 +10874,14 @@
         "feedback.policy": "inner-result-state-feedback",
         "feedback.stateUpdatePolicy": "last-inner-next-before-forwarding",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Initialize state from seed per connection, without cloning or emitting seed. On outer next unsubscribe prior inner before invoking accumulator(currentState,value,index); connect returned input. Each active inner next updates state before forwarding. Cancellation of old inner prevents later delivery but does not undo previously committed state. If replacement inner emits nothing, state remains as before. Normal outer completion waits for last active inner; normal inner completion clears active reference, not a state update. Empty outer completes silently. Source, accumulator or active inner error fails output. Downstream cancellation tears down owned connections; physical abort depends on producer. No scheduling or implicit sharing. Ordinary non-reentrant delivery; standard seed/accumulator, compatible state and result type. Supersession is not rollback. Mutable seed is not copied. Completion profile (0.12.0): Only active inner next changes state. Inner completion clears active reference; outer completion waits for it. Supersession is cancellation rather than successful completion or rollback.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -10695,7 +10962,7 @@
     "id": "operator.expand",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery, finite recursion traces; default unbounded and finite positive integer capacity. No deprecated scheduler. Early downstream cancellation characterization scoped to take(1); no guarantee of stack safety for deep synchronous recursion.",
     "template": {
@@ -10810,10 +11077,14 @@
         "feedback.policy": "recursive-value-expansion",
         "feedback.stateUpdatePolicy": "recursive-value-readmitted",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Admit outer next and generated inner next through the same capacity check. At admission emit that value downstream, then invoke project(value,index) and connect resulting input. Each generated inner next becomes a new candidate for the same procedure, not merely a forwarded leaf. With finite positive integer capacity queue pending root/generated values; emit them only when admitted. Empty projected input terminates that branch after its admitted value was emitted. Normal outer completion stops new roots but waits for active recursive work and buffered candidates. Complete when outer ended, no active inner and queue empty. Errors propagate and cancellation closes owned connections, abandoning pending candidates; no automatic deduplication, cycle detection or bounded recursion guarantee. Default no scheduler. In pinned implementation a downstream take(1) can close on admitted value before project is invoked; project for that just-emitted value may still execute because mergeInternals does not recheck closed after subscriber.next. Do not assume cancellation prevents all projection effects. Ordinary non-reentrant delivery, finite recursion traces; default unbounded and finite positive integer capacity. No deprecated scheduler. Early downstream cancellation characterization scoped to take(1); no guarantee of stack safety for deep synchronous recursion. Completion profile (0.12.0): A normal inner completion releases recursive admission capacity; source completion does not establish all recursion finished. Output completion requires source ended, active count zero and pending frontier empty.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -10883,7 +11154,7 @@
     "id": "operator.groupBy",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; default Subject, no duration or element selector in vector. Group-local sharing within one outer execution, not sharing independent outer subscriptions. Duration/connector variants explicitly qualified; no guarantee of group completion on outer cancellation alone.",
     "template": {
@@ -10997,10 +11268,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "source-bound-with-active-group-leases",
-        "grouping.connectorPolicy": "group-local-live-subject"
+        "grouping.connectorPolicy": "group-local-live-subject",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "On source next compute key, look up Map entry using SameValueZero keys. Create a Subject for a new active key, register it, emit GroupedObservable with key before forwarding the creating value. Each subsequent matching source value is sent to that Subject; optional element selector transforms group payload. Default group connectors are live multicast, not replay; late subscribers miss earlier values. Each outer subscription creates its own groups and source connection. Normal source completion completes existing groups then outer; source/key/element/duration-factory thrown errors notify all groups and outer. Without duration, group entries persist until source termination/teardown and can grow with distinct keys. Group subscribers hold active leases: outer cancellation does not disconnect source while active group subscriptions remain; last active group subscription release after outer cancellation permits teardown. Group unsubscription alone does not delete key while outer remains active. Optional duration(group) ObservableInput: its next or normal complete closes that group and removes its key, allowing later same-key recreation; an emitted duration error errors that group rather than automatically all groups (downstream composition may propagate it). A synchronously completed duration may close a group before the creating value reaches it. Optional connector changes sharing/replay behavior. No scheduling introduced. Ordinary non-reentrant delivery; default Subject, no duration or element selector in vector. Group-local sharing within one outer execution, not sharing independent outer subscriptions. Duration/connector variants explicitly qualified; no guarantee of group completion on outer cancellation alone. Completion profile (0.12.0): Default normal source completion closes all live groups then outer. Outer unsubscribe is not complete and may leave source connected while groups are observed. Optional Control Source duration next or complete closes only its group; not the outer stream.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -11081,7 +11356,7 @@
     "id": "operator.zipAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.12.0",
+    "dimensionRegistryVersion": "0.13.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite outer for activation, no scheduler. Positional pairing, not latest reuse. Empty input early termination follows pinned zip source.",
     "template": {
@@ -11195,10 +11470,14 @@
         "feedback.policy": "none",
         "feedback.stateUpdatePolicy": "no-feedback-state",
         "grouping.lifetimePolicy": "notApplicable",
-        "grouping.connectorPolicy": "notApplicable"
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified"
       },
       "qualification": "Collect outer ObservableInputs using toArray; no inner connects until outer normal completion. Then activate zip over the collected array, connecting in collection order while output remains open. Each inner next enqueues a value; once every queue is nonempty consume one oldest from each, emit a fresh ordered tuple or optional projection result. Inner completion marks that input closed but its pending values remain usable. Complete when any completed inner queue is empty, either immediately on empty completion or after its last buffered value is consumed; cancel remaining connections. Zero collected inputs completes silently. EMPTY plus NEVER after the outer barrier completes without tuple, unlike combineLatestAll. Non-completing outer never activates inners and collection may grow indefinitely. Inner skew can grow FIFO queues without bound. Outer error/cancel before barrier prevents inner activation; active error or cancel afterward releases owned connections. No implicit scheduling or sharing; hot preconnection values are not captured. Ordinary non-reentrant delivery; finite outer for activation, no scheduler. Positional pairing, not latest reuse. Empty input early termination follows pinned zip source. Completion profile (0.12.0): Outer completion establishes final input set and activates pairing. Inner completion establishes finite remaining supply; exhaustion of a completed queue proves no more complete tuples can be formed and closes remaining inputs.",
-      "registryVersion": "0.12.0"
+      "registryVersion": "0.13.0"
     },
     "semanticNeighbors": [
       {
@@ -11274,6 +11553,1070 @@
       "profileStatus": "missing-in-snapshot",
       "topologyImplementation": "implementation:zipAll",
       "validationNote": "Pinned RxJS 7.8.2 source and upstream test scenarios reviewed; scoped OP-10 tests authored. Native CI pending at authoring; see OP-10 report. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.buffer",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.13.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; one persistent closing ObservableInput; source-first connection; no scheduler introduced.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "buffer",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Buffering",
+        "topology:Combination"
+      ],
+      "familyId": "BND",
+      "strategyId": "BND.Signal",
+      "localBehaviorVariant": "Collect until an external release signal",
+      "fundamentalConcept": "Persistent external closing Control Source",
+      "canonicalIntention": "Batch incoming values whenever an external control signal arrives.",
+      "behavioralDefinition": "Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced.",
+      "parameterization": "closingNotifier: ObservableInput; next payload is irrelevant; source is connected first.",
+      "apiIds": [
+        "rxjs/operators:buffer",
+        "rxjs:buffer"
+      ],
+      "implementationId": "implementation:buffer"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Buffering and batch construction",
+        "terms": [
+          "batch values on an external signal",
+          "collect until an external release signal",
+          "flush pending values on a save click"
+        ],
+        "meaning": "Batch incoming values whenever an external control signal arrives."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "BUFFER-I01",
+        "phrase": "batch values on an external signal",
+        "qualification": "Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; one persistent closing ObservableInput; source-first connection; no scheduler introduced. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFER-I02",
+        "phrase": "collect until an external release signal",
+        "qualification": "Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; one persistent closing ObservableInput; source-first connection; no scheduler introduced. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFER-I03",
+        "phrase": "flush pending values on a save click",
+        "qualification": "Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; one persistent closing ObservableInput; source-first connection; no scheduler introduced. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Autosave",
+        "businessIntention": "batch values on an external signal",
+        "incoming": "Edits and save-click signal",
+        "expected": "Every click emits accumulated edits (possibly empty); final normal completion flushes the current array."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-buffer-release-or-source-completion",
+        "time.trigger": "data-and-buffer-control-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "collect-batches",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "one-buffer-and-persistent-control",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-and-control",
+        "completion.condition": "data-completes-control-completion-ignored",
+        "completion.action": "flush-active-buffers-and-complete",
+        "completion.knowledge": "data-ended-active-batches-final",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "notApplicable",
+        "coordination.triggerPolicy": "notApplicable",
+        "coordination.valueRetention": "notApplicable",
+        "coordination.subscriptionPolicy": "notApplicable",
+        "coordination.inputSetPolicy": "notApplicable",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "on-connect-and-after-release",
+        "buffering.releasePolicy": "persistent-control-next",
+        "buffering.membershipPolicy": "single-contiguous-buffer",
+        "buffering.emptyPolicy": "emit-active-even-empty"
+      },
+      "qualification": "Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; one persistent closing ObservableInput; source-first connection; no scheduler introduced. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "registryVersion": "0.13.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.bufferCount",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferTime",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferToggle",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferWhen",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.toArray",
+        "relationship": "terminal aggregate contrast",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.bufferCount",
+          "selectWhen": "Batch incoming values whenever an external control signal arrives.",
+          "selectAlternativeWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferTime",
+          "selectWhen": "Batch incoming values whenever an external control signal arrives.",
+          "selectAlternativeWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferToggle",
+          "selectWhen": "Batch incoming values whenever an external control signal arrives.",
+          "selectAlternativeWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferWhen",
+          "selectWhen": "Batch incoming values whenever an external control signal arrives.",
+          "selectAlternativeWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.toArray",
+          "selectWhen": "Batch incoming values whenever an external control signal arrives.",
+          "selectAlternativeWhen": "Collect all values into one array only on source completion.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Batch incoming values whenever an external control signal arrives. Allocate one empty buffer per subscription. Connect Data Source first, append each data next. On each closing Control Source next, detach the current array, replace it with a new empty array before emitting the old one. Closing completion is ignored; it does not flush or complete output. On source complete emit the current array even when empty, then complete. Source or control error fails without flushing; cancellation discards pending values and closes owned connections. A synchronously completing data source can finish before the notifier connects; do not assume a notifier-first ordering or absence of a late subscription attempt. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; one persistent closing ObservableInput; source-first connection; no scheduler introduced. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "exclusionRule": "Need fixed count, independent open signals, scheduler timing or a newly selected closing input after each release.",
+      "ambiguityRule": "Is the same Control Source reused, and should empty batches be accepted? Which source supplies final completion?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/buffer-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/buffer.ts",
+        "blob": "2ca2fdecd1990e4d686e4fe761e9cb7d54f88c83",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/buffer.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/buffer-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/buffer-spec.ts",
+        "blob": "44a66bf00632ee51cd0cbf062360c6c8c471ab94",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/buffer-spec.ts"
+      },
+      "profileOperator": "buffer",
+      "topologyImplementation": "implementation:buffer",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test inventory reviewed; scoped OP-11 runtime tests authored. Native CI pending at authoring. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.bufferCount",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.13.0",
+    "validationStatus": "reviewed",
+    "scope": "Positive integer bufferSize and startBufferEvery; default stride equals size. Ordinary non-reentrant delivery.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "bufferCount",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Buffering"
+      ],
+      "familyId": "BND",
+      "strategyId": "BND.Count",
+      "localBehaviorVariant": "Collect values in count-based batches",
+      "fundamentalConcept": "Count-based allocation and release",
+      "canonicalIntention": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+      "behavioralDefinition": "At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay.",
+      "parameterization": "bufferSize > 0 and startBufferEvery > 0, both integers; null/omitted stride = bufferSize. Other numbers not classified.",
+      "apiIds": [
+        "rxjs/operators:bufferCount",
+        "rxjs:bufferCount"
+      ],
+      "implementationId": "implementation:bufferCount"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Buffering and batch construction",
+        "terms": [
+          "batch values by count",
+          "collect five values at a time",
+          "collect values in count-based batches"
+        ],
+        "meaning": "Batch values by a fixed number of arrivals with a configurable starting stride."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "BUFFERCOUNT-I01",
+        "phrase": "batch values by count",
+        "qualification": "At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay. Scope: Positive integer bufferSize and startBufferEvery; default stride equals size. Ordinary non-reentrant delivery. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERCOUNT-I02",
+        "phrase": "collect five values at a time",
+        "qualification": "At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay. Scope: Positive integer bufferSize and startBufferEvery; default stride equals size. Ordinary non-reentrant delivery. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERCOUNT-I03",
+        "phrase": "collect values in count-based batches",
+        "qualification": "At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay. Scope: Positive integer bufferSize and startBufferEvery; default stride equals size. Ordinary non-reentrant delivery. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Order processing",
+        "businessIntention": "batch values by count",
+        "incoming": "Orders a,b,c,d,e; size 2",
+        "expected": "[a,b], [c,d], [e] on successful completion."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-buffer-release-or-source-completion",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "collect-batches",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "active-buffers-and-source-index",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "flush-active-buffers-and-complete",
+        "completion.knowledge": "data-ended-active-batches-final",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "notApplicable",
+        "coordination.triggerPolicy": "notApplicable",
+        "coordination.valueRetention": "notApplicable",
+        "coordination.subscriptionPolicy": "notApplicable",
+        "coordination.inputSetPolicy": "notApplicable",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "on-index-stride",
+        "buffering.releasePolicy": "count-threshold",
+        "buffering.membershipPolicy": "count-stride-configurable",
+        "buffering.emptyPolicy": "only-active-nonempty-buffers"
+      },
+      "qualification": "At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay. Scope: Positive integer bufferSize and startBufferEvery; default stride equals size. Ordinary non-reentrant delivery. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "registryVersion": "0.13.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.buffer",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferTime",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferToggle",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferWhen",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.toArray",
+        "relationship": "terminal aggregate contrast",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.buffer",
+          "selectWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "selectAlternativeWhen": "Batch incoming values whenever an external control signal arrives.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferTime",
+          "selectWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "selectAlternativeWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferToggle",
+          "selectWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "selectAlternativeWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferWhen",
+          "selectWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "selectAlternativeWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.toArray",
+          "selectWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "selectAlternativeWhen": "Collect all values into one array only on source completion.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Batch values by a fixed number of arrivals with a configurable starting stride. At source index 0 and each stride thereafter allocate an empty buffer before adding that value. Append the arriving value to every active buffer; emit and remove buffers reaching size. Stride equal to size partitions values; smaller stride overlaps, larger stride drops values between active buffers. Normal source completion emits all remaining active partial buffers in opening order, then completes; empty source or exact full-batch ending produces no extra empty batch. Errors and cancellation discard unreleased buffers. Count comes from data arrivals, not wall-clock time. No introduced scheduler, sharing or replay. Scope: Positive integer bufferSize and startBufferEvery; default stride equals size. Ordinary non-reentrant delivery. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "exclusionRule": "Need time-based batching, independent opening signals, or only one final aggregate.",
+      "ambiguityRule": "What size and stride? May a value appear in multiple batches or be omitted? Flush partials on normal completion?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferCount-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/bufferCount.ts",
+        "blob": "1d82d2c213fd381bfa8301fdfb0331a955b5181e",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferCount.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferCount-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/bufferCount-spec.ts",
+        "blob": "89e06e4e51f5f4fe57f379834c8b7e6bc3d1553b",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferCount-spec.ts"
+      },
+      "profileOperator": "bufferCount",
+      "topologyImplementation": "implementation:bufferCount",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test inventory reviewed; scoped OP-11 runtime tests authored. Native CI pending at authoring. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.bufferTime",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.13.0",
+    "validationStatus": "reviewed",
+    "scope": "Positive duration, positive creation interval when specified, positive integer maxBufferSize when specified; asyncScheduler default or ordinary virtual scheduler. No reentrant source/output delivery or zero-time scheduling in scope.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "bufferTime",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Buffering"
+      ],
+      "familyId": "BND",
+      "strategyId": "BND.Time",
+      "localBehaviorVariant": "Collect values in scheduled time batches",
+      "fundamentalConcept": "Scheduler-owned duration and optional count cap",
+      "canonicalIntention": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+      "behavioralDefinition": "Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay.",
+      "parameterization": "bufferTimeSpan; optional bufferCreationInterval (null/omitted for restart on emit), maxBufferSize (omitted = Infinity), scheduler (default asyncScheduler).",
+      "apiIds": [
+        "rxjs/operators:bufferTime",
+        "rxjs:bufferTime"
+      ],
+      "implementationId": "implementation:bufferTime"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Buffering and batch construction",
+        "terms": [
+          "batch values by elapsed time",
+          "collect values in scheduled time batches",
+          "flush telemetry every five seconds"
+        ],
+        "meaning": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "BUFFERTIME-I01",
+        "phrase": "batch values by elapsed time",
+        "qualification": "Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay. Scope: Positive duration, positive creation interval when specified, positive integer maxBufferSize when specified; asyncScheduler default or ordinary virtual scheduler. No reentrant source/output delivery or zero-time scheduling in scope. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERTIME-I02",
+        "phrase": "collect values in scheduled time batches",
+        "qualification": "Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay. Scope: Positive duration, positive creation interval when specified, positive integer maxBufferSize when specified; asyncScheduler default or ordinary virtual scheduler. No reentrant source/output delivery or zero-time scheduling in scope. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERTIME-I03",
+        "phrase": "flush telemetry every five seconds",
+        "qualification": "Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay. Scope: Positive duration, positive creation interval when specified, positive integer maxBufferSize when specified; asyncScheduler default or ordinary virtual scheduler. No reentrant source/output delivery or zero-time scheduling in scope. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Telemetry",
+        "businessIntention": "batch values by elapsed time",
+        "incoming": "Sensor readings and virtual 5-second boundaries",
+        "expected": "Periodic arrays including empty batches; final active arrays on normal completion."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-buffer-release-or-source-completion",
+        "time.trigger": "source-and-scheduled-buffer-boundaries",
+        "time.introducesScheduling": true,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "collect-batches",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "active-buffers-and-scheduled-handles",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "flush-active-buffers-and-complete",
+        "completion.knowledge": "data-ended-active-batches-final",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "notApplicable",
+        "coordination.triggerPolicy": "notApplicable",
+        "coordination.valueRetention": "notApplicable",
+        "coordination.subscriptionPolicy": "notApplicable",
+        "coordination.inputSetPolicy": "notApplicable",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "on-connect-then-scheduled-or-restart",
+        "buffering.releasePolicy": "duration-or-max-count",
+        "buffering.membershipPolicy": "scheduled-interval-configurable",
+        "buffering.emptyPolicy": "emit-active-even-empty"
+      },
+      "qualification": "Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay. Scope: Positive duration, positive creation interval when specified, positive integer maxBufferSize when specified; asyncScheduler default or ordinary virtual scheduler. No reentrant source/output delivery or zero-time scheduling in scope. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "registryVersion": "0.13.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.buffer",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferCount",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferToggle",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferWhen",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.toArray",
+        "relationship": "terminal aggregate contrast",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.buffer",
+          "selectWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "selectAlternativeWhen": "Batch incoming values whenever an external control signal arrives.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferCount",
+          "selectWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "selectAlternativeWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferToggle",
+          "selectWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "selectAlternativeWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferWhen",
+          "selectWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "selectAlternativeWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.toArray",
+          "selectWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "selectAlternativeWhen": "Collect all values into one array only on source completion.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size. Allocate initial buffer before source connection. Each buffer owns scheduled duration work. Default restart mode opens replacement after each duration or size-triggered emission; independent creation interval schedules openings regardless of closings. Add data next to every active buffer; max-size releases that buffer immediately and cancels its timer. Interval less than span can overlap, interval greater than span can leave gaps; early max-size release can also create gaps in independent-opening mode. Scheduled empty buffers may emit empty arrays. Source complete flushes all active buffers including empty, then completes and cancels scheduled work; error/cancel discards active buffers and cancels timers. Same-frame ordering depends on scheduler queue order. No implicit sharing or replay. Scope: Positive duration, positive creation interval when specified, positive integer maxBufferSize when specified; asyncScheduler default or ordinary virtual scheduler. No reentrant source/output delivery or zero-time scheduling in scope. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "exclusionRule": "Need count-only control, a business signal to close, or no scheduler-introduced work.",
+      "ambiguityRule": "What duration, independent creation interval, size limit and scheduler? Are empty arrays, gaps and overlapping memberships acceptable?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferTime-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/bufferTime.ts",
+        "blob": "43a7b13669803dd746e4b27dab29e1d3da00b2e0",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferTime.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferTime-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/bufferTime-spec.ts",
+        "blob": "77674e098717b88f43a3e8f4061f144c793bb909",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferTime-spec.ts"
+      },
+      "profileOperator": "bufferTime",
+      "topologyImplementation": "implementation:bufferTime",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test inventory reviewed; scoped OP-11 runtime tests authored. Native CI pending at authoring. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.bufferToggle",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.13.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; opening ObservableInput and one closing ObservableInput per opening; synchronous finite closers allowed.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "bufferToggle",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Buffering",
+        "topology:Dynamic Expansion",
+        "topology:Combination"
+      ],
+      "familyId": "BND",
+      "strategyId": "BND.Toggle",
+      "localBehaviorVariant": "Collect between independently signaled openings and closings",
+      "fundamentalConcept": "Independent opening and per-buffer closing Control Sources",
+      "canonicalIntention": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+      "behavioralDefinition": "Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array.",
+      "parameterization": "openings: ObservableInput<O>; closingSelector(openValue): ObservableInput; closing next payload irrelevant.",
+      "apiIds": [
+        "rxjs/operators:bufferToggle",
+        "rxjs:bufferToggle"
+      ],
+      "implementationId": "implementation:bufferToggle"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Buffering and batch construction",
+        "terms": [
+          "collect between independently signaled openings and closings",
+          "batch values between start and stop signals",
+          "open and close multiple collection scopes"
+        ],
+        "meaning": "Open a separate collection on each opening signal and close it using a control input selected for that opening."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "BUFFERTOGGLE-I01",
+        "phrase": "collect between independently signaled openings and closings",
+        "qualification": "Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array. Scope: Ordinary non-reentrant delivery; opening ObservableInput and one closing ObservableInput per opening; synchronous finite closers allowed. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERTOGGLE-I02",
+        "phrase": "batch values between start and stop signals",
+        "qualification": "Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array. Scope: Ordinary non-reentrant delivery; opening ObservableInput and one closing ObservableInput per opening; synchronous finite closers allowed. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERTOGGLE-I03",
+        "phrase": "open and close multiple collection scopes",
+        "qualification": "Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array. Scope: Ordinary non-reentrant delivery; opening ObservableInput and one closing ObservableInput per opening; synchronous finite closers allowed. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Session monitoring",
+        "businessIntention": "collect between independently signaled openings and closings",
+        "incoming": "Activity events; start and per-session end controls",
+        "expected": "One array for each closed session, with shared events in overlapping sessions; gaps excluded."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-buffer-release-or-source-completion",
+        "time.trigger": "data-and-opening-and-closing-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "collect-batches",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "active-buffers-and-per-buffer-controls",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-and-control",
+        "completion.condition": "data-completes-control-completion-ignored",
+        "completion.action": "flush-active-buffers-and-complete",
+        "completion.knowledge": "data-ended-active-batches-final",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "notApplicable",
+        "coordination.triggerPolicy": "notApplicable",
+        "coordination.valueRetention": "notApplicable",
+        "coordination.subscriptionPolicy": "notApplicable",
+        "coordination.inputSetPolicy": "notApplicable",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "on-external-opening-next",
+        "buffering.releasePolicy": "per-opening-control-next",
+        "buffering.membershipPolicy": "external-openings-multiple-active",
+        "buffering.emptyPolicy": "emit-active-even-empty"
+      },
+      "qualification": "Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array. Scope: Ordinary non-reentrant delivery; opening ObservableInput and one closing ObservableInput per opening; synchronous finite closers allowed. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "registryVersion": "0.13.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.buffer",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferCount",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferTime",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferWhen",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.toArray",
+        "relationship": "terminal aggregate contrast",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.buffer",
+          "selectWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "selectAlternativeWhen": "Batch incoming values whenever an external control signal arrives.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferCount",
+          "selectWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "selectAlternativeWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferTime",
+          "selectWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "selectAlternativeWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferWhen",
+          "selectWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "selectAlternativeWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.toArray",
+          "selectWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "selectAlternativeWhen": "Collect all values into one array only on source completion.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Open a separate collection on each opening signal and close it using a control input selected for that opening. Connect openings before the Data Source. Each opening next allocates a new buffer and invokes closingSelector with the opening value. First associated closing next removes and emits that buffer (even empty) and releases that closing subscription. Opening or closing normal completion alone does not close buffers or output; completed opening stream prevents further openings. Data next goes into every active buffer; with none it is dropped. Source complete emits all remaining buffers in opening order, possibly empty, then completes; with no active buffers no array is emitted. Source, openings, closing or selector errors fail the workflow without flushing; downstream cancellation closes owned controls and drops pending buffers. No scheduler, sharing or replay introduced. Closing synchronously before source connection can emit an empty array. Scope: Ordinary non-reentrant delivery; opening ObservableInput and one closing ObservableInput per opening; synchronous finite closers allowed. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "exclusionRule": "Need exactly one always-active buffer, automatic time/count openings, or live inner streams rather than arrays.",
+      "ambiguityRule": "Can openings overlap? How is the closing input selected from the opening value? Should closing completion without next release? (Not in this implementation.)",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferToggle-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/bufferToggle.ts",
+        "blob": "fabefbc539996074f528029c4406fd033885ac37",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferToggle.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferToggle-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/bufferToggle-spec.ts",
+        "blob": "0b3a62b408aa7616832f5653e194d6609d2e7496",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferToggle-spec.ts"
+      },
+      "profileOperator": "bufferToggle",
+      "topologyImplementation": "implementation:bufferToggle",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test inventory reviewed; scoped OP-11 runtime tests authored. Native CI pending at authoring. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.bufferWhen",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.13.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; closingSelector returns a control that does not synchronously emit on every recursive renewal. No introduced scheduler.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "bufferWhen",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Buffering",
+        "topology:Dynamic Expansion"
+      ],
+      "familyId": "BND",
+      "strategyId": "BND.Closing",
+      "localBehaviorVariant": "Collect with a regenerated closing signal",
+      "fundamentalConcept": "Sequential regeneration of the closing Control Source",
+      "canonicalIntention": "Maintain one collection and select a fresh closing input each time it is opened.",
+      "behavioralDefinition": "Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced.",
+      "parameterization": "closingSelector(): ObservableInput; invoked initially and on every closing next; no opening payload argument.",
+      "apiIds": [
+        "rxjs/operators:bufferWhen",
+        "rxjs:bufferWhen"
+      ],
+      "implementationId": "implementation:bufferWhen"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Buffering and batch construction",
+        "terms": [
+          "collect with a regenerated closing signal",
+          "batch values using a fresh closing notifier each time",
+          "choose a new closing signal for every batch"
+        ],
+        "meaning": "Maintain one collection and select a fresh closing input each time it is opened."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "BUFFERWHEN-I01",
+        "phrase": "collect with a regenerated closing signal",
+        "qualification": "Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; closingSelector returns a control that does not synchronously emit on every recursive renewal. No introduced scheduler. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERWHEN-I02",
+        "phrase": "batch values using a fresh closing notifier each time",
+        "qualification": "Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; closingSelector returns a control that does not synchronously emit on every recursive renewal. No introduced scheduler. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      },
+      {
+        "id": "BUFFERWHEN-I03",
+        "phrase": "choose a new closing signal for every batch",
+        "qualification": "Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; closingSelector returns a control that does not synchronously emit on every recursive renewal. No introduced scheduler. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Adaptive batching",
+        "businessIntention": "collect with a regenerated closing signal",
+        "incoming": "Messages and a newly computed closing condition per batch",
+        "expected": "One array per closing signal; next batch selects its own closing input."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-buffer-release-or-source-completion",
+        "time.trigger": "data-and-buffer-control-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "collect-batches",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "one-buffer-and-regenerated-control",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-and-control",
+        "completion.condition": "data-completes-control-completion-ignored",
+        "completion.action": "flush-active-buffers-and-complete",
+        "completion.knowledge": "data-ended-active-batches-final",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "notApplicable",
+        "coordination.triggerPolicy": "notApplicable",
+        "coordination.valueRetention": "notApplicable",
+        "coordination.subscriptionPolicy": "notApplicable",
+        "coordination.inputSetPolicy": "notApplicable",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "on-connect-and-after-release",
+        "buffering.releasePolicy": "regenerated-control-next",
+        "buffering.membershipPolicy": "single-contiguous-buffer",
+        "buffering.emptyPolicy": "emit-active-even-empty"
+      },
+      "qualification": "Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; closingSelector returns a control that does not synchronously emit on every recursive renewal. No introduced scheduler. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "registryVersion": "0.13.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.buffer",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferCount",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferTime",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.bufferToggle",
+        "relationship": "alternative batch boundary policy",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      },
+      {
+        "id": "operator.toArray",
+        "relationship": "terminal aggregate contrast",
+        "sharedBehavior": "Collect data into arrays; distinguish opening, release, membership and final flush."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.buffer",
+          "selectWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "selectAlternativeWhen": "Batch incoming values whenever an external control signal arrives.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferCount",
+          "selectWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "selectAlternativeWhen": "Batch values by a fixed number of arrivals with a configurable starting stride.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferTime",
+          "selectWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "selectAlternativeWhen": "Release accumulated values after a scheduled duration, with optional independent creation interval and maximum size.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.bufferToggle",
+          "selectWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "selectAlternativeWhen": "Open a separate collection on each opening signal and close it using a control input selected for that opening.",
+          "dimensionId": "buffering.releasePolicy"
+        },
+        {
+          "neighborId": "operator.toArray",
+          "selectWhen": "Maintain one collection and select a fresh closing input each time it is opened.",
+          "selectAlternativeWhen": "Collect all values into one array only on source completion.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Maintain one collection and select a fresh closing input each time it is opened. Open the first buffer and connect the selected closing input before connecting data. A closing next unsubscribes its control, allocates a new empty buffer, emits the prior array, invokes selector and connects the new control. Control completion without next is ignored; EMPTY leaves the buffer collecting until source completion, not repeatedly reopened. Normal data completion emits current buffer (including empty), then completes. Selector/control/source failure propagates without flushing; cancellation releases owned controls and discards pending buffer. Repeated synchronous closing next can recursively reopen before data connects and exhaust the stack; do not use perpetually synchronous emission as a safe periodic control. The selector can also be invoked on the same stack after downstream closes during a release; no blanket guarantee of physical interruption. No scheduler, sharing or replay introduced. Scope: Ordinary non-reentrant delivery; closingSelector returns a control that does not synchronously emit on every recursive renewal. No introduced scheduler. Completion profile: normal Data Source completion establishes finality of the active collections; flush only allocated buffers. Control completion is not a release trigger.",
+      "exclusionRule": "Need one persistent notifier subscription, independent open signals, or a selector repeatedly emitting synchronously.",
+      "ambiguityRule": "Should the closing condition be regenerated? Can it complete without next or emit synchronously? Is every data value assigned to one buffer?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferWhen-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/bufferWhen.ts",
+        "blob": "ee644020f1a58b8cdc00398f6c30d9946254d5bb",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferWhen.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferWhen-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/bufferWhen-spec.ts",
+        "blob": "b0a4a86ae5123d19207f5bbee7653af3fb1a0571",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/bufferWhen-spec.ts"
+      },
+      "profileOperator": "bufferWhen",
+      "topologyImplementation": "implementation:bufferWhen",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test inventory reviewed; scoped OP-11 runtime tests authored. Native CI pending at authoring. Legacy fingerprint contextual only."
     }
   }
 ]

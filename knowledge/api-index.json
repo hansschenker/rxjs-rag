@@ -221,7 +221,7 @@
       "declaredName": "buffer",
       "sourcePath": "src/internal/operators/buffer.ts",
       "declarationRef": "src/internal/operators/buffer.ts#buffer",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -231,7 +231,7 @@
       "declaredName": "bufferCount",
       "sourcePath": "src/internal/operators/bufferCount.ts",
       "declarationRef": "src/internal/operators/bufferCount.ts#bufferCount",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -241,7 +241,7 @@
       "declaredName": "bufferTime",
       "sourcePath": "src/internal/operators/bufferTime.ts",
       "declarationRef": "src/internal/operators/bufferTime.ts#bufferTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -251,7 +251,7 @@
       "declaredName": "bufferToggle",
       "sourcePath": "src/internal/operators/bufferToggle.ts",
       "declarationRef": "src/internal/operators/bufferToggle.ts#bufferToggle",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -261,7 +261,7 @@
       "declaredName": "bufferWhen",
       "sourcePath": "src/internal/operators/bufferWhen.ts",
       "declarationRef": "src/internal/operators/bufferWhen.ts#bufferWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2261,7 +2261,7 @@
       "declaredName": "buffer",
       "sourcePath": "src/internal/operators/buffer.ts",
       "declarationRef": "src/internal/operators/buffer.ts#buffer",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2271,7 +2271,7 @@
       "declaredName": "bufferCount",
       "sourcePath": "src/internal/operators/bufferCount.ts",
       "declarationRef": "src/internal/operators/bufferCount.ts#bufferCount",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2281,7 +2281,7 @@
       "declaredName": "bufferTime",
       "sourcePath": "src/internal/operators/bufferTime.ts",
       "declarationRef": "src/internal/operators/bufferTime.ts#bufferTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2291,7 +2291,7 @@
       "declaredName": "bufferToggle",
       "sourcePath": "src/internal/operators/bufferToggle.ts",
       "declarationRef": "src/internal/operators/bufferToggle.ts#bufferToggle",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2301,7 +2301,7 @@
       "declaredName": "bufferWhen",
       "sourcePath": "src/internal/operators/bufferWhen.ts",
       "declarationRef": "src/internal/operators/bufferWhen.ts#bufferWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

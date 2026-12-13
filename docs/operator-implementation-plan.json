@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 58,
+    "remainingNames": 53,
     "sessionCount": 22,
     "sessions": [
       {
@@ -816,7 +816,7 @@
         "id": "OP-11",
         "topic": "Buffering",
         "discriminatorFocus": "Closing notifier, count/stride, duration, openings/closings, regenerated closing; array emission and flush semantics.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "buffer",
@@ -824,7 +824,9 @@
               "rxjs:buffer",
               "rxjs/operators:buffer"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.buffer",
+            "runtimeVerification": "pending"
           },
           {
             "name": "bufferCount",
@@ -832,7 +834,9 @@
               "rxjs:bufferCount",
               "rxjs/operators:bufferCount"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.bufferCount",
+            "runtimeVerification": "pending"
           },
           {
             "name": "bufferTime",
@@ -840,7 +844,9 @@
               "rxjs:bufferTime",
               "rxjs/operators:bufferTime"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.bufferTime",
+            "runtimeVerification": "pending"
           },
           {
             "name": "bufferToggle",
@@ -848,7 +854,9 @@
               "rxjs:bufferToggle",
               "rxjs/operators:bufferToggle"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.bufferToggle",
+            "runtimeVerification": "pending"
           },
           {
             "name": "bufferWhen",
@@ -856,10 +864,20 @@
               "rxjs:bufferWhen",
               "rxjs/operators:bufferWhen"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.bufferWhen",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 61
+        "plannedCumulativeNameCoverage": 61,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "newRuntimeTests": 13,
+          "scope": "Ordinary non-reentrant delivery, positive count/duration and stride parameterizations; completion, membership, control and scheduled lifetime behavior. Repeated synchronous closing hazard source-inspected."
+        }
       },
       {
         "id": "OP-12",
@@ -1382,11 +1400,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 11,
-      "verifiedNames": 0,
-      "remainingNames": 103,
-      "nextScheduledSession": "OP-02",
-      "verificationGate": "Baseline and OP-01 runtime tests pending"
+      "reviewedNames": 61,
+      "verifiedNames": 55,
+      "remainingNames": 53,
+      "nextScheduledSession": "OP-12",
+      "verificationGate": "OP-11 native CI and synchronized catalog pending; prior scoped limitations retained."
     }
   },
   "sourceTrack": {
