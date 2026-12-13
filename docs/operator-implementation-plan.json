@@ -751,7 +751,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.mergeScan",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "switchScan",
@@ -761,7 +761,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.switchScan",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "expand",
@@ -771,7 +771,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.expand",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "groupBy",
@@ -781,7 +781,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.groupBy",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "zipAll",
@@ -791,15 +791,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.zipAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 56,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 12,
+          "runtimeTestsPassed": 107,
+          "newRuntimeTests": 16,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49074251576",
+          "followupOn": "2026-12-13",
+          "scope": "Ordinary non-reentrant delivery and stated parameterizations; feedback admission, recursive expansion and early-close characterization, group-local sharing and leases, duration next/complete/error, collected FIFO pairing. Previous limitations retained.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/2e6bbba5453cdba210e91e57547ff6f2eac7540d",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49074306732",
+          "pagesDeployment": "Pages deployment blocked by the existing unconfigured Pages site (Configure Pages returned Not Found)."
         }
       },
       {
