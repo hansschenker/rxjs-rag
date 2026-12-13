@@ -2306,3 +2306,73 @@ test('OP-20 characterization: publishReplay selector captures fixed connector, u
  const c:number[]=[],d:number[]=[];fresh.subscribe(x=>c.push(x));fresh.subscribe(x=>d.push(x));
  assert.deepEqual(c,[3]);assert.deepEqual(d,[4]);
 });
+
+test('OP-21 all five default variadic pipeable combinations agree with With forms',()=>{
+ const pairs=[[legacyOperators.combineLatest,combineLatestWith],[legacyOperators.concat,concatWith],[legacyOperators.merge,mergeWith],[legacyOperators.race,raceWith],[legacyOperators.zip,zipWith]] as const;
+ for(const [legacy,modern] of pairs){
+  const a:unknown[]=[],b:unknown[]=[]; const input=of(10,20);
+  of(1,2).pipe(legacy(input) as any).subscribe({next:v=>a.push(v),complete:()=>a.push('done')});
+  of(1,2).pipe(modern(input) as any).subscribe({next:v=>b.push(v),complete:()=>b.push('done')});
+  assert.deepEqual(a,b);
+ }
+});
+test('OP-21 combineLatest normalizes auxiliary list and spreads selector arguments',()=>{
+ const out:number[]=[];
+ of(1,2).pipe(legacyOperators.combineLatest([of(10),of(100)],(a,b,c)=>a+b+c)).subscribe(v=>out.push(v));
+ assert.deepEqual(out,[112]);
+});
+test('OP-21 combineLatest selector may emit an Observable as ordinary data',()=>{
+ const value=of(7),out:unknown[]=[];
+ of(1).pipe(legacyOperators.combineLatest(of(2),()=>value)).subscribe(v=>out.push(v));
+ assert.equal(out[0],value);assert.equal(out.length,1);
+});
+test('OP-21 concat optional scheduler defers description admission',()=>{
+ const scheduler=new TestScheduler((a,b)=>assert.deepEqual(a,b));const out:unknown[]=[];let starts=0;
+ defer(()=>{starts++;return of(1)}).pipe(legacyOperators.concat(of(2),scheduler)).subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
+ assert.equal(starts,0);assert.deepEqual(out,[]);scheduler.flush();assert.equal(starts,1);assert.deepEqual(out,[1,2,'done']);
+});
+test('OP-21 concat cancellation before scheduled admission prevents connection',()=>{
+ const scheduler=new TestScheduler((a,b)=>assert.deepEqual(a,b));let starts=0;
+ const s=defer(()=>{starts++;return NEVER}).pipe(legacyOperators.concat(of(2),scheduler)).subscribe();
+ s.unsubscribe();scheduler.flush();assert.equal(starts,0);
+});
+test('OP-21 merge capacity queues input descriptions FIFO and drains on completion',()=>{
+ const a=new Subject<number>(),b=new Subject<number>(),c=new Subject<number>();const out:unknown[]=[];const starts:string[]=[];
+ const wrap=(name:string,s:Subject<number>)=>defer(()=>{starts.push(name);return s});
+ wrap('a',a).pipe(legacyOperators.merge(wrap('b',b),wrap('c',c),2)).subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
+ assert.deepEqual(starts,['a','b']);c.next(99);a.next(1);b.next(2);a.complete();assert.deepEqual(starts,['a','b','c']);c.next(3);b.complete();c.complete();assert.deepEqual(out,[1,2,3,'done']);
+});
+test('OP-21 merge scheduler and capacity are independent controls',()=>{
+ const scheduler=new TestScheduler((a,b)=>assert.deepEqual(a,b));const a=new Subject<number>(),b=new Subject<number>();const starts:string[]=[];
+ const s=defer(()=>{starts.push('a');return a}).pipe(legacyOperators.merge(defer(()=>{starts.push('b');return b}),1,scheduler)).subscribe();
+ assert.deepEqual(starts,[]);scheduler.flush();assert.deepEqual(starts,['a']);a.complete();assert.deepEqual(starts,['a','b']);s.unsubscribe();assert.equal(b.observed,false);
+});
+test('OP-21 merge cancellation discards pending connections',()=>{
+ let starts=0;const primary=new Subject<number>();const s=primary.pipe(legacyOperators.merge(defer(()=>{starts++;return of(2)}),1)).subscribe();
+ assert.equal(primary.observed,true);s.unsubscribe();assert.equal(primary.observed,false);assert.equal(starts,0);
+});
+test('OP-21 race normalizes list while raceWith observes array entries as values',()=>{
+ const a=of(10),b=of(20),legacy:unknown[]=[],modern:unknown[]=[];
+ NEVER.pipe(legacyOperators.race([a,b])).subscribe(v=>legacy.push(v));
+ NEVER.pipe(raceWith([a,b])).subscribe(v=>modern.push(v));
+ assert.deepEqual(legacy,[10]);assert.deepEqual(modern,[a,b]);
+});
+test('OP-21 race empty auxiliary list is identity; empty primary prevents later activation',()=>{
+ const source=of(1);assert.equal(source.pipe(legacyOperators.race([])),source);
+ let starts=0;EMPTY.pipe(legacyOperators.race([defer(()=>{starts++;return of(2)})])).subscribe();assert.equal(starts,0);
+});
+test('OP-21 zip selector is positional and may change output type',()=>{
+ const out:unknown[]=[];
+ of(1,2).pipe(legacyOperators.zip(of(10,20),(a,b)=>String(a+b))).subscribe(v=>out.push(v));assert.deepEqual(out,['11','22']);
+});
+test('OP-21 characterization: declared zip auxiliary array is treated as one source of Observable objects',()=>{
+ const a=of(10),b=of(20),out:unknown[]=[],spread:unknown[]=[];
+ of(1,2).pipe(legacyOperators.zip([a,b])).subscribe(v=>out.push(v));
+ of(1,2).pipe(legacyOperators.zip(a,b)).subscribe(v=>spread.push(v));
+ assert.deepEqual(out,[[1,a],[2,b]]);assert.deepEqual(spread,[[1,10,20]]);
+});
+test('OP-21 zip selector error tears down connected sources',()=>{
+ const a=new Subject<number>(),b=new Subject<number>();const errors:unknown[]=[];
+ a.pipe(legacyOperators.zip(b,()=>{throw 'selector'})).subscribe({error:e=>errors.push(e)});
+ a.next(1);b.next(2);assert.deepEqual(errors,['selector']);assert.equal(a.observed,false);assert.equal(b.observed,false);
+});

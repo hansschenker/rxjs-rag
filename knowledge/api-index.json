@@ -306,8 +306,14 @@
       "declaredName": "combineLatest",
       "sourcePath": "src/internal/operators/combineLatest.ts",
       "declarationRef": "src/internal/operators/combineLatest.ts#combineLatest",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatest.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc lifecycle metadata; supported semantic knowledge for RxJS 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:combineLatestAll",
@@ -336,8 +342,14 @@
       "declaredName": "concat",
       "sourcePath": "src/internal/operators/concat.ts",
       "declarationRef": "src/internal/operators/concat.ts#concat",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concat.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc lifecycle metadata; supported semantic knowledge for RxJS 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:concatAll",
@@ -748,8 +760,14 @@
       "declaredName": "merge",
       "sourcePath": "src/internal/operators/merge.ts",
       "declarationRef": "src/internal/operators/merge.ts#merge",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/merge.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc lifecycle metadata; supported semantic knowledge for RxJS 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:mergeAll",
@@ -960,8 +978,14 @@
       "declaredName": "race",
       "sourcePath": "src/internal/operators/race.ts",
       "declarationRef": "src/internal/operators/race.ts#race",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/race.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc lifecycle metadata; supported semantic knowledge for RxJS 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:raceWith",
@@ -1418,8 +1442,14 @@
       "declaredName": "zip",
       "sourcePath": "src/internal/operators/zip.ts",
       "declarationRef": "src/internal/operators/zip.ts#zip",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/zip.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc lifecycle metadata; supported semantic knowledge for RxJS 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:zipAll",

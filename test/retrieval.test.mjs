@@ -332,7 +332,7 @@ test('OP-09 trigger ownership, readiness, retention and subscription retrieval',
   const exact=retrieve(kb,{query:"rxjs/operators:"+op});
   check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
   check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
-  const scoped=retrieve(kb,{query:"",constraints:{"coordination.inputSetPolicy":"fixed-source-plus-arguments","coordination.triggerPolicy":trigger,"coordination.readinessPolicy":ready,"coordination.valueRetention":retention,"coordination.subscriptionPolicy":subscription,"termination.completionPolicy":termination}});
+  const scoped=retrieve(kb,{query:"",constraints:{"coordination.apiParameterization":"with-variadic","coordination.inputSetPolicy":"fixed-source-plus-arguments","coordination.triggerPolicy":trigger,"coordination.readinessPolicy":ready,"coordination.valueRetention":retention,"coordination.subscriptionPolicy":subscription,"termination.completionPolicy":termination}});
   check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
   check(op+" pinned API and evidence",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function")&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
   check(op+" graph and completion",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&["origin","condition","action","knowledge"].every(k=>!["not-classified","notApplicable"].includes(exact.candidates[0].rku.semanticVector.values["completion."+k])));
@@ -340,7 +340,7 @@ test('OP-09 trigger ownership, readiness, retention and subscription retrieval',
  const latest=retrieve(kb,{query:"",constraints:{"coordination.triggerPolicy":"any-input-next-after-readiness","coordination.valueRetention":"latest-per-input"}});
  check("fixed and collected latest remain ambiguous",latest.status==="ambiguous"&&latest.candidates.some(c=>c.rku.id==="operator.combineLatestWith")&&latest.candidates.some(c=>c.rku.id==="operator.combineLatestAll"));
  check("source-only trigger excludes symmetric latest",retrieve(kb,{query:"combineLatestWith",constraints:{"coordination.triggerPolicy":"primary-next-after-readiness"}}).status==="no-compatible-candidate");
- check("zip completion exhaustion",retrieve(kb,{query:"",constraints:{"completion.knowledge":"no-further-complete-tuple-when-exhausted","coordination.valueRetention":"fifo-per-input","coordination.inputSetPolicy":"fixed-source-plus-arguments"}}).candidates[0]?.rku.id==="operator.zipWith");
+ check("zip completion exhaustion",retrieve(kb,{query:"",constraints:{"completion.knowledge":"no-further-complete-tuple-when-exhausted","coordination.valueRetention":"fifo-per-input","coordination.inputSetPolicy":"fixed-source-plus-arguments","coordination.apiParameterization":"with-variadic"}}).candidates[0]?.rku.id==="operator.zipWith");
  check("merge does not serialize",retrieve(kb,{query:"mergeWith",constraints:{"coordination.subscriptionPolicy":"source-first-sequential"}}).status==="no-compatible-candidate");
  for(const n of ["combineLatestWith","zipWith","mergeWith","concatWith"]){const c=retrieve(kb,{query:n}).candidates[0];check(n+" missing fingerprint explicit",c.legacyProfile===null&&c.rku.evidence.profileStatus==="missing-in-snapshot");}
 });
@@ -495,7 +495,7 @@ test('OP-15 time measurement, scheduling targets, source selection and occurrenc
   const result=retrieve(kb,{query:'rxjs/operators:'+op}),c=result.candidates[0];
   check(op+' exact',result.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===2&&c.api.every(a=>a.kind==='function'));
   check(op+' evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.topology.edges.some(e=>e.relation==='realizes'&&e.to===c.rku.semanticIdentity.strategyId)&&(op==='raceWith'?c.legacyProfile===null:c.legacyProfile!==null));
-  const found=retrieve(kb,{query:'',constraints:{'temporal.behavior':behavior,'time.measurementPolicy':measurement,'scheduling.target':target,'time.introducesScheduling':scheduling,'sensitivity.value':'no','sensitivity.time':'yes','preservation.occurrences':loss}});
+  const found=retrieve(kb,{query:'',constraints:{'temporal.behavior':behavior,'time.measurementPolicy':measurement,'scheduling.target':target,'time.introducesScheduling':scheduling,'sensitivity.value':'no','sensitivity.time':'yes','preservation.occurrences':loss,...(op==='raceWith'?{'coordination.apiParameterization':'with-variadic'}:{})}});
   check(op+' discriminated',found.status==='constraint-match-within-corpus'&&found.candidates[0].rku.id==='operator.'+op);
  }
  check('measure requires a clock semantics choice',retrieve(kb,{query:'',constraints:{'temporal.behavior':'measurement'}}).candidateCount===2);
@@ -600,4 +600,20 @@ test('OP-20 explicit activation and connector retention',()=>{
  check('manual activation alone ambiguous',manual.status==='ambiguous'&&manual.candidateCount===5);
  check('publish not automatic',retrieve(kb,{query:'publish',constraints:{'sharing.activationPolicy':'first-subscriber'}}).status==='no-compatible-candidate');
  check('current is not replay history',retrieve(kb,{query:'publishBehavior',constraints:{'sharing.replayPolicy':'bounded-or-unbounded-history'}}).status==='no-compatible-candidate');
+});
+
+
+test('OP-21 qualified legacy pipeable combinations and parameterization retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-21: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [name,mode] of [["combineLatest","legacy-list-and-selector"],["concat","legacy-admission-scheduler"],["merge","legacy-cap-and-admission-scheduler"],["race","legacy-list-normalization"],["zip","legacy-selector-array-overload-mismatch"]]){
+  const exact=retrieve(kb,{query:'rxjs/operators:'+name}),c=exact.candidates[0];
+  check(name+' exact pipeable',exact.status==='candidate'&&c.rku.id==='operator.'+name&&c.api.length===1&&c.api[0].deprecation.status==='deprecated-in-7.8.2');
+  check(name+' static remains API-only',retrieve(kb,{query:'rxjs:'+name}).status==='api-only');
+  const ambiguous=retrieve(kb,{query:name});check(name+' unqualified binding ambiguity',ambiguous.status==='ambiguous'&&ambiguous.uncoveredApi.some(e=>e.id==='rxjs:'+name));
+  const parent=retrieve(kb,{query:name+'With'}).candidates[0].rku;
+  check(name+' distinct API and same default core',c.rku.semanticVector.values['coordination.apiParameterization']===mode&&parent.semanticVector.values['coordination.apiParameterization']==='with-variadic'&&Object.entries(parent.semanticVector.values).every(([k,v])=>k==='coordination.apiParameterization'||c.rku.semanticVector.values[k]===v));
+  check(name+' reciprocal relation',parent.semanticNeighbors.some(n=>n.id===c.rku.id)&&c.rku.semanticNeighbors.some(n=>n.id===parent.id));
+  const selected=retrieve(kb,{query:'',constraints:{'coordination.apiParameterization':mode}});check(name+' parameterization retrieval',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
+ }
 });

@@ -2,7 +2,7 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.22.0 · OP-20 reviewed 2026-12-13**
+**RxJS 7.8.2 · Semantic registry 0.23.0 · OP-21 reviewed 2026-12-13**
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -25,12 +25,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 103 reviewed seven-perspective RKUs (106 reviewed public names, including three exact aliases); 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll, raceWith, repeat, onErrorResumeNextWith, shareReplay, connect and repeatWhen explicitly missing from the snapshot) |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 108 reviewed seven-perspective RKUs (111 reviewed public names, including three exact aliases); 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll, raceWith, repeat, onErrorResumeNextWith, shareReplay, connect and repeatWhen explicitly missing from the snapshot) |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The 103 RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local 103-record crosswalk until OPS-01 through OPS-04 mature.
+The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The 108 RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local 108-record crosswalk until OPS-01 through OPS-04 mature.
 
 ## Seven semantic perspectives
 
@@ -252,3 +252,7 @@ OpenAI ChatGPT (GPT-6.2) — co-author and AI-assisted architecture, semantic re
 ## OP-20 — Explicit Activation and Multicasting
 
 Five canonical variants distinguish manual activation and connector retention. API deprecation is metadata, not semantic exclusion in pinned 7.8.2. [Report](docs/OP-20.md). [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49116186390) passed 23 retrieval suites, 248 runtime tests and typecheck. [103 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/7cd99cf24c365af30c32d26ea74a805330920d7d); exact deterministic regeneration and [catalog build](https://github.com/hansschenker/rxjs-rku/actions/runs/49116322818) passed. OP-21 next.
+
+## OP-21 — Pipeable Combination Operators
+
+Five legacy pipeable combinations and modern With forms share core coordination but differ in qualified public parameterization. 111/114 reviewed names, 108 canonical RKUs, registry 0.23.0; native CI and catalog synchronization pending. [Report](docs/OP-21.md). Root static functions remain source-track work. OP-22 next after verification.
