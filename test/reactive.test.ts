@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1373,4 +1373,121 @@ test('OP-11 buffering: errors and explicit cancellation do not flush; subscripti
  of(1).pipe(bufferWhen(()=>{throw fail})).subscribe({error:e=>selectorError.push(e)});
  of(1).pipe(bufferToggle(of(0),()=>{throw fail})).subscribe({error:e=>selectorError.push(e)});
  assert.deepEqual(out,[]);assert.deepEqual(sourceError,[fail]);assert.deepEqual(selectorError,[fail,fail]);
+});
+
+test('OP-12 window exposes live chunks at opening, while buffer releases arrays at closing',()=>{
+ const data=new Subject<number>(),signal=new Subject<void>(),trace:string[]=[],batches:number[][]=[];
+ data.pipe(window(signal)).subscribe({next:w=>{trace.push('open');w.subscribe({next:v=>trace.push('value:'+v),complete:()=>trace.push('close')})},complete:()=>trace.push('outer:done')});
+ data.pipe(buffer(signal)).subscribe(b=>batches.push(b));
+ assert.deepEqual(trace,['open']);data.next(1);assert.deepEqual(trace,['open','value:1']);assert.deepEqual(batches,[]);
+ signal.next();assert.deepEqual(trace,['open','value:1','close','open']);assert.deepEqual(batches,[[1]]);
+ data.next(2);signal.complete();data.next(3);data.complete();
+ assert.deepEqual(trace,['open','value:1','close','open','value:2','value:3','close','outer:done']);assert.deepEqual(batches,[[1],[2,3]]);
+});
+test('OP-12 window local sharing, late observation and independent outer executions',()=>{
+ const data=new Subject<number>(),control=new Subject<void>(),groups:any[]=[],a:number[]=[],b:number[]=[],late:number[]=[];
+ const outer=data.pipe(window(control)).subscribe(w=>groups.push(w));
+ groups[0].subscribe((v:number)=>a.push(v));groups[0].subscribe((v:number)=>b.push(v));data.next(1);
+ groups[0].subscribe((v:number)=>late.push(v));data.next(2);control.next();data.next(3);
+ assert.deepEqual(a,[1,2]);assert.deepEqual(b,[1,2]);assert.deepEqual(late,[2]);assert.equal(groups.length,2);assert.ok(!(groups[0] instanceof Subject));assert.ok(groups[1] instanceof Subject);
+ data.complete();assert.equal(outer.closed,true);
+ let connects=0;const source=defer(()=>{connects++;return of(1)}).pipe(window(NEVER));const windows:unknown[]=[];
+ source.subscribe(w=>windows.push(w));source.subscribe(w=>windows.push(w));assert.equal(connects,2);assert.notEqual(windows[0],windows[1]);
+});
+test('OP-12 windowCount initial and trailing empty chunks differ from count batches',()=>{
+ const collect=(values:number[],size:number,stride?:number)=>{const out:number[][]=[];from(values).pipe(windowCount(size,stride),mergeMap(w=>w.pipe(toArray()))).subscribe(v=>out.push(v));return out};
+ assert.deepEqual(collect([],2),[[]]);assert.deepEqual(collect([1,2,3,4],2),[[1,2],[3,4],[]]);
+ assert.deepEqual(collect([1,2,3,4,5],2),[[1,2],[3,4],[5]]);
+ const batches:number[][]=[];of(1,2,3,4).pipe(bufferCount(2)).subscribe(v=>batches.push(v));assert.deepEqual(batches,[[1,2],[3,4]]);
+});
+test('OP-12 windowCount overlap, gap and descriptor ordering',()=>{
+ const run=(size:number,stride:number)=>{const out:number[][]=[];of(1,2,3,4,5,6).pipe(windowCount(size,stride)).subscribe(w=>{const v:number[]=[];out.push(v);w.subscribe(x=>v.push(x))});return out};
+ assert.deepEqual(run(3,2),[[1,2,3],[3,4,5],[5,6],[]]);
+ assert.deepEqual(run(2,3),[[1,2],[4,5],[]]);
+ const events:string[]=[];of(1,2).pipe(windowCount(2)).subscribe({next:w=>{events.push('open');w.subscribe({next:v=>events.push('v'+v),complete:()=>events.push('close')})},complete:()=>events.push('done')});
+ assert.deepEqual(events,['open','v1','v2','close','open','close','done']);
+});
+test('OP-12 windowTime independent scheduled overlap and empty active final chunk',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({flush})=>{const src=new Subject<number>(),windows:{open:number,values:number[],close?:number}[]=[];
+ src.pipe(windowTime(5,3,Infinity,s)).subscribe(w=>{const r={open:s.frame,values:[] as number[],close:undefined as number|undefined};windows.push(r);w.subscribe({next:v=>r.values.push(v),complete:()=>r.close=s.frame})});
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),4);s.schedule(()=>src.next(3),7);s.schedule(()=>src.complete(),10);flush();
+ assert.deepEqual(windows,[{open:0,values:[1,2],close:5},{open:3,values:[2,3],close:8},{open:6,values:[3],close:10},{open:9,values:[],close:10}]);});
+});
+test('OP-12 windowTime cap restarts duration or leaves gap with independent openings',()=>{
+ const run=(interval:number|null)=>{const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:Array<[number,number[],number?]>=[];
+ s.run(({flush})=>{const src=new Subject<number>();src.pipe(windowTime(5,interval,2,s)).subscribe(w=>{const entry:[number,number[],number?]=[s.frame,[]];out.push(entry);w.subscribe({next:v=>entry[1].push(v),complete:()=>entry[2]=s.frame})});
+ s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),2);s.schedule(()=>src.next(3),3);s.schedule(()=>src.next(4),6);s.schedule(()=>src.complete(),8);flush();});return out};
+ assert.deepEqual(run(null),[[0,[1,2],2],[2,[3,4],6],[6,[],8]]);
+ assert.deepEqual(run(10),[[0,[1,2],2]]);
+});
+test('OP-12 windowToggle opening and per-chunk closing controls, overlap and ignored control completion',()=>{
+ const src=new Subject<number>(),open=new Subject<string>(),a=new Subject<void>(),b=new Subject<void>(),windows:{values:number[],done:boolean}[]=[];
+ src.pipe(windowToggle(open,k=>k==='a'?a:b)).subscribe(w=>{const e={values:[] as number[],done:false};windows.push(e);w.subscribe({next:v=>e.values.push(v),complete:()=>e.done=true})});
+ src.next(0);open.next('a');src.next(1);open.next('b');src.next(2);a.next();src.next(3);b.complete();open.complete();src.next(4);
+ assert.deepEqual(windows,[{values:[1,2],done:true},{values:[2,3,4],done:false}]);src.complete();assert.equal(windows[1].done,true);
+});
+test('OP-12 windowToggle empty closing completion is ignored; immediate next closes empty',()=>{
+ const run=(open:any,closer:any)=>{const out:number[][]=[];of(1,2).pipe(windowToggle(open,()=>closer),mergeMap(w=>w.pipe(toArray()))).subscribe(v=>out.push(v));return out};
+ assert.deepEqual(run(EMPTY,NEVER),[]);assert.deepEqual(run(of(0),EMPTY),[[1,2]]);assert.deepEqual(run(of(0),of(0)),[[]]);
+});
+test('OP-12 windowWhen control next AND complete renew; bufferWhen completion does not renew',()=>{
+ const run=(op:any)=>{const src=new Subject<number>(),controls:Subject<void>[]=[],chunks:number[][]=[],closed:number[]=[];
+ const selector=()=>{const c=new Subject<void>();controls.push(c);return c};
+ const outer=src.pipe(op(selector)).subscribe(v=>{if(Array.isArray(v)){chunks.push(v)}else{const a:number[]=[];chunks.push(a);v.subscribe({next:(n:number)=>a.push(n),complete:()=>closed.push(1)})}});
+ src.next(1);controls[0].complete();src.next(2);if(controls.length>1){controls[1].next();src.next(3);}src.complete();assert.equal(outer.closed,true);
+ return {controls:controls.length,chunks,closed:closed.length};
+ };
+ assert.deepEqual(run(windowWhen),{controls:3,chunks:[[1],[2],[3]],closed:3});
+ assert.deepEqual(run(bufferWhen),{controls:1,chunks:[[1,2]],closed:0});
+});
+test('OP-12 bounded synchronous windowWhen renewals on EMPTY and next before data',()=>{
+ let calls=0;const out:number[][]=[];
+ of(1,2).pipe(windowWhen(()=>{calls++;return calls===1?EMPTY:calls===2?of(0):NEVER}),mergeMap(w=>w.pipe(toArray()))).subscribe(v=>out.push(v));
+ assert.equal(calls,3);assert.deepEqual(out,[[],[],[1,2]]);
+});
+test('OP-12 outer cancel stops source/control but does not send inner terminal; Subject disposal differs',()=>{
+ const cases=[
+  [()=>{const c=new Subject<void>();return [window(c),()=>c.observed]},true],
+  [()=>[windowCount(10),()=>false],false],
+  [()=>{const c=new Subject<void>();return [windowToggle(of(0),()=>c),()=>c.observed]},true],
+  [()=>{const c=new Subject<void>();return [windowWhen(()=>c),()=>c.observed]},false]
+ ] as const;
+ for(const [make,disposed] of cases){
+  const [op,controlObserved]=make() as [any,()=>boolean],src=new Subject<number>(),events:unknown[]=[],windows:any[]=[],innerSubs:any[]=[];let teardown=0;
+  const outer=src.pipe(finalize(()=>teardown++),op).subscribe(w=>{windows.push(w);innerSubs.push(w.subscribe({next:(v:number)=>events.push(v),complete:()=>events.push('complete'),error:(e:unknown)=>events.push(e)}))});
+  src.next(1);outer.unsubscribe();src.next(2);src.complete();
+  assert.deepEqual(events,[1]);assert.equal(teardown,1);assert.equal(controlObserved(),false);assert.equal(innerSubs[0].closed,false);
+  if(disposed)assert.throws(()=>windows[0].subscribe(),ObjectUnsubscribedError);
+  else {const late=windows[0].subscribe({next:(v:unknown)=>events.push(v),complete:()=>events.push('late complete')});assert.equal(late.closed,false);late.unsubscribe();}
+  innerSubs[0].unsubscribe();
+ }
+});
+test('OP-12 windowTime cancellation cancels timers and leaves retained active window silent',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));s.run(({flush})=>{
+ const src=new Subject<number>(),events:unknown[]=[],subs:any[]=[];let opens=0,teardown=0;
+ const outer=src.pipe(finalize(()=>teardown++),windowTime(5,s)).subscribe(w=>{opens++;subs.push(w.subscribe({next:v=>events.push(v),complete:()=>events.push('complete')}))});
+ s.schedule(()=>src.next(1),1);s.schedule(()=>outer.unsubscribe(),2);s.schedule(()=>src.next(3),7);flush();
+ assert.equal(opens,1);assert.equal(teardown,1);assert.deepEqual(events,[1]);assert.equal(subs[0].closed,false);subs[0].unsubscribe();
+ });
+});
+test('OP-12 windowToggle opening error differs from closing error with active chunk',()=>{
+ const fail=new Error('control failure');
+ const run=(openingFailure:boolean)=>{const src=new Subject<number>(),open=new Subject<void>(),close=new Subject<void>(),errors:unknown[]=[],innerErrors:unknown[]=[],windows:any[]=[],subs:any[]=[];
+ const outer=src.pipe(windowToggle(open,()=>close)).subscribe({next:w=>{windows.push(w);subs.push(w.subscribe({error:e=>innerErrors.push(e)}))},error:e=>errors.push(e)});
+ open.next();src.next(1);if(openingFailure)open.error(fail);else close.error(fail);
+ assert.deepEqual(errors,[fail]);assert.equal(outer.closed,true);assert.equal(src.observed,false);assert.equal(close.observed,false);
+ if(openingFailure){assert.deepEqual(innerErrors,[]);assert.equal(subs[0].closed,false);assert.throws(()=>windows[0].subscribe(),ObjectUnsubscribedError);subs[0].unsubscribe();}
+ else {assert.deepEqual(innerErrors,[fail]);assert.equal(subs[0].closed,true);}
+ };run(true);run(false);
+});
+test('OP-12 source failure errors active chunks and outer; selector failure does likewise for exposed windowWhen',()=>{
+ const fail=new Error('failed');
+ for(const op of [window(NEVER),windowCount(4),windowTime(10000),windowToggle(of(0),()=>NEVER),windowWhen(()=>NEVER)]){
+  const src=new Subject<number>(),inner:unknown[]=[],outer:unknown[]=[];
+  src.pipe(op).subscribe({next:w=>w.subscribe({error:e=>inner.push(e)}),error:e=>outer.push(e)});
+  src.next(1);src.error(fail);assert.deepEqual(inner,[fail]);assert.deepEqual(outer,[fail]);
+ }
+ const e1:unknown[]=[],e2:unknown[]=[];NEVER.pipe(windowWhen(()=>{throw fail})).subscribe({next:w=>w.subscribe({error:e=>e1.push(e)}),error:e=>e2.push(e)});
+ assert.deepEqual(e1,[fail]);assert.deepEqual(e2,[fail]);
 });

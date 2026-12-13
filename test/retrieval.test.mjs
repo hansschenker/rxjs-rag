@@ -398,5 +398,30 @@ test('OP-11 systematic Batch semantic names are discovery vocabulary, not API ex
   const resolved=retrieve(kb,{query:semanticName,constraints:{"value.action":"collect-batches","buffering.releasePolicy":release}});
   check(semanticName+" scoped resolution",resolved.status==="constraint-match-within-corpus"&&resolved.candidates[0].rku.id==="operator."+apiName);
  }
- check("unreviewed Chunk semantic name stays unresolved",retrieve(kb,{query:"chunkSignal"}).status==="no-match");
+ check("reviewed Chunk semantic name stays distinct from Batch",retrieve(kb,{query:"chunkSignal"}).candidates[0]?.rku.id==="operator.window"&&lookupApi(kb,"chunkSignal").length===0);
+});
+
+test('OP-12 Chunk naming, shared boundary strategy and live lifetime retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error("OP-12: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,batch,alias,strategy,close] of [["window","buffer","chunkSignal","BND.Signal","persistent-control-next"],["windowCount","bufferCount","chunkCount","BND.Count","count-threshold"],["windowTime","bufferTime","chunkTime","BND.Time","duration-or-max-count"],["windowToggle","bufferToggle","chunkToggle","BND.Toggle","per-opening-control-next"],["windowWhen","bufferWhen","chunkWhen","BND.Closing","regenerated-control-next-or-complete"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op}),c=exact.candidates[0];
+  check(op+" exact",exact.status==="candidate"&&c.rku.id==="operator."+op&&c.api.length===2&&c.api.every(a=>a.kind==="function"));
+  const discovery=retrieve(kb,{query:alias});
+  check(alias+" discovery not API",discovery.status==="candidate"&&discovery.candidateCount===1&&discovery.candidates[0].rku.id==="operator."+op&&lookupApi(kb,alias).length===0);
+  const scoped=retrieve(kb,{query:"",constraints:{"boundary.segmentForm":"live-chunk-at-opening","boundary.closingPolicy":close}});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" evidence",c.rku.evidence.upstreamTest.ref==="7.8.2"&&c.legacyProfile!==null&&c.topology.edges.some(e=>e.relation==="realizes"&&e.to===strategy));
+  check(op+" completion",["origin","condition","action","knowledge"].every(k=>!["not-classified","notApplicable"].includes(c.rku.semanticVector.values["completion."+k])));
+  const b=kb.rkus.find(r=>r.id==="operator."+batch);
+  check(op+" reciprocal pairing",b.semanticIdentity.strategyId===strategy&&b.semanticNeighbors.some(n=>n.id===c.rku.id)&&c.rku.semanticNeighbors.some(n=>n.id===b.id)&&b.semanticVector.values["boundary.segmentForm"]==="batch-array-at-release");
+ }
+ for(const close of ["persistent-control-next","count-threshold","duration-or-max-count","per-opening-control-next"]){
+  const r=retrieve(kb,{query:"",constraints:{"boundary.closingPolicy":close}});
+  check(close+" requires form",r.status==="ambiguous"&&r.candidateCount===2);
+ }
+ check("count opening differs",retrieve(kb,{query:"windowCount",constraints:{"boundary.openingPolicy":"on-first-value-and-index-stride"}}).status==="no-compatible-candidate");
+ check("control complete renews only chunkWhen",retrieve(kb,{query:"",constraints:{"boundary.closingPolicy":"regenerated-control-next-or-complete"}}).candidates[0]?.rku.id==="operator.windowWhen");
+ check("alias windowSignal",retrieve(kb,{query:"windowSignal"}).candidates[0]?.rku.id==="operator.window"&&lookupApi(kb,"windowSignal").length===0);
+ check("window cancellation forms",retrieve(kb,{query:"",constraints:{"windowing.cancellationPolicy":"dispose-active-subjects-without-terminal"}}).candidateCount===2&&retrieve(kb,{query:"",constraints:{"windowing.cancellationPolicy":"detach-source-without-inner-terminal"}}).candidateCount===3);
 });

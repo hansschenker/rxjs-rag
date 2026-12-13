@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.13.0",
-  "scope": "Provisional versioned registry for sixty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush.",
+  "schemaVersion": "0.14.0",
+  "scope": "Provisional versioned registry for sixty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -39,7 +39,8 @@
         "per-active-input-next",
         "per-admitted-expansion-value",
         "per-new-group-and-group-next",
-        "on-buffer-release-or-source-completion"
+        "on-buffer-release-or-source-completion",
+        "on-window-opening-and-live-window-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -58,7 +59,10 @@
         "source-and-group-lifecycle",
         "data-and-buffer-control-next",
         "source-and-scheduled-buffer-boundaries",
-        "data-and-opening-and-closing-next"
+        "data-and-opening-and-closing-next",
+        "data-and-window-control-next",
+        "source-and-scheduled-window-boundaries",
+        "data-and-regenerated-control-next-or-complete"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -109,7 +113,8 @@
         "all-sequential-inputs-drained",
         "source-and-recursive-work-drained",
         "source-completes-groups-and-outer",
-        "outer-then-completed-inner-queue-exhausted"
+        "outer-then-completed-inner-queue-exhausted",
+        "source-completes-windows-and-outer"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -119,7 +124,9 @@
         "propagate-or-empty-error",
         "propagate-or-range-error",
         "propagate-or-single-contract-error",
-        "propagate-or-timeout-error"
+        "propagate-or-timeout-error",
+        "propagate-to-windows-and-outer",
+        "opening-error-outer-only-other-errors-propagate-to-windows"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -128,7 +135,7 @@
         true,
         false
       ],
-      "meaning": "Operator introduces shared execution. Group-local sharing is distinct from sharing the whole outer workflow across subscriptions; see grouping.connectorPolicy."
+      "meaning": "Operator introduces shared execution. Group-local sharing is distinct from sharing the whole outer workflow across subscriptions; see grouping.connectorPolicy. Window-local Subject multicast is sharing inside one outer connection, not sharing independent outer executions."
     },
     "sharing.replayPolicy": {
       "values": [
@@ -169,7 +176,8 @@
         "accumulate-from-inner-results",
         "recursively-expand",
         "route-keyed-groups",
-        "collect-batches"
+        "collect-batches",
+        "expose-live-chunks"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -239,7 +247,12 @@
         "active-buffers-and-source-index",
         "active-buffers-and-scheduled-handles",
         "active-buffers-and-per-buffer-controls",
-        "one-buffer-and-regenerated-control"
+        "one-buffer-and-regenerated-control",
+        "one-window-and-persistent-control",
+        "active-windows-and-source-index",
+        "active-windows-and-scheduled-handles",
+        "active-windows-and-per-window-controls",
+        "one-window-and-regenerated-control"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -398,7 +411,8 @@
         "input-completion-and-buffer-exhaustion",
         "active-input-completes-advance-until-drained",
         "outer-completes-and-recursive-work-drains",
-        "outer-completes-then-input-buffer-exhaustion"
+        "outer-completes-then-input-buffer-exhaustion",
+        "data-completes-or-regenerated-control-completes"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -439,7 +453,9 @@
         "release-expansion-capacity-and-check-drain",
         "complete-groups-and-outer",
         "connect-collected-inputs-and-check-queue-exhaustion",
-        "flush-active-buffers-and-complete"
+        "flush-active-buffers-and-complete",
+        "complete-active-windows-and-outer",
+        "renew-window-on-control-complete-or-complete-all-on-data"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -472,7 +488,9 @@
         "recursive-frontier-exhausted-when-drained",
         "data-ended-for-all-groups",
         "inner-set-final-or-no-further-tuple-when-exhausted",
-        "data-ended-active-batches-final"
+        "data-ended-active-batches-final",
+        "data-ended-active-chunks-final",
+        "control-ended-chunk-boundary-or-data-ended"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -569,7 +587,8 @@
         "active-input-next",
         "any-admitted-inner-next",
         "admitted-root-or-recursive-next",
-        "new-key-and-group-next"
+        "new-key-and-group-next",
+        "window-opening-and-data-next"
       ],
       "meaning": "Which observed next may cause downstream next, conditional on readiness. Auxiliary updates alone do not trigger withLatestFrom. Positional pairing consumes queued values; latest sampling reuses them."
     },
@@ -593,7 +612,8 @@
         "source-first-sequential",
         "after-outer-completion-in-collection-order",
         "dynamic-admission",
-        "keyed-live-distribution"
+        "keyed-live-distribution",
+        "window-local-live-distribution"
       ],
       "meaning": "Order and temporal relationship of input connections. Source-first overlap allowed means connection attempts in declared order without waiting for normal completion; synchronous sources may finish before the next connects. It does not imply simultaneous starts or a guarantee of no later subscription attempt after synchronous failure. See scope qualifications."
     },
@@ -685,6 +705,70 @@
         "only-active-nonempty-buffers"
       ],
       "meaning": "Empty array emission depends on allocated active buffers. emit-active-even-empty does not manufacture a buffer if none is active; count opens only upon data next."
+    },
+    "boundary.segmentForm": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "batch-array-at-release",
+        "live-chunk-at-opening"
+      ],
+      "meaning": "The result representation and availability for bounded sequence segments: Batch retains observed values and emits an array on release; Chunk exposes a live Subject-backed Observable on opening and delivers values as they arrive, without default replay. This is orthogonal to the canonical boundary strategy."
+    },
+    "boundary.openingPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "on-connect-and-after-close",
+        "on-first-value-and-index-stride",
+        "on-connect-and-after-index-stride",
+        "on-connect-then-scheduled-or-restart",
+        "on-external-opening-next"
+      ],
+      "meaning": "When a segment is allocated. Count-based buffer opens immediately before the first included value and on eligible source indices; windowCount emits initial window on connection and opens after each stride, including potentially empty trailing window."
+    },
+    "boundary.closingPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "persistent-control-next",
+        "count-threshold",
+        "duration-or-max-count",
+        "per-opening-control-next",
+        "regenerated-control-next",
+        "regenerated-control-next-or-complete"
+      ],
+      "meaning": "Ordinary boundary event that releases a batch or completes a chunk. Data Source termination is separately classified by completion.*. windowWhen renews on Control Source next OR complete, unlike bufferWhen."
+    },
+    "boundary.membershipPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "single-contiguous-segment",
+        "count-stride-configurable",
+        "scheduled-interval-configurable",
+        "external-openings-multiple-active"
+      ],
+      "meaning": "How active segment membership is determined. Count/stride, scheduled intervals and independent openings can overlap or leave gaps. Membership does not specify delivery, empty output, subscription timing or effect concurrency."
+    },
+    "boundary.emptySegmentPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "emit-allocated-empty-array",
+        "only-nonempty-batches",
+        "expose-allocated-chunk-even-empty"
+      ],
+      "meaning": "Whether an allocated empty segment is observable at its release or opening. A count batch is created by an eligible data next, hence never empty in positive-size/stride scope. Count chunks open before data and can include trailing empty descriptors. No active segment means no corresponding output."
+    },
+    "windowing.cancellationPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "dispose-active-subjects-without-terminal",
+        "detach-source-without-inner-terminal"
+      ],
+      "meaning": "Pinned RxJS 7.8.2 outer cancellation stops owned source/control/timer connections without completing or erroring independently subscribed active windows. window/windowToggle unsubscribe active Subject(s), so late subscription can throw ObjectUnsubscribedError; windowCount/windowTime/windowWhen drop references without terminating active Subject(s), leaving independently observed chunks silent and open. Does not imply those consumers have unsubscribed. Downstream flattening can own and tear down its own inner subscriptions."
     }
   }
 }

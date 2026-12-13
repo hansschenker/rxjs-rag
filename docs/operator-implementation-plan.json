@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 53,
+    "remainingNames": 48,
     "sessionCount": 22,
     "sessions": [
       {
@@ -918,7 +918,7 @@
         "id": "OP-12",
         "topic": "Windowing",
         "discriminatorFocus": "Live inner streams rather than arrays; opening, closing and downstream subscription timing.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "window",
@@ -926,7 +926,9 @@
               "rxjs:window",
               "rxjs/operators:window"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.window",
+            "runtimeVerification": "pending"
           },
           {
             "name": "windowCount",
@@ -934,7 +936,9 @@
               "rxjs:windowCount",
               "rxjs/operators:windowCount"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.windowCount",
+            "runtimeVerification": "pending"
           },
           {
             "name": "windowTime",
@@ -942,7 +946,9 @@
               "rxjs:windowTime",
               "rxjs/operators:windowTime"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.windowTime",
+            "runtimeVerification": "pending"
           },
           {
             "name": "windowToggle",
@@ -950,7 +956,9 @@
               "rxjs:windowToggle",
               "rxjs/operators:windowToggle"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.windowToggle",
+            "runtimeVerification": "pending"
           },
           {
             "name": "windowWhen",
@@ -958,10 +966,31 @@
               "rxjs:windowWhen",
               "rxjs/operators:windowWhen"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.windowWhen",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 66
+        "plannedCumulativeNameCoverage": 66,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        },
+        "semanticNaming": {
+          "status": "reviewed",
+          "names": {
+            "chunkSignal": "window",
+            "chunkCount": "windowCount",
+            "chunkTime": "windowTime",
+            "chunkToggle": "windowToggle",
+            "chunkWhen": "windowWhen"
+          },
+          "alternateNames": {
+            "windowSignal": "chunkSignal"
+          }
+        }
       },
       {
         "id": "OP-13",
@@ -1435,11 +1464,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 61,
+      "reviewedNames": 66,
       "verifiedNames": 60,
-      "remainingNames": 53,
-      "nextScheduledSession": "OP-12",
-      "verificationGate": "OP-11 native CI passed; synchronized catalog verified and site build passed; Pages deployment blocked by existing site configuration. Prior scoped limitations retained."
+      "remainingNames": 48,
+      "nextScheduledSession": "OP-13",
+      "verificationGate": "OP-12 source reviewed; native and catalog CI pending."
     }
   },
   "sourceTrack": {

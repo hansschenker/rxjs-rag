@@ -1241,7 +1241,7 @@
       "declaredName": "window",
       "sourcePath": "src/internal/operators/window.ts",
       "declarationRef": "src/internal/operators/window.ts#window",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1251,7 +1251,7 @@
       "declaredName": "windowCount",
       "sourcePath": "src/internal/operators/windowCount.ts",
       "declarationRef": "src/internal/operators/windowCount.ts#windowCount",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1261,7 +1261,7 @@
       "declaredName": "windowTime",
       "sourcePath": "src/internal/operators/windowTime.ts",
       "declarationRef": "src/internal/operators/windowTime.ts#windowTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1271,7 +1271,7 @@
       "declaredName": "windowToggle",
       "sourcePath": "src/internal/operators/windowToggle.ts",
       "declarationRef": "src/internal/operators/windowToggle.ts#windowToggle",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1281,7 +1281,7 @@
       "declaredName": "windowWhen",
       "sourcePath": "src/internal/operators/windowWhen.ts",
       "declarationRef": "src/internal/operators/windowWhen.ts#windowWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -3571,7 +3571,7 @@
       "declaredName": "window",
       "sourcePath": "src/internal/operators/window.ts",
       "declarationRef": "src/internal/operators/window.ts#window",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3581,7 +3581,7 @@
       "declaredName": "windowCount",
       "sourcePath": "src/internal/operators/windowCount.ts",
       "declarationRef": "src/internal/operators/windowCount.ts#windowCount",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3591,7 +3591,7 @@
       "declaredName": "windowTime",
       "sourcePath": "src/internal/operators/windowTime.ts",
       "declarationRef": "src/internal/operators/windowTime.ts#windowTime",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3601,7 +3601,7 @@
       "declaredName": "windowToggle",
       "sourcePath": "src/internal/operators/windowToggle.ts",
       "declarationRef": "src/internal/operators/windowToggle.ts#windowToggle",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3611,7 +3611,7 @@
       "declaredName": "windowWhen",
       "sourcePath": "src/internal/operators/windowWhen.ts",
       "declarationRef": "src/internal/operators/windowWhen.ts#windowWhen",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
