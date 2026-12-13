@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.5.1",
-  "scope": "Provisional versioned registry for twenty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
+  "schemaVersion": "0.6.0",
+  "scope": "Provisional versioned registry for thirty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -23,7 +23,10 @@
         "per-novel-key-next",
         "first-or-unsuppressed-next",
         "per-source-next-after-first",
-        "on-sequence-decision"
+        "on-sequence-decision",
+        "first-match-or-absence",
+        "on-unique-match-completion",
+        "on-emptiness-decision"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -73,7 +76,11 @@
         "source-or-predicate-failure",
         "first-eligible-or-source-empty-error",
         "position-or-source-range-error",
-        "sequence-decision"
+        "sequence-decision",
+        "first-match-or-source-completion",
+        "source-or-absence-error",
+        "unique-match-or-contract-error",
+        "first-next-or-source-completion"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -81,7 +88,8 @@
       "values": [
         "propagate-and-teardown",
         "propagate-or-empty-error",
-        "propagate-or-range-error"
+        "propagate-or-range-error",
+        "propagate-or-single-contract-error"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -113,7 +121,9 @@
         "accumulate",
         "flatten-inner",
         "pair-adjacent",
-        "compare-sequences"
+        "compare-sequences",
+        "select-index",
+        "evaluate-emptiness"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -137,7 +147,10 @@
         "skip-suffix-count",
         "notifier-open",
         "predicate-open",
-        "positional-index"
+        "positional-index",
+        "last-eligible",
+        "unique-eligible",
+        "first-next-or-complete"
       ],
       "meaning": "OP-02/03 boundary discriminator: retain prefix/suffix by count; close on notifier next or predicate failure; select first eligible; discard prefix/suffix by count; open on notifier next or predicate failure; select zero-based position. Earlier unclassified RKUs are not asserted to lack boundaries. Does not imply duration or physical cancellation."
     },
@@ -148,7 +161,11 @@
         "last-emitted-key",
         "last-emitted-value-property",
         "previous-input",
-        "unmatched-pair-queues"
+        "unmatched-pair-queues",
+        "predicate-index",
+        "last-eligible-value",
+        "unique-candidate-and-presence",
+        "none-required"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -170,6 +187,46 @@
         "known-false-positive"
       ],
       "meaning": "Explicit length-agreement evidence for sequence comparison. RxJS 7.8.2 sequenceEqual can emit true for unequal lengths if the last-completing side retains unmatched values. Not an assertion that all comparisons fail. NotApplicable for non-sequence comparisons; earlier records unclassified."
+    },
+    "selection.decisionPolicy": {
+      "values": [
+        "not-classified",
+        "first-match-or-completion",
+        "completion-only",
+        "second-match-or-completion",
+        "first-next-or-completion"
+      ],
+      "meaning": "When decisive information is available. For uniqueness the second match establishes failure; only completion establishes success. No wall-clock timing implied."
+    },
+    "selection.resultShape": {
+      "values": [
+        "not-classified",
+        "eligible-value",
+        "zero-based-index",
+        "boolean"
+      ],
+      "meaning": "Successful result payload, separate from absence representation and cardinality."
+    },
+    "selection.absencePolicy": {
+      "values": [
+        "not-classified",
+        "undefined-sentinel",
+        "minus-one-sentinel",
+        "empty-error",
+        "empty-or-not-found-error",
+        "true-on-empty"
+      ],
+      "meaning": "Outcome when no eligible value is observed before normal completion, within the scoped parameterization. Explicit defaults change first/last's no-default behavior."
+    },
+    "selection.excessPolicy": {
+      "values": [
+        "not-classified",
+        "stop-after-first",
+        "retain-latest",
+        "error-on-second",
+        "stop-on-any"
+      ],
+      "meaning": "Treatment of further qualifying values; an early result closes observation, while last retains the latest candidate and single rejects the second."
     }
   }
 }

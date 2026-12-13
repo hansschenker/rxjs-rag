@@ -571,7 +571,7 @@
       "declaredName": "find",
       "sourcePath": "src/internal/operators/find.ts",
       "declarationRef": "src/internal/operators/find.ts#find",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -581,7 +581,7 @@
       "declaredName": "findIndex",
       "sourcePath": "src/internal/operators/findIndex.ts",
       "declarationRef": "src/internal/operators/findIndex.ts#findIndex",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -631,7 +631,7 @@
       "declaredName": "isEmpty",
       "sourcePath": "src/internal/operators/isEmpty.ts",
       "declarationRef": "src/internal/operators/isEmpty.ts#isEmpty",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -641,7 +641,7 @@
       "declaredName": "last",
       "sourcePath": "src/internal/operators/last.ts",
       "declarationRef": "src/internal/operators/last.ts#last",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1001,7 +1001,7 @@
       "declaredName": "single",
       "sourcePath": "src/internal/operators/single.ts",
       "declarationRef": "src/internal/operators/single.ts#single",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2651,7 +2651,7 @@
       "declaredName": "find",
       "sourcePath": "src/internal/operators/find.ts",
       "declarationRef": "src/internal/operators/find.ts#find",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2661,7 +2661,7 @@
       "declaredName": "findIndex",
       "sourcePath": "src/internal/operators/findIndex.ts",
       "declarationRef": "src/internal/operators/findIndex.ts#findIndex",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2801,7 +2801,7 @@
       "declaredName": "isEmpty",
       "sourcePath": "src/internal/operators/isEmpty.ts",
       "declarationRef": "src/internal/operators/isEmpty.ts#isEmpty",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2821,7 +2821,7 @@
       "declaredName": "last",
       "sourcePath": "src/internal/operators/last.ts",
       "declarationRef": "src/internal/operators/last.ts#last",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3301,7 +3301,7 @@
       "declaredName": "single",
       "sourcePath": "src/internal/operators/single.ts",
       "declarationRef": "src/internal/operators/single.ts#single",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

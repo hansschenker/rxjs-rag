@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 88,
+    "remainingNames": 83,
     "sessionCount": 22,
     "sessions": [
       {
@@ -364,7 +364,7 @@
         "id": "OP-05",
         "topic": "Search and terminal selection",
         "discriminatorFocus": "First match, index, final match, uniqueness and emptiness; success, empty and error outcomes.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "find",
@@ -372,7 +372,9 @@
               "rxjs:find",
               "rxjs/operators:find"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.find",
+            "runtimeVerification": "pending"
           },
           {
             "name": "findIndex",
@@ -380,7 +382,9 @@
               "rxjs:findIndex",
               "rxjs/operators:findIndex"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.findIndex",
+            "runtimeVerification": "pending"
           },
           {
             "name": "last",
@@ -388,7 +392,9 @@
               "rxjs:last",
               "rxjs/operators:last"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.last",
+            "runtimeVerification": "pending"
           },
           {
             "name": "single",
@@ -396,7 +402,9 @@
               "rxjs:single",
               "rxjs/operators:single"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.single",
+            "runtimeVerification": "pending"
           },
           {
             "name": "isEmpty",
@@ -404,10 +412,18 @@
               "rxjs:isEmpty",
               "rxjs/operators:isEmpty"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.isEmpty",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 31
+        "plannedCumulativeNameCoverage": 31,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-06",

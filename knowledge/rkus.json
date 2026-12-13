@@ -3,7 +3,7 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -108,10 +108,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -174,7 +178,7 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -285,10 +289,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -351,7 +359,7 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -461,10 +469,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -527,7 +539,7 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -632,10 +644,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -698,7 +714,7 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -825,10 +841,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -869,7 +889,7 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -985,10 +1005,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1029,7 +1053,7 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
@@ -1120,10 +1144,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1182,7 +1210,7 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
@@ -1273,10 +1301,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1335,7 +1367,7 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
@@ -1427,10 +1459,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1489,7 +1525,7 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
@@ -1579,10 +1615,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1641,7 +1681,7 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
@@ -1732,10 +1772,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1795,7 +1839,7 @@
     "id": "operator.take",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -1884,10 +1928,14 @@
         "boundary.control": "prefix-count",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -1979,7 +2027,7 @@
     "id": "operator.takeLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2068,10 +2116,14 @@
         "boundary.control": "suffix-count",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -2152,7 +2204,7 @@
     "id": "operator.takeUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
     "template": {
@@ -2242,10 +2294,14 @@
         "boundary.control": "notifier-next",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -2326,7 +2382,7 @@
     "id": "operator.takeWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
     "template": {
@@ -2415,10 +2471,14 @@
         "boundary.control": "continuation-predicate",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -2510,7 +2570,7 @@
     "id": "operator.first",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
     "template": {
@@ -2599,10 +2659,14 @@
         "boundary.control": "first-eligible",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "first-match-or-completion",
+        "selection.resultShape": "eligible-value",
+        "selection.absencePolicy": "empty-error",
+        "selection.excessPolicy": "stop-after-first"
       },
       "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -2694,7 +2758,7 @@
     "id": "operator.skip",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive count behavior separately documented.",
     "template": {
@@ -2783,10 +2847,14 @@
         "boundary.control": "skip-prefix-count",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -2889,7 +2957,7 @@
     "id": "operator.skipLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive identity variant separately documented.",
     "template": {
@@ -2978,10 +3046,14 @@
         "boundary.control": "skip-suffix-count",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -3062,7 +3134,7 @@
     "id": "operator.skipUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier; ordinary event delivery; source and notifier lifecycle qualification for synchronous errors.",
     "template": {
@@ -3152,10 +3224,14 @@
         "boundary.control": "notifier-open",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -3225,7 +3301,7 @@
     "id": "operator.skipWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant predicate evaluation; supported Boolean and always-true type overloads qualified.",
     "template": {
@@ -3314,10 +3390,14 @@
         "boundary.control": "predicate-open",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -3398,7 +3478,7 @@
     "id": "operator.elementAt",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Finite nonnegative integer index; no-default vector; default variant and negative construction-time error separately documented.",
     "template": {
@@ -3487,10 +3567,14 @@
         "boundary.control": "positional-index",
         "state.memoryPolicy": "not-classified",
         "comparison.policy": "not-classified",
-        "comparison.lengthAgreement": "not-classified"
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -3571,7 +3655,7 @@
     "id": "operator.distinct",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Default identity key and no flush in vector; optional key selector and flush variants qualified.",
     "template": {
@@ -3660,10 +3744,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "seen-key-set",
         "comparison.policy": "historical-membership",
-        "comparison.lengthAgreement": "notApplicable"
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -3733,7 +3821,7 @@
     "id": "operator.distinctUntilChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Default strict equality and identity key vector; custom comparator/key selector behavior qualified; ordinary callback evaluation and downstream reentrancy.",
     "template": {
@@ -3822,10 +3910,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "last-emitted-key",
         "comparison.policy": "last-emitted-key-comparison",
-        "comparison.lengthAgreement": "notApplicable"
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -3906,7 +3998,7 @@
     "id": "operator.distinctUntilKeyChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Valid property lookup, default === in vector; custom property comparator and mutable reference behavior qualified.",
     "template": {
@@ -3995,10 +4087,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "last-emitted-value-property",
         "comparison.policy": "last-emitted-property-comparison",
-        "comparison.lengthAgreement": "notApplicable"
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -4068,7 +4164,7 @@
     "id": "operator.pairwise",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Standard adjacent pairs, including repeated equal values and downstream reentrant next; values retained by reference.",
     "template": {
@@ -4157,10 +4253,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "previous-input",
         "comparison.policy": "none-pair-construction",
-        "comparison.lengthAgreement": "notApplicable"
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -4252,7 +4352,7 @@
     "id": "operator.sequenceEqual",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.5.1",
+    "dimensionRegistryVersion": "0.6.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant event delivery; default strict equality or symmetric comparator. Known unequal-length false positive in RxJS 7.8.2; asymmetric comparator and subscription ordering qualified.",
     "template": {
@@ -4342,10 +4442,14 @@
         "boundary.control": "not-classified",
         "state.memoryPolicy": "unmatched-pair-queues",
         "comparison.policy": "ordered-sequence-comparison",
-        "comparison.lengthAgreement": "known-false-positive"
+        "comparison.lengthAgreement": "known-false-positive",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified"
       },
       "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope.",
-      "registryVersion": "0.5.1"
+      "registryVersion": "0.6.0"
     },
     "semanticNeighbors": [
       {
@@ -4421,6 +4525,861 @@
       "profileStatus": "missing-in-snapshot",
       "topologyImplementation": "implementation:sequenceEqual",
       "validationNote": "Pinned source and upstream tests reviewed; missing legacy profile explicit. Initial OP-04 CI reproduced a mismatch against the intended equality contract: https://github.com/hansschenker/rxjs-rag/actions/runs/48934773185. Characterization test preserves the observed false positive rather than claiming intended correctness. Re-run pending."
+    }
+  },
+  {
+    "id": "operator.find",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.6.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "find",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Find the first matching value",
+      "fundamentalConcept": "First-match selection with absence sentinel",
+      "canonicalIntention": "Find the first matching value or emit undefined on normal completion without a match.",
+      "behavioralDefinition": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel.",
+      "parameterization": "Required predicate; optional deprecated thisArg. Type guards may narrow the type. The Boolean overload's type excludes undefined even though runtime absence emits undefined.",
+      "apiIds": [
+        "rxjs/operators:find",
+        "rxjs:find"
+      ],
+      "implementationId": "implementation:find"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Search and terminal selection",
+        "terms": [
+          "find the first matching value",
+          "return undefined when no value matches",
+          "search for the first eligible item"
+        ],
+        "meaning": "Find the first matching value or emit undefined on normal completion without a match."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "FIND-I01",
+        "phrase": "find the first matching value",
+        "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value."
+      },
+      {
+        "id": "FIND-I02",
+        "phrase": "return undefined when no value matches",
+        "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value."
+      },
+      {
+        "id": "FIND-I03",
+        "phrase": "search for the first eligible item",
+        "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Inventory",
+        "businessIntention": "find the first matching value",
+        "incoming": "Product records",
+        "expected": "First matching product immediately; undefined on normal completion without a match."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "first-match-or-absence",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "first-match-or-source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "first-eligible",
+        "state.memoryPolicy": "predicate-index",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "first-match-or-completion",
+        "selection.resultShape": "eligible-value",
+        "selection.absencePolicy": "undefined-sentinel",
+        "selection.excessPolicy": "stop-after-first"
+      },
+      "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
+      "registryVersion": "0.6.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.findIndex",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.last",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.single",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.filter",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.findIndex",
+          "selectWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "selectAlternativeWhen": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match.",
+          "dimensionId": "selection.resultShape"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "selection.absencePolicy"
+        },
+        {
+          "neighborId": "operator.last",
+          "selectWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "selectAlternativeWhen": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.single",
+          "selectWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "selectAlternativeWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "selectAlternativeWhen": "Retain only values that satisfy a predicate.",
+          "dimensionId": "selection.decisionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Find the first matching value or emit undefined on normal completion without a match. Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
+      "exclusionRule": "Need required presence with absence error, a position instead of value, final match, uniqueness or unambiguous distinction between a matching undefined and no match.",
+      "ambiguityRule": "Should no match produce a sentinel, error, explicit default or tagged result?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/find-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/find.ts",
+        "blob": "0697abf552bb3e671c05c3c393d5a5f24b1c9410",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/find.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/find-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/find-spec.ts",
+        "blob": "9dcb3eec665e3091d0396fa67cda01e03998c776",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/find-spec.ts"
+      },
+      "profileOperator": "find",
+      "topologyImplementation": "implementation:find",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.findIndex",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.6.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "findIndex",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Find the position of the first match",
+      "fundamentalConcept": "Predicate search with zero-based position",
+      "canonicalIntention": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match.",
+      "behavioralDefinition": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result.",
+      "parameterization": "Required predicate, optional deprecated thisArg. Position is relative to this subscription's observed sequence, not an external array or wall-clock time.",
+      "apiIds": [
+        "rxjs/operators:findIndex",
+        "rxjs:findIndex"
+      ],
+      "implementationId": "implementation:findIndex"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Search and terminal selection",
+        "terms": [
+          "find the position of the first match",
+          "return the index of the first matching record",
+          "return minus one when no value matches"
+        ],
+        "meaning": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "FINDINDEX-I01",
+        "phrase": "find the position of the first match",
+        "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg."
+      },
+      {
+        "id": "FINDINDEX-I02",
+        "phrase": "return the index of the first matching record",
+        "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg."
+      },
+      {
+        "id": "FINDINDEX-I03",
+        "phrase": "return minus one when no value matches",
+        "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Inspection",
+        "businessIntention": "find the position of the first match",
+        "incoming": "Ordered inspection events",
+        "expected": "First matching zero-based position, or -1 if none before completion."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "first-match-or-absence",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "first-match-or-source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select-index",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "first-eligible",
+        "state.memoryPolicy": "predicate-index",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "first-match-or-completion",
+        "selection.resultShape": "zero-based-index",
+        "selection.absencePolicy": "minus-one-sentinel",
+        "selection.excessPolicy": "stop-after-first"
+      },
+      "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
+      "registryVersion": "0.6.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.find",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.elementAt",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.find",
+          "selectWhen": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match.",
+          "selectAlternativeWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "dimensionId": "selection.resultShape"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.elementAt",
+          "selectWhen": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match.",
+          "selectAlternativeWhen": "Select exactly the value at a specified zero-based index, requiring a result unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Find the zero-based index of the first matching value or emit -1 on normal completion without a match. Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
+      "exclusionRule": "Need the matching value, lookup by supplied position, final match or all matching positions.",
+      "ambiguityRule": "Is the requested result the value or its ordinal position? Is absence represented by -1?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/findIndex-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/findIndex.ts",
+        "blob": "e1ef7574f2746f81b9cacc841236baed8809d58f",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/findIndex.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/findIndex-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/findIndex-spec.ts",
+        "blob": "59756a3c15dc6e10b808dc848d8e3f3b86aa61ea",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/findIndex-spec.ts"
+      },
+      "profileOperator": "findIndex",
+      "topologyImplementation": "implementation:findIndex",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.last",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.6.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "last",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Select the last eligible value",
+      "fundamentalConcept": "Final matching value with presence contract",
+      "canonicalIntention": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+      "behavioralDefinition": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match.",
+      "parameterization": "Optional predicate (null/omitted accepts all); optional second-argument default detected by argument count. Vector describes no-default variant; default changes absence policy and may widen type.",
+      "apiIds": [
+        "rxjs/operators:last",
+        "rxjs:last"
+      ],
+      "implementationId": "implementation:last"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Search and terminal selection",
+        "terms": [
+          "select the last eligible value",
+          "return the final matching record",
+          "retain the latest match until completion"
+        ],
+        "meaning": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "LAST-I01",
+        "phrase": "select the last eligible value",
+        "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified."
+      },
+      {
+        "id": "LAST-I02",
+        "phrase": "return the final matching record",
+        "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified."
+      },
+      {
+        "id": "LAST-I03",
+        "phrase": "retain the latest match until completion",
+        "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Session summary",
+        "businessIntention": "select the last eligible value",
+        "incoming": "Finite status updates",
+        "expected": "Last qualifying status at completion, or absence error without default."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-source-complete",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-or-absence-error",
+        "termination.errorPolicy": "propagate-or-empty-error",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "last-eligible",
+        "state.memoryPolicy": "last-eligible-value",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "completion-only",
+        "selection.resultShape": "eligible-value",
+        "selection.absencePolicy": "empty-error",
+        "selection.excessPolicy": "retain-latest"
+      },
+      "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
+      "registryVersion": "0.6.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.find",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.takeLast",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.single",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.find",
+          "selectWhen": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+          "selectAlternativeWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.takeLast",
+          "selectWhen": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+          "selectAlternativeWhen": "Retain the last N values and deliver them after normal completion.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.single",
+          "selectWhen": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+          "selectAlternativeWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "dimensionId": "selection.decisionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied. Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
+      "exclusionRule": "Need immediate first match, exactly one match, multiple suffix values or output before source completion.",
+      "ambiguityRule": "Is normal completion guaranteed? Is a default or an absence error required?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/last-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/last.ts",
+        "blob": "698ce2321eec65fb97d5c6cce6d059d08df6b247",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/last.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/last-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/last-spec.ts",
+        "blob": "7521315bdaa9f4f1e555a471a4765124705c9825",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/last-spec.ts"
+      },
+      "profileOperator": "last",
+      "topologyImplementation": "implementation:last",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.single",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.6.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "single",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Validate",
+      "localBehaviorVariant": "Require exactly one eligible value",
+      "fundamentalConcept": "Uniqueness and existence validation",
+      "canonicalIntention": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+      "behavioralDefinition": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness.",
+      "parameterization": "Optional predicate; absent predicate accepts every value. No default or thisArg parameter. Matching undefined is a valid unique candidate because presence has a separate flag.",
+      "apiIds": [
+        "rxjs/operators:single",
+        "rxjs:single"
+      ],
+      "implementationId": "implementation:single"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Search and terminal selection",
+        "terms": [
+          "require exactly one eligible value",
+          "reject duplicate matching records",
+          "validate that precisely one item matches"
+        ],
+        "meaning": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "SINGLE-I01",
+        "phrase": "require exactly one eligible value",
+        "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present."
+      },
+      {
+        "id": "SINGLE-I02",
+        "phrase": "reject duplicate matching records",
+        "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present."
+      },
+      {
+        "id": "SINGLE-I03",
+        "phrase": "validate that precisely one item matches",
+        "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Data validation",
+        "businessIntention": "require exactly one eligible value",
+        "incoming": "Records matching a unique business key",
+        "expected": "Emit unique matching record at completion; fail early on a second match; distinguish empty input and no match."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-unique-match-completion",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "unique-match-or-contract-error",
+        "termination.errorPolicy": "propagate-or-single-contract-error",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "unique-eligible",
+        "state.memoryPolicy": "unique-candidate-and-presence",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "second-match-or-completion",
+        "selection.resultShape": "eligible-value",
+        "selection.absencePolicy": "empty-or-not-found-error",
+        "selection.excessPolicy": "error-on-second"
+      },
+      "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
+      "registryVersion": "0.6.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.find",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.last",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.isEmpty",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.find",
+          "selectWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "selectAlternativeWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.last",
+          "selectWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "selectAlternativeWhen": "Retain the last eligible value and emit it only on normal source completion; require presence unless a default is supplied.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.isEmpty",
+          "selectWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "selectAlternativeWhen": "Determine whether a sequence contains zero emitted values.",
+          "dimensionId": "selection.decisionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion. Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
+      "exclusionRule": "Need first/last irrespective of multiplicity, a default on absence or positive success before completion.",
+      "ambiguityRule": "Exactly one source value or exactly one predicate match? Is the sequence guaranteed to terminate?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/single-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/single.ts",
+        "blob": "59c21c571e6cfaf560fe63798f941b804dd31fb6",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/single.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/single-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/single-spec.ts",
+        "blob": "8dfae49f75bb5ba75e91221b7d6bf05f8ce92d1e",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/single-spec.ts"
+      },
+      "profileOperator": "single",
+      "topologyImplementation": "implementation:single",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.isEmpty",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.6.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "main (snapshot)",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "72f7fafdb9cb069f4dcb3103d902d5d92ded4aee",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "isEmpty",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Evaluate",
+      "localBehaviorVariant": "Determine whether a sequence is empty",
+      "fundamentalConcept": "Existence decision by notification",
+      "canonicalIntention": "Determine whether a sequence contains zero emitted values.",
+      "behavioralDefinition": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided.",
+      "parameterization": "No configuration or predicate; counts next notifications, not truthy payloads or collection length.",
+      "apiIds": [
+        "rxjs/operators:isEmpty",
+        "rxjs:isEmpty"
+      ],
+      "implementationId": "implementation:isEmpty"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Search and terminal selection",
+        "terms": [
+          "determine whether a sequence is empty",
+          "detect whether any event arrived",
+          "check for absence of all values"
+        ],
+        "meaning": "Determine whether a sequence contains zero emitted values."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "ISEMPTY-I01",
+        "phrase": "determine whether a sequence is empty",
+        "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection."
+      },
+      {
+        "id": "ISEMPTY-I02",
+        "phrase": "detect whether any event arrived",
+        "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection."
+      },
+      {
+        "id": "ISEMPTY-I03",
+        "phrase": "check for absence of all values",
+        "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Diagnostics",
+        "businessIntention": "determine whether a sequence is empty",
+        "incoming": "Finite stream of events",
+        "expected": "False on first event; true only if completed with no events."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": false,
+        "value.emissionPolicy": "on-emptiness-decision",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "first-next-or-source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "evaluate-emptiness",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "first-next-or-complete",
+        "state.memoryPolicy": "none-required",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "first-next-or-completion",
+        "selection.resultShape": "boolean",
+        "selection.absencePolicy": "true-on-empty",
+        "selection.excessPolicy": "stop-on-any"
+      },
+      "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
+      "registryVersion": "0.6.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.find",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.single",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      },
+      {
+        "id": "operator.ignoreElements",
+        "relationship": "contrast decision, result or absence policy",
+        "sharedBehavior": "Inspect decision point, result shape, absence and excess-match outcomes rather than operator names."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.find",
+          "selectWhen": "Determine whether a sequence contains zero emitted values.",
+          "selectAlternativeWhen": "Find the first matching value or emit undefined on normal completion without a match.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.single",
+          "selectWhen": "Determine whether a sequence contains zero emitted values.",
+          "selectAlternativeWhen": "Require exactly one eligible value in a sequence; reject a second match immediately and release a unique candidate only at completion.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Determine whether a sequence contains zero emitted values.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "selection.decisionPolicy"
+        },
+        {
+          "neighborId": "operator.ignoreElements",
+          "selectWhen": "Determine whether a sequence contains zero emitted values.",
+          "selectAlternativeWhen": "Ignore all emitted values but retain the terminal notifications.",
+          "dimensionId": "selection.decisionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Determine whether a sequence contains zero emitted values. Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
+      "exclusionRule": "Need payload truthiness, collection length, predicate-specific existence without filtering, or a timeout-based inactivity judgment.",
+      "ambiguityRule": "Does empty mean zero next notifications, no qualifying events or an empty collection value?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/isEmpty-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/isEmpty.ts",
+        "blob": "5de8deb9f1c212f926e71b7ec7ccda2082c61b66",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/isEmpty.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/isEmpty-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/isEmpty-spec.ts",
+        "blob": "9ec5d15927d6275b3089b11ed576ef641cbf6ca9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/isEmpty-spec.ts"
+      },
+      "profileOperator": "isEmpty",
+      "topologyImplementation": "implementation:isEmpty",
+      "validationNote": "Pinned RxJS 7.8.2 implementation inspected and upstream test scenarios reviewed; scoped OP-05 tests authored. CI pending at authoring. Legacy profile contextual only."
     }
   }
 ]

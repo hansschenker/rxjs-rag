@@ -188,3 +188,25 @@ function runOP04Suite(kb){
  check("earlier record not falsely classified",retrieve(kb,{query:"scan",constraints:{"state.memoryPolicy":"seen-key-set"}}).status==="no-compatible-candidate");
 }
 test('OP-04 memory, equality and adjacency retrieval',()=>runOP04Suite(loadKnowledge()));
+
+test('OP-05 search and terminal selection retrieval',()=>{
+ const kb=loadKnowledge();
+ const check=(name,condition)=>{if(!condition)throw Error("OP-05: "+name);};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ const cases=[["find","find the first matching value","first-match-or-completion","eligible-value","undefined-sentinel","stop-after-first"],["findIndex","find the position of the first match","first-match-or-completion","zero-based-index","minus-one-sentinel","stop-after-first"],["last","select the last eligible value","completion-only","eligible-value","empty-error","retain-latest"],["single","require exactly one eligible value","second-match-or-completion","eligible-value","empty-or-not-found-error","error-on-second"],["isEmpty","determine whether a sequence is empty","first-next-or-completion","boolean","true-on-empty","stop-on-any"]];
+ for(const [op,phrase,decision,shape,absence,excess] of cases){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const match=retrieve(kb,{query:"",constraints:{"selection.decisionPolicy":decision,"selection.resultShape":shape,"selection.absencePolicy":absence,"selection.excessPolicy":excess}});
+  check(op+" scoped discriminator",match.status==="constraint-match-within-corpus"&&match.candidates[0].rku.id==="operator."+op);
+  check(op+" two function bindings",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function"));
+  check(op+" pinned evidence",exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2"&&exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId));
+  check(op+" no scheduling",retrieve(kb,{query:op,constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
+ }
+ const broad=retrieve(kb,{query:"",constraints:{"selection.decisionPolicy":"first-match-or-completion"},limit:1});
+ check("first match alone ambiguous",broad.status==="ambiguous"&&broad.candidateCount===3&&broad.truncated);
+ check("first and find absence differ",retrieve(kb,{query:"first",constraints:{"selection.absencePolicy":"undefined-sentinel"}}).status==="no-compatible-candidate");
+ check("last does not assert uniqueness",retrieve(kb,{query:"last",constraints:{"selection.excessPolicy":"error-on-second"}}).status==="no-compatible-candidate");
+ check("older record not falsely classified",retrieve(kb,{query:"scan",constraints:{"selection.resultShape":"boolean"}}).status==="no-compatible-candidate");
+});

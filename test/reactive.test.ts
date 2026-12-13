@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -523,4 +523,79 @@ test('OP-04 sequenceEqual comparator argument order depends on arriving side; er
  NEVER.pipe(sequenceEqual(throwError(()=>failure))).subscribe({error:e=>errors.push(e)});
  throwError(()=>failure).pipe(sequenceEqual(NEVER)).subscribe({error:e=>errors.push(e)});
  assert.deepEqual(errors,[failure,failure,failure]);
+});
+
+test('OP-05 first match vs final selection vs uniqueness vs emptiness',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const source=()=>cold('-a-b-c-d-|',{a:1,b:2,c:3,d:4});
+  const even=(v:number)=>v%2===0;
+  const a=source(),b=source(),c=source(),d=source(),e=source();
+  expectObservable(a.pipe(find(even))).toBe('---(b|)',{b:2});
+  expectObservable(b.pipe(findIndex(even))).toBe('---(i|)',{i:1});
+  expectObservable(c.pipe(last(even))).toBe('---------(d|)',{d:4});
+  expectObservable(d.pipe(single(even))).toBe('-------#',undefined,new SequenceError('Too many matching values'));
+  expectObservable(e.pipe(isEmpty())).toBe('-(f|)',{f:false});
+  expectSubscriptions(a.subscriptions).toBe('^--!');expectSubscriptions(b.subscriptions).toBe('^--!');
+  expectSubscriptions(c.subscriptions).toBe('^--------!');expectSubscriptions(d.subscriptions).toBe('^------!');expectSubscriptions(e.subscriptions).toBe('^!');
+ });
+});
+test('OP-05 empty and no-match outcomes distinguish values and errors',()=>{
+ const read=(source:any)=>{const values:unknown[]=[],errors:string[]=[];let completed=false;source.subscribe({next:(v:unknown)=>values.push(v),error:(e:Error)=>errors.push(e.name),complete:()=>completed=true});return {values,errors,completed}};
+ const ok=(v:unknown)=>({values:[v],errors:[],completed:true});
+ const fail=(name:string)=>({values:[],errors:[name],completed:false});
+ for(const source of [EMPTY,of(1,3)]){
+  assert.deepEqual(read(source.pipe(find(()=>false))),ok(undefined));
+  assert.deepEqual(read(source.pipe(findIndex(()=>false))),ok(-1));
+  assert.deepEqual(read(source.pipe(last(()=>false))),fail('EmptyError'));
+  assert.deepEqual(read(source.pipe(last(()=>false,'fallback'))),ok('fallback'));
+ }
+ assert.deepEqual(read(EMPTY.pipe(last(null,undefined))),ok(undefined));
+ assert.deepEqual(read(EMPTY.pipe(single())),fail('EmptyError'));
+ assert.deepEqual(read(of(1,3).pipe(single(()=>false))),fail('NotFoundError'));
+ assert.deepEqual(read(of(1,1).pipe(single())),fail('SequenceError'));
+ assert.deepEqual(read(of(1,2,3).pipe(single(v=>v===2))),ok(2));
+ assert.deepEqual(read(of(undefined).pipe(single())),ok(undefined));
+ assert.deepEqual(read(EMPTY.pipe(isEmpty())),ok(true));
+ for(const v of [undefined,null,false,0,[]])assert.deepEqual(read(of(v).pipe(isEmpty())),ok(false));
+ assert.deepEqual(read(of(undefined).pipe(find(()=>true))),ok(undefined));
+});
+test('OP-05 predicate receives source positions and state is per connection',()=>{
+ const source=of(9,8,7),seen:number[]=[],values:number[]=[];
+ const out=source.pipe(findIndex((v,i,s)=>{assert.equal(s,source);seen.push(i);return v===8}));
+ out.subscribe(v=>values.push(v));out.subscribe(v=>values.push(v));
+ assert.deepEqual(seen,[0,1,0,1]);assert.deepEqual(values,[1,1]);
+ const indices:number[]=[];source.pipe(last((v,i,s)=>{assert.equal(s,source);indices.push(i);return true})).subscribe();
+ assert.deepEqual(indices,[0,1,2]);
+});
+test('OP-05 unique success waits for completion and ignores nonmatches',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const source=cold('-a-b-c-|',{a:1,b:2,c:3});
+  expectObservable(source.pipe(single(v=>v===2))).toBe('-------(b|)',{b:2});
+  expectSubscriptions(source.subscriptions).toBe('^------!');
+ });
+});
+test('OP-05 absence is not inferred from silence or unsubscription',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold<number>('----------'),b=cold('-a--------',{a:1}),c=cold('-a--------',{a:1});
+  expectObservable(a.pipe(isEmpty()),'-----!').toBe('------');
+  expectObservable(b.pipe(last()),'-----!').toBe('------');
+  expectObservable(c.pipe(single()),'-----!').toBe('------');
+  expectSubscriptions(a.subscriptions).toBe('^----!');expectSubscriptions(b.subscriptions).toBe('^----!');expectSubscriptions(c.subscriptions).toBe('^----!');
+  expectObservable(NEVER.pipe(find(()=>true)),'-----!').toBe('------');
+  expectObservable(NEVER.pipe(findIndex(()=>true)),'-----!').toBe('------');
+ });
+});
+test('OP-05 source and predicate failures never become absence or success',()=>{
+ const failure=new Error('source failed'),predicateError=new Error('predicate failed');
+ const operators=[find(()=>false),findIndex(()=>false),last(null,'fallback'),single(),isEmpty()];
+ for(const op of operators){const values:unknown[]=[],errors:unknown[]=[];throwError(()=>failure).pipe(op).subscribe({next:v=>values.push(v),error:e=>errors.push(e)});assert.deepEqual(values,[]);assert.deepEqual(errors,[failure]);}
+ for(const op of [find,findIndex,last,single]){const errors:unknown[]=[];of(1).pipe(op(()=>{throw predicateError})).subscribe({error:e=>errors.push(e)});assert.deepEqual(errors,[predicateError]);}
+ const s=new Subject<number>(),seen:unknown[]=[];s.pipe(last()).subscribe({next:v=>seen.push(v),error:e=>seen.push(e)});s.next(1);s.error(failure);assert.deepEqual(seen,[failure]);
+});
+test('OP-05 early decision stops synchronous predicate work',()=>{
+ let calls=0;const values:unknown[]=[];
+ of(1,2,3,4).pipe(find(v=>{calls++;return v===2})).subscribe(v=>values.push(v));
+ assert.equal(calls,2);assert.deepEqual(values,[2]);
+ calls=0;let error:unknown;of(1,2,3,4).pipe(single(v=>{calls++;return v%2===0||v===1})).subscribe({error:e=>error=e});
+ assert.equal(calls,2);assert.ok(error instanceof SequenceError);
 });
