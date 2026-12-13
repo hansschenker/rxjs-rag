@@ -1627,7 +1627,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.combineLatest",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "concat",
@@ -1636,7 +1636,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.concat",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "merge",
@@ -1645,7 +1645,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.merge",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "race",
@@ -1654,7 +1654,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.race",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "zip",
@@ -1663,17 +1663,26 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.zip",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 111,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "24 suites passed in authoring JavaScript runtime; native Node CI pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "catalogConsistency": "pending",
-          "scope": "Default variadic behavior and qualified optional parameters; distinct root bindings and zip array-overload characterization."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "catalogConsistency": "108 cards and index reproduced from exact pinned JSON and facets; regenerated tree equals 71c02f05349bad2a907aa396ccd29c1d14c5e56f",
+          "scope": "Default variadic behavior and qualified optional parameters; distinct root bindings and zip array-overload characterization.",
+          "retrievalSuitesPassed": 24,
+          "runtimeTestsPassed": 261,
+          "newRuntimeTests": 13,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49117049029",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/f8652a2291bce20e2d6abe54f79bc50f452e8694",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49117124719",
+          "catalogBuild": "passed",
+          "pagesDeployment": "Configure Pages failed; deployment skipped."
         }
       },
       {
@@ -1714,10 +1723,10 @@
     ],
     "progress": {
       "reviewedNames": 111,
-      "verifiedNames": 105,
+      "verifiedNames": 110,
       "remainingNames": 3,
       "nextScheduledSession": "OP-22",
-      "verificationGate": "OP-21 source-reviewed; runtime and catalog verification pending."
+      "verificationGate": "OP-21 native CI, catalog navigation/build and deterministic full catalog tree equality passed. Pages deployment blocked; prior known sequenceEqual and timeout diagnostic limitations retained. OP-22 next."
     }
   },
   "sourceTrack": {
