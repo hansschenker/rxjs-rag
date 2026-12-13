@@ -1546,5 +1546,31 @@
     "verified": "Scoped claims tested, provenance and results recorded",
     "blocked": "Unresolved upstream or verification dependency; not counted as finished"
   },
-  "progressRule": "Calculate coverage from actual reviewed or verified name-to-RKU/alias mappings. Do not count the planned cumulative values as completed. Verified coverage is a separate metric; aliases need resolution and evidence rather than a second canonical RKU."
+  "progressRule": "Calculate coverage from actual reviewed or verified name-to-RKU/alias mappings. Do not count the planned cumulative values as completed. Verified coverage is a separate metric; aliases need resolution and evidence rather than a second canonical RKU.",
+  "completionModel": {
+    "date": "2026-12-13",
+    "dimensionRegistryVersion": "0.8.0",
+    "reviewedRecords": 36,
+    "dimensions": [
+      "completion.origin",
+      "completion.condition",
+      "completion.action",
+      "completion.knowledge"
+    ],
+    "report": "docs/reactive-completion-model.md",
+    "canonicalCommit": "63fd1164a5f667149313129f25e3b165aa15601a",
+    "canonicalBlob": "cd5ee97f42a9f2b9ca428286ebdb28121eed606c",
+    "verification": {
+      "retrievalSuitesPassed": 8,
+      "runtimeTestsPassed": 57,
+      "newRuntimeTests": 4,
+      "typecheck": "passed (source tsconfig)",
+      "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49071220386",
+      "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/01ff7bce63bb5f034ddc50d2dde3b2d1f2fd6a5c",
+      "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49071259945",
+      "catalogBuild": "passed",
+      "pagesDeployment": "Pages deployment blocked by the existing unconfigured Pages site (Configure Pages returned Not Found)."
+    },
+    "nextSession": "OP-07"
+  }
 }
