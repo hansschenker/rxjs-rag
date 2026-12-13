@@ -526,7 +526,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.defaultIfEmpty",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "throwIfEmpty",
@@ -536,7 +536,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.throwIfEmpty",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "startWith",
@@ -546,7 +546,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.startWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "endWith",
@@ -556,7 +556,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.endWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "timeout",
@@ -566,15 +566,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.timeout",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 41,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 9,
+          "runtimeTestsPassed": 67,
+          "newRuntimeTests": 10,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49071806145",
+          "followupOn": "2026-12-13",
+          "scope": "Scoped unscheduled boundary operators and positive deadline variants; timeout diagnostic lastValue cleared before report reproduced for default error and fallback; prior sequenceEqual characterization unchanged.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/af7bb1f9f9a08d0a9127be8c71e366168c6a5e55",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49071854817",
+          "pagesDeployment": "blocked: Pages site not configured"
         }
       },
       {
