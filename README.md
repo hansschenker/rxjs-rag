@@ -156,7 +156,7 @@ OP-14 adds auditTime, sample, sampleTime, delay and delayWhen. Registry 0.16.0 d
 
 ## Validation and coverage
 
-**OP-14 (2026-12-13):** 17 retrieval suites passed in authoring JavaScript; native CI and catalog synchronization pending. 76 reviewed RKUs, 38 names remain.
+**OP-14 follow-up (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49089794589) passed on the first run: 17/17 retrieval suites, 162/162 native RxJS tests (14 new OP-14 tests) and source TypeScript check. [76 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/3aa04d68b116076c4b595acd606e711d7112e6c2) pin canonical JSON blob a7fd09c380efdf1d1b2ac4e7facc13445116b485; exact renderer output verified against all 77 committed Markdown blobs. [Catalog navigation/build](https://github.com/hansschenker/rxjs-rku/actions/runs/49089850823) passed. Pages deployment blocked: Configure Pages returned Not Found. 76 reviewed RKUs, 38 names remain.
 
 **OP-13 follow-up (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49087785182) passed on the first run: 16/16 retrieval suites, 148/148 native RxJS tests (14 new OP-13 tests), and TypeScript source check. Verified quiet-boundary renewal, selected versus fixed scheduled controls, all four throttle flag combinations, audit versus trailing-throttle rearming, control completion without release, pending-value completion and teardown. [71 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/2f5563d84b76ea7a2d51b4f0eaa2ccd616183b04) pin canonical JSON blob baca86bc77d74ee68abc718284d65ed22792f2bc; [catalog navigation and production build](https://github.com/hansschenker/rxjs-rku/actions/runs/49087859819) passed. Pages deployment blocked: Configure Pages returned Not Found.
 
@@ -201,7 +201,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **76/114 reviewed; OP-14 native CI and catalog verification pending; prior limitations retained.** There are 38 remaining names, with OP-15 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **76/114 reviewed; OP-14 native CI and catalog build passed; prior limitations retained.** There are 38 remaining names, with OP-15 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 

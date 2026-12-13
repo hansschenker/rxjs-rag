@@ -1093,7 +1093,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.auditTime",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "sample",
@@ -1103,7 +1103,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.sample",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "sampleTime",
@@ -1113,7 +1113,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.sampleTime",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "delay",
@@ -1123,7 +1123,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.delay",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "delayWhen",
@@ -1133,18 +1133,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.delayWhen",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 76,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "passed in authoring JavaScript",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
           "retrievalSuitesPassed": 17,
           "newRuntimeTests": 14,
-          "scope": "Ordinary non-reentrant, pinned 7.8.2, finite positive scheduled periods/durations plus Date and negative delay characterization, selected controls including EMPTY and NEVER."
+          "scope": "Ordinary non-reentrant, pinned 7.8.2, finite positive scheduled periods/durations plus Date and negative delay characterization, selected controls including EMPTY and NEVER.",
+          "runtimeTestsPassed": 162,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49089794589",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/3aa04d68b116076c4b595acd606e711d7112e6c2",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49089850823",
+          "pagesDeployment": "Pages deployment blocked: Configure Pages returned Not Found."
         }
       },
       {
@@ -1522,10 +1529,10 @@
     ],
     "progress": {
       "reviewedNames": 76,
-      "verifiedNames": 70,
+      "verifiedNames": 75,
       "remainingNames": 38,
       "nextScheduledSession": "OP-15",
-      "verificationGate": "OP-14 source reviewed and retrieval checked; native CI and catalog synchronization pending. Resolve verification before OP-15."
+      "verificationGate": "OP-14 native CI passed; synchronized catalog and site build passed. Pages deployment blocked: Configure Pages returned Not Found. Prior scoped limitations retained."
     }
   },
   "sourceTrack": {
