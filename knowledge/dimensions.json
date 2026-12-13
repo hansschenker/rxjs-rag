@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.10.0",
-  "scope": "Provisional versioned registry for forty-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness.",
+  "schemaVersion": "0.11.0",
+  "scope": "Provisional versioned registry for fifty-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -31,7 +31,12 @@
         "per-source-next-or-empty-default",
         "prefix-then-source-next",
         "source-next-then-suffix",
-        "per-inner-next-after-all-ready"
+        "per-inner-next-after-all-ready",
+        "per-input-next-after-all-ready",
+        "per-primary-next-after-auxiliaries-ready",
+        "per-ready-tuple",
+        "per-input-next",
+        "per-active-input-next"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -45,7 +50,8 @@
         "source-and-notifier",
         "two-input-next-and-complete",
         "subscription-and-source-notifications",
-        "source-notifications-and-deadline"
+        "source-notifications-and-deadline",
+        "multiple-input-notifications"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -89,7 +95,11 @@
         "unique-match-or-contract-error",
         "first-next-or-source-completion",
         "source-or-empty-error",
-        "source-and-suffix-drained"
+        "source-and-suffix-drained",
+        "all-inputs-complete",
+        "primary-source-completion",
+        "completed-input-queue-exhausted",
+        "all-sequential-inputs-drained"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -141,7 +151,10 @@
         "prepend-values",
         "append-values",
         "enforce-deadline",
-        "combine-latest-inner-values"
+        "combine-latest-inner-values",
+        "combine-latest-input-values",
+        "pair-positional-input-values",
+        "forward-input-values"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -196,7 +209,12 @@
         "deadline-handle-and-seen-count",
         "active-count-and-input-queue",
         "active-inner-and-outer-flag",
-        "collected-inputs-and-latest-values"
+        "collected-inputs-and-latest-values",
+        "latest-slots-and-readiness",
+        "auxiliary-latest-slots-and-readiness",
+        "per-input-fifo-and-completion-flags",
+        "active-input-count",
+        "sequential-input-queue"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -331,7 +349,8 @@
         "data-source",
         "data-and-control",
         "multiple-data-sources",
-        "data-and-introduced-sequence"
+        "data-and-introduced-sequence",
+        "primary-and-auxiliary-data-sources"
       ],
       "meaning": "Role of the connection(s) supplying incoming complete events in the reviewed scope. data-and-control explicitly distinguishes relevant data completion and ignored control completion in these profiles. Multiple origins are coupled cases, not interchangeable triggers. Future inner-only or control-only profiles may extend this vocabulary."
     },
@@ -348,7 +367,11 @@
         "source-completes-without-counterexample",
         "prefix-completes-then-source-completes",
         "source-completes-then-suffix-completes",
-        "outer-completes-then-all-inners-complete"
+        "outer-completes-then-all-inners-complete",
+        "each-input-completion-check-all",
+        "primary-completes-auxiliary-completion-ignored",
+        "input-completion-and-buffer-exhaustion",
+        "active-input-completes-advance-until-drained"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -380,7 +403,12 @@
         "connect-source-then-propagate",
         "connect-suffix-then-complete",
         "cancel-deadline-and-propagate",
-        "connect-collected-inputs-and-check-all-complete"
+        "connect-collected-inputs-and-check-all-complete",
+        "retain-latest-and-check-all-complete",
+        "retain-auxiliary-latest-or-close-on-primary",
+        "mark-completed-and-check-queue-exhaustion",
+        "decrement-active-and-check-all-complete",
+        "connect-next-input-or-complete"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -405,7 +433,11 @@
         "prefix-drained-or-data-ended",
         "data-ended-or-suffix-drained",
         "source-ended-before-deadline",
-        "inner-set-final-or-all-inners-ended"
+        "inner-set-final-or-all-inners-ended",
+        "input-ended-or-all-inputs-ended",
+        "primary-ended-or-auxiliary-ended",
+        "no-further-complete-tuple-when-exhausted",
+        "current-input-ended-or-all-drained"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -483,9 +515,59 @@
         "not-classified",
         "notApplicable",
         "per-inner-next-no-global-barrier",
-        "all-inners-have-first-value"
+        "all-inners-have-first-value",
+        "all-inputs-have-first-value",
+        "all-auxiliaries-have-first-value",
+        "all-input-queues-nonempty",
+        "no-global-barrier"
       ],
       "meaning": "Requirement before downstream value emission. Flattening forwards each admitted inner next without a global readiness barrier. Latest-value combination requires each participating inner to supply at least one next; empty completion can make readiness impossible, without necessarily ending the output in RxJS 7.8.2."
+    },
+    "coordination.triggerPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "any-input-next-after-readiness",
+        "primary-next-after-readiness",
+        "next-completes-positional-tuple",
+        "any-connected-input-next",
+        "active-input-next",
+        "any-admitted-inner-next"
+      ],
+      "meaning": "Which observed next may cause downstream next, conditional on readiness. Auxiliary updates alone do not trigger withLatestFrom. Positional pairing consumes queued values; latest sampling reuses them."
+    },
+    "coordination.valueRetention": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "latest-per-input",
+        "latest-per-auxiliary",
+        "fifo-per-input",
+        "no-payload-buffer"
+      ],
+      "meaning": "Payload retention for coordination, not total heap usage or input-description queues. Latest slots overwrite; FIFO queues retain unmatched values; forwarding does not retain payload history. Source implementations can retain additional values."
+    },
+    "coordination.subscriptionPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "source-first-overlap-allowed",
+        "auxiliaries-first-then-primary",
+        "source-first-sequential",
+        "after-outer-completion-in-collection-order",
+        "dynamic-admission"
+      ],
+      "meaning": "Order and temporal relationship of input connections. Source-first overlap allowed means connection attempts in declared order without waiting for normal completion; synchronous sources may finish before the next connects. It does not imply simultaneous starts or a guarantee of no later subscription attempt after synchronous failure. See scope qualifications."
+    },
+    "coordination.inputSetPolicy": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "fixed-source-plus-arguments",
+        "collect-until-outer-completion",
+        "arrivals-over-time"
+      ],
+      "meaning": "How the group of potential input connections is established. Fixed inputs are declared before subscription; higher-order All collection establishes a fixed group only at outer completion; dynamic admission receives new inputs during execution."
     }
   }
 }

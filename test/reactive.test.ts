@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1018,4 +1018,140 @@ test('OP-08 combineLatestAll synchronous subscription order, projection and inne
  of(of(1),of(2)).pipe(combineLatestAll(()=>{throw failure})).subscribe({error:e=>errors.push(e)});
  let closed=0;of(NEVER.pipe(finalize(()=>closed++)),throwError(()=>failure)).pipe(combineLatestAll()).subscribe({error:e=>errors.push(e)});
  assert.deepEqual(errors,[failure,failure]);assert.equal(closed,1);
+});
+
+test('OP-09 five fixed coordination policies share a virtual time scale',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const p={p:['a','x'],q:['b','x'],r:['b','y']};
+  const cases=[
+   [combineLatestWith,'---p-q-r----|',p,'^---------!','^-----------!'],
+   [withLatestFrom,'-----q----|',p,'^---------!','^---------!'],
+   [zipWith,'---p---r--|',p,'^---------!','^---------!'],
+   [mergeWith,'-a-x-b-y----|',undefined,'^---------!','^-----------!'],
+   [concatWith,'-a---b-------x---y----|',undefined,'^---------!','----------^-----------!']
+  ];
+  for(const [op,expected,values,aSub,bSub] of cases){
+   const a=cold('-a---b----|'),b=cold('---x---y----|');
+   expectObservable(a.pipe(op(b))).toBe(expected,values);
+   expectSubscriptions(a.subscriptions).toBe(aSub);expectSubscriptions(b.subscriptions).toBe(bSub);
+  }
+ });
+});
+test('OP-09 latest combination trigger ownership, readiness and fresh tuples',()=>{
+ const a=new Subject<number>(),b=new Subject<number>(),symmetric:number[][]=[],primary:number[][]=[];
+ a.pipe(combineLatestWith(b)).subscribe(v=>symmetric.push(v));
+ a.pipe(withLatestFrom(b)).subscribe(v=>primary.push(v));
+ a.next(1);a.next(2);assert.deepEqual(symmetric,[]);assert.deepEqual(primary,[]);
+ b.next(10);b.next(20);assert.deepEqual(symmetric,[[2,10],[2,20]]);assert.deepEqual(primary,[]);
+ a.next(3);b.next(30);a.next(4);
+ assert.deepEqual(symmetric,[[2,10],[2,20],[3,20],[3,30],[4,30]]);
+ assert.deepEqual(primary,[[3,20],[4,30]]);
+ assert.notEqual(symmetric[0],symmetric[1]);assert.notEqual(primary[0],primary[1]);
+ a.complete();b.complete();
+});
+test('OP-09 completed latest value remains usable; primary termination owns withLatestFrom',()=>{
+ const a=new Subject<number>(),b=new Subject<number>(),values:number[][]=[],done:string[]=[];
+ a.pipe(combineLatestWith(b)).subscribe({next:v=>values.push(v),complete:()=>done.push('all')});
+ a.pipe(withLatestFrom(b)).subscribe({next:v=>values.push(v),complete:()=>done.push('primary')});
+ b.next(9);b.complete();a.next(1);a.next(2);
+ assert.deepEqual(values,[[1,9],[1,9],[2,9],[2,9]]);assert.deepEqual(done,[]);
+ a.complete();assert.deepEqual(done,['all','primary']);
+ const c=new Subject<number>(),d=new Subject<number>(),latest:number[][]=[],ended:string[]=[];
+ c.pipe(combineLatestWith(d)).subscribe({next:v=>latest.push(v),complete:()=>ended.push('all')});
+ c.pipe(withLatestFrom(d)).subscribe({complete:()=>ended.push('primary')});
+ c.next(5);c.complete();assert.deepEqual(ended,['primary']);d.next(6);d.complete();
+ assert.deepEqual(latest,[[5,6]]);assert.deepEqual(ended,['primary','all']);
+});
+test('OP-09 zip drains a completed input buffer and then cancels the remaining peer',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('-a-b-|'),b=cold('----x---y---z-|');
+  expectObservable(a.pipe(zipWith(b))).toBe('----p---(q|)',{p:['a','x'],q:['b','y']});
+  expectSubscriptions(a.subscriptions).toBe('^----!');
+  expectSubscriptions(b.subscriptions).toBe('^-------!');
+  const c=cold('-a-b-|'),d=cold('----x---y---z-|');
+  expectObservable(c.pipe(combineLatestWith(d))).toBe('----p---q---r-|',{p:['b','x'],q:['b','y'],r:['b','z']});
+  expectSubscriptions(d.subscriptions).toBe('^-------------!');
+ });
+});
+test('OP-09 zip pairs by position across three inputs and never reuses a consumed value',()=>{
+ const values:unknown[]=[];
+ of(1,2,3).pipe(zipWith([10,20],of('a','b','c'))).subscribe(v=>values.push(v));
+ assert.deepEqual(values,[[1,10,'a'],[2,20,'b']]);
+});
+test('OP-09 empty and never reveal different readiness and completion policies',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('----------'),b=cold('----------'),c=cold('----------'),d=cold('----------');
+  expectObservable(EMPTY.pipe(combineLatestWith(a)),'-----!').toBe('------');expectSubscriptions(a.subscriptions).toBe('^----!');
+  expectObservable(b.pipe(withLatestFrom(EMPTY)),'-----!').toBe('------');expectSubscriptions(b.subscriptions).toBe('^----!');
+  expectObservable(c.pipe(zipWith(EMPTY))).toBe('|');expectSubscriptions(c.subscriptions).toBe('(^!)');
+  expectObservable(EMPTY.pipe(mergeWith(d)),'-----!').toBe('------');expectSubscriptions(d.subscriptions).toBe('^----!');
+  const e=cold('--|'),f=cold('----------');
+  expectObservable(e.pipe(withLatestFrom(f))).toBe('--|');expectSubscriptions(f.subscriptions).toBe('^-!');
+ });
+});
+test('OP-09 synchronous connection order is source-first or auxiliary-first, not atomic',()=>{
+ const trace=(op:any)=>{
+  const events:string[]=[],make=(name:string,values:number[])=>defer(()=>{events.push('connect:'+name);return of(...values).pipe(tap(v=>events.push(name+':'+v)))});
+  const a=make('a',[1,2]),b=make('b',[10,20]),values:unknown[]=[];
+  a.pipe(op(b)).subscribe(v=>values.push(v));return {events,values};
+ };
+ assert.deepEqual(trace(combineLatestWith),{events:['connect:a','a:1','a:2','connect:b','b:10','b:20'],values:[[2,10],[2,20]]});
+ assert.deepEqual(trace(withLatestFrom),{events:['connect:b','b:10','b:20','connect:a','a:1','a:2'],values:[[1,20],[2,20]]});
+ assert.deepEqual(trace(mergeWith).values,[1,2,10,20]);
+ assert.deepEqual(trace(concatWith).values,[1,2,10,20]);
+});
+test('OP-09 concat advances only on normal completion and loses preconnection live values',()=>{
+ const a=new Subject<number>(),b=new Subject<number>(),values:number[]=[],events:string[]=[];
+ const sub=a.pipe(concatWith(defer(()=>{events.push('connect:b');return b}))).subscribe({next:v=>values.push(v),complete:()=>events.push('done')});
+ b.next(90);a.next(1);assert.deepEqual(events,[]);a.complete();assert.deepEqual(events,['connect:b']);b.next(2);b.complete();
+ assert.deepEqual(values,[1,2]);assert.deepEqual(events,['connect:b','done']);assert.equal(sub.closed,true);
+ let connected=0;const next=defer(()=>{connected++;return of(2)}),failure=new Error('first failed');
+ throwError(()=>failure).pipe(concatWith(next)).subscribe({error:e=>assert.equal(e,failure)});
+ const cancel=NEVER.pipe(concatWith(next)).subscribe();cancel.unsubscribe();assert.equal(connected,0);
+});
+test('OP-09 error and cancellation release all owned active connections',()=>{
+ const failure=new Error('input failed');
+ for(const op of [combineLatestWith,withLatestFrom,zipWith,mergeWith]){
+  for(const mode of ['primary','auxiliary','cancel']){
+   const a=new Subject<number>(),b=new Subject<number>(),closed:string[]=[],errors:unknown[]=[];
+   const sub=a.pipe(finalize(()=>closed.push('a')),op(b.pipe(finalize(()=>closed.push('b'))))).subscribe({error:e=>errors.push(e)});
+   if(mode==='primary')a.error(failure);else if(mode==='auxiliary')b.error(failure);else sub.unsubscribe();
+   assert.deepEqual(closed.sort(),['a','b']);assert.deepEqual(errors,mode==='cancel'?[]:[failure]);assert.equal(sub.closed,true);
+  }
+ }
+ const error=new Error('projection');const errors:unknown[]=[];
+ of(1).pipe(withLatestFrom(of(2),()=>{throw error})).subscribe({error:e=>errors.push(e)});
+ assert.deepEqual(errors,[error]);
+});
+test('OP-09 closed-output subscription attempts differ across coordination operators',()=>{
+ const failure=new Error('sync failure');
+ const trace=(op:any,auxiliaryFirst=false)=>{
+  const events:string[]=[],bad=throwError(()=>failure),other=defer(()=>{events.push('later-connect');return of(1)}),errors:unknown[]=[];
+  const source=auxiliaryFirst?other:bad,aux=auxiliaryFirst?bad:other;
+  source.pipe(op(aux)).subscribe({error:e=>errors.push(e)});assert.deepEqual(errors,[failure]);return events;
+ };
+ assert.deepEqual(trace(combineLatestWith),['later-connect']);
+ assert.deepEqual(trace(withLatestFrom,true),['later-connect']);
+ assert.deepEqual(trace(zipWith),[]);
+ assert.deepEqual(trace(mergeWith),[]);
+ assert.deepEqual(trace(concatWith),[]);
+});
+test('OP-09 zero additional inputs characterize tuple, forwarding and no-ready variants',()=>{
+ const read=(source:any)=>{const values:unknown[]=[];let complete=false;source.subscribe({next:v=>values.push(v),complete:()=>complete=true});return {values,complete}};
+ const source=of(1,2);
+ assert.deepEqual(read(source.pipe(combineLatestWith())),{values:[[1],[2]],complete:true});
+ assert.deepEqual(read(source.pipe(zipWith())),{values:[[1],[2]],complete:true});
+ assert.deepEqual(read(source.pipe(mergeWith())),{values:[1,2],complete:true});
+ assert.deepEqual(read(source.pipe(concatWith())),{values:[1,2],complete:true});
+ assert.deepEqual(read(source.pipe(withLatestFrom())),{values:[],complete:true});
+});
+test('OP-09 sole array argument parsing is different for combineLatestWith',()=>{
+ const values:unknown[]=[],errors:unknown[]=[];
+ of(7).pipe(combineLatestWith([1,2])).subscribe({next:v=>values.push(v),error:e=>errors.push(e)});
+ assert.deepEqual(values,[]);assert.equal(errors.length,1);assert.ok(errors[0] instanceof TypeError);
+ of(7).pipe(combineLatestWith([])).subscribe(v=>values.push(v));
+ of(7).pipe(combineLatestWith(from([1,2]))).subscribe(v=>values.push(v));
+ of(7).pipe(withLatestFrom([1,2])).subscribe(v=>values.push(v));
+ of(7).pipe(zipWith([1,2])).subscribe(v=>values.push(v));
+ assert.deepEqual(values,[[7],[7,1],[7,2],[7,2],[7,1]]);
 });

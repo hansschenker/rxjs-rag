@@ -311,7 +311,7 @@
       "declaredName": "combineLatestWith",
       "sourcePath": "src/internal/operators/combineLatestWith.ts",
       "declarationRef": "src/internal/operators/combineLatestWith.ts#combineLatestWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -361,7 +361,7 @@
       "declaredName": "concatWith",
       "sourcePath": "src/internal/operators/concatWith.ts",
       "declarationRef": "src/internal/operators/concatWith.ts#concatWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -741,7 +741,7 @@
       "declaredName": "mergeWith",
       "sourcePath": "src/internal/operators/mergeWith.ts",
       "declarationRef": "src/internal/operators/mergeWith.ts#mergeWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1291,7 +1291,7 @@
       "declaredName": "withLatestFrom",
       "sourcePath": "src/internal/operators/withLatestFrom.ts",
       "declarationRef": "src/internal/operators/withLatestFrom.ts#withLatestFrom",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1321,7 +1321,7 @@
       "declaredName": "zipWith",
       "sourcePath": "src/internal/operators/zipWith.ts",
       "declarationRef": "src/internal/operators/zipWith.ts#zipWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2351,7 +2351,7 @@
       "declaredName": "combineLatestWith",
       "sourcePath": "src/internal/operators/combineLatestWith.ts",
       "declarationRef": "src/internal/operators/combineLatestWith.ts#combineLatestWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2401,7 +2401,7 @@
       "declaredName": "concatWith",
       "sourcePath": "src/internal/operators/concatWith.ts",
       "declarationRef": "src/internal/operators/concatWith.ts#concatWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2931,7 +2931,7 @@
       "declaredName": "mergeWith",
       "sourcePath": "src/internal/operators/mergeWith.ts",
       "declarationRef": "src/internal/operators/mergeWith.ts#mergeWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3621,7 +3621,7 @@
       "declaredName": "withLatestFrom",
       "sourcePath": "src/internal/operators/withLatestFrom.ts",
       "declarationRef": "src/internal/operators/withLatestFrom.ts#withLatestFrom",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3651,7 +3651,7 @@
       "declaredName": "zipWith",
       "sourcePath": "src/internal/operators/zipWith.ts",
       "declarationRef": "src/internal/operators/zipWith.ts#zipWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     }
   ]

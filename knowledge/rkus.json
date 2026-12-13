@@ -3,7 +3,7 @@
     "id": "operator.mergeMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Default concurrent Infinity; no deprecated resultSelector",
     "template": {
@@ -130,10 +130,14 @@
         "higherOrder.inputForm": "outer-values-with-project",
         "higherOrder.activationPolicy": "on-arrival-default-unbounded",
         "higherOrder.pendingPolicy": "no-queue-default-unbounded",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "Default concurrency only for the vector. mergeMap(project, 1) is a valid serial realization. No source-order guarantee. Queues may grow at a finite cap. Completion profile (0.8.0): Outer completion stops new arrivals but does not cancel admitted work. Each normal inner completion releases its active slot; a finite concurrency cap can then admit queued outer values. Complete only after outer completion, no active inner and no queued work. Default unlimited concurrency has no capacity-induced queue. Higher-order profile (0.10.0): project is invoked at admission; finite capacity queues outer values and defers project; unlimited is the default vector.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -196,7 +200,7 @@
     "id": "operator.switchMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -329,10 +333,14 @@
         "higherOrder.inputForm": "outer-values-with-project",
         "higherOrder.activationPolicy": "replace-active-on-arrival",
         "higherOrder.pendingPolicy": "supersede-no-queue",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect. Completion profile (0.8.0): Outer completion waits for the current active inner, if any. Normal completion of that inner clears the active reference and permits output completion when outer is complete. Supersession is unsubscription, not inner completion; it does not establish successful finality of the replaced work. Higher-order profile (0.10.0): project is invoked at admission; the previous inner is unsubscribed before invoking project.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -395,7 +403,7 @@
     "id": "operator.concatMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -527,10 +535,14 @@
         "higherOrder.inputForm": "outer-values-with-project",
         "higherOrder.activationPolicy": "when-capacity-available",
         "higherOrder.pendingPolicy": "fifo-outer-values",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "Queue may grow without bound. A never-completing inner blocks subsequent work; an unhandled error terminates execution. Completion profile (0.8.0): Inner completion enables the next queued projection/connection. Outer completion stops new work but does not discard the queue. Complete only when outer is complete and admitted work, including the queue, has drained. Higher-order profile (0.10.0): project is invoked at admission; the queue retains outer values, not precomputed inner descriptions.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -593,7 +605,7 @@
     "id": "operator.exhaustMap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard project form; no deprecated resultSelector",
     "template": {
@@ -720,10 +732,14 @@
         "higherOrder.inputForm": "outer-values-with-project",
         "higherOrder.activationPolicy": "on-arrival-when-idle",
         "higherOrder.pendingPolicy": "discard-busy",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "Discarded outer values never invoke project. An inner that never completes prevents further acceptance. The existing fingerprint wording about transforming every incoming value must be read with this qualification. Completion profile (0.8.0): Normal completion of the accepted inner reopens admission while outer remains active; if outer has completed, the last inner completion permits output completion. Busy arrivals were discarded, not queued. Higher-order profile (0.10.0): project is invoked at admission; ignored busy values never invoke project.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -786,7 +802,7 @@
     "id": "operator.scan",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -935,10 +951,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Does not emit the seed on its own; empty source emits no values. Accumulation state is per subscription; sharing/replay must be explicit, e.g. shareReplay when appropriate. Completion profile (0.8.0): Forward normal completion without emitting a final state or seed. Accumulated states were already emitted on next.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -979,7 +999,7 @@
     "id": "operator.reduce",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Optional seed, with empty-source qualification",
     "template": {
@@ -1117,10 +1137,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "No final value is delivered if source never completes or errors; unseeded empty source completes silently. Use a seed if empty input must yield an aggregate. Completion profile (0.8.0): Normal completion releases accumulated state if initialized. Seeded empty input emits the seed; unseeded empty input completes without next. Error/cancellation do not release the aggregate.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -1161,7 +1185,7 @@
     "id": "operator.map",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
     "template": {
@@ -1274,10 +1298,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced. Completion profile (0.8.0): Forward normal completion; no extra projection or result is triggered.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -1336,7 +1364,7 @@
     "id": "operator.filter",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
     "template": {
@@ -1449,10 +1477,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value. Completion profile (0.8.0): Forward normal completion; no extra predicate evaluation or value is triggered.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -1511,7 +1543,7 @@
     "id": "operator.tap",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Non-null next handler or observer; lifecycle behavior qualified by configured hooks and successful hook execution; no-handler identity variant noted separately.",
     "template": {
@@ -1625,10 +1657,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "The internal isUnsub flag distinguishes terminal notifications at this operator from early teardown. No-handler tap is identity and has no such state. User hooks may mutate or throw; notification-path exceptions may replace the outgoing error. A subscribe hook can throw before hooks are installed; a throwing unsubscribe hook can prevent the following finalize hook. No waiting for async hook returns or implicit sharing. Completion profile (0.8.0): Run the configured complete hook, if present, before forwarding completion. A throwing hook can turn completion into error. The finalize hook concerns teardown, not exclusively completion.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -1687,7 +1723,7 @@
     "id": "operator.ignoreElements",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Unparameterized next suppression; source still executes.",
     "template": {
@@ -1799,10 +1835,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "No retained control state beyond subscription plumbing. Empty completes; never remains open; error propagates. Suppressing notifications does not suppress the source's own effects. Completion profile (0.8.0): Forward the terminal notification despite suppressing all next notifications. Completion is not converted into a value.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -1861,7 +1901,7 @@
     "id": "operator.finalize",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "One successfully registered cleanup callback per subscription; normal teardown callback, with throwing teardown caveat.",
     "template": {
@@ -1974,10 +2014,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "No additional retained control/accumulator state under registry definition; callback registration is subscription plumbing. Placement relative to share/retry determines ownership and repetition. Teardown callback errors are not ordinary downstream error notifications. No await of returned promises. Completion profile (0.8.0): Normal completion is forwarded and causes teardown. Cleanup is registered on teardown and also runs after error or unsubscribe; it is not a completion-only action.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -2037,7 +2081,7 @@
     "id": "operator.take",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2148,10 +2192,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing. Completion profile (0.8.0): If source completes before the count boundary, complete without filling the missing count. Reaching the count may complete output earlier; nonpositive count skips source connection.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -2243,7 +2291,7 @@
     "id": "operator.takeLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
     "template": {
@@ -2354,10 +2402,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription. Completion profile (0.8.0): Completion establishes the final suffix; emit the retained values in order then complete. Empty input has no suffix values. Nonpositive count skips source connection; error/cancellation do not flush.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -2438,7 +2490,7 @@
     "id": "operator.takeUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
     "template": {
@@ -2550,10 +2602,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected. Completion profile (0.8.0): Source completion completes output and releases an active notifier. A notifier's completion without next does not terminate the data source. Notifier next is the separate stop event.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -2634,7 +2690,7 @@
     "id": "operator.takeWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Default exclusive boundary, inclusive=false; inclusive=true separately documented; ordinary non-reentrant delivery.",
     "template": {
@@ -2745,10 +2801,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Vector exclusive default, ordinary non-reentrant delivery. Index resets per connection; inclusive=true forwards first failing value before completing, and boundary callbacks can reenter before completion. Type narrowing only for supported exclusive type-guard/Boolean overloads. Completion profile (0.8.0): If source completes before predicate failure, forward completion; no additional boundary value. Predicate failure can terminate earlier, with optional inclusive boundary behavior.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -2840,7 +2900,7 @@
     "id": "operator.first",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Optional predicate, no default argument; explicit default variant separately documented.",
     "template": {
@@ -2951,10 +3011,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "No-default vector. At most one value; if source completes with no match, EmptyError. Explicit default (even undefined) replaces that absence error only on normal completion. Predicate may narrow static type; source/predicate errors still propagate. Implemented via optional filter, take(1), and empty policy. Completion profile (0.8.0): If still active, completion establishes no eligible value was found. No-default profile signals EmptyError. Explicit default, including undefined, replaces absence error with a value and completion. A first match already completes earlier.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -3046,7 +3110,7 @@
     "id": "operator.skip",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive count behavior separately documented.",
     "template": {
@@ -3157,10 +3221,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Finite positive integer N. Source index counts all values, per connection. N <= 0 passes every value and retains normal source lifetime; unlike take(0), it does not prevent source execution. No added scheduling or sharing. Completion profile (0.8.0): Forward normal completion even if the prefix count has not been exceeded; no extra value is produced.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -3263,7 +3331,7 @@
     "id": "operator.skipLast",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Finite positive integer N; nonpositive identity variant separately documented.",
     "template": {
@@ -3374,10 +3442,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "N later source next notifications are required for each emitted value; not a duration or scheduler. Can emit on a non-completing source after enough arrivals. At most N stored values plus index. No flush on completion, error or cancellation. N <= 0 identity. Completion profile (0.8.0): Normal completion establishes the buffered suffix to exclude. Complete without flushing; error and cancellation also discard retained values.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -3458,7 +3530,7 @@
     "id": "operator.skipUntil",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard notifier; ordinary event delivery; source and notifier lifecycle qualification for synchronous errors.",
     "template": {
@@ -3570,10 +3642,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "One data input plus control input. Notifier connects first and is released on first next before setting the gate open. Synchronous next opens before source connects. Synchronous notifier error closes output, but implementation still attempts source.subscribe with a closed child; do not promise source side effects are avoided. Reentrant notifier teardown events are outside ordinary opening trace. No new scheduling/sharing. Completion profile (0.8.0): Source completion ends output and releases an active notifier even if the gate never opened. Notifier completion without next leaves the gate closed; only its next opens it.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -3643,7 +3719,7 @@
     "id": "operator.skipWhile",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant predicate evaluation; supported Boolean and always-true type overloads qualified.",
     "template": {
@@ -3754,10 +3830,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Predicate is invoked only before and at first falsy result in ordinary delivery. Open flag set before downstream next; predicate-triggered reentrancy excluded. Index counts tested source values. Later values may violate predicate; no general narrowing to nonmatching type. Boolean/always-true overloads may infer never in specified cases. Completion profile (0.8.0): Forward completion whether or not the gate opened; no boundary predicate evaluation or extra result on complete.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -3838,7 +3918,7 @@
     "id": "operator.elementAt",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Finite nonnegative integer index; no-default vector; default variant and negative construction-time error separately documented.",
     "template": {
@@ -3949,10 +4029,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Finite nonnegative integer index, no default. At most one selected value; normal completion without index yields ArgumentOutOfRangeError. Explicit default including undefined replaces missing-position error only. Negative index throws synchronously at construction, not as downstream notification. Source failure propagates; non-completing source may wait forever. Completion profile (0.8.0): If still active, completion proves the specified position was not observed. No-default profile signals ArgumentOutOfRangeError; explicit default produces a value instead. A negative index throws at construction, independently of completion.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -4033,7 +4117,7 @@
     "id": "operator.distinct",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Default identity key and no flush in vector; optional key selector and flush variants qualified.",
     "template": {
@@ -4144,10 +4228,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "No-flush vector. Potentially unbounded number of distinct keys per connection. Optional flush introduces source/control events and resets history on next, not completion; source subscribes first, so synchronous source emissions may precede the flush subscription. Implementation may attempt flush subscription even after synchronous source termination with a closed child. Set membership is SameValueZero, not ===. Add key before forwarding. User selector may fail. No scheduler/sharing introduced. Completion profile (0.8.0): Forward source completion without a final value. Vector is the no-flush profile. If optional flush control is supplied, its completion without next neither clears keys nor completes the output.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -4217,7 +4305,7 @@
     "id": "operator.distinctUntilChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Default strict equality and identity key vector; custom comparator/key selector behavior qualified; ordinary callback evaluation and downstream reentrancy.",
     "template": {
@@ -4328,10 +4416,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Retains one last-emitted key/reference and first flag per connection; does not copy referenced objects. Default === differs from Set membership for NaN. Suppressed arrivals never replace comparison reference. Custom comparator can express directional policies, not only equality. Key selector runs on every next; comparator skipped for first. State updated before next. No implicit sharing/scheduling. Completion profile (0.8.0): Forward source completion without flushing the last emitted key or evaluating the comparator.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -4412,7 +4504,7 @@
     "id": "operator.distinctUntilKeyChanged",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Valid property lookup, default === in vector; custom property comparator and mutable reference behavior qualified.",
     "template": {
@@ -4523,10 +4615,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Retains full last-emitted value by reference plus first flag; property read from both objects at comparison time. Not identical to distinctUntilChanged(undefined, x => x[key]) for mutable objects/getters, because the latter caches selected keys. No general deep equality. Comparator/property errors propagate. No scheduler or sharing introduced. Completion profile (0.8.0): Forward source completion without another property comparison or last-value emission.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -4596,7 +4692,7 @@
     "id": "operator.pairwise",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Standard adjacent pairs, including repeated equal values and downstream reentrant next; values retained by reference.",
     "template": {
@@ -4707,10 +4803,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Stores one previous input/reference and presence flag; each successful output is a new two-element array containing original references. First value initializes, every later input forms an overlapping pair. Update previous before downstream next. Source error propagates; no scheduling or implicit sharing. Completion profile (0.8.0): Forward source completion without constructing a new pair from an unmatched last or first value.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -4802,7 +4902,7 @@
     "id": "operator.sequenceEqual",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant event delivery; default strict equality or symmetric comparator. Known unequal-length false positive in RxJS 7.8.2; asymmetric comparator and subscription ordering qualified.",
     "template": {
@@ -4914,10 +5014,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Two data inputs, no introduced scheduling/sharing. Two FIFO queues and completion flags; unbounded skew can retain unbounded values. Pair mismatch or a new value against a completed peer with an empty queue yields false. Both normal completions trigger the final decision, but only the earlier-completing peer's buffer is tested. Known RxJS 7.8.2 discrepancy: when both inputs complete, the handler tests only the other side's buffer. If the last-completing side has already buffered unmatched excess and the first-completing side's buffer is empty, output is true despite unequal lengths. CI reproduced this with source -a-b-c----| and compareTo -----a-|. This is not correct ordered-sequence equality. A pending non-completing input may never yield a result. Comparator receives arriving value first, buffered peer second, so asymmetry can make results timing-dependent. Source subscribes before compareTo; a closed child subscription may still be attempted after synchronous termination. Input/comparator errors propagate; downstream cancellation produces no Boolean. Ordinary non-reentrant scope. Completion profile (0.8.0): Each input completion marks that input closed. A subsequent next against an already completed peer with empty queue can establish false. At second completion 7.8.2 checks only the first-completing peer's queue; unequal lengths can incorrectly produce true. Completion is relevant evidence, not proof of equality; preserve comparison.lengthAgreement=known-false-positive.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -4999,7 +5103,7 @@
     "id": "operator.find",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value.",
     "template": {
@@ -5104,10 +5208,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Evaluate predicate(value,index,source) for each arriving value with zero-based index. Emit the first matching original value and complete immediately; if source completes without a match, emit undefined then complete. A matching undefined is indistinguishable from the absence sentinel in the output alone. Source/predicate failure propagates; cancellation emits no sentinel. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate (including Boolean), optional thisArg; no match sentinel may collide with a valid value. Completion profile (0.8.0): If still active, completion establishes no match; emit undefined and complete. A matching undefined is not distinguishable from absence by payload alone. An earlier match completes immediately.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -5199,7 +5307,7 @@
     "id": "operator.findIndex",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate and optional thisArg.",
     "template": {
@@ -5304,10 +5412,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Use the same createFind control algorithm as find. Count every source next from zero; predicate receives value, index and source. Emit the index of the first matching input and complete immediately. Normal completion without match emits -1 and completes. Source/predicate error propagates; cancellation produces no result. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; callable predicate and optional thisArg. Completion profile (0.8.0): If still active, completion establishes no match; emit -1 and complete. A matching index is emitted earlier; no result on error/cancellation.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -5377,7 +5489,7 @@
     "id": "operator.last",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified.",
     "template": {
@@ -5482,10 +5594,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Optionally filter by predicate(value,index,source), retaining only the latest eligible value via takeLast(1). No next before source completion. Emit retained candidate then complete, or on absence emit an explicitly supplied default (including undefined) and complete; without default signal EmptyError. Source/predicate failure propagates instead of flushing or substituting a default. A non-completing source cannot establish the final match. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no-default vector, explicit-default variant qualified. Completion profile (0.8.0): Completion establishes the final eligible candidate or its absence. No-default vector emits candidate if present or EmptyError otherwise. An explicit default replaces the absence error.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -5566,7 +5682,7 @@
     "id": "operator.single",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present.",
     "template": {
@@ -5671,10 +5787,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Track whether any source value arrived, whether an eligible value exists, and its value; optional predicate receives zero-based source index. First match is retained without emitting. Second match signals SequenceError immediately and closes the connection. On normal completion, one match emits and completes; zero input signals EmptyError, nonempty input with zero matches signals NotFoundError. Source/predicate failure propagates. Cancellation produces no result; noncompletion cannot confirm uniqueness. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; optional predicate, no default; exactly one match rather than exactly one input when predicate present. Completion profile (0.8.0): Completion can confirm exactly one qualifying candidate, emit it, and complete; empty input signals EmptyError, nonempty no-match input NotFoundError. A second match errors immediately, before completion.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -5755,7 +5875,7 @@
     "id": "operator.isEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection.",
     "template": {
@@ -5860,10 +5980,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Emit false and complete on the first source next, regardless of its payload (including false, null and undefined). Emit true and complete on normal source completion before any next. Source error propagates without Boolean; cancellation emits no Boolean. A source that neither emits nor completes remains undecided. No scheduling or implicit sharing is introduced; state belongs to each connection. Ordinary non-reentrant delivery; no predicate; emptiness is relative to observed connection. Completion profile (0.8.0): If still active, completion proves no next was observed and emits true. The first next would have emitted false and completed earlier regardless of payload.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -5944,7 +6068,7 @@
     "id": "operator.count",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation.",
     "template": {
@@ -6049,10 +6173,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Initialize a numeric accumulator to zero per subscription. For each source next, increment by one if no predicate is supplied or predicate(value,index) is truthy; otherwise keep the count. The index counts all source arrivals, not just matches. Emit the accumulated count on normal completion, including zero for empty input or no matches. Source/predicate failure propagates without a partial count; cancellation produces no result. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite sequence for terminal success; counts within Number safe integer range for exact integer interpretation. Completion profile (0.8.0): Normal completion releases the final count, including zero for empty input or no matches. No partial count on error/cancellation.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -6144,7 +6272,7 @@
     "id": "operator.min",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
     "template": {
@@ -6249,10 +6377,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate < incoming by JavaScript relational comparison, or if comparer(candidate,incoming) < 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers. Completion profile (0.8.0): Normal completion releases the retained minimum candidate if present; empty input completes silently. The usual extremum guarantee requires the stated ordering assumptions.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -6333,7 +6465,7 @@
     "id": "operator.max",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers.",
     "template": {
@@ -6438,10 +6570,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Use an unseeded fold. First source value initializes the candidate without comparison. For each subsequent value, retain the candidate only if candidate > incoming by JavaScript relational comparison, or if comparer(candidate,incoming) > 0. Otherwise replace it with the incoming value. Equal keys choose the later arrival; unordered comparisons (including NaN comparison outcomes) also choose incoming. Normal completion emits the candidate if present, otherwise completes without a next. Source/comparer failure propagates; cancellation emits no candidate. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; coherent ordering for extremum semantics. JavaScript relational/coercion and NaN caveats documented, not a guarantee for arbitrary comparers. Completion profile (0.8.0): Normal completion releases the retained maximum candidate if present; empty input completes silently. The usual extremum guarantee requires the stated ordering assumptions.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -6522,7 +6658,7 @@
     "id": "operator.every",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources.",
     "template": {
@@ -6627,10 +6763,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Evaluate predicate(value,index,source) on each arrival with zero-based index and optional thisArg. On first falsy predicate result emit false and complete, closing upstream. If source completes normally without a counterexample emit true and complete, including empty input (vacuous truth). An indefinitely open source without a counterexample cannot establish true. Source/predicate failure propagates rather than producing false. Cancellation produces no Boolean. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; callable predicate including Boolean; runtime contract takes precedence over the overly narrow Boolean overload for empty all-falsy-typed sources. Completion profile (0.8.0): If still active, completion establishes no counterexample was observed and emits true, even for empty input. First failed predicate would have emitted false and completed earlier.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -6722,7 +6862,7 @@
     "id": "operator.toArray",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention.",
     "template": {
@@ -6827,10 +6967,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Allocate a fresh empty array inside each connection, then append every source value in arrival order via a seeded mutable fold. Emit the entire array once on normal completion, including a fresh empty array for empty input. Elements are original references, not deep copies. Retained values grow with input length; no bound or incremental emission is introduced. Source error or cancellation produces no partial array. An unending source never releases the final array and may grow memory without bound. No scheduling or implicit sharing is introduced. Operator-owned state is per connection. Ordinary non-reentrant delivery; finite bounded-enough source for useful collection. Memory scales with retained values, excluding arbitrary producer retention. Completion profile (0.8.0): Normal completion establishes the complete observed collection and releases its fresh array, including empty array for empty input. No partial array on error/cancellation.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -6911,7 +7055,7 @@
     "id": "operator.defaultIfEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; fixed supplied default; no scheduling or implicit sharing.",
     "template": {
@@ -7016,10 +7160,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Set a per-connection presence flag before forwarding every source next. On normal completion emit the configured default only if no next occurred, then complete. A next containing undefined, null, false, zero or an empty collection is still a value. Errors propagate without default; cancellation and ongoing silence do not prove emptiness. Ordinary non-reentrant delivery; fixed supplied default; no scheduling or implicit sharing. Completion profile (0.9.0): Empty completion proves no next occurred and enables the default; nonempty completion only propagates.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -7111,7 +7259,7 @@
     "id": "operator.throwIfEmpty",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; default factory profile, custom factory qualified; no scheduling or implicit sharing.",
     "template": {
@@ -7216,10 +7364,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Track presence per connection and forward all next values. If source completes after any next, forward completion. If no next occurred, invoke errorFactory at that time and error with its return value (or propagate its thrown error). Default factory produces EmptyError. Error or cancellation of the source does not invoke the absence factory. A non-completing source with no values stays undecided. Ordinary non-reentrant delivery; default factory profile, custom factory qualified; no scheduling or implicit sharing. Completion profile (0.9.0): Empty normal completion enables the contract error; nonempty completion propagates. Source error is a distinct event.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -7301,7 +7453,7 @@
     "id": "operator.startWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing.",
     "template": {
@@ -7407,10 +7559,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "For the unscheduled variant, concatenate a synchronous finite sequence of supplied values with the source. Prefix values are emitted in argument order before source subscription. Completion of the prefix enables source subscription if downstream remains open. A downstream early close during the prefix can prevent source activation. If source later errors, prefix values are not undone. Source normal completion completes output. No supplied values means an empty prefix. Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing. Completion profile (0.9.0): Internal prefix completion permits source connection, not output completion. Original source completion ends output. Downstream cancellation during prefix prevents further work.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -7491,7 +7647,7 @@
     "id": "operator.endWith",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing.",
     "template": {
@@ -7597,10 +7753,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Concatenate source with a finite sequence constructed from configured suffix values. Observe source first; normal completion activates suffix. In the unscheduled variant suffix values emit synchronously in argument order then complete. Empty source still produces suffix. Source error, ongoing noncompletion or downstream cancellation before suffix prevent its activation; downstream may close during the suffix. Unscheduled ordinary non-reentrant variant; deprecated scheduler separately qualified. No implicit sharing. Completion profile (0.9.0): Source completion activates suffix; suffix completion establishes output finality. Source error/cancel does not emit configured suffix.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -7693,7 +7853,7 @@
     "id": "operator.timeout",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; positive finite relative each duration, default error outcome, compatible asynchronous or virtual scheduler. First, Date and with variants separately qualified/tested. TimeoutInfo.lastValue discrepancy under ordinary teardown; no guarantee of physical cancellation.",
     "template": {
@@ -7800,10 +7960,14 @@
         "higherOrder.inputForm": "not-classified",
         "higherOrder.activationPolicy": "not-classified",
         "higherOrder.pendingPolicy": "not-classified",
-        "coordination.readinessPolicy": "not-classified"
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified"
       },
       "qualification": "Connect original source and schedule initial deadline if no synchronous next has arrived. On each next cancel prior timer, increment seen, forward the value, and schedule a new each timer when each > 0. On timer expiry unsubscribe original source and invoke with factory (default throws TimeoutError). Optional fallback is connected once and is not monitored by the original timeout. Original source normal completion propagates and cancels pending timer on teardown; errors propagate and cancel timer. Cancellation closes source and timer. In ordinary teardown, 7.8.2 clears lastValue before building TimeoutInfo, so lastValue is null even after values were seen. This is a diagnostic discrepancy, not failure of the deadline policy. Ordinary non-reentrant delivery; positive finite relative each duration, default error outcome, compatible asynchronous or virtual scheduler. First, Date and with variants separately qualified/tested. TimeoutInfo.lastValue discrepancy under ordinary teardown; no guarantee of physical cancellation. Completion profile (0.9.0): Original normal completion cancels the deadline through teardown and propagates; timer expiry is not source complete. In fallback variant, fallback completion ends output after source replacement. No claim that expiry establishes original sequence emptiness.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -7895,7 +8059,7 @@
     "id": "operator.mergeAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; default unbounded concurrency; finite positive integer capacity tested separately. Already-described ObservableInputs; no guarantees of physical abort or deferred external production.",
     "template": {
@@ -8000,10 +8164,14 @@
         "higherOrder.inputForm": "already-described-inputs",
         "higherOrder.activationPolicy": "on-arrival-default-unbounded",
         "higherOrder.pendingPolicy": "no-queue-default-unbounded",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "Accept each outer ObservableInput and connect immediately when active count is below the concurrency cap. Forward every admitted inner next without a global readiness barrier. At a finite positive integer cap, store excess inner inputs in a FIFO; release capacity only after normal inner completion and start pending work. Default cap Infinity admits all arrivals without capacity-induced queuing. Outer completion stops arrivals but waits for active and queued work. Outer or active inner error fails output and tears down connections; explicit downstream cancellation abandons pending inputs. No scheduling or sharing introduced. Ordinary non-reentrant delivery; default unbounded concurrency; finite positive integer capacity tested separately. Already-described ObservableInputs; no guarantees of physical abort or deferred external production. Completion profile (0.10.0): Normal inner completion releases capacity (finite cap may start FIFO inputs). Outer completion stops new inputs but does not close admitted work; output completes once all admitted work drains.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -8095,7 +8263,7 @@
     "id": "operator.switchAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery of already-described ObservableInputs; no implicit sharing. Physical cancellation depends on producer teardown.",
     "template": {
@@ -8200,10 +8368,14 @@
         "higherOrder.inputForm": "already-described-inputs",
         "higherOrder.activationPolicy": "replace-active-on-arrival",
         "higherOrder.pendingPolicy": "supersede-no-queue",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "On each outer next, unsubscribe the previous active inner before converting/connecting the new ObservableInput. Forward inner next notifications. Normal active inner completion clears the active reference; outer completion waits for the last active inner if any. Unhandled outer or active inner failure ends output; downstream cancellation closes outer and active inner. Replaced inner values no longer flow, but actual external work may continue unless teardown stops it. No queue, scheduling or implicit sharing. Ordinary non-reentrant delivery of already-described ObservableInputs; no implicit sharing. Physical cancellation depends on producer teardown. Completion profile (0.10.0): Inner normal completion clears the active reference. Outer normal completion waits for remaining active inner. Supersession unsubscribes, and is not evidence of successful prior completion.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -8295,7 +8467,7 @@
     "id": "operator.concatAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; one active inner connection, FIFO admission; already-described ObservableInputs.",
     "template": {
@@ -8400,10 +8572,14 @@
         "higherOrder.inputForm": "already-described-inputs",
         "higherOrder.activationPolicy": "when-capacity-available",
         "higherOrder.pendingPolicy": "fifo-inner-inputs",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "Use mergeAll(1). Connect one inner at a time; retain already-described outer ObservableInputs in FIFO while busy. On normal inner completion, release capacity and connect next queued input. Forward all next values of each connected inner in subscription order. Outer completion stops arrivals but does not abandon admitted work. A never-completing inner blocks queued inputs; queue can grow without bound. Outer or active inner error terminates output and abandons the queue. Downstream cancellation closes active connections and abandons pending inputs. No scheduling or sharing introduced. Ordinary non-reentrant delivery; one active inner connection, FIFO admission; already-described ObservableInputs. Completion profile (0.10.0): Inner completion advances FIFO. Outer completion waits for all admitted work. An infinite active inner can indefinitely prevent subsequent connections.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -8495,7 +8671,7 @@
     "id": "operator.exhaustAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; already-described ObservableInputs, one admitted active connection; no queue or physical abort guarantee.",
     "template": {
@@ -8600,10 +8776,14 @@
         "higherOrder.inputForm": "already-described-inputs",
         "higherOrder.activationPolicy": "on-arrival-when-idle",
         "higherOrder.pendingPolicy": "discard-busy",
-        "coordination.readinessPolicy": "per-inner-next-no-global-barrier"
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time"
       },
       "qualification": "When idle, convert/connect incoming ObservableInput and forward its next values. While busy, ignore further outer arrivals without subscribing to or queueing them. Normal completion of accepted inner reopens admission; outer completion waits for an accepted active inner. A never-completing accepted inner keeps the gate closed indefinitely. Outer or accepted inner failure terminates output and releases owned connections. Downstream cancellation closes outer and accepted inner. Dropping an already-created input does not undo its earlier construction or external work. No scheduling or implicit sharing. Ordinary non-reentrant delivery; already-described ObservableInputs, one admitted active connection; no queue or physical abort guarantee. Completion profile (0.10.0): Accepted inner completion reopens admission or permits final output completion if outer ended. Busy arrivals were discarded, not retained for later execution.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -8695,7 +8875,7 @@
     "id": "operator.combineLatestAll",
     "rxjsVersion": "7.8.2",
     "schemaVersion": "0.2.0",
-    "dimensionRegistryVersion": "0.10.0",
+    "dimensionRegistryVersion": "0.11.0",
     "validationStatus": "reviewed",
     "scope": "Ordinary non-reentrant delivery; finite outer for activation, no explicit scheduler. Latest-value coordination after outer completion, not forkJoin and not dynamically expanding latest combinations. Empty-inner completion behavior is pinned 7.8.2.",
     "template": {
@@ -8801,10 +8981,14 @@
         "higherOrder.inputForm": "already-described-inputs",
         "higherOrder.activationPolicy": "after-outer-completion",
         "higherOrder.pendingPolicy": "collect-until-outer-completion",
-        "coordination.readinessPolicy": "all-inners-have-first-value"
+        "coordination.readinessPolicy": "all-inners-have-first-value",
+        "coordination.triggerPolicy": "any-input-next-after-readiness",
+        "coordination.valueRetention": "latest-per-input",
+        "coordination.subscriptionPolicy": "after-outer-completion-in-collection-order",
+        "coordination.inputSetPolicy": "collect-until-outer-completion"
       },
       "qualification": "Collect outer ObservableInputs in arrival order using toArray; no inner subscription is created during collection. Normal outer completion activates a combineLatest of the collected array; subscribe to inputs in order, not atomically. Each inner next updates its slot. No output until every inner has emitted at least once; after readiness, any inner next emits a fresh ordered latest-value array (or supplied projection). A completed nonempty inner retains its latest value for subsequent combinations. Zero collected inputs completes without next. An empty inner makes readiness impossible; pinned RxJS 7.8.2 still waits for all inner completions, so an empty plus never pair remains silent and open. Errors propagate and tear down owned connections; outer error before the barrier prevents inner connection; downstream cancellation abandons collection or cancels active connections. A never-completing outer never activates the group and can retain unbounded inputs. No scheduling or implicit sharing introduced. Ordinary non-reentrant delivery; finite outer for activation, no explicit scheduler. Latest-value coordination after outer completion, not forkJoin and not dynamically expanding latest combinations. Empty-inner completion behavior is pinned 7.8.2. Completion profile (0.10.0): Outer completion freezes the collected input set and activates latest coordination. Inner completion retains last value when present and decrements active count; output completes when all connected inputs complete. Empty input prevents readiness but 7.8.2 does not short-circuit completion; EMPTY + NEVER remains pending.",
-      "registryVersion": "0.10.0"
+      "registryVersion": "0.11.0"
     },
     "semanticNeighbors": [
       {
@@ -8890,6 +9074,1008 @@
       "profileOperator": "combineLatestAll",
       "topologyImplementation": "implementation:combineLatestAll",
       "validationNote": "Pinned RxJS 7.8.2 implementation and upstream test scenarios reviewed; scoped OP-08 tests authored. Native CI pending at authoring; see OP-08 report. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.combineLatestWith",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.11.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "combineLatestWith",
+      "externalTopology": "N → 1",
+      "topologyIds": [
+        "topology:Combination"
+      ],
+      "familyId": "COO",
+      "strategyId": "COO.Latest",
+      "localBehaviorVariant": "Combine latest values from all inputs",
+      "fundamentalConcept": "Symmetric latest-value coordination",
+      "canonicalIntention": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+      "behavioralDefinition": "Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure.",
+      "parameterization": "Variadic other ObservableInputs; default tuple output, no result-selector parameter in public With signature. Scope uses at least one non-array argument or explicitly wrapped arrays. The inherited pipeable combineLatest argument parser treats a sole array as a list of inputs: combineLatestWith([1,2]) attempts invalid numeric inputs, despite array being a valid ObservableInput type. Use from([1,2]) to preserve one array-valued input source. With zero extra inputs, the primary alone emits singleton tuples.",
+      "apiIds": [
+        "rxjs/operators:combineLatestWith",
+        "rxjs:combineLatestWith"
+      ],
+      "implementationId": "implementation:combineLatestWith"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Combination and coordination",
+        "terms": [
+          "combine latest values from all inputs",
+          "recompute whenever any input changes",
+          "emit the latest snapshot when all inputs are ready"
+        ],
+        "meaning": "Combine the latest value of each input whenever any input emits after every input has emitted at least once."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "COMBINELATESTWITH-I01",
+        "phrase": "combine latest values from all inputs",
+        "qualification": "Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure. Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing. Completion profile (0.11.0): Normal completion retains the last value if present and decrements active input count. Complete after all input completions; an empty input prevents readiness but does not short-circuit remaining lifetimes."
+      },
+      {
+        "id": "COMBINELATESTWITH-I02",
+        "phrase": "recompute whenever any input changes",
+        "qualification": "Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure. Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing. Completion profile (0.11.0): Normal completion retains the last value if present and decrements active input count. Complete after all input completions; an empty input prevents readiness but does not short-circuit remaining lifetimes."
+      },
+      {
+        "id": "COMBINELATESTWITH-I03",
+        "phrase": "emit the latest snapshot when all inputs are ready",
+        "qualification": "Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure. Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing. Completion profile (0.11.0): Normal completion retains the last value if present and decrements active input count. Complete after all input completions; an empty input prevents readiness but does not short-circuit remaining lifetimes."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Reactive UI",
+        "businessIntention": "combine latest values from all inputs",
+        "incoming": "Independent price and quantity streams",
+        "expected": "Latest price/quantity tuple on any subsequent update after both have emitted."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-input-next-after-all-ready",
+        "time.trigger": "multiple-input-notifications",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "all-inputs-complete",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "combine-latest-input-values",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "latest-slots-and-readiness",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "multiple-data-sources",
+        "completion.condition": "each-input-completion-check-all",
+        "completion.action": "retain-latest-and-check-all-complete",
+        "completion.knowledge": "input-ended-or-all-inputs-ended",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "all-inputs-have-first-value",
+        "coordination.triggerPolicy": "any-input-next-after-readiness",
+        "coordination.valueRetention": "latest-per-input",
+        "coordination.subscriptionPolicy": "source-first-overlap-allowed",
+        "coordination.inputSetPolicy": "fixed-source-plus-arguments"
+      },
+      "qualification": "Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure. Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing. Completion profile (0.11.0): Normal completion retains the last value if present and decrements active input count. Complete after all input completions; an empty input prevents readiness but does not short-circuit remaining lifetimes.",
+      "registryVersion": "0.11.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.withLatestFrom",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.zipWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.mergeWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.concatWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.combineLatestAll",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.withLatestFrom",
+          "selectWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "selectAlternativeWhen": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.zipWith",
+          "selectWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "selectAlternativeWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.mergeWith",
+          "selectWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "selectAlternativeWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        },
+        {
+          "neighborId": "operator.concatWith",
+          "selectWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "selectAlternativeWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        },
+        {
+          "neighborId": "operator.combineLatestAll",
+          "selectWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "selectAlternativeWhen": "Collect all incoming inner inputs until outer completion, then connect them and emit the latest combination whenever an inner emits after all are ready.",
+          "dimensionId": "coordination.inputSetPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Combine the latest value of each input whenever any input emits after every input has emitted at least once. Connect primary source first, then auxiliary inputs in argument order. Retain one latest value per input and first-value readiness flags. Before all have supplied a value, store arrivals without emitting. Once ready, any input next updates its slot and emits a new tuple in source/argument order. Completed nonempty inputs retain their latest values for subsequent combinations. Complete after all connected inputs complete normally. An input completing empty makes readiness impossible, but 7.8.2 still waits for all input completions; EMPTY plus NEVER remains open. Unhandled input errors fail output and release owned subscriptions; cancellation closes them without a final tuple. No scheduling or implicit sharing introduced. Synchronous subscription attempts are ordered, not atomic; a later closed child subscription can still be attempted after synchronous failure. Ordinary non-reentrant delivery; fixed input set, at least one auxiliary in vector. Zero-extra-input and single-array parsing variants explicitly qualified. No scheduler or implicit sharing. Completion profile (0.11.0): Normal completion retains the last value if present and decrements active input count. Complete after all input completions; an empty input prevents readiness but does not short-circuit remaining lifetimes.",
+      "exclusionRule": "Need primary-only triggering, positional consumption, uncombined values, dynamic input set, or immediate completion once readiness becomes impossible.",
+      "ambiguityRule": "Should any input trigger recomputation or only the primary? Do all inputs provide an initial value, and what should happen if one completes empty?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/combineLatestWith-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/combineLatestWith.ts",
+        "blob": "b262f890b8a2213c82400ad98ae16c4edf59dc22",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatestWith.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/combineLatestWith-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/combineLatestWith-spec.ts",
+        "blob": "420c755dbd04c7729b7241dbc3aca8b5acac576a",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/combineLatestWith-spec.ts"
+      },
+      "profileOperator": null,
+      "profileStatus": "missing-in-snapshot",
+      "topologyImplementation": "implementation:combineLatestWith",
+      "validationNote": "Pinned RxJS 7.8.2 source and upstream test scenarios reviewed; scoped OP-09 tests authored. Native CI pending at authoring; see OP-09 report. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.withLatestFrom",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.11.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "withLatestFrom",
+      "externalTopology": "N → 1",
+      "topologyIds": [
+        "topology:Combination"
+      ],
+      "familyId": "COO",
+      "strategyId": "COO.Latest",
+      "localBehaviorVariant": "Sample auxiliary latest values on a primary trigger",
+      "fundamentalConcept": "Asymmetric latest-value coordination",
+      "canonicalIntention": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+      "behavioralDefinition": "Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination.",
+      "parameterization": "One or more auxiliary ObservableInputs for the scoped useful variant; optional final result projection (...values). No scheduler. Zero auxiliary variant characterized separately. Direct arrays are valid auxiliary inputs and each is consumed as one ObservableInput.",
+      "apiIds": [
+        "rxjs/operators:withLatestFrom",
+        "rxjs:withLatestFrom"
+      ],
+      "implementationId": "implementation:withLatestFrom"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Combination and coordination",
+        "terms": [
+          "sample auxiliary latest values on a primary trigger",
+          "combine latest context when a command arrives",
+          "emit only when the primary stream changes"
+        ],
+        "meaning": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "WITHLATESTFROM-I01",
+        "phrase": "sample auxiliary latest values on a primary trigger",
+        "qualification": "Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination. Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing. Completion profile (0.11.0): Auxiliary normal completion does not terminate output; cached values remain usable. Empty auxiliary means readiness cannot be achieved. Primary normal completion ends output and releases active auxiliaries."
+      },
+      {
+        "id": "WITHLATESTFROM-I02",
+        "phrase": "combine latest context when a command arrives",
+        "qualification": "Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination. Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing. Completion profile (0.11.0): Auxiliary normal completion does not terminate output; cached values remain usable. Empty auxiliary means readiness cannot be achieved. Primary normal completion ends output and releases active auxiliaries."
+      },
+      {
+        "id": "WITHLATESTFROM-I03",
+        "phrase": "emit only when the primary stream changes",
+        "qualification": "Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination. Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing. Completion profile (0.11.0): Auxiliary normal completion does not terminate output; cached values remain usable. Empty auxiliary means readiness cannot be achieved. Primary normal completion ends output and releases active auxiliaries."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Command processing",
+        "businessIntention": "sample auxiliary latest values on a primary trigger",
+        "incoming": "Submit events and current form state",
+        "expected": "Submit triggers a snapshot of latest state once available; editing alone emits nothing."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-primary-next-after-auxiliaries-ready",
+        "time.trigger": "multiple-input-notifications",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "primary-source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "combine-latest-input-values",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "auxiliary-latest-slots-and-readiness",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "primary-and-auxiliary-data-sources",
+        "completion.condition": "primary-completes-auxiliary-completion-ignored",
+        "completion.action": "retain-auxiliary-latest-or-close-on-primary",
+        "completion.knowledge": "primary-ended-or-auxiliary-ended",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "all-auxiliaries-have-first-value",
+        "coordination.triggerPolicy": "primary-next-after-readiness",
+        "coordination.valueRetention": "latest-per-auxiliary",
+        "coordination.subscriptionPolicy": "auxiliaries-first-then-primary",
+        "coordination.inputSetPolicy": "fixed-source-plus-arguments"
+      },
+      "qualification": "Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination. Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing. Completion profile (0.11.0): Auxiliary normal completion does not terminate output; cached values remain usable. Empty auxiliary means readiness cannot be achieved. Primary normal completion ends output and releases active auxiliaries.",
+      "registryVersion": "0.11.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.combineLatestWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.zipWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.mergeWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.combineLatestAll",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.combineLatestWith",
+          "selectWhen": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+          "selectAlternativeWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.zipWith",
+          "selectWhen": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+          "selectAlternativeWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.mergeWith",
+          "selectWhen": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+          "selectAlternativeWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        },
+        {
+          "neighborId": "operator.combineLatestAll",
+          "selectWhen": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+          "selectAlternativeWhen": "Collect all incoming inner inputs until outer completion, then connect them and emit the latest combination whenever an inner emits after all are ready.",
+          "dimensionId": "coordination.inputSetPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted. Connect auxiliary ObservableInputs in argument order before connecting the primary. Auxiliary next stores or replaces its latest value and establishes readiness; it never triggers output alone. On primary next, suppress the value until all auxiliaries have supplied at least one next; after readiness emit a fresh tuple [primary,...latestAuxiliaries] or invoke the optional projection. Early primary values are not queued. Auxiliary completion does not complete output or invalidate a retained value; an empty auxiliary prevents readiness. Primary completion completes output and releases active auxiliaries. Any input or project error terminates output; cancellation closes owned connections. No scheduler or implicit sharing. Later subscription attempts can occur with closed child after synchronous failure. In pinned 7.8.2 the zero-auxiliary overload leaves ready false, so withLatestFrom() suppresses all primary next and only forwards termination. Ordinary non-reentrant delivery; at least one auxiliary, optional projection qualified. Zero-auxiliary behavior is a separate edge case; no implicit sharing. Completion profile (0.11.0): Auxiliary normal completion does not terminate output; cached values remain usable. Empty auxiliary means readiness cannot be achieved. Primary normal completion ends output and releases active auxiliaries.",
+      "exclusionRule": "Need recomputation on auxiliary updates, queued primary values before readiness, positional pairing, or identity behavior with no auxiliaries in 7.8.2.",
+      "ambiguityRule": "Which input owns output triggering? Are initial auxiliary values available? Should early primary triggers be dropped or retained?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/withLatestFrom-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/withLatestFrom.ts",
+        "blob": "6cd7e4a85656f9a41b6a0e88d06474e89614f93d",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/withLatestFrom.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/withLatestFrom-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/withLatestFrom-spec.ts",
+        "blob": "2ef5aeba8f2f6b23dc704d8b2650fb3a9c8b620b",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/withLatestFrom-spec.ts"
+      },
+      "profileOperator": "withLatestFrom",
+      "topologyImplementation": "implementation:withLatestFrom",
+      "validationNote": "Pinned RxJS 7.8.2 source and upstream test scenarios reviewed; scoped OP-09 tests authored. Native CI pending at authoring; see OP-09 report. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.zipWith",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.11.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "zipWith",
+      "externalTopology": "N → 1",
+      "topologyIds": [
+        "topology:Combination"
+      ],
+      "familyId": "COO",
+      "strategyId": "COO.Pair",
+      "localBehaviorVariant": "Pair input values by position",
+      "fundamentalConcept": "FIFO positional coordination",
+      "canonicalIntention": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+      "behavioralDefinition": "Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time.",
+      "parameterization": "Variadic ObservableInputs, no result selector in public With signature. One or more extras in vector; no extras yields singleton tuples. Arrays/iterables are valid inputs. Synchronous early closure can prevent connection to later inputs.",
+      "apiIds": [
+        "rxjs/operators:zipWith",
+        "rxjs:zipWith"
+      ],
+      "implementationId": "implementation:zipWith"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Combination and coordination",
+        "terms": [
+          "pair input values by position",
+          "combine corresponding arrivals in sequence order",
+          "consume one queued value from each input"
+        ],
+        "meaning": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "ZIPWITH-I01",
+        "phrase": "pair input values by position",
+        "qualification": "Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time. Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing. Completion profile (0.11.0): Input completion establishes a finite remaining supply, not necessarily output termination. Consume buffered values as peers arrive; as soon as a completed input queue is empty no further full tuple is possible and output completes, closing remaining connections."
+      },
+      {
+        "id": "ZIPWITH-I02",
+        "phrase": "combine corresponding arrivals in sequence order",
+        "qualification": "Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time. Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing. Completion profile (0.11.0): Input completion establishes a finite remaining supply, not necessarily output termination. Consume buffered values as peers arrive; as soon as a completed input queue is empty no further full tuple is possible and output completes, closing remaining connections."
+      },
+      {
+        "id": "ZIPWITH-I03",
+        "phrase": "consume one queued value from each input",
+        "qualification": "Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time. Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing. Completion profile (0.11.0): Input completion establishes a finite remaining supply, not necessarily output termination. Consume buffered values as peers arrive; as soon as a completed input queue is empty no further full tuple is possible and output completes, closing remaining connections."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Ordered correlation",
+        "businessIntention": "pair input values by position",
+        "incoming": "Two ordered sequences of request and response records",
+        "expected": "One tuple per matching ordinal position; stop once a completed input has no more buffered values."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-ready-tuple",
+        "time.trigger": "multiple-input-notifications",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "completed-input-queue-exhausted",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "pair-positional-input-values",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "per-input-fifo-and-completion-flags",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "multiple-data-sources",
+        "completion.condition": "input-completion-and-buffer-exhaustion",
+        "completion.action": "mark-completed-and-check-queue-exhaustion",
+        "completion.knowledge": "no-further-complete-tuple-when-exhausted",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "all-input-queues-nonempty",
+        "coordination.triggerPolicy": "next-completes-positional-tuple",
+        "coordination.valueRetention": "fifo-per-input",
+        "coordination.subscriptionPolicy": "source-first-overlap-allowed",
+        "coordination.inputSetPolicy": "fixed-source-plus-arguments"
+      },
+      "qualification": "Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time. Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing. Completion profile (0.11.0): Input completion establishes a finite remaining supply, not necessarily output termination. Consume buffered values as peers arrive; as soon as a completed input queue is empty no further full tuple is possible and output completes, closing remaining connections.",
+      "registryVersion": "0.11.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.combineLatestWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.withLatestFrom",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.mergeWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.sequenceEqual",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.concatWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.combineLatestWith",
+          "selectWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "selectAlternativeWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.withLatestFrom",
+          "selectWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "selectAlternativeWhen": "Whenever the primary source emits, combine that value with the latest values of all auxiliary inputs, once each auxiliary has emitted.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.mergeWith",
+          "selectWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "selectAlternativeWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        },
+        {
+          "neighborId": "operator.sequenceEqual",
+          "selectWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "selectAlternativeWhen": "Determine whether two ordered sequences have equal values at corresponding positions and equal lengths.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.concatWith",
+          "selectWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "selectAlternativeWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time. Subscribe to primary then other inputs in argument order, stopping further subscription attempts when output closes. Maintain a FIFO of unmatched values and a normal completion flag per input. Each next enqueues its value. If every queue is nonempty, remove the oldest from each and emit a new ordered tuple. Mark a completed input closed but retain its unmatched values until consumed. Complete as soon as any completed input has an empty queue, either on its completion or after emitting the tuple that exhausts it. Release remaining active inputs; unmatched excess values cannot form another tuple. Error from an active input fails output; downstream cancellation discards pending queues. No scheduling or sharing. Arrival-rate skew can produce unbounded queues; pairing is positional, not simultaneous in time. Ordinary non-reentrant delivery; fixed input set; one or more auxiliary inputs for pairing. No implicit scheduling/sharing. Completion profile (0.11.0): Input completion establishes a finite remaining supply, not necessarily output termination. Consume buffered values as peers arrive; as soon as a completed input queue is empty no further full tuple is possible and output completes, closing remaining connections.",
+      "exclusionRule": "Need latest-value reuse, time-based matching, independent forwarding, or bounded memory without limiting input skew.",
+      "ambiguityRule": "Should values be paired once by ordinal position or reused as latest state? Can unmatched values accumulate? What if one input is shorter?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/zipWith-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/zipWith.ts",
+        "blob": "22eaad79382c9829d9b296461ce0047db7fea646",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/zipWith.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/zipWith-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/zipWith-spec.ts",
+        "blob": "d0606a04072f5a7db4e2b5875b190514f7d3c687",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/zipWith-spec.ts"
+      },
+      "profileOperator": null,
+      "profileStatus": "missing-in-snapshot",
+      "topologyImplementation": "implementation:zipWith",
+      "validationNote": "Pinned RxJS 7.8.2 source and upstream test scenarios reviewed; scoped OP-09 tests authored. Native CI pending at authoring; see OP-09 report. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.mergeWith",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.11.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "mergeWith",
+      "externalTopology": "N → 1",
+      "topologyIds": [
+        "topology:Combination"
+      ],
+      "familyId": "COO",
+      "strategyId": "COO.Concurrent",
+      "localBehaviorVariant": "Forward values from concurrently connected inputs",
+      "fundamentalConcept": "Concurrent fixed-source combination",
+      "canonicalIntention": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+      "behavioralDefinition": "Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection.",
+      "parameterization": "Variadic other ObservableInputs; no public concurrency cap or scheduler parameter in mergeWith signature. Zero extras is source forwarding. Scoped fixed unscheduled profile; use mergeAll/mergeMap or appropriate static merge variant for capacity control.",
+      "apiIds": [
+        "rxjs/operators:mergeWith",
+        "rxjs:mergeWith"
+      ],
+      "implementationId": "implementation:mergeWith"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Combination and coordination",
+        "terms": [
+          "forward values from concurrently connected inputs",
+          "merge independent input streams",
+          "interleave values without waiting for all inputs"
+        ],
+        "meaning": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "MERGEWITH-I01",
+        "phrase": "forward values from concurrently connected inputs",
+        "qualification": "Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection. Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Each normal completion decreases active count. Fixed list is already known; complete after all connections finish. No output emitted solely by completion."
+      },
+      {
+        "id": "MERGEWITH-I02",
+        "phrase": "merge independent input streams",
+        "qualification": "Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection. Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Each normal completion decreases active count. Fixed list is already known; complete after all connections finish. No output emitted solely by completion."
+      },
+      {
+        "id": "MERGEWITH-I03",
+        "phrase": "interleave values without waiting for all inputs",
+        "qualification": "Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection. Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Each normal completion decreases active count. Fixed list is already known; complete after all connections finish. No output emitted solely by completion."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "UI actions",
+        "businessIntention": "forward values from concurrently connected inputs",
+        "incoming": "Keyboard and pointer action streams",
+        "expected": "Every observed action independently in actual arrival order, no latest tuple."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-input-next",
+        "time.trigger": "multiple-input-notifications",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "all-inputs-complete",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "forward-input-values",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "active-input-count",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "multiple-data-sources",
+        "completion.condition": "each-input-completion-check-all",
+        "completion.action": "decrement-active-and-check-all-complete",
+        "completion.knowledge": "input-ended-or-all-inputs-ended",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "no-global-barrier",
+        "coordination.triggerPolicy": "any-connected-input-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "source-first-overlap-allowed",
+        "coordination.inputSetPolicy": "fixed-source-plus-arguments"
+      },
+      "qualification": "Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection. Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Each normal completion decreases active count. Fixed list is already known; complete after all connections finish. No output emitted solely by completion.",
+      "registryVersion": "0.11.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.concatWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.combineLatestWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.zipWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.mergeAll",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.concatWith",
+          "selectWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "selectAlternativeWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        },
+        {
+          "neighborId": "operator.combineLatestWith",
+          "selectWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "selectAlternativeWhen": "Combine the latest value of each input whenever any input emits after every input has emitted at least once.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.zipWith",
+          "selectWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "selectAlternativeWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.mergeAll",
+          "selectWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "selectAlternativeWhen": "Connect incoming inner inputs as they arrive, allowing overlapping subscriptions, and forward their values.",
+          "dimensionId": "coordination.inputSetPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently. Build an internal finite sequence of the primary and argument inputs, then flatten with unbounded merge admission. Connect primary first and others in declared order without waiting for normal completion, provided the output remains open. Forward each observed next as-is; no tuple, readiness barrier, global ordering or fairness guarantee. Synchronous input can complete before a later input is connected; a synchronous error or downstream early close can prevent later connections. Complete after all admitted inputs have completed and the internal list has drained. Error/cancellation tears down owned active subscriptions. No scheduler or implicit sharing introduced; actual hot/eager producer execution is independent of connection. Ordinary non-reentrant delivery; fixed input list, default unbounded overlap, no explicit scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Each normal completion decreases active count. Fixed list is already known; complete after all connections finish. No output emitted solely by completion.",
+      "exclusionRule": "Need strict sequential connections, positional pairing, latest snapshots, a global capacity cap in this public API, or dynamically arriving input descriptions.",
+      "ambiguityRule": "Are sources fixed or arrive over time? May connections overlap? Is forwarding enough, or are combined values required?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeWith-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/mergeWith.ts",
+        "blob": "b0c81426fb66a547bfe746894c0802a2c5702c29",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeWith.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeWith-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/mergeWith-spec.ts",
+        "blob": "1d803de4d18891fecb005dc8d9a65b02ddcd764b",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mergeWith-spec.ts"
+      },
+      "profileOperator": null,
+      "profileStatus": "missing-in-snapshot",
+      "topologyImplementation": "implementation:mergeWith",
+      "validationNote": "Pinned RxJS 7.8.2 source and upstream test scenarios reviewed; scoped OP-09 tests authored. Native CI pending at authoring; see OP-09 report. Legacy fingerprint contextual only."
+    }
+  },
+  {
+    "id": "operator.concatWith",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.11.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "concatWith",
+      "externalTopology": "N → 1",
+      "topologyIds": [
+        "topology:Combination"
+      ],
+      "familyId": "COO",
+      "strategyId": "COO.Sequential",
+      "localBehaviorVariant": "Connect fixed inputs in sequence",
+      "fundamentalConcept": "Sequential fixed-source activation",
+      "canonicalIntention": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+      "behavioralDefinition": "Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work.",
+      "parameterization": "Variadic other ObservableInputs; no public scheduler or concurrency parameter in With signature. No extras forwards primary. Inputs are supplied before subscription, not created by an admission-time project.",
+      "apiIds": [
+        "rxjs/operators:concatWith",
+        "rxjs:concatWith"
+      ],
+      "implementationId": "implementation:concatWith"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Combination and coordination",
+        "terms": [
+          "connect fixed inputs in sequence",
+          "execute the next source after the preceding source completes",
+          "concatenate fixed input streams in order"
+        ],
+        "meaning": "Connect the primary source first and each additional input only when the preceding input finishes normally."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "CONCATWITH-I01",
+        "phrase": "connect fixed inputs in sequence",
+        "qualification": "Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work. Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Normal completion establishes current input finished and enables next connection. Final input completion establishes output finality. Failure or cancellation is not progression evidence."
+      },
+      {
+        "id": "CONCATWITH-I02",
+        "phrase": "execute the next source after the preceding source completes",
+        "qualification": "Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work. Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Normal completion establishes current input finished and enables next connection. Final input completion establishes output finality. Failure or cancellation is not progression evidence."
+      },
+      {
+        "id": "CONCATWITH-I03",
+        "phrase": "concatenate fixed input streams in order",
+        "qualification": "Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work. Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Normal completion establishes current input finished and enables next connection. Final input completion establishes output finality. Failure or cancellation is not progression evidence."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Workflow stages",
+        "businessIntention": "connect fixed inputs in sequence",
+        "incoming": "Ordered finite stage Observables",
+        "expected": "Primary stage output followed by each subsequent stage after prior normal completion."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-active-input-next",
+        "time.trigger": "multiple-input-notifications",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "all-sequential-inputs-drained",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "forward-input-values",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "sequential-input-queue",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "multiple-data-sources",
+        "completion.condition": "active-input-completes-advance-until-drained",
+        "completion.action": "connect-next-input-or-complete",
+        "completion.knowledge": "current-input-ended-or-all-drained",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "no-global-barrier",
+        "coordination.triggerPolicy": "active-input-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "source-first-sequential",
+        "coordination.inputSetPolicy": "fixed-source-plus-arguments"
+      },
+      "qualification": "Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work. Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Normal completion establishes current input finished and enables next connection. Final input completion establishes output finality. Failure or cancellation is not progression evidence.",
+      "registryVersion": "0.11.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.mergeWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.concatAll",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.endWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.startWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      },
+      {
+        "id": "operator.zipWith",
+        "relationship": "contrast trigger, retention, activation or completion",
+        "sharedBehavior": "Distinguish fixed input set, triggering input, readiness, value retention and connection lifecycle."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.mergeWith",
+          "selectWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "selectAlternativeWhen": "Connect a fixed group of inputs with overlap allowed and forward every observed value independently.",
+          "dimensionId": "coordination.subscriptionPolicy"
+        },
+        {
+          "neighborId": "operator.concatAll",
+          "selectWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "selectAlternativeWhen": "Queue incoming inner inputs in arrival order and connect each only after the previous inner finishes normally.",
+          "dimensionId": "coordination.inputSetPolicy"
+        },
+        {
+          "neighborId": "operator.endWith",
+          "selectWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "selectAlternativeWhen": "Forward source values, then append supplied values in order only after normal source completion.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.startWith",
+          "selectWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "selectAlternativeWhen": "Emit configured initial values on each connection, then connect to the original source and forward its notifications.",
+          "dimensionId": "coordination.triggerPolicy"
+        },
+        {
+          "neighborId": "operator.zipWith",
+          "selectWhen": "Connect the primary source first and each additional input only when the preceding input finishes normally.",
+          "selectAlternativeWhen": "Combine the first unconsumed value from each input into a tuple, pairing by ordinal position rather than time.",
+          "dimensionId": "coordination.triggerPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Connect the primary source first and each additional input only when the preceding input finishes normally. Create a finite ordered sequence of primary and argument ObservableInputs and flatten with concatAll. Keep one active input; on normal completion of that input release capacity and connect next pending input in argument order. Forward every observed next unchanged. A never-completing active input blocks all subsequent connections; no preconnection values of a live pending input are captured. Complete after the last input finishes normally. Error or explicit cancellation closes active input and abandons pending inputs without connecting them. No introduced scheduling or sharing. Pending Promise or hot producer may already be running, so sequential subscriptions do not guarantee sequential physical work. Ordinary non-reentrant delivery; fixed input list, one-active sequential connection policy, no scheduler. At least one other input in combination profile; zero extras qualified. Completion profile (0.11.0): Normal completion establishes current input finished and enables next connection. Final input completion establishes output finality. Failure or cancellation is not progression evidence.",
+      "exclusionRule": "Need overlapping connections, latest-value snapshots, activation of next input on error, or guaranteed delayed producer creation without lazy input adapters.",
+      "ambiguityRule": "Are inputs fixed or dynamically supplied? Must next work wait for normal completion? Are pending inputs lazy or already running?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatWith-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/concatWith.ts",
+        "blob": "b836b29e2284477203ccf4a57a5ca9e2f8637512",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatWith.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatWith-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/concatWith-spec.ts",
+        "blob": "417caac74a38989f17feba2d8a29cc34142e917f",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/concatWith-spec.ts"
+      },
+      "profileOperator": null,
+      "profileStatus": "missing-in-snapshot",
+      "topologyImplementation": "implementation:concatWith",
+      "validationNote": "Pinned RxJS 7.8.2 source and upstream test scenarios reviewed; scoped OP-09 tests authored. Native CI pending at authoring; see OP-09 report. Legacy fingerprint contextual only."
     }
   }
 ]

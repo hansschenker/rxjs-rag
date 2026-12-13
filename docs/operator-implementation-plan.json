@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 68,
+    "remainingNames": 63,
     "sessionCount": 22,
     "sessions": [
       {
@@ -666,7 +666,7 @@
         "id": "OP-09",
         "topic": "Combination and coordination",
         "discriminatorFocus": "Trigger ownership, readiness, positional pairing, overlap and sequential subscription.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "combineLatestWith",
@@ -674,7 +674,9 @@
               "rxjs:combineLatestWith",
               "rxjs/operators:combineLatestWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.combineLatestWith",
+            "runtimeVerification": "pending"
           },
           {
             "name": "withLatestFrom",
@@ -682,7 +684,9 @@
               "rxjs:withLatestFrom",
               "rxjs/operators:withLatestFrom"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.withLatestFrom",
+            "runtimeVerification": "pending"
           },
           {
             "name": "zipWith",
@@ -690,7 +694,9 @@
               "rxjs:zipWith",
               "rxjs/operators:zipWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.zipWith",
+            "runtimeVerification": "pending"
           },
           {
             "name": "mergeWith",
@@ -698,7 +704,9 @@
               "rxjs:mergeWith",
               "rxjs/operators:mergeWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.mergeWith",
+            "runtimeVerification": "pending"
           },
           {
             "name": "concatWith",
@@ -706,10 +714,18 @@
               "rxjs:concatWith",
               "rxjs/operators:concatWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.concatWith",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 51
+        "plannedCumulativeNameCoverage": 51,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-10",

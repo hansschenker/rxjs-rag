@@ -318,3 +318,23 @@ test('OP-08 higher-order input form, activation and readiness retrieval',()=>{
  check("outer completion activates coordination",retrieve(kb,{query:"",constraints:{"completion.action":"connect-collected-inputs-and-check-all-complete","coordination.readinessPolicy":"all-inners-have-first-value"}}).candidates[0]?.rku.id==="operator.combineLatestAll");
  check("mergeAll not readiness barrier",retrieve(kb,{query:"mergeAll",constraints:{"coordination.readinessPolicy":"all-inners-have-first-value"}}).status==="no-compatible-candidate");
 });
+
+test('OP-09 trigger ownership, readiness, retention and subscription retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error("OP-09: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,trigger,ready,retention,subscription,termination] of [["combineLatestWith","combine latest values from all inputs","any-input-next-after-readiness","all-inputs-have-first-value","latest-per-input","source-first-overlap-allowed","all-inputs-complete"],["withLatestFrom","sample auxiliary latest values on a primary trigger","primary-next-after-readiness","all-auxiliaries-have-first-value","latest-per-auxiliary","auxiliaries-first-then-primary","primary-source-completion"],["zipWith","pair input values by position","next-completes-positional-tuple","all-input-queues-nonempty","fifo-per-input","source-first-overlap-allowed","completed-input-queue-exhausted"],["mergeWith","forward values from concurrently connected inputs","any-connected-input-next","no-global-barrier","no-payload-buffer","source-first-overlap-allowed","all-inputs-complete"],["concatWith","connect fixed inputs in sequence","active-input-next","no-global-barrier","no-payload-buffer","source-first-sequential","all-sequential-inputs-drained"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const scoped=retrieve(kb,{query:"",constraints:{"coordination.inputSetPolicy":"fixed-source-plus-arguments","coordination.triggerPolicy":trigger,"coordination.readinessPolicy":ready,"coordination.valueRetention":retention,"coordination.subscriptionPolicy":subscription,"termination.completionPolicy":termination}});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" pinned API and evidence",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function")&&exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2");
+  check(op+" graph and completion",exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId)&&["origin","condition","action","knowledge"].every(k=>!["not-classified","notApplicable"].includes(exact.candidates[0].rku.semanticVector.values["completion."+k])));
+ }
+ const latest=retrieve(kb,{query:"",constraints:{"coordination.triggerPolicy":"any-input-next-after-readiness","coordination.valueRetention":"latest-per-input"}});
+ check("fixed and collected latest remain ambiguous",latest.status==="ambiguous"&&latest.candidates.some(c=>c.rku.id==="operator.combineLatestWith")&&latest.candidates.some(c=>c.rku.id==="operator.combineLatestAll"));
+ check("source-only trigger excludes symmetric latest",retrieve(kb,{query:"combineLatestWith",constraints:{"coordination.triggerPolicy":"primary-next-after-readiness"}}).status==="no-compatible-candidate");
+ check("zip completion exhaustion",retrieve(kb,{query:"",constraints:{"completion.knowledge":"no-further-complete-tuple-when-exhausted","coordination.valueRetention":"fifo-per-input"}}).candidates[0]?.rku.id==="operator.zipWith");
+ check("merge does not serialize",retrieve(kb,{query:"mergeWith",constraints:{"coordination.subscriptionPolicy":"source-first-sequential"}}).status==="no-compatible-candidate");
+ for(const n of ["combineLatestWith","zipWith","mergeWith","concatWith"]){const c=retrieve(kb,{query:n}).candidates[0];check(n+" missing fingerprint explicit",c.legacyProfile===null&&c.rku.evidence.profileStatus==="missing-in-snapshot");}
+});
