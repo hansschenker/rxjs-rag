@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo, combineAll, exhaust, flatMap, repeatWhen, timeoutWith } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo, combineAll, exhaust, flatMap, repeatWhen, timeoutWith, multicast, publish, publishBehavior, publishLast, publishReplay } from 'rxjs';
 import * as legacyOperators from 'rxjs/operators';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
@@ -2196,4 +2196,113 @@ test('OP-19 timeoutWith tears down primary before replacement activation',()=>{
   flush();
  });
  assert.deepEqual(order,['primary closed','fallback connected']);
+});
+
+import type { ConnectableObservable } from 'rxjs';
+
+test('OP-20 publish separates observation, activation and individual teardown',()=>{
+ let starts=0,ends=0;
+ const input=new Subject<number>();
+ const shared=defer(()=>{starts++;return input.pipe(finalize(()=>ends++))}).pipe(publish());
+ const a:number[]=[],b:number[]=[];
+ const sa=shared.subscribe(x=>a.push(x)),sb=shared.subscribe(x=>b.push(x));
+ assert.equal(starts,0);
+ const connection=shared.connect();assert.equal(shared.connect(),connection);assert.equal(starts,1);
+ input.next(1);sa.unsubscribe();input.next(2);sb.unsubscribe();assert.equal(ends,0);
+ connection.unsubscribe();assert.equal(ends,1);assert.deepEqual(a,[1]);assert.deepEqual(b,[1,2]);
+});
+
+test('OP-20 publish synchronous source reaches both preattached observers',()=>{
+ let starts=0;const shared=defer(()=>{starts++;return of(1,2)}).pipe(publish());
+ const a:unknown[]=[],b:unknown[]=[],late:unknown[]=[];
+ shared.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});
+ shared.subscribe({next:x=>b.push(x),complete:()=>b.push('done')});
+ assert.equal(starts,0);shared.connect();assert.equal(starts,1);
+ shared.subscribe({next:x=>late.push(x),complete:()=>late.push('done')});
+ assert.deepEqual(a,[1,2,'done']);assert.deepEqual(b,a);assert.deepEqual(late,['done']);
+ shared.connect();assert.equal(starts,2);assert.deepEqual(late,['done']);
+});
+
+test('OP-20 multicast fresh factory resets generation, fixed instance retains it',()=>{
+ for(const fresh of [false,true]){
+  let starts=0,creates=0;const fixed=new Subject<number>();
+  const shared=defer(()=>of(++starts)).pipe(multicast(fresh?()=>{creates++;return new Subject<number>()}:()=>fixed));
+  const a:unknown[]=[],b:unknown[]=[];
+  shared.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});shared.connect();
+  shared.subscribe({next:x=>b.push(x),complete:()=>b.push('done')});shared.connect();
+  assert.deepEqual(a,[1,'done']);assert.deepEqual(b,fresh?[2,'done']:['done']);assert.equal(starts,2);assert.equal(creates,fresh?2:0);
+ }
+});
+
+test('OP-20 disconnect does not complete observers; factory generation does not migrate them',()=>{
+ for(const fresh of [false,true]){
+  const input=new Subject<number>(),fixed=new Subject<number>();
+  const shared=input.pipe(multicast(()=>fresh?new Subject<number>():fixed));
+  const a:unknown[]=[],b:unknown[]=[];
+  const sa=shared.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});
+  const c=shared.connect();input.next(1);c.unsubscribe();assert.equal(sa.closed,false);
+  const sb=shared.subscribe(x=>b.push(x));const d=shared.connect();input.next(2);
+  assert.deepEqual(a,fresh?[1]:[1,2]);assert.deepEqual(b,[2]);sa.unsubscribe();sb.unsubscribe();d.unsubscribe();
+ }
+});
+
+test('OP-20 publishBehavior seed, current state, terminal exclusion',()=>{
+ const input=new Subject<number>(),shared=input.pipe(publishBehavior(0));
+ const a:unknown[]=[],b:unknown[]=[],late:unknown[]=[];
+ shared.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});assert.deepEqual(a,[0]);
+ shared.connect();input.next(1);
+ shared.subscribe({next:x=>b.push(x),complete:()=>b.push('done')});input.next(2);input.complete();
+ shared.subscribe({next:x=>late.push(x),complete:()=>late.push('done')});
+ assert.deepEqual(a,[0,1,2,'done']);assert.deepEqual(b,[1,2,'done']);assert.deepEqual(late,['done']);
+});
+
+test('OP-20 publishLast releases only final successful value and caches it',()=>{
+ const input=new Subject<number>(),shared=input.pipe(publishLast());const a:unknown[]=[],b:unknown[]=[];
+ shared.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});shared.connect();input.next(1);input.next(2);assert.deepEqual(a,[]);
+ input.complete();shared.subscribe({next:x=>b.push(x),complete:()=>b.push('done')});
+ assert.deepEqual(a,[2,'done']);assert.deepEqual(b,a);
+});
+
+test('OP-20 publishLast empty/error and disconnection do not release values',()=>{
+ const empty=EMPTY.pipe(publishLast());const a:unknown[]=[];empty.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});empty.connect();assert.deepEqual(a,['done']);
+ const input=new Subject<number>(),shared=input.pipe(publishLast());const b:unknown[]=[];
+ const sub=shared.subscribe({next:x=>b.push(x),error:e=>b.push(e)});const c=shared.connect();input.next(1);c.unsubscribe();assert.deepEqual(b,[]);
+ shared.connect();input.error('err');assert.deepEqual(b,['err']);assert.equal(sub.closed,true);
+});
+
+test('OP-20 publishLast fixed connector retains pending value across disconnect and empty reconnect',()=>{
+ let starts=0;const input=new Subject<number>();
+ const shared=defer(()=>++starts===1?input:EMPTY).pipe(publishLast());const a:unknown[]=[];
+ shared.subscribe({next:x=>a.push(x),complete:()=>a.push('done')});const c=shared.connect();input.next(7);c.unsubscribe();assert.deepEqual(a,[]);
+ shared.connect();assert.deepEqual(a,[7,'done']);
+});
+
+test('OP-20 publishReplay count and retained error',()=>{
+ const input=new Subject<number>(),shared=input.pipe(publishReplay(2)) as ConnectableObservable<number>;
+ const a:unknown[]=[],b:unknown[]=[];shared.connect();input.next(1);input.next(2);input.next(3);
+ shared.subscribe({next:x=>a.push(x),error:e=>a.push(e)});input.error('err');
+ shared.subscribe({next:x=>b.push(x),error:e=>b.push(e)});
+ assert.deepEqual(a,[2,3,'err']);assert.deepEqual(b,a);
+});
+
+test('OP-20 publishReplay timestamp provider trims at age boundary without scheduling',()=>{
+ let now=0;const input=new Subject<number>(),shared=input.pipe(publishReplay(3,10,{now:()=>now})) as ConnectableObservable<number>;
+ shared.connect();input.next(1);now=5;input.next(2);now=10;const a:number[]=[];const s=shared.subscribe(x=>a.push(x));
+ assert.deepEqual(a,[2]);s.unsubscribe();input.complete();
+});
+
+test('OP-20 publish selector attaches both branches before activation and uses fresh connectors',()=>{
+ let starts=0;const shared=defer(()=>of(++starts)).pipe(publish(s=>merge(s,s)));
+ const a:number[]=[],b:number[]=[];shared.subscribe(x=>a.push(x));shared.subscribe(x=>b.push(x));
+ assert.deepEqual(a,[1,1]);assert.deepEqual(b,[2,2]);assert.equal(starts,2);
+});
+
+test('OP-20 characterization: publishReplay selector captures fixed connector, unlike fresh connect',()=>{
+ let starts=0;const source=defer(()=>of(++starts));
+ const legacy=source.pipe(publishReplay(1,Infinity,s=>s));
+ const a:number[]=[],b:number[]=[];legacy.subscribe(x=>a.push(x));legacy.subscribe(x=>b.push(x));
+ assert.deepEqual(a,[1]);assert.deepEqual(b,[1]);assert.equal(starts,2);
+ const fresh=source.pipe(connect(s=>s,{connector:()=>new ReplaySubject<number>(1)}));
+ const c:number[]=[],d:number[]=[];fresh.subscribe(x=>c.push(x));fresh.subscribe(x=>d.push(x));
+ assert.deepEqual(c,[3]);assert.deepEqual(d,[4]);
 });
