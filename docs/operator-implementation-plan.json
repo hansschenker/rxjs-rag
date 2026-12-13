@@ -1699,7 +1699,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.refCount",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "onErrorResumeNext",
@@ -1708,7 +1708,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.onErrorResumeNextWith",
-            "runtimeVerification": "pending",
+            "runtimeVerification": "passed",
             "aliasOf": "onErrorResumeNextWith"
           },
           {
@@ -1718,7 +1718,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.partition",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 114,
@@ -1728,22 +1728,36 @@
         ],
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "25 suites passed in authoring JS runtime; native CI pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "catalogConsistency": "pending",
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "catalogConsistency": "All 110 cards and index independently regenerated from exact pinned JSON and committed facets; Git tree b871c3a0c1e7df258db07116e4954ae24b34283c matched.",
           "scope": "Existing connection lifetime, exact alias, independent partition branches and shared fold initialization/release.",
           "initialCi": "https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540",
-          "initialResult": "25 retrieval suites and typecheck passed; 271/272 runtime tests. Confirmed synchronous refCount activation caveat; revised characterization pending."
+          "initialResult": "25 retrieval suites and typecheck passed; 271/272 runtime tests. Confirmed synchronous refCount activation caveat; revised characterization pending.",
+          "retrievalSuitesPassed": 25,
+          "runtimeTestsPassed": 272,
+          "newRuntimeTests": 11,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/e998c12ca5f7bafef48c781ce0dc7b1e867e5382",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49118749962",
+          "catalogBuild": "passed",
+          "pagesDeployment": "Configure Pages failed; deploy skipped. Existing configuration blocker.",
+          "followupOn": "2026-12-13",
+          "baselineReReview": [
+            "scan",
+            "reduce"
+          ],
+          "qualification": "refCount synchronous initial-activation caveat explicitly characterized; no immediate upstream interruption guarantee. Existing sequenceEqual characterization remains excluded from verified-name count."
         }
       }
     ],
     "progress": {
       "reviewedNames": 114,
-      "verifiedNames": 110,
+      "verifiedNames": 113,
       "remainingNames": 0,
       "nextScheduledSession": null,
-      "verificationGate": "OP-22 source review complete; runtime, typecheck and human catalog pending. Known sequenceEqual discrepancy retained."
+      "verificationGate": "OP-22 native CI, source typecheck, deterministic catalog synchronization and site build passed. All 114 names reviewed; 113 verified under scoped rule, sequenceEqual characterization excluded. Pages deployment blocked. Next separate track SRC-01."
     }
   },
   "sourceTrack": {

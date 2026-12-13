@@ -226,7 +226,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **114/114 reviewed names, 110 canonical RKUs, four exact aliases; OP-22 source review complete.** Native verification and catalog synchronization pending; previously 110 verified names. See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **114/114 reviewed names, 110 canonical RKUs, four exact aliases, 113 scoped verified names. OP-22 native CI and catalog build passed; pipeable track complete.** Pages deployment blocked. See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
@@ -261,4 +261,6 @@ Five legacy pipeable combinations and modern With forms share core coordination 
 
 ## OP-22 — Final pipeable operator coverage
 
-[Report](docs/OP-22.md). 114/114 reviewed names, 110 canonical RKUs, four exact aliases. Registry 0.24.0. Native verification and catalog pending; source/static track remains separate.
+[Report](docs/OP-22.md). 114/114 reviewed names, 110 canonical RKUs, four exact aliases. Registry 0.24.0. Native verification and catalog synchronization passed; source/static track remains separate.
+
+**OP-22 final verification (2026-12-13):** [Initial native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118586540) exposed the synchronous refCount initial-activation caveat (upstream [1,2,3], downstream [1]); revised characterization preserves it. [Final native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49118689556) passed 25/25 retrieval suites, 272/272 runtime tests (11 new OP-22 cases), and source TypeScript check. [110 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/e998c12ca5f7bafef48c781ce0dc7b1e867e5382) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/e77815da4b61260789cc7cf0d3f53fc3a3bd49cd), JSON blob ebc9fcab05a8363115a23a9aec3dfff51e5e79c8. Exact committed renderer independently regenerated 110 cards and catalog index; Git tree b871c3a0c1e7df258db07116e4954ae24b34283c matched. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49118749962) passed; Pages Configure Pages failed and deploy skipped. 114/114 reviewed names, 110 canonical RKUs, four aliases, 113 verified names under scoped rule (sequenceEqual characterization excluded), 0 remaining. Complete pipeable operator track; source/static track SRC-01–07 remains planned. Prior timeout diagnostic and qualified implementation limitations retained.
