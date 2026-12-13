@@ -771,7 +771,7 @@
       "declaredName": "observeOn",
       "sourcePath": "src/internal/operators/observeOn.ts",
       "declarationRef": "src/internal/operators/observeOn.ts#observeOn",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -871,7 +871,7 @@
       "declaredName": "raceWith",
       "sourcePath": "src/internal/operators/raceWith.ts",
       "declarationRef": "src/internal/operators/raceWith.ts#raceWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1061,7 +1061,7 @@
       "declaredName": "subscribeOn",
       "sourcePath": "src/internal/operators/subscribeOn.ts",
       "declarationRef": "src/internal/operators/subscribeOn.ts#subscribeOn",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1191,7 +1191,7 @@
       "declaredName": "timeInterval",
       "sourcePath": "src/internal/operators/timeInterval.ts",
       "declarationRef": "src/internal/operators/timeInterval.ts#timeInterval",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1221,7 +1221,7 @@
       "declaredName": "timestamp",
       "sourcePath": "src/internal/operators/timestamp.ts",
       "declarationRef": "src/internal/operators/timestamp.ts#timestamp",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2991,7 +2991,7 @@
       "declaredName": "observeOn",
       "sourcePath": "src/internal/operators/observeOn.ts",
       "declarationRef": "src/internal/operators/observeOn.ts#observeOn",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3151,7 +3151,7 @@
       "declaredName": "raceWith",
       "sourcePath": "src/internal/operators/raceWith.ts",
       "declarationRef": "src/internal/operators/raceWith.ts#raceWith",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3361,7 +3361,7 @@
       "declaredName": "subscribeOn",
       "sourcePath": "src/internal/operators/subscribeOn.ts",
       "declarationRef": "src/internal/operators/subscribeOn.ts#subscribeOn",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3501,7 +3501,7 @@
       "declaredName": "timeInterval",
       "sourcePath": "src/internal/operators/timeInterval.ts",
       "declarationRef": "src/internal/operators/timeInterval.ts#timeInterval",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3541,7 +3541,7 @@
       "declaredName": "timestamp",
       "sourcePath": "src/internal/operators/timestamp.ts",
       "declarationRef": "src/internal/operators/timestamp.ts#timestamp",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 38,
+    "remainingNames": 33,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1158,7 +1158,7 @@
         "id": "OP-15",
         "topic": "Timing, scheduling and first notification",
         "discriminatorFocus": "Annotate time versus schedule delivery versus schedule subscription versus select first-notifying source.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "timeInterval",
@@ -1166,7 +1166,9 @@
               "rxjs:timeInterval",
               "rxjs/operators:timeInterval"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.timeInterval",
+            "runtimeVerification": "pending"
           },
           {
             "name": "timestamp",
@@ -1174,7 +1176,9 @@
               "rxjs:timestamp",
               "rxjs/operators:timestamp"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.timestamp",
+            "runtimeVerification": "pending"
           },
           {
             "name": "observeOn",
@@ -1182,7 +1186,9 @@
               "rxjs:observeOn",
               "rxjs/operators:observeOn"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.observeOn",
+            "runtimeVerification": "pending"
           },
           {
             "name": "subscribeOn",
@@ -1190,7 +1196,9 @@
               "rxjs:subscribeOn",
               "rxjs/operators:subscribeOn"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.subscribeOn",
+            "runtimeVerification": "pending"
           },
           {
             "name": "raceWith",
@@ -1198,10 +1206,19 @@
               "rxjs:raceWith",
               "rxjs/operators:raceWith"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.raceWith",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 81
+        "plannedCumulativeNameCoverage": 81,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned 7.8.2; ordinary non-reentrant behavior; standard ordered progressing scheduler; fixed nonempty race sources plus identity case."
+        }
       },
       {
         "id": "OP-16",
@@ -1528,11 +1545,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 76,
+      "reviewedNames": 81,
       "verifiedNames": 75,
-      "remainingNames": 38,
-      "nextScheduledSession": "OP-15",
-      "verificationGate": "OP-14 native CI passed; synchronized catalog and site build passed. Pages deployment blocked: Configure Pages returned Not Found. Prior scoped limitations retained."
+      "remainingNames": 33,
+      "nextScheduledSession": "OP-16",
+      "verificationGate": "OP-15 native CI and catalog synchronization/build pending; do not begin OP-16 until verification gate is assessed."
     }
   },
   "sourceTrack": {

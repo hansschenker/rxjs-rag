@@ -475,3 +475,25 @@ test('OP-14 gating versus shifting, trigger ownership and occurrence preservatio
  check("dynamic timing need not schedule",retrieve(kb,{query:"delayWhen",constraints:{"time.introducesScheduling":true}}).status==="no-compatible-candidate");
  check("previously unclassified records are not false",retrieve(kb,{query:"map",constraints:{"sensitivity.value":"no"}}).status==="no-compatible-candidate");
 });
+
+
+test('OP-15 time measurement, scheduling targets, source selection and occurrence preservation',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-15: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,behavior,measurement,target,scheduling,loss] of [
+ ['timeInterval','measurement','elapsed-since-connection-or-previous-next','notApplicable',false,'non-lossy-on-normal-drain'],
+ ['timestamp','measurement','current-observation-time','notApplicable',false,'non-lossy-on-normal-drain'],
+ ['observeOn','delivery-scheduling','notApplicable','downstream-notifications',true,'non-lossy-on-normal-drain'],
+ ['subscribeOn','connection-scheduling','notApplicable','upstream-connection',true,'non-lossy-after-connection'],
+ ['raceWith','source-race','notApplicable','notApplicable',false,'potentially-lossy']]){
+  const result=retrieve(kb,{query:'rxjs/operators:'+op}),c=result.candidates[0];
+  check(op+' exact',result.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===2&&c.api.every(a=>a.kind==='function'));
+  check(op+' evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.topology.edges.some(e=>e.relation==='realizes'&&e.to===c.rku.semanticIdentity.strategyId)&&(op==='raceWith'?c.legacyProfile===null:c.legacyProfile!==null));
+  const found=retrieve(kb,{query:'',constraints:{'temporal.behavior':behavior,'time.measurementPolicy':measurement,'scheduling.target':target,'time.introducesScheduling':scheduling,'sensitivity.value':'no','sensitivity.time':'yes','preservation.occurrences':loss}});
+  check(op+' discriminated',found.status==='constraint-match-within-corpus'&&found.candidates[0].rku.id==='operator.'+op);
+ }
+ check('measure requires a clock semantics choice',retrieve(kb,{query:'',constraints:{'temporal.behavior':'measurement'}}).candidateCount===2);
+ check('observeOn schedules terminal error',retrieve(kb,{query:'observeOn',constraints:{'termination.errorPolicy':'schedule-error-and-teardown'}}).status==='constraint-match-within-corpus');
+ check('clock read is not scheduling',retrieve(kb,{query:'timestamp',constraints:{'time.introducesScheduling':true}}).status==='no-compatible-candidate');
+ check('raceWith missing fingerprint explicit',retrieve(kb,{query:'raceWith'}).candidates[0].rku.evidence.profileStatus==='missing-in-snapshot');
+});

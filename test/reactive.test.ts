@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1731,4 +1731,72 @@ test('OP-14 scheduled gates and shifts cancel pending tasks; each sample connect
  }
  const src=new Subject<number>(),notifier=new Subject<void>(),description=src.pipe(sample(notifier)),a:number[]=[],b:number[]=[];
  const first=description.subscribe(v=>a.push(v));src.next(1);const second=description.subscribe(v=>b.push(v));notifier.next();assert.deepEqual(a,[1]);assert.deepEqual(b,[]);src.next(2);notifier.next();assert.deepEqual(a,[1,2]);assert.deepEqual(b,[2]);first.unsubscribe();second.unsubscribe();
+});
+
+// OP-15 — measuring time, scheduling delivery/connection and source race.
+test('OP-15 timeInterval measures first wait from connection and then adjacent intervals',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:unknown[]=[];
+ s.run(({cold,flush})=>{cold('-a--b-c|').pipe(timeInterval(s)).subscribe(v=>out.push([v.value,v.interval]));flush()});
+ assert.deepEqual(out,[['a',1],['b',3],['c',2]]);
+});
+test('OP-15 timestamp reads once per next, not on connection or empty completion',()=>{
+ let reads=0; const clock={now:()=>++reads*10},value={a:1},out:unknown[]=[];
+ EMPTY.pipe(timestamp(clock)).subscribe();assert.equal(reads,0);
+ of(value,value).pipe(timestamp(clock)).subscribe(v=>{assert.equal(v.value,value);out.push(v.timestamp)});
+ assert.deepEqual(out,[10,20]);assert.equal(reads,2);
+});
+test('OP-15 timeInterval has per-connection state and reflects zero or negative clock delta',()=>{
+ let reads=0;const clock={...queueScheduler,now:()=>[10,10,7,100,105,105][reads++],schedule:queueScheduler.schedule.bind(queueScheduler)};
+ const out:number[]=[];const description=of(1,2).pipe(timeInterval(clock));
+ description.subscribe(v=>out.push(v.interval));description.subscribe(v=>out.push(v.interval));
+ assert.deepEqual(out,[0,-3,5,0]);
+});
+test('OP-15 observeOn connects immediately, schedules next and completion with source already torn down',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:unknown[]=[];
+ s.run(({flush})=>{defer(()=>{out.push(['connect',s.frame]);return of(1,2).pipe(finalize(()=>out.push(['teardown',s.frame])))}).pipe(observeOn(s,5)).subscribe({next:v=>out.push([v,s.frame]),complete:()=>out.push(['done',s.frame])});
+ assert.deepEqual(out,[['connect',0],['teardown',0]]);flush()});
+ assert.deepEqual(out,[['connect',0],['teardown',0],[1,5],[2,5],['done',5]]);
+});
+test('OP-15 observeOn schedules error unlike delay',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable})=>{const src=cold('-a-b-#');expectObservable(src.pipe(observeOn(s,5))).toBe('------a-b-#');expectObservable(src.pipe(delay(5,s))).toBe('-----#')});
+});
+test('OP-15 observeOn cancellation drops pending next and terminal actions',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:unknown[]=[];
+ s.run(({flush})=>{const sub=of(1,2).pipe(observeOn(s,5)).subscribe({next:v=>out.push(v),complete:()=>out.push('done')});s.schedule(()=>sub.unsubscribe(),2);flush()});
+ assert.deepEqual(out,[]);
+});
+test('OP-15 subscribeOn defers connection but does not schedule each notification',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),out:unknown[]=[];
+ s.run(({flush})=>{defer(()=>{out.push(['connect',s.frame]);return of(1,2)}).pipe(subscribeOn(s,5)).subscribe({next:v=>out.push([v,s.frame]),complete:()=>out.push(['done',s.frame])});assert.deepEqual(out,[]);flush()});
+ assert.deepEqual(out,[['connect',5],[1,5],[2,5],['done',5]]);
+});
+test('OP-15 subscribeOn cancellation before activation prevents connection',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));let connects=0;
+ s.run(({flush})=>{const sub=defer(()=>{connects++;return NEVER}).pipe(subscribeOn(s,5)).subscribe();s.schedule(()=>sub.unsubscribe(),2);flush()});
+ assert.equal(connects,0);
+});
+test('OP-15 subscribeOn misses live preconnection values and tears down active connection',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),src=new Subject<number>(),out:number[]=[];let ended=0;
+ s.run(({flush})=>{const sub=src.pipe(finalize(()=>ended++),subscribeOn(s,5)).subscribe(v=>out.push(v));s.schedule(()=>src.next(1),1);s.schedule(()=>src.next(2),6);s.schedule(()=>sub.unsubscribe(),7);s.schedule(()=>src.next(3),8);flush()});
+ assert.deepEqual(out,[2]);assert.equal(ended,1);
+});
+test('OP-15 timestamp measures stage-local observation time around observeOn',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b)),before:number[]=[],after:number[]=[];
+ s.run(({flush})=>{of(1).pipe(timestamp(s),observeOn(s,5)).subscribe(v=>before.push(v.timestamp));of(1).pipe(observeOn(s,5),timestamp(s)).subscribe(v=>after.push(v.timestamp));flush()});
+ assert.deepEqual(before,[0]);assert.deepEqual(after,[5]);
+});
+test('OP-15 raceWith winner retains entire stream and immediately cancels losers',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{const a=cold('---a---b|'),b=cold('-x---y-|');expectObservable(a.pipe(raceWith(b))).toBe('-x---y-|');expectSubscriptions(a.subscriptions).toBe('^!');expectSubscriptions(b.subscriptions).toBe('^------!')});
+});
+test('OP-15 raceWith earlier complete or error terminates before successful next',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{const a=cold('---a|'),b=cold('-|');expectObservable(a.pipe(raceWith(b))).toBe('-|');expectSubscriptions(a.subscriptions).toBe('^!');const c=cold('---a|'),d=cold('-#');expectObservable(c.pipe(raceWith(d))).toBe('-#');expectSubscriptions(c.subscriptions).toBe('^!')});
+});
+test('OP-15 raceWith synchronous first notification prevents later connection; zero extras identity',()=>{
+ let connects=0;const other=defer(()=>{connects++;return of(2)}),out:number[]=[];
+ of(1,3).pipe(raceWith(other)).subscribe(v=>out.push(v));EMPTY.pipe(raceWith(other)).subscribe();throwError(()=>new Error('early')).pipe(raceWith(other)).subscribe({error:()=>{}});
+ assert.deepEqual(out,[1,3]);assert.equal(connects,0);const src=of(1);assert.equal(src.pipe(raceWith()),src);
+});
+test('OP-15 raceWith silent contenders remain pending and cancellation disconnects both',()=>{
+ let ended=0;const a=NEVER.pipe(finalize(()=>ended++)),b=NEVER.pipe(finalize(()=>ended++));const sub=a.pipe(raceWith(b)).subscribe();assert.equal(sub.closed,false);sub.unsubscribe();assert.equal(ended,2);
 });
