@@ -374,7 +374,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.find",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "findIndex",
@@ -384,7 +384,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.findIndex",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "last",
@@ -394,7 +394,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.last",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "single",
@@ -404,7 +404,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.single",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "isEmpty",
@@ -414,15 +414,27 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.isEmpty",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 31,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 6,
+          "runtimeTestsPassed": 43,
+          "newRuntimeTests": 7,
+          "initialCiRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49069299030",
+          "initialFailure": "Assertion compared distinct error stack traces; frame, name, message matched. Corrected comparison preserves semantic error class and timing.",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49069380082",
+          "followupOn": "2026-12-13",
+          "scope": "Reviewed scoped behavior, not exhaustive proof; prior sequenceEqual characterization unchanged.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/691a67160d3e6c496e779962708cfc801a4e18ce",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49069343061",
+          "pagesDeployment": "blocked: Pages site not configured"
         }
       },
       {

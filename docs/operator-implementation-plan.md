@@ -135,4 +135,4 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 
 **Contributors:** Hans Schenker — project direction and reactive domain concepts; OpenAI ChatGPT (GPT-6.2) — co-author, session planning and verification design.
 
-- **OP-05 reviewed (2026-12-13):** 31/114 reviewed names; registry 0.6.0. Scoped runtime and catalog verification pending. See [OP-05](OP-05.md). Next OP-06. Complete OP-xx before SO-xx.
+- **OP-05 reviewed (2026-12-13):** 31/114 reviewed names; registry 0.6.0. [CI passed](https://github.com/hansschenker/rxjs-rag/actions/runs/49069380082) (6 retrieval suites, 43 native runtime tests, source typecheck). [31-card catalog](https://github.com/hansschenker/rxjs-rku/commit/691a67160d3e6c496e779962708cfc801a4e18ce) synchronized; [navigation and build passed](https://github.com/hansschenker/rxjs-rku/actions/runs/49069343061), Pages deployment still requires site configuration. Initial error-stack assertion defect documented and fixed. See [OP-05](OP-05.md). Next OP-06. Complete OP-xx before SO-xx.

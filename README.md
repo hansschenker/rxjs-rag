@@ -116,6 +116,8 @@ OP-05 adds find, findIndex, last, single and isEmpty. Registry 0.6.0 distinguish
 
 ## Validation and coverage
 
+**OP-05 follow-up (2026-12-13):** [Initial CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49069299030) passed retrieval/typecheck and 42/43 runtime tests; the remaining assertion compared different error stack traces, not different behavior. [Corrected CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49069380082) passed six Node retrieval suites, all 43 native RxJS runtime tests (seven new OP-05 tests), and the TypeScript source check. [All 31 ten-field RKU cards](https://github.com/hansschenker/rxjs-rku/commit/691a67160d3e6c496e779962708cfc801a4e18ce) are synchronized to canonical blob de860757a81cedd6cbed38fe0e61af915475e60c; [catalog navigation/build](https://github.com/hansschenker/rxjs-rku/actions/runs/49069343061) passed. Pages deployment remains blocked because the Pages site is not configured. Review is scoped, not universal proof.
+
 **OP-04 follow-up (2026-12-12):** [Initial CI](https://github.com/hansschenker/rxjs-rag/actions/runs/48934773185) discovered a sequenceEqual unequal-length false positive. [Final CI](https://github.com/hansschenker/rxjs-rag/actions/runs/48934961961) passed all five retrieval suites, 36 RxJS runtime tests (ten new OP-04 tests including explicit characterization of the defect) and the TypeScript source check. This is not a claim of conformance to general sequence equality. [All 26 ten-field RKU cards](https://github.com/hansschenker/rxjs-rku/commit/a7de13fd1a0aa99ad2044df2d29dc5d9f33d75df) are synchronized; [catalog navigation and VitePress build](https://github.com/hansschenker/rxjs-rku/actions/runs/48935014398) passed. Pages deployment remains blocked by configuration. See [OP-04 report](docs/OP-04.md).
 
 **OP-03 follow-up (2026-12-12):** [CI verification](https://github.com/hansschenker/rxjs-rag/actions/runs/48933986289) passed all four retrieval suites, 26 RxJS runtime tests (eight new OP-03 tests) and the TypeScript source check. [All 21 ten-field RKU cards](https://github.com/hansschenker/rxjs-rku/commit/4516dbb15340fc03a8857aa0467573d3c6ca29d0) are synchronized; [catalog navigation and VitePress build](https://github.com/hansschenker/rxjs-rku/actions/runs/48934086713) passed. Pages deployment remains blocked by site configuration. The canonical review status is retained; these results establish tested behavior, not exhaustive proof.
@@ -139,7 +141,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **31/114 reviewed; OP-05 runtime suite pending, prior sequenceEqual limitation remains.** There are 83 remaining names, with OP-06 through OP-22 still scheduled (including two baseline reviews). See [OP-04](docs/OP-04.md) for memory, equality and adjacency. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **31/114 reviewed; OP-05 runtime suite passed, prior sequenceEqual limitation remains.** There are 83 remaining names, with OP-06 through OP-22 still scheduled (including two baseline reviews). See [OP-04](docs/OP-04.md) for memory, equality and adjacency. The seven-session source/static-combinator track follows.
 
 ## Related projects
 
