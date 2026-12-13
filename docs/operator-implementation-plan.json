@@ -928,7 +928,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.window",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "windowCount",
@@ -938,7 +938,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.windowCount",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "windowTime",
@@ -948,7 +948,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.windowTime",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "windowToggle",
@@ -958,7 +958,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.windowToggle",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "windowWhen",
@@ -968,15 +968,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.windowWhen",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 66,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 15,
+          "runtimeTestsPassed": 134,
+          "newRuntimeTests": 14,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49087013308",
+          "followupOn": "2026-12-13",
+          "scope": "Ordinary non-reentrant delivery, positive integer count/stride/cap and positive duration/interval; scheduled virtual traces, live delivery, control completion and cancellation characterizations. Unbounded synchronous renewal is source-inspected.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/ca580882fe59200b4e21ec5f10482b834210a651",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49087085989",
+          "pagesDeployment": "Pages deployment blocked: Configure Pages returned Not Found."
         },
         "semanticNaming": {
           "status": "reviewed",
@@ -989,7 +999,9 @@
           },
           "alternateNames": {
             "windowSignal": "chunkSignal"
-          }
+          },
+          "canonicalCommit": "28c7b1506b0ba2e95c62fdc5b7dedd50717f93e7",
+          "canonicalBlob": "8125aa1d6007b407def7a82bc1d5a392fc699e58"
         }
       },
       {
@@ -1465,10 +1477,10 @@
     ],
     "progress": {
       "reviewedNames": 66,
-      "verifiedNames": 60,
+      "verifiedNames": 65,
       "remainingNames": 48,
       "nextScheduledSession": "OP-13",
-      "verificationGate": "OP-12 source reviewed; native and catalog CI pending."
+      "verificationGate": "OP-12 native CI passed; synchronized catalog and site build passed. Pages deployment blocked: Configure Pages returned Not Found. Prior scoped limitations retained."
     }
   },
   "sourceTrack": {
