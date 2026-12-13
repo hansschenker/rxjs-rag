@@ -2376,3 +2376,42 @@ test('OP-21 zip selector error tears down connected sources',()=>{
  a.pipe(legacyOperators.zip(b,()=>{throw 'selector'})).subscribe({error:e=>errors.push(e)});
  a.next(1);b.next(2);assert.deepEqual(errors,['selector']);assert.equal(a.observed,false);assert.equal(b.observed,false);
 });
+
+test('OP-22 refCount one active connection and last-release teardown',()=>{
+ const input=new Subject<number>();let starts=0,stops=0;
+ const shared=defer(()=>{starts++;return input.pipe(finalize(()=>stops++))}).pipe(publish(),legacyOperators.refCount());
+ const a:number[]=[],b:number[]=[];assert.equal(starts,0);
+ const sa=shared.subscribe(v=>a.push(v));input.next(1);const sb=shared.subscribe(v=>b.push(v));input.next(2);sa.unsubscribe();assert.equal(stops,0);input.next(3);sb.unsubscribe();assert.equal(starts,1);assert.equal(stops,1);assert.deepEqual(a,[1,2]);assert.deepEqual(b,[2,3]);const sc=shared.subscribe();assert.equal(starts,2);sc.unsubscribe();assert.equal(stops,2);
+});
+test('OP-22 refCount synchronous early take stops upstream',()=>{
+ const seen:number[]=[],out:number[]=[];of(1,2,3).pipe(tap(v=>seen.push(v)),publish(),legacyOperators.refCount(),take(1)).subscribe(v=>out.push(v));assert.deepEqual(out,[1]);assert.deepEqual(seen,[1]);
+});
+test('OP-22 fixed versus factory connector terminal retention',()=>{
+ let fs=0,ns=0;const fixed=defer(()=>of(++fs)).pipe(publish(),legacyOperators.refCount());const a:number[]=[],b:number[]=[];fixed.subscribe(v=>a.push(v));fixed.subscribe(v=>b.push(v));assert.deepEqual(a,[1]);assert.deepEqual(b,[]);assert.equal(fs,1);
+ const fresh=defer(()=>of(++ns)).pipe(multicast(()=>new Subject<number>()),legacyOperators.refCount());const c:number[]=[],d:number[]=[];fresh.subscribe(v=>c.push(v));fresh.subscribe(v=>d.push(v));assert.deepEqual(c,[1]);assert.deepEqual(d,[2]);
+});
+test('OP-22 exact pipeable recovery alias and zero-extra error suppression',()=>{
+ assert.equal(legacyOperators.onErrorResumeNext,onErrorResumeNextWith);const out:unknown[]=[];throwError(()=>Error('ignored')).pipe(legacyOperators.onErrorResumeNext()).subscribe({next:v=>out.push(v),error:e=>out.push(e),complete:()=>out.push('done')});assert.deepEqual(out,['done']);
+});
+test('OP-22 partition independent lazy branches',()=>{
+ let starts=0;const calls:number[][]=[];const [yes,no]=defer(()=>{starts++;return of(1,2,3,4)}).pipe(legacyOperators.partition((v,i)=>{calls.push([v,i]);return v%2===0}));assert.equal(starts,0);const a:number[]=[],b:number[]=[];yes.subscribe(v=>a.push(v));no.subscribe(v=>b.push(v));assert.equal(starts,2);assert.deepEqual(a,[2,4]);assert.deepEqual(b,[1,3]);assert.deepEqual(calls,[[1,0],[2,1],[3,2],[4,3],[1,0],[2,1],[3,2],[4,3]]);
+});
+test('OP-22 partition distinct observation indexes can defeat complementarity',()=>{
+ const input=new Subject<number>();const [yes,no]=input.pipe(legacyOperators.partition((_v,i)=>i%2===0));const a:number[]=[],b:number[]=[];const sa=yes.subscribe(v=>a.push(v));input.next(1);const sb=no.subscribe(v=>b.push(v));input.next(2);input.next(3);sa.unsubscribe();input.next(4);sb.unsubscribe();assert.deepEqual(a,[1,3]);assert.deepEqual(b,[3]);assert.equal(input.observed,false);
+});
+test('OP-22 partition predicate error is branch-local',()=>{
+ const input=new Subject<number>();let calls=0;const [yes,no]=input.pipe(legacyOperators.partition(()=>{if(++calls===1)throw 'first';return false}));const a:unknown[]=[],b:number[]=[];yes.subscribe({error:e=>a.push(e)});const s=no.subscribe(v=>b.push(v));input.next(7);assert.deepEqual(a,['first']);assert.deepEqual(b,[7]);assert.equal(input.observed,true);s.unsubscribe();assert.equal(input.observed,false);
+});
+test('OP-22 empty folds and scan-last discrepancy',()=>{
+ const collect=(o:any)=>{const a:unknown[]=[];o.subscribe({next:(v:unknown)=>a.push(v),error:(e:unknown)=>a.push(e instanceof EmptyError?'EmptyError':e),complete:()=>a.push('done')});return a};
+ const add=(a:number,b:number)=>a+b;assert.deepEqual(collect(EMPTY.pipe(scan(add,0))),['done']);assert.deepEqual(collect(EMPTY.pipe(scan(add))),['done']);assert.deepEqual(collect(EMPTY.pipe(reduce(add,0))),[0,'done']);assert.deepEqual(collect(EMPTY.pipe(reduce(add))),['done']);assert.deepEqual(collect(EMPTY.pipe(reduce((_a:undefined,_b:never)=>undefined,undefined))),[undefined,'done']);assert.deepEqual(collect(EMPTY.pipe(scan(add,0),last())),['EmptyError']);
+});
+test('OP-22 seed presence and source indices',()=>{
+ for(const f of [scan,reduce]){const fold:any=f;const indices:number[]=[];of(2,3,4).pipe(fold((a:number,b:number,i:number)=>{indices.push(i);return a+b})).subscribe();assert.deepEqual(indices,[1,2]);const args:unknown[][]=[];of(2,3).pipe(fold((a:number|undefined,b:number,i:number)=>{args.push([a,b,i]);return (a??0)+b},undefined)).subscribe();assert.deepEqual(args,[[undefined,2,0],[2,3,1]]);}
+});
+test('OP-22 fold slots independent but seed reference not cloned',()=>{
+ const state={n:0};const mutable=of(1).pipe(scan((s,v)=>{s.n+=v;return s},state));const a:number[]=[];mutable.subscribe(v=>a.push(v.n));mutable.subscribe(v=>a.push(v.n));assert.deepEqual(a,[1,2]);const pure=of(1,2).pipe(scan((s,v)=>s+v,0));const b:number[]=[],c:number[]=[];pure.subscribe(v=>b.push(v));pure.subscribe(v=>c.push(v));assert.deepEqual(b,[1,3]);assert.deepEqual(c,b);
+});
+test('OP-22 reduce cancellation and failure do not release partial state',()=>{
+ const src=new Subject<number>();const a:unknown[]=[];const s=src.pipe(reduce((x,y)=>x+y,0)).subscribe({next:v=>a.push(v),complete:()=>a.push('done')});src.next(4);s.unsubscribe();src.complete();assert.deepEqual(a,[]);const errors:unknown[]=[];of(1,2).pipe(reduce((x,y)=>{if(y===2)throw 'fold';return x+y},0)).subscribe({next:v=>errors.push(v),error:e=>errors.push(e)});assert.deepEqual(errors,['fold']);
+});

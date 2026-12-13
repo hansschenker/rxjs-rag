@@ -536,7 +536,7 @@ test('OP-17 sharing scope, connector, reset and notification representation retr
  check(op+' discriminated',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
  }
  const ambiguous=retrieve(kb,{query:'',constraints:{'sharing.scope':'across-output-subscribers'},limit:1});
- check('cross-subscriber sharing requires connector choice',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===7&&ambiguous.truncated);
+ check('cross-subscriber sharing requires connector choice',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===(kb.rkus.some(r=>r.id==='operator.refCount')?8:7)&&ambiguous.truncated);
  check('shareReplay default not reset on zero consumers',retrieve(kb,{query:'shareReplay',constraints:{'sharing.zeroConsumerPolicy':'reset-and-disconnect'}}).status==='no-compatible-candidate');
  check('connect scope not cross-subscriber',retrieve(kb,{query:'connect',constraints:{'sharing.scope':'across-output-subscribers'}}).status==='no-compatible-candidate');
  check('materialize does not decode',retrieve(kb,{query:'materialize',constraints:{'protocol.representationPolicy':'decode-data-as-notification'}}).status==='no-compatible-candidate');
@@ -616,4 +616,17 @@ test('OP-21 qualified legacy pipeable combinations and parameterization retrieva
   check(name+' reciprocal relation',parent.semanticNeighbors.some(n=>n.id===c.rku.id)&&c.rku.semanticNeighbors.some(n=>n.id===parent.id));
   const selected=retrieve(kb,{query:'',constraints:{'coordination.apiParameterization':mode}});check(name+' parameterization retrieval',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
  }
+});
+
+test('OP-22 pipeable coverage, qualified alias, partition and connection policies',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-22: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===110);
+ const bindings=kb.apiIndex.entries.filter(e=>e.entryPoint==='rxjs/operators'&&/^[a-z]/.test(e.name));
+ check('113 operator-entry-point functions plus one root-only pipeable',bindings.length===113&&bindings.every(e=>kb.rkus.some(r=>r.semanticIdentity.apiIds.includes(e.id)||e.canonicalRkuId===r.id))&&kb.rkus.some(r=>r.semanticIdentity.apiIds.includes('rxjs:onErrorResumeNextWith')));
+ check('four exact alias names',new Set(kb.apiIndex.entries.filter(e=>e.canonicalRkuId).map(e=>e.name)).size===4);
+ check('resume exact alias',retrieve(kb,{query:'rxjs/operators:onErrorResumeNext'}).candidates[0].rku.id==='operator.onErrorResumeNextWith');
+ for(const n of ['partition','onErrorResumeNext'])check(n+' static separate',retrieve(kb,{query:'rxjs:'+n}).status==='api-only'&&retrieve(kb,{query:n}).status==='ambiguous');
+ check('partition independent',retrieve(kb,{query:'rxjs/operators:partition'}).candidates[0].rku.semanticVector.values['lifetime.subscriptionScope']==='per-branch-subscription');
+ check('refCount inherited',retrieve(kb,{query:'refCount'}).candidates[0].rku.semanticVector.values['sharing.connectorPolicy']==='inherited-connectable');
+ for(const n of ['scan','reduce'])check(n+' shared fold',retrieve(kb,{query:n}).candidates[0].rku.evidence.delegateImplementation.path.endsWith('scanInternals.ts'));
 });

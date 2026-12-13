@@ -1689,7 +1689,7 @@
         "id": "OP-22",
         "topic": "Compatibility: connection, recovery and partition",
         "discriminatorFocus": "Connection lifetime, alias or legacy recovery form, and partition topology; audit two starter RKUs to fill the five work slots.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "refCount",
@@ -1697,36 +1697,51 @@
               "rxjs:refCount",
               "rxjs/operators:refCount"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.refCount",
+            "runtimeVerification": "pending"
           },
           {
             "name": "onErrorResumeNext",
             "apiIds": [
               "rxjs/operators:onErrorResumeNext"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.onErrorResumeNextWith",
+            "runtimeVerification": "pending",
+            "aliasOf": "onErrorResumeNextWith"
           },
           {
             "name": "partition",
             "apiIds": [
               "rxjs/operators:partition"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.partition",
+            "runtimeVerification": "pending"
           }
         ],
         "plannedCumulativeNameCoverage": 114,
         "reviewExisting": [
           "scan",
           "reduce"
-        ]
+        ],
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "25 suites passed in authoring JS runtime; native CI pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "catalogConsistency": "pending",
+          "scope": "Existing connection lifetime, exact alias, independent partition branches and shared fold initialization/release."
+        }
       }
     ],
     "progress": {
-      "reviewedNames": 111,
+      "reviewedNames": 114,
       "verifiedNames": 110,
-      "remainingNames": 3,
-      "nextScheduledSession": "OP-22",
-      "verificationGate": "OP-21 native CI, catalog navigation/build and deterministic full catalog tree equality passed. Pages deployment blocked; prior known sequenceEqual and timeout diagnostic limitations retained. OP-22 next."
+      "remainingNames": 0,
+      "nextScheduledSession": null,
+      "verificationGate": "OP-22 source review complete; runtime, typecheck and human catalog pending. Known sequenceEqual discrepancy retained."
     }
   },
   "sourceTrack": {

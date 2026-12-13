@@ -868,8 +868,23 @@
       "declaredName": "onErrorResumeNext",
       "sourcePath": "src/internal/operators/onErrorResumeNextWith.ts",
       "declarationRef": "src/internal/operators/onErrorResumeNextWith.ts#onErrorResumeNext",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc deprecation; valid in 7.8.2."
+      },
+      "aliasOf": "onErrorResumeNextWith",
+      "canonicalRkuId": "operator.onErrorResumeNextWith",
+      "aliasEvidence": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/onErrorResumeNextWith.ts",
+        "blob": "9355c3fa546823b822d8a7e65c24b1d3d33a67dc",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts"
+      }
     },
     {
       "id": "rxjs/operators:pairwise",
@@ -888,8 +903,14 @@
       "declaredName": "partition",
       "sourcePath": "src/internal/operators/partition.ts",
       "declarationRef": "src/internal/operators/partition.ts#partition",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/partition.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc deprecation; valid in 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:pluck",
@@ -1004,7 +1025,7 @@
       "declaredName": "reduce",
       "sourcePath": "src/internal/operators/reduce.ts",
       "declarationRef": "src/internal/operators/reduce.ts#reduce",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1014,8 +1035,14 @@
       "declaredName": "refCount",
       "sourcePath": "src/internal/operators/refCount.ts",
       "declarationRef": "src/internal/operators/refCount.ts#refCount",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/refCount.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc deprecation; valid in 7.8.2."
+      }
     },
     {
       "id": "rxjs/operators:repeat",
@@ -1090,7 +1117,7 @@
       "declaredName": "scan",
       "sourcePath": "src/internal/operators/scan.ts",
       "declarationRef": "src/internal/operators/scan.ts#scan",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -3417,7 +3444,7 @@
       "declaredName": "reduce",
       "sourcePath": "src/internal/operators/reduce.ts",
       "declarationRef": "src/internal/operators/reduce.ts#reduce",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3427,8 +3454,14 @@
       "declaredName": "refCount",
       "sourcePath": "src/internal/operators/refCount.ts",
       "declarationRef": "src/internal/operators/refCount.ts#refCount",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/refCount.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc deprecation; valid in 7.8.2."
+      }
     },
     {
       "id": "rxjs:repeat",
@@ -3503,7 +3536,7 @@
       "declaredName": "scan",
       "sourcePath": "src/internal/operators/scan.ts",
       "declarationRef": "src/internal/operators/scan.ts#scan",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
