@@ -1948,7 +1948,7 @@ test('OP-17 shareReplay refCount true resets nonterminal execution at zero',()=>
 test('OP-17 shareReplay retains completed history even with refCount true and resets errors',()=>{
  let starts=0;const x=defer(()=>of(++starts,10)).pipe(shareReplay({bufferSize:1,refCount:true}));
  const out:unknown[]=[];x.subscribe({next:v=>out.push(v),complete:()=>out.push('done')});x.subscribe({next:v=>out.push(v),complete:()=>out.push('done')});
- assert.deepEqual(out,[10,'done',10,'done']);assert.equal(starts,1);
+ assert.deepEqual(out,[1,10,'done',10,'done']);assert.equal(starts,1);
  let fails=0;const y=defer(()=>throwError(()=>++fails)).pipe(shareReplay(1));y.subscribe({error:e=>out.push(e)});y.subscribe({error:e=>out.push(e)});assert.equal(fails,2);assert.deepEqual(out.slice(-2),[1,2]);
 });
 test('OP-17 shareReplay time window uses clock, trims at expiry and delivers synchronously',()=>{
