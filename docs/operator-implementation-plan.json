@@ -887,6 +887,31 @@
           "catalogRendererExactMatches": 62,
           "catalogRendererCheck": "Exact repository renderCatalog output matched all 61 card blobs and catalog index; canonical source blob verified.",
           "pagesDeployment": "Pages deployment blocked: Configure Pages returned Not Found."
+        },
+        "semanticNaming": {
+          "status": "reviewed",
+          "names": {
+            "batchSignal": "buffer",
+            "batchCount": "bufferCount",
+            "batchTime": "bufferTime",
+            "batchToggle": "bufferToggle",
+            "batchWhen": "bufferWhen"
+          },
+          "alternateNames": {
+            "bufferSignal": "batchSignal"
+          },
+          "canonicalCommit": "e14f6348ee84f4e4407e18b6b7249a03ac86214a",
+          "canonicalBlob": "f54be470b8b34a4205204889e591780aca91e638",
+          "verification": {
+            "retrievalSuitesPassed": 14,
+            "runtimeTestsPassed": 120,
+            "typecheck": "passed (source tsconfig)",
+            "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49086396000",
+            "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/cb5a34a09adfe6c88c7d26913d2fdf7430f2d213",
+            "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49086434656",
+            "catalogBuild": "passed",
+            "pagesDeployment": "Pages deployment blocked: Configure Pages returned Not Found."
+          }
         }
       },
       {
