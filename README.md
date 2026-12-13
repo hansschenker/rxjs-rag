@@ -251,4 +251,4 @@ OpenAI ChatGPT (GPT-6.2) — co-author and AI-assisted architecture, semantic re
 
 ## OP-20 — Explicit Activation and Multicasting
 
-Five canonical variants distinguish manual activation and connector retention. API deprecation is metadata, not semantic exclusion in pinned 7.8.2. [Report](docs/OP-20.md). Draft branch; CI and catalog synchronization pending.
+Five canonical variants distinguish manual activation and connector retention. API deprecation is metadata, not semantic exclusion in pinned 7.8.2. [Report](docs/OP-20.md). [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49116186390) passed 23 retrieval suites, 248 runtime tests and typecheck. [103 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/7cd99cf24c365af30c32d26ea74a805330920d7d); exact deterministic regeneration and [catalog build](https://github.com/hansschenker/rxjs-rku/actions/runs/49116322818) passed. OP-21 next.
