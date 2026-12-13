@@ -451,7 +451,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.count",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "min",
@@ -461,7 +461,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.min",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "max",
@@ -471,7 +471,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.max",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "every",
@@ -481,7 +481,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.every",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "toArray",
@@ -491,15 +491,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.toArray",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 36,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 7,
+          "runtimeTestsPassed": 53,
+          "newRuntimeTests": 10,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49070089140",
+          "followupOn": "2026-12-13",
+          "scope": "Reviewed ordinary non-reentrant scoped behavior, not exhaustive proof. every Boolean overload limitation source-reviewed only; prior sequenceEqual characterization unchanged.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/f733232bb43989fcef4bec0ce475e6b1a78f35a2",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49070131127",
+          "pagesDeployment": "blocked: Pages site not configured"
         }
       },
       {
