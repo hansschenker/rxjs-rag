@@ -526,7 +526,12 @@ test('OP-04 sequenceEqual comparator argument order depends on arriving side; er
 });
 
 test('OP-05 first match vs final selection vs uniqueness vs emptiness',()=>{
- new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+ // Error stack traces describe allocation sites, not the notification contract.
+ // Retain frame, kind, name, message and actual error class in the comparison.
+ const normalize=(messages:any[])=>messages.map(m=>m.notification?.kind==='E'
+   ? {...m,notification:{...m.notification,error:{name:m.notification.error.name,message:m.notification.error.message,isSequenceError:m.notification.error instanceof SequenceError}}}
+   : m);
+ new TestScheduler((a,b)=>assert.deepEqual(normalize(a),normalize(b))).run(({cold,expectObservable,expectSubscriptions})=>{
   const source=()=>cold('-a-b-c-d-|',{a:1,b:2,c:3,d:4});
   const even=(v:number)=>v%2===0;
   const a=source(),b=source(),c=source(),d=source(),e=source();
