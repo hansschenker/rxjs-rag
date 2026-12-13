@@ -160,7 +160,7 @@ OP-15 adds timeInterval, timestamp, observeOn, subscribeOn and raceWith. Registr
 
 ## Validation and coverage
 
-**OP-15 (2026-12-13):** 81 reviewed RKUs, native CI and card synchronization pending. 33 names remain.
+**OP-15 follow-up (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49090739083) passed: 18/18 retrieval suites, 176/176 native RxJS tests (14 new OP-15 tests), and source TypeScript check. [81 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/b8bf0a902e020337c0edfd9c322d58e2e4ba1650) pin canonical JSON blob c0c3e77481203af50887049be3d8f334507b6a15; exact deterministic renderer output checked against all 82 committed Markdown blobs. [Catalog navigation/build](https://github.com/hansschenker/rxjs-rku/actions/runs/49090766802) passed; Pages deployment blocked at Configure Pages. 81 reviewed, 80 verified names under existing rule; 33 remain.
 
 **OP-14 follow-up (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49089794589) passed on the first run: 17/17 retrieval suites, 162/162 native RxJS tests (14 new OP-14 tests) and source TypeScript check. [76 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/3aa04d68b116076c4b595acd606e711d7112e6c2) pin canonical JSON blob a7fd09c380efdf1d1b2ac4e7facc13445116b485; exact renderer output verified against all 77 committed Markdown blobs. [Catalog navigation/build](https://github.com/hansschenker/rxjs-rku/actions/runs/49089850823) passed. Pages deployment blocked: Configure Pages returned Not Found. 76 reviewed RKUs, 38 names remain.
 
@@ -207,7 +207,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **81/114 reviewed; OP-15 native CI and catalog synchronization pending; prior limitations retained.** There are 33 remaining names, with OP-16 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The source-derived inventory covers 114 public pipeable names. **81/114 reviewed; OP-15 native CI and catalog build passed; prior limitations retained.** There are 33 remaining names, with OP-16 through OP-22 still scheduled (including two baseline reviews). See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
 
 ## Related projects
 

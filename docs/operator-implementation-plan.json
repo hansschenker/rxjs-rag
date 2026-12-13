@@ -1168,7 +1168,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.timeInterval",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "timestamp",
@@ -1178,7 +1178,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.timestamp",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "observeOn",
@@ -1188,7 +1188,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.observeOn",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "subscribeOn",
@@ -1198,7 +1198,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.subscribeOn",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "raceWith",
@@ -1208,16 +1208,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.raceWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 81,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "retrieval": "pending",
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned 7.8.2; ordinary non-reentrant behavior; standard ordered progressing scheduler; fixed nonempty race sources plus identity case."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "scope": "Pinned 7.8.2; ordinary non-reentrant behavior; standard ordered progressing scheduler; fixed nonempty race sources plus identity case.",
+          "retrievalSuitesPassed": 18,
+          "newRuntimeTests": 14,
+          "runtimeTestsPassed": 176,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49090739083",
+          "followupOn": "2026-12-13",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/b8bf0a902e020337c0edfd9c322d58e2e4ba1650",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49090766802",
+          "pagesDeployment": "Pages deployment blocked at Configure Pages."
         }
       },
       {
@@ -1546,10 +1555,10 @@
     ],
     "progress": {
       "reviewedNames": 81,
-      "verifiedNames": 75,
+      "verifiedNames": 80,
       "remainingNames": 33,
       "nextScheduledSession": "OP-16",
-      "verificationGate": "OP-15 native CI and catalog synchronization/build pending; do not begin OP-16 until verification gate is assessed."
+      "verificationGate": "OP-15 native CI passed; synchronized catalog and site build passed. Pages deployment blocked at Configure Pages. Prior scoped limitations retained."
     }
   },
   "sourceTrack": {
