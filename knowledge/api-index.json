@@ -824,8 +824,14 @@
       "declaredName": "multicast",
       "sourcePath": "src/internal/operators/multicast.ts",
       "declarationRef": "src/internal/operators/multicast.ts#multicast",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/multicast.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs/operators:observeOn",
@@ -890,8 +896,14 @@
       "declaredName": "publish",
       "sourcePath": "src/internal/operators/publish.ts",
       "declarationRef": "src/internal/operators/publish.ts#publish",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publish.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs/operators:publishBehavior",
@@ -900,8 +912,14 @@
       "declaredName": "publishBehavior",
       "sourcePath": "src/internal/operators/publishBehavior.ts",
       "declarationRef": "src/internal/operators/publishBehavior.ts#publishBehavior",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishBehavior.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs/operators:publishLast",
@@ -910,8 +928,14 @@
       "declaredName": "publishLast",
       "sourcePath": "src/internal/operators/publishLast.ts",
       "declarationRef": "src/internal/operators/publishLast.ts#publishLast",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishLast.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs/operators:publishReplay",
@@ -920,8 +944,14 @@
       "declaredName": "publishReplay",
       "sourcePath": "src/internal/operators/publishReplay.ts",
       "declarationRef": "src/internal/operators/publishReplay.ts#publishReplay",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishReplay.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs/operators:race",
@@ -3101,8 +3131,14 @@
       "declaredName": "multicast",
       "sourcePath": "src/internal/operators/multicast.ts",
       "declarationRef": "src/internal/operators/multicast.ts#multicast",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/multicast.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs:never",
@@ -3237,8 +3273,14 @@
       "declaredName": "publish",
       "sourcePath": "src/internal/operators/publish.ts",
       "declarationRef": "src/internal/operators/publish.ts#publish",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publish.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs:publishBehavior",
@@ -3247,8 +3289,14 @@
       "declaredName": "publishBehavior",
       "sourcePath": "src/internal/operators/publishBehavior.ts",
       "declarationRef": "src/internal/operators/publishBehavior.ts#publishBehavior",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishBehavior.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs:publishLast",
@@ -3257,8 +3305,14 @@
       "declaredName": "publishLast",
       "sourcePath": "src/internal/operators/publishLast.ts",
       "declarationRef": "src/internal/operators/publishLast.ts#publishLast",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishLast.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs:publishReplay",
@@ -3267,8 +3321,14 @@
       "declaredName": "publishReplay",
       "sourcePath": "src/internal/operators/publishReplay.ts",
       "declarationRef": "src/internal/operators/publishReplay.ts#publishReplay",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishReplay.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention. API is available in 7.8.2 and its behavior is first-class semantic knowledge."
+      }
     },
     {
       "id": "rxjs:queue",

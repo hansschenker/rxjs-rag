@@ -1540,9 +1540,9 @@
       },
       {
         "id": "OP-20",
-        "topic": "Compatibility: legacy multicasting",
-        "discriminatorFocus": "Subject choice, connectable ownership, replay and migration to modern sharing/connection APIs.",
-        "status": "planned",
+        "topic": "Explicit Activation and Multicasting",
+        "discriminatorFocus": "Separate observation, activation, ownership, connector retention, terminal state and factory generation; official API deprecation is metadata, not semantic exclusion.",
+        "status": "reviewed",
         "entries": [
           {
             "name": "multicast",
@@ -1550,7 +1550,9 @@
               "rxjs:multicast",
               "rxjs/operators:multicast"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.multicast",
+            "runtimeVerification": "pending"
           },
           {
             "name": "publish",
@@ -1558,7 +1560,9 @@
               "rxjs:publish",
               "rxjs/operators:publish"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.publish",
+            "runtimeVerification": "pending"
           },
           {
             "name": "publishBehavior",
@@ -1566,7 +1570,9 @@
               "rxjs:publishBehavior",
               "rxjs/operators:publishBehavior"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.publishBehavior",
+            "runtimeVerification": "pending"
           },
           {
             "name": "publishLast",
@@ -1574,7 +1580,9 @@
               "rxjs:publishLast",
               "rxjs/operators:publishLast"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.publishLast",
+            "runtimeVerification": "pending"
           },
           {
             "name": "publishReplay",
@@ -1582,10 +1590,20 @@
               "rxjs:publishReplay",
               "rxjs/operators:publishReplay"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.publishReplay",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 106
+        "plannedCumulativeNameCoverage": 106,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "catalogConsistency": "pending",
+          "scope": "Manual connectable and qualified selector variants; fixed versus factory connectors; preactivation, terminal retention, replay clock and selector fixed-connector characterization."
+        }
       },
       {
         "id": "OP-21",
@@ -1668,11 +1686,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 101,
+      "reviewedNames": 106,
       "verifiedNames": 100,
-      "remainingNames": 13,
+      "remainingNames": 8,
       "nextScheduledSession": "OP-20",
-      "verificationGate": "OP-19 native CI, catalog navigation/build and full deterministic catalog tree equality passed. Pages deployment blocked at Configure Pages. Existing sequenceEqual discrepancy retained. OP-20 next."
+      "verificationGate": "OP-20 reviewed on draft branch; CI and synchronized catalog pending. Do not advance until verification."
     }
   },
   "sourceTrack": {
