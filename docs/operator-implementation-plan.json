@@ -601,7 +601,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.mergeAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "switchAll",
@@ -611,7 +611,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.switchAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "concatAll",
@@ -621,7 +621,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.concatAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "exhaustAll",
@@ -631,7 +631,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.exhaustAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "combineLatestAll",
@@ -641,15 +641,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.combineLatestAll",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 46,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 10,
+          "runtimeTestsPassed": 79,
+          "newRuntimeTests": 12,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49072392853",
+          "followupOn": "2026-12-13",
+          "scope": "Ordinary non-reentrant delivery, default and finite positive integer concurrency; already-described inputs, projection timing, completion barrier, readiness and empty/never behavior. Prior diagnostic limitations unchanged.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/5a9fdb51aa128e21b35382f4d17f7c11020dd520",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49072449677",
+          "pagesDeployment": "Pages deployment blocked by the existing unconfigured Pages site (Configure Pages returned Not Found)."
         }
       },
       {
