@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.19.0",
-  "scope": "Provisional versioned registry for ninety-one reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved.",
+  "schemaVersion": "0.20.0",
+  "scope": "Provisional versioned registry for ninety-six reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -340,7 +340,9 @@
         "persistent-error-subject-and-control",
         "connector-connection-refcount-and-reset-state",
         "connector-connection-refcount-and-replay-buffer",
-        "scope-connector-and-owned-connection"
+        "scope-connector-and-owned-connection",
+        "projection-index-unused",
+        "active-count-and-outer-value-queue"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -657,7 +659,8 @@
         "not-classified",
         "notApplicable",
         "outer-values-with-project",
-        "already-described-inputs"
+        "already-described-inputs",
+        "outer-triggers-with-constant-inner"
       ],
       "meaning": "Form of incoming outer values in the scoped API. A Map operator invokes a domain project function at its admission point; an All operator receives ObservableInputs directly. ObservableInput is broader than a lazy Observable: promises may already be running, hot sources may already be emitting. Identity is a valid Map specialization; the category does not imply every upstream construction is deferred."
     },
@@ -1004,9 +1007,10 @@
         "observed-next-preserved-across-executions",
         "connected-consumer-only",
         "connected-consumer-plus-retained-history",
-        "selector-dependent"
+        "selector-dependent",
+        "trigger-executions-preserved-on-normal-drain"
       ],
-      "meaning": "Scoped occurrence delivery guarantee, not invertibility, order, duplication or cardinality. Non-lossy assumes normal uninterrupted execution and progressing waits; errors/cancellation may discard pending work. Control-dependent requires per-value release next; NEVER can leave pending. Non-lossy-after-connection is scoped to observed values; independently live emissions before a scheduled connection may be missed. observed-next-preserved-across-executions concerns values already received from active connections, not exactly-once logical events, missed live values, suppressed errors or future activation. Sharing preservation is consumer-relative: connected-consumer-only excludes preconnection history; connected-consumer-plus-retained-history adds only eligible retained occurrences. Selector-dependent preservation follows selector logic."
+      "meaning": "Scoped occurrence delivery guarantee, not invertibility, order, duplication or cardinality. Non-lossy assumes normal uninterrupted execution and progressing waits; errors/cancellation may discard pending work. Control-dependent requires per-value release next; NEVER can leave pending. Non-lossy-after-connection is scoped to observed values; independently live emissions before a scheduled connection may be missed. observed-next-preserved-across-executions concerns values already received from active connections, not exactly-once logical events, missed live values, suppressed errors or future activation. Sharing preservation is consumer-relative: connected-consumer-only excludes preconnection history; connected-consumer-plus-retained-history adds only eligible retained occurrences. Selector-dependent preservation follows selector logic. trigger-executions-preserved-on-normal-drain means each outer occurrence admits an inner subscription when the scoped workflow drains normally; no claim that every inner emits or that logical effects are exactly-once."
     },
     "time.measurementPolicy": {
       "values": [
@@ -1132,6 +1136,34 @@
         "decode-data-as-notification"
       ],
       "meaning": "Direction of notification representation conversion; distinguishes encoded terminal data from actual terminal notification."
+    },
+    "projection.mode": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "constant-value",
+        "property-path",
+        "constant-inner-input",
+        "user-function"
+      ],
+      "meaning": "How the projection is parameterized: arbitrary user function, captured constant value, fixed property path, or captured constant inner input. A user function need not use the payload."
+    },
+    "projection.outputRole": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "ordinary-next-value",
+        "inner-input-to-connect"
+      ],
+      "meaning": "Whether the projection result is delivered as an ordinary next value (even if Observable-valued) or interpreted as an ObservableInput to connect."
+    },
+    "projection.legacyResultSelector": {
+      "values": [
+        "not-classified",
+        "notApplicable",
+        "legacy-optional-excluded-from-default-vector"
+      ],
+      "meaning": "Availability of a deprecated outer/inner result selector, excluded from the default reviewed vector; not a claim it is used."
     }
   }
 }

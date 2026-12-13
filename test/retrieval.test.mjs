@@ -539,3 +539,24 @@ test('OP-17 sharing scope, connector, reset and notification representation retr
  check('connect scope not cross-subscriber',retrieve(kb,{query:'connect',constraints:{'sharing.scope':'across-output-subscribers'}}).status==='no-compatible-candidate');
  check('materialize does not decode',retrieve(kb,{query:'materialize',constraints:{'protocol.representationPolicy':'decode-data-as-notification'}}).status==='no-compatible-candidate');
 });
+
+
+test('OP-18 projection specialization and delegation retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-18: '+n)};
+ check('integrity',validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,parent,mode,role,policy] of [["mapTo","map","constant-value","ordinary-next-value","notApplicable"],["pluck","map","property-path","ordinary-next-value","notApplicable"],["concatMapTo","concatMap","constant-inner-input","inner-input-to-connect","queue"],["mergeMapTo","mergeMap","constant-inner-input","inner-input-to-connect","allow-overlap"],["switchMapTo","switchMap","constant-inner-input","inner-input-to-connect","only-latest"]]){
+ const exact=retrieve(kb,{query:'rxjs:'+op}),c=exact.candidates[0];
+ check(op+' exact',exact.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===2&&c.api.every(a=>a.kind==='function'&&a.deprecation.status==='deprecated-in-7.8.2'));
+ check(op+' evidence',c.rku.evidence.delegateImplementation.ref==='7.8.2'&&c.legacyProfile!==null&&c.topology.edges.some(e=>e.relation==='realizes'&&e.to===c.rku.semanticIdentity.strategyId));
+ check(op+' discover',retrieve(kb,{query:c.rku.semanticVocabulary[0].terms[0]}).candidates.some(x=>x.rku.id===c.rku.id));
+ const found=retrieve(kb,{query:'',constraints:{'projection.mode':mode,'projection.outputRole':role,'concurrency.innerPolicy':policy}});
+ check(op+' discriminated',found.status==='constraint-match-within-corpus'&&found.candidates[0].rku.id===c.rku.id);
+ check(op+' specializes parent',c.rku.semanticNeighbors.some(n=>n.id==='operator.'+parent&&n.relationship==='specializes'));
+ check(parent+' reciprocal',retrieve(kb,{query:parent}).candidates[0].rku.semanticNeighbors.some(n=>n.id===c.rku.id&&n.relationship==='generalizes'));
+ }
+ const fixed=retrieve(kb,{query:'',constraints:{'projection.mode':'constant-inner-input'},limit:1});
+ check('fixed inner requires concurrency policy',fixed.status==='ambiguous'&&fixed.candidateCount===3&&fixed.truncated);
+ check('mapTo does not flatten an Observable-valued constant',retrieve(kb,{query:'mapTo',constraints:{'projection.outputRole':'inner-input-to-connect'}}).status==='no-compatible-candidate');
+ check('general map not fixed constant',retrieve(kb,{query:'map',constraints:{'projection.mode':'constant-value'}}).status==='no-compatible-candidate');
+ check('switchMapTo is not queue',retrieve(kb,{query:'switchMapTo',constraints:{'concurrency.innerPolicy':'queue'}}).status==='no-compatible-candidate');
+});

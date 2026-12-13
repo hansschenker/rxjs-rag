@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -1995,4 +1995,104 @@ test('OP-17 characterization: invalid string kind completes, missing kind errors
  of({kind:'unexpected'} as any).pipe(dematerialize()).subscribe({complete:()=>out.push('complete')});
  of({value:1} as any).pipe(dematerialize()).subscribe({error:e=>out.push(e instanceof TypeError)});
  assert.deepEqual(out,['complete',true]);
+});
+
+
+test('OP-18 mapTo emits the captured reference once per source next without flattening',()=>{
+ const value={type:'Refresh'};const result=of(1,2).pipe(mapTo(value));const a:unknown[]=[],b:unknown[]=[];
+ result.subscribe(x=>a.push(x));result.subscribe(x=>b.push(x));
+ assert.deepEqual(a,[value,value]);assert.deepEqual(b,a);assert.ok([...a,...b].every(x=>x===value));
+ let starts=0;const inner=defer(()=>{starts++;return of(3)});of(1).pipe(mapTo(inner)).subscribe(x=>assert.equal(x,inner));assert.equal(starts,0);
+});
+test('OP-18 mapTo preserves next cardinality including undefined, empty and error',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable})=>{
+ expectObservable(cold('-a-b-|').pipe(mapTo(undefined))).toBe('-x-x-|',{x:undefined});
+ expectObservable(cold('--|').pipe(mapTo(5))).toBe('--|');
+ expectObservable(cold('-a-#').pipe(mapTo(5))).toBe('-x-#',{x:5});
+ });
+});
+test('OP-18 pluck fixed paths preserve final null and emit undefined for missing intermediate',()=>{
+ const xs=[{a:{b:0}},{a:{b:null}},{a:null},{a:{}},null];const out:unknown[]=[],equivalent:unknown[]=[];
+ from(xs).pipe(pluck('a','b')).subscribe(v=>out.push(v));
+ from(xs).pipe(map(x=>x?.a?.b)).subscribe(v=>equivalent.push(v));
+ assert.deepEqual(out,[0,null,undefined,undefined,undefined]);assert.deepEqual(out,equivalent);
+});
+test('OP-18 pluck rejects empty path at construction and supports symbols and numeric keys',()=>{
+ assert.throws(()=>pluck(),/list of properties cannot be empty/);
+ const key=Symbol('key'),out:unknown[]=[];
+ of({[key]:['v']}).pipe(pluck(key as any,0 as any)).subscribe(v=>out.push(v));
+ assert.deepEqual(out,['v']);
+});
+test('OP-18 pluck follows property access including inherited getters and propagates getter failure',()=>{
+ const value=Object.create({get inherited(){return 5}}),bad={get inherited(){throw 'getter-failure'}};const out:unknown[]=[];
+ of(value,bad).pipe(pluck('inherited')).subscribe({next:v=>out.push(v),error:e=>out.push(e)});
+ assert.deepEqual(out,[5,'getter-failure']);
+});
+test('OP-18 concatMapTo queues subscriptions to the same cold inner and drains after outer completion',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));const starts:number[]=[],out:unknown[]=[];
+ s.run(({cold,flush})=>{
+ const inner=defer(()=>{starts.push(s.frame);return cold('--x---y|')});
+ cold('-a--b--c--|').pipe(concatMapTo(inner)).subscribe({next:v=>out.push([s.frame,v]),complete:()=>out.push([s.frame,'done'])});flush();
+ });
+ assert.deepEqual(starts,[1,8,15]);assert.deepEqual(out,[[3,'x'],[7,'y'],[10,'x'],[14,'y'],[17,'x'],[21,'y'],[22,'done']]);
+});
+test('OP-18 mergeMapTo default overlap and finite capacity constrain subscription lifetimes',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));const unlimited:number[]=[],limited:number[]=[];
+ s.run(({cold,expectObservable,flush})=>{
+ const innerA=defer(()=>{unlimited.push(s.frame);return cold('--x---y|')});
+ const innerB=defer(()=>{limited.push(s.frame);return cold('--x---y|')});
+ cold('-a--b--c--|').pipe(mergeMapTo(innerA)).subscribe();
+ cold('-a--b--c--|').pipe(mergeMapTo(innerB,2)).subscribe();flush();
+ });
+ assert.deepEqual(unlimited,[1,4,7]);assert.deepEqual(limited,[1,4,8]);
+});
+test('OP-18 switchMapTo cancels and reconnects even for repeated equal outer values',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));const starts:number[]=[],ends:number[]=[],out:unknown[]=[];
+ s.run(({cold,flush})=>{
+ const inner=defer(()=>{starts.push(s.frame);return cold('--x---y|').pipe(finalize(()=>ends.push(s.frame)))});
+ cold('-a--a--a--|').pipe(switchMapTo(inner)).subscribe({next:v=>out.push([s.frame,v]),complete:()=>out.push([s.frame,'done'])});flush();
+ });
+ assert.deepEqual(starts,[1,4,7]);assert.deepEqual(ends,[4,7,14]);assert.deepEqual(out,[[3,'x'],[6,'x'],[9,'x'],[13,'y'],[14,'done']]);
+});
+test('OP-18 fixed inner forms match parent constant projection values and subscription traces',()=>{
+ for(const [special,general] of [[concatMapTo,concatMap],[mergeMapTo,mergeMap],[switchMapTo,switchMap]] as const){
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));const a:unknown[]=[],b:unknown[]=[];
+ s.run(({cold,flush})=>{
+ const innerA=cold('--x-y|'),innerB=cold('--x-y|');
+ const outerA=cold('-a-b-c--|'),outerB=cold('-a-b-c--|');
+ outerA.pipe(special(innerA)).subscribe({next:v=>a.push([s.frame,v]),complete:()=>a.push([s.frame,'done'])});
+ outerB.pipe(general(()=>innerB)).subscribe({next:v=>b.push([s.frame,v]),complete:()=>b.push([s.frame,'done'])});
+ flush();assert.deepEqual(innerA.subscriptions,innerB.subscriptions);
+ });assert.deepEqual(a,b);
+ }
+});
+test('OP-18 legacy result selectors preserve outer and inner indices with inner-map realization',()=>{
+ for(const [special,general] of [[concatMapTo,concatMap],[mergeMapTo,mergeMap],[switchMapTo,switchMap]] as const){
+ const input=['x','y'];const selector=(o:string,i:string,oi:number,ii:number)=>[o,i,oi,ii];
+ const a:unknown[]=[],b:unknown[]=[];
+ of('A','B').pipe(special(input,selector)).subscribe(v=>a.push(v));
+ of('A','B').pipe(general((o,oi)=>from(input).pipe(map((i,ii)=>selector(o,i,oi,ii))))).subscribe(v=>b.push(v));
+ assert.deepEqual(a,[['A','x',0,0],['A','y',0,1],['B','x',1,0],['B','y',1,1]]);assert.deepEqual(a,b);
+ }
+});
+test('OP-18 bounded queue cancellation discards pending triggers and detaches active inner',()=>{
+ let starts=0,ends=0;const inner=defer(()=>{starts++;return NEVER.pipe(finalize(()=>ends++))});
+ const sub=of(1,2,3).pipe(concatMapTo(inner)).subscribe();assert.equal(starts,1);sub.unsubscribe();assert.equal(ends,1);assert.equal(starts,1);
+});
+test('OP-18 fixed live inner reconnects observers rather than restarting producer',()=>{
+ const inner=new Subject<number>(),trigger=new Subject<void>(),a:number[]=[],b:number[]=[];
+ const ma=trigger.pipe(mergeMapTo(inner)).subscribe(x=>a.push(x));const sw=trigger.pipe(switchMapTo(inner)).subscribe(x=>b.push(x));
+ trigger.next();inner.next(1);trigger.next();inner.next(2);
+ assert.deepEqual(a,[1,2,2]);assert.deepEqual(b,[1,2]);ma.unsubscribe();sw.unsubscribe();assert.equal(inner.closed,false);assert.equal(inner.observed,false);
+});
+test('OP-18 pre-created Promise is reused rather than restarted for each trigger',async()=>{
+ let executions=0;const fixed=new Promise<number>(resolve=>{executions++;resolve(7)});const out:number[]=[];
+ assert.equal(executions,1);
+ await new Promise<void>((resolve,reject)=>of(1,2,3).pipe(concatMapTo(fixed)).subscribe({next:v=>out.push(v),error:reject,complete:resolve}));
+ assert.deepEqual(out,[7,7,7]);assert.equal(executions,1);
+});
+test('OP-18 inner error tears down other active subscriptions and pending queue',()=>{
+ const outer=new Subject<void>(),inner=new Subject<number>();let teardown=0;const out:unknown[]=[];
+ outer.pipe(mergeMapTo(inner.pipe(finalize(()=>teardown++)),2)).subscribe({next:v=>out.push(v),error:e=>out.push(e)});
+ outer.next();outer.next();outer.next();inner.next(1);inner.error('fail');assert.deepEqual(out,[1,1,'fail']);assert.equal(teardown,2);assert.equal(outer.observed,false);
 });

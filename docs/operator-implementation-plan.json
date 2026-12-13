@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 23,
+    "remainingNames": 18,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1385,7 +1385,7 @@
         "id": "OP-18",
         "topic": "Compatibility: projection and higher-order mapping",
         "discriminatorFocus": "Deprecated/specialized forms, parameterization and migration to modern projections.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "mapTo",
@@ -1393,7 +1393,9 @@
               "rxjs:mapTo",
               "rxjs/operators:mapTo"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.mapTo",
+            "runtimeVerification": "pending"
           },
           {
             "name": "pluck",
@@ -1401,7 +1403,9 @@
               "rxjs:pluck",
               "rxjs/operators:pluck"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.pluck",
+            "runtimeVerification": "pending"
           },
           {
             "name": "concatMapTo",
@@ -1409,7 +1413,9 @@
               "rxjs:concatMapTo",
               "rxjs/operators:concatMapTo"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.concatMapTo",
+            "runtimeVerification": "pending"
           },
           {
             "name": "mergeMapTo",
@@ -1417,7 +1423,9 @@
               "rxjs:mergeMapTo",
               "rxjs/operators:mergeMapTo"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.mergeMapTo",
+            "runtimeVerification": "pending"
           },
           {
             "name": "switchMapTo",
@@ -1425,10 +1433,20 @@
               "rxjs:switchMapTo",
               "rxjs/operators:switchMapTo"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.switchMapTo",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 96
+        "plannedCumulativeNameCoverage": 96,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "retrieval": "authored; CI pending",
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "catalogBuild": "pending",
+          "scope": "Pinned 7.8.2 specializations, fixed reference, missing paths, concurrency and legacy result selector under ordinary execution."
+        }
       },
       {
         "id": "OP-19",
@@ -1609,11 +1627,11 @@
       }
     ],
     "progress": {
-      "reviewedNames": 91,
+      "reviewedNames": 96,
       "verifiedNames": 90,
-      "remainingNames": 23,
-      "nextScheduledSession": "OP-18",
-      "verificationGate": "OP-17 native CI, catalog navigation/build and complete deterministic catalog tree equality passed. Pages deployment blocked. OP-18 next."
+      "remainingNames": 18,
+      "nextScheduledSession": "OP-19",
+      "verificationGate": "OP-18 reviewed; native CI and synchronized catalog verification pending."
     }
   },
   "sourceTrack": {

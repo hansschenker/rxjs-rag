@@ -351,8 +351,14 @@
       "declaredName": "concatMapTo",
       "sourcePath": "src/internal/operators/concatMapTo.ts",
       "declarationRef": "src/internal/operators/concatMapTo.ts#concatMapTo",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:concatWith",
@@ -661,8 +667,14 @@
       "declaredName": "mapTo",
       "sourcePath": "src/internal/operators/mapTo.ts",
       "declarationRef": "src/internal/operators/mapTo.ts#mapTo",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:materialize",
@@ -721,8 +733,14 @@
       "declaredName": "mergeMapTo",
       "sourcePath": "src/internal/operators/mergeMapTo.ts",
       "declarationRef": "src/internal/operators/mergeMapTo.ts#mergeMapTo",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:mergeScan",
@@ -811,8 +829,14 @@
       "declaredName": "pluck",
       "sourcePath": "src/internal/operators/pluck.ts",
       "declarationRef": "src/internal/operators/pluck.ts#pluck",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pluck.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:publish",
@@ -1091,8 +1115,14 @@
       "declaredName": "switchMapTo",
       "sourcePath": "src/internal/operators/switchMapTo.ts",
       "declarationRef": "src/internal/operators/switchMapTo.ts#switchMapTo",
-      "kind": "unclassified",
-      "exportSource": "src/operators/index.ts"
+      "kind": "function",
+      "exportSource": "src/operators/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs/operators:switchScan",
@@ -2391,8 +2421,14 @@
       "declaredName": "concatMapTo",
       "sourcePath": "src/internal/operators/concatMapTo.ts",
       "declarationRef": "src/internal/operators/concatMapTo.ts#concatMapTo",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:concatWith",
@@ -2851,8 +2887,14 @@
       "declaredName": "mapTo",
       "sourcePath": "src/internal/operators/mapTo.ts",
       "declarationRef": "src/internal/operators/mapTo.ts#mapTo",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:materialize",
@@ -2911,8 +2953,14 @@
       "declaredName": "mergeMapTo",
       "sourcePath": "src/internal/operators/mergeMapTo.ts",
       "declarationRef": "src/internal/operators/mergeMapTo.ts#mergeMapTo",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:mergeScan",
@@ -3071,8 +3119,14 @@
       "declaredName": "pluck",
       "sourcePath": "src/internal/operators/pluck.ts",
       "declarationRef": "src/internal/operators/pluck.ts#pluck",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pluck.ts",
+        "plannedRemoval": "v8",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:publish",
@@ -3391,8 +3445,14 @@
       "declaredName": "switchMapTo",
       "sourcePath": "src/internal/operators/switchMapTo.ts",
       "declarationRef": "src/internal/operators/switchMapTo.ts#switchMapTo",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMapTo.ts",
+        "plannedRemoval": "v9",
+        "qualification": "Pinned JSDoc removal intention, not a claim of removal from the pinned version or future release certainty."
+      }
     },
     {
       "id": "rxjs:switchScan",
