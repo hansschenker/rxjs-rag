@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 73,
+    "remainingNames": 68,
     "sessionCount": 22,
     "sessions": [
       {
@@ -591,7 +591,7 @@
         "id": "OP-08",
         "topic": "Higher-order flattening",
         "discriminatorFocus": "Already-described inners, connection policy and completion barrier; compare the four existing mapping RKUs.",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "mergeAll",
@@ -599,7 +599,9 @@
               "rxjs:mergeAll",
               "rxjs/operators:mergeAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.mergeAll",
+            "runtimeVerification": "pending"
           },
           {
             "name": "switchAll",
@@ -607,7 +609,9 @@
               "rxjs:switchAll",
               "rxjs/operators:switchAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.switchAll",
+            "runtimeVerification": "pending"
           },
           {
             "name": "concatAll",
@@ -615,7 +619,9 @@
               "rxjs:concatAll",
               "rxjs/operators:concatAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.concatAll",
+            "runtimeVerification": "pending"
           },
           {
             "name": "exhaustAll",
@@ -623,7 +629,9 @@
               "rxjs:exhaustAll",
               "rxjs/operators:exhaustAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.exhaustAll",
+            "runtimeVerification": "pending"
           },
           {
             "name": "combineLatestAll",
@@ -631,10 +639,18 @@
               "rxjs:combineLatestAll",
               "rxjs/operators:combineLatestAll"
             ],
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "operator.combineLatestAll",
+            "runtimeVerification": "pending"
           }
         ],
-        "plannedCumulativeNameCoverage": 46
+        "plannedCumulativeNameCoverage": 46,
+        "reviewedOn": "2026-12-13",
+        "verification": {
+          "rxjsRuntime": "pending",
+          "typecheck": "pending",
+          "scope": "Pinned source reviewed; tests authored; CI pending."
+        }
       },
       {
         "id": "OP-09",

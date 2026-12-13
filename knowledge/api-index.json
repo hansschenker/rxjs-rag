@@ -301,7 +301,7 @@
       "declaredName": "combineLatestAll",
       "sourcePath": "src/internal/operators/combineLatestAll.ts",
       "declarationRef": "src/internal/operators/combineLatestAll.ts#combineLatestAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -331,7 +331,7 @@
       "declaredName": "concatAll",
       "sourcePath": "src/internal/operators/concatAll.ts",
       "declarationRef": "src/internal/operators/concatAll.ts#concatAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -521,7 +521,7 @@
       "declaredName": "exhaustAll",
       "sourcePath": "src/internal/operators/exhaustAll.ts",
       "declarationRef": "src/internal/operators/exhaustAll.ts#exhaustAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -701,7 +701,7 @@
       "declaredName": "mergeAll",
       "sourcePath": "src/internal/operators/mergeAll.ts",
       "declarationRef": "src/internal/operators/mergeAll.ts#mergeAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -1071,7 +1071,7 @@
       "declaredName": "switchAll",
       "sourcePath": "src/internal/operators/switchAll.ts",
       "declarationRef": "src/internal/operators/switchAll.ts#switchAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/operators/index.ts"
     },
     {
@@ -2341,7 +2341,7 @@
       "declaredName": "combineLatestAll",
       "sourcePath": "src/internal/operators/combineLatestAll.ts",
       "declarationRef": "src/internal/operators/combineLatestAll.ts#combineLatestAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2371,7 +2371,7 @@
       "declaredName": "concatAll",
       "sourcePath": "src/internal/operators/concatAll.ts",
       "declarationRef": "src/internal/operators/concatAll.ts#concatAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2601,7 +2601,7 @@
       "declaredName": "exhaustAll",
       "sourcePath": "src/internal/operators/exhaustAll.ts",
       "declarationRef": "src/internal/operators/exhaustAll.ts#exhaustAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -2891,7 +2891,7 @@
       "declaredName": "mergeAll",
       "sourcePath": "src/internal/operators/mergeAll.ts",
       "declarationRef": "src/internal/operators/mergeAll.ts#mergeAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {
@@ -3371,7 +3371,7 @@
       "declaredName": "switchAll",
       "sourcePath": "src/internal/operators/switchAll.ts",
       "declarationRef": "src/internal/operators/switchAll.ts#switchAll",
-      "kind": "unclassified",
+      "kind": "function",
       "exportSource": "src/index.ts"
     },
     {

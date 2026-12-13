@@ -292,3 +292,29 @@ test('OP-07 boundary introduction, completion and deadline retrieval',()=>{
  for(const n of ["endWith","throwIfEmpty"]){const c=retrieve(kb,{query:n}).candidates[0];check(n+" missing fingerprint",c.legacyProfile===null&&c.rku.evidence.profileStatus==="missing-in-snapshot");}
  check("previous sequenceEqual limitation retained",retrieve(kb,{query:"sequenceEqual",constraints:{"comparison.lengthAgreement":"known-false-positive"}}).status==="constraint-match-within-corpus");
 });
+
+test('OP-08 higher-order input form, activation and readiness retrieval',()=>{
+ const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error("OP-08: "+n)};
+ check("integrity",validateKnowledge(kb).curatedRecords===kb.rkus.length);
+ for(const [op,phrase,policy,activation,pending,readiness] of [["mergeAll","flatten inner inputs with overlap","allow-overlap","on-arrival-default-unbounded","no-queue-default-unbounded","per-inner-next-no-global-barrier"],["switchAll","flatten only the latest inner input","only-latest","replace-active-on-arrival","supersede-no-queue","per-inner-next-no-global-barrier"],["concatAll","flatten inner inputs sequentially","queue","when-capacity-available","fifo-inner-inputs","per-inner-next-no-global-barrier"],["exhaustAll","ignore inner inputs while busy","ignore-while-busy","on-arrival-when-idle","discard-busy","per-inner-next-no-global-barrier"],["combineLatestAll","collect inner inputs then combine their latest values","notApplicable","after-outer-completion","collect-until-outer-completion","all-inners-have-first-value"]]){
+  const exact=retrieve(kb,{query:"rxjs/operators:"+op});
+  check(op+" exact",exact.status==="candidate"&&exact.candidates[0].rku.id==="operator."+op);
+  check(op+" discovery",retrieve(kb,{query:phrase}).candidates.some(c=>c.rku.id==="operator."+op));
+  const scoped=retrieve(kb,{query:"",constraints:{"higherOrder.inputForm":"already-described-inputs","concurrency.innerPolicy":policy,"higherOrder.activationPolicy":activation,"higherOrder.pendingPolicy":pending,"coordination.readinessPolicy":readiness}});
+  check(op+" scoped",scoped.status==="constraint-match-within-corpus"&&scoped.candidates[0].rku.id==="operator."+op);
+  check(op+" function bindings",exact.candidates[0].api.length===2&&exact.candidates[0].api.every(a=>a.kind==="function"));
+  check(op+" pinned evidence",exact.candidates[0].rku.evidence.upstreamTest.ref==="7.8.2"&&exact.candidates[0].topology.edges.some(e=>e.relation==="realizes"&&e.to===exact.candidates[0].rku.semanticIdentity.strategyId));
+  check(op+" complete profile",["origin","condition","action","knowledge"].every(k=>!["not-classified","notApplicable"].includes(exact.candidates[0].rku.semanticVector.values["completion."+k])));
+ }
+ for(const [policy,all,map] of [["allow-overlap","mergeAll","mergeMap"],["only-latest","switchAll","switchMap"],["queue","concatAll","concatMap"],["ignore-while-busy","exhaustAll","exhaustMap"]]){
+  const both=retrieve(kb,{query:"",constraints:{"concurrency.innerPolicy":policy}});
+  check(policy+" remains ambiguous",both.status==="ambiguous"&&both.candidates.some(c=>c.rku.id==="operator."+all)&&both.candidates.some(c=>c.rku.id==="operator."+map));
+  for(const [form,n] of [["already-described-inputs",all],["outer-values-with-project",map]]){
+   const r=retrieve(kb,{query:"",constraints:{"concurrency.innerPolicy":policy,"higherOrder.inputForm":form}});
+   check(n+" input form",r.status==="constraint-match-within-corpus"&&r.candidates[0].rku.id==="operator."+n);
+  }
+ }
+ check("queue holds different objects",retrieve(kb,{query:"concatMap",constraints:{"higherOrder.pendingPolicy":"fifo-inner-inputs"}}).status==="no-compatible-candidate");
+ check("outer completion activates coordination",retrieve(kb,{query:"",constraints:{"completion.action":"connect-collected-inputs-and-check-all-complete","coordination.readinessPolicy":"all-inners-have-first-value"}}).candidates[0]?.rku.id==="operator.combineLatestAll");
+ check("mergeAll not readiness barrier",retrieve(kb,{query:"mergeAll",constraints:{"coordination.readinessPolicy":"all-inners-have-first-value"}}).status==="no-compatible-candidate");
+});

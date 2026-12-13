@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError } from 'rxjs';
+import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
 import { loadKnowledge } from '../src/knowledge.mjs';
@@ -882,4 +882,140 @@ test('OP-07 replacement source is not monitored by original timeout; fallback fa
   expectSubscriptions(a.subscriptions).toBe('^--!');expectSubscriptions(b.subscriptions).toBe('---^------!');
   expectObservable(NEVER.pipe(timeout({first:3,scheduler:s,with:()=>{throw failure}}))).toBe('---#',undefined,failure);
  });
+});
+
+test('OP-08 four All strategies share a time scale but differ in connection lifetimes',()=>{
+ const scheduler=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ scheduler.run(({cold,expectObservable,expectSubscriptions})=>{
+  const cases=[
+   [mergeAll(),'--x-zy-|','^-----!','---^---!'],
+   [switchAll(),'--x-z--|','^--!','---^---!'],
+   [concatAll(),'--x--y-z--|','^-----!','------^---!'],
+   [exhaustAll(),'--x--y-|','^-----!',[]]
+  ];
+  for(const [op,expected,aSub,bSub] of cases){
+   const a=cold('--x--y|'),b=cold('-z--|');
+   const outer=cold('a--b---|',{a,b});
+   expectObservable(outer.pipe(op)).toBe(expected);
+   expectSubscriptions(outer.subscriptions).toBe('^------!');
+   expectSubscriptions(a.subscriptions).toBe(aSub);
+   expectSubscriptions(b.subscriptions).toBe(bSub);
+  }
+ });
+});
+test('OP-08 finite merge capacity queues inner descriptions and drains after outer completion',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('----x|'),b=cold('--y|'),c=cold('-z|');
+  const outer=cold('abc|',{a,b,c});
+  expectObservable(outer.pipe(mergeAll(2))).toBe('---yxz|');
+  expectSubscriptions(outer.subscriptions).toBe('^--!');
+  expectSubscriptions(a.subscriptions).toBe('^----!');
+  expectSubscriptions(b.subscriptions).toBe('-^--!');
+  expectSubscriptions(c.subscriptions).toBe('----^-!');
+ });
+});
+test('OP-08 pending hot inputs are not observed until their connection is admitted',()=>{
+ const outer=new Subject<any>(),active=new Subject<number>(),pending=new Subject<number>(),values:number[]=[];
+ let done=false;outer.pipe(concatAll()).subscribe({next:v=>values.push(v),complete:()=>done=true});
+ outer.next(active);outer.next(pending);pending.next(7);active.next(1);outer.complete();
+ assert.deepEqual(values,[1]);assert.equal(done,false);
+ active.complete();pending.next(8);pending.complete();
+ assert.deepEqual(values,[1,8]);assert.equal(done,true);
+});
+test('OP-08 upstream map constructs busy or queued inputs earlier than fused projection',()=>{
+ const log=(fused:boolean,mode:'queue'|'ignore')=>{
+  const events:string[]=[],outer=new Subject<number>(),a=new Subject<number>(),b=new Subject<number>();
+  const project=(n:number)=>{events.push('project'+n);return defer(()=>{events.push('connect'+n);return n===1?a:b})};
+  const out=fused?outer.pipe(mode==='queue'?concatMap(project):exhaustMap(project)):outer.pipe(map(project),mode==='queue'?concatAll():exhaustAll());
+  const sub=out.subscribe();outer.next(1);outer.next(2);const before=[...events];a.complete();const after=[...events];sub.unsubscribe();return {before,after};
+ };
+ assert.deepEqual(log(true,'queue'),{before:['project1','connect1'],after:['project1','connect1','project2','connect2']});
+ assert.deepEqual(log(false,'queue'),{before:['project1','connect1','project2'],after:['project1','connect1','project2','connect2']});
+ assert.deepEqual(log(true,'ignore'),{before:['project1','connect1'],after:['project1','connect1']});
+ assert.deepEqual(log(false,'ignore'),{before:['project1','connect1','project2'],after:['project1','connect1','project2']});
+});
+test('OP-08 switchAll cancels before connecting; map(project) evaluates before supersession',()=>{
+ const log=(fused:boolean)=>{
+  const events:string[]=[],outer=new Subject<number>();
+  const project=(n:number)=>{events.push('project'+n);return defer(()=>{events.push('connect'+n);return NEVER.pipe(finalize(()=>events.push('close'+n)))})};
+  const out=fused?outer.pipe(switchMap(project)):outer.pipe(map(project),switchAll());
+  const sub=out.subscribe();outer.next(1);outer.next(2);const before=[...events];sub.unsubscribe();return {before,after:events};
+ };
+ const a=log(true),b=log(false);
+ assert.deepEqual(a.before,['project1','connect1','close1','project2','connect2']);
+ assert.deepEqual(b.before,['project1','connect1','project2','close1','connect2']);
+ assert.equal(a.after.at(-1),'close2');assert.equal(b.after.at(-1),'close2');
+});
+test('OP-08 outer completion preserves current inner and does not admit discarded inputs',()=>{
+ for(const op of [mergeAll(),switchAll(),concatAll(),exhaustAll()]){
+  const outer=new Subject<any>(),inner=new Subject<number>(),values:number[]=[];let complete=false;
+  outer.pipe(op).subscribe({next:v=>values.push(v),complete:()=>complete=true});
+  outer.next(inner);outer.complete();assert.equal(complete,false);
+  inner.next(1);inner.complete();assert.deepEqual(values,[1]);assert.equal(complete,true);
+ }
+ let connected=0;const outer=new Subject<any>(),inner=new Subject<number>();
+ outer.pipe(exhaustAll()).subscribe();outer.next(inner);
+ outer.next(defer(()=>{connected++;return of(2)}));inner.complete();outer.complete();assert.equal(connected,0);
+});
+test('OP-08 error and cancellation tear down owned active connections and abandon queued inputs',()=>{
+ const failure=new Error('outer or inner failed');
+ for(const op of [mergeAll(1),switchAll(),concatAll(),exhaustAll()]){
+  for(const mode of ['outer-error','inner-error','cancel']){
+   const outer=new Subject<any>(),inner=new Subject<number>(),errors:unknown[]=[],teardown:string[]=[];
+   const sub=outer.pipe(op).subscribe({error:e=>errors.push(e)});
+   outer.next(inner.pipe(finalize(()=>teardown.push('inner'))));
+   if(mode==='outer-error')outer.error(failure);else if(mode==='inner-error')inner.error(failure);else sub.unsubscribe();
+   assert.deepEqual(teardown,['inner']);assert.deepEqual(errors,mode==='cancel'?[]:[failure]);
+   assert.equal(sub.closed,true);
+  }
+ }
+ let connected=0;
+ const outer=new Subject<any>(),active=new Subject<number>(),sub=outer.pipe(concatAll()).subscribe();
+ outer.next(active);outer.next(defer(()=>{connected++;return of(2)}));sub.unsubscribe();active.complete();outer.complete();assert.equal(connected,0);
+});
+test('OP-08 combineLatestAll waits for outer completion then all first values',()=>{
+ new TestScheduler((a,b)=>assert.deepEqual(a,b)).run(({cold,expectObservable,expectSubscriptions})=>{
+  const a=cold('--x--y|'),b=cold('-u----v--|'),outer=cold('-a-b-|',{a,b});
+  expectObservable(outer.pipe(combineLatestAll())).toBe('-------p--qr--|',{p:['x','u'],q:['y','u'],r:['y','v']});
+  expectSubscriptions(outer.subscriptions).toBe('^----!');
+  expectSubscriptions(a.subscriptions).toBe('-----^-----!');
+  expectSubscriptions(b.subscriptions).toBe('-----^--------!');
+ });
+});
+test('OP-08 combineLatestAll does not capture pre-barrier hot values and retains completed latest values',()=>{
+ const outer=new Subject<any>(),a=new Subject<number>(),b=new Subject<number>(),values:number[][]=[];let complete=false;
+ outer.pipe(combineLatestAll()).subscribe({next:v=>values.push(v),complete:()=>complete=true});
+ outer.next(a);a.next(1);outer.next(b);b.next(2);assert.deepEqual(values,[]);
+ outer.complete();b.next(20);assert.deepEqual(values,[]);a.next(10);a.complete();b.next(21);b.complete();
+ assert.deepEqual(values,[[10,20],[10,21]]);assert.notEqual(values[0],values[1]);assert.equal(complete,true);
+});
+test('OP-08 combineLatestAll empty inner prevents readiness but does not short-circuit remaining inputs',()=>{
+ const s=new TestScheduler((a,b)=>assert.deepEqual(a,b));
+ s.run(({cold,expectObservable,expectSubscriptions})=>{
+  const empty=cold('|'),never=cold('----------'),finite=cold('-a-|');
+  expectObservable(of(empty,never).pipe(combineLatestAll()),'-----!').toBe('------');
+  expectSubscriptions(empty.subscriptions).toBe('(^!)');expectSubscriptions(never.subscriptions).toBe('^----!');
+  expectObservable(of(EMPTY,finite).pipe(combineLatestAll())).toBe('---|');
+  expectSubscriptions(finite.subscriptions).toBe('^--!');
+  expectObservable(EMPTY.pipe(combineLatestAll())).toBe('|');
+ });
+});
+test('OP-08 combineLatestAll collection cancellation and failure prevent inner activation',()=>{
+ let connects=0;const input=defer(()=>{connects++;return of(1)}),failure=new Error('outer failure'),errors:unknown[]=[];
+ const a=new Subject<any>(),b=new Subject<any>();
+ const sub=a.pipe(combineLatestAll()).subscribe();a.next(input);sub.unsubscribe();a.complete();
+ b.pipe(combineLatestAll()).subscribe({error:e=>errors.push(e)});b.next(input);b.error(failure);
+ assert.equal(connects,0);assert.deepEqual(errors,[failure]);
+});
+test('OP-08 combineLatestAll synchronous subscription order, projection and inner failure',()=>{
+ const values:number[][]=[],projected:number[]=[],errors:unknown[]=[];
+ of(of(1,2),of(10,20)).pipe(combineLatestAll()).subscribe(v=>values.push(v));
+ assert.deepEqual(values,[[2,10],[2,20]]);
+ of(of(1,2),of(10,20)).pipe(combineLatestAll((a,b)=>a+b)).subscribe(v=>projected.push(v));
+ assert.deepEqual(projected,[12,22]);
+ const failure=new Error('projection or inner');
+ of(of(1),of(2)).pipe(combineLatestAll(()=>{throw failure})).subscribe({error:e=>errors.push(e)});
+ let closed=0;of(NEVER.pipe(finalize(()=>closed++)),throwError(()=>failure)).pipe(combineLatestAll()).subscribe({error:e=>errors.push(e)});
+ assert.deepEqual(errors,[failure,failure]);assert.equal(closed,1);
 });
