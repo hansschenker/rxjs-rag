@@ -676,7 +676,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.combineLatestWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "withLatestFrom",
@@ -686,7 +686,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.withLatestFrom",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "zipWith",
@@ -696,7 +696,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.zipWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "mergeWith",
@@ -706,7 +706,7 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.mergeWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           },
           {
             "name": "concatWith",
@@ -716,15 +716,25 @@
             ],
             "status": "reviewed",
             "rkuId": "operator.concatWith",
-            "runtimeVerification": "pending"
+            "runtimeVerification": "passed"
           }
         ],
         "plannedCumulativeNameCoverage": 51,
         "reviewedOn": "2026-12-13",
         "verification": {
-          "rxjsRuntime": "pending",
-          "typecheck": "pending",
-          "scope": "Pinned source reviewed; tests authored; CI pending."
+          "retrieval": "passed",
+          "rxjsRuntime": "passed",
+          "typecheck": "passed (source tsconfig)",
+          "retrievalSuitesPassed": 11,
+          "runtimeTestsPassed": 91,
+          "newRuntimeTests": 12,
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/49073032491",
+          "followupOn": "2026-12-13",
+          "scope": "Ordinary non-reentrant fixed-input coordination; trigger ownership, readiness, retention, subscription order and completion; zero-argument and sole-array edge cases characterized. Previous limitations retained.",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/293e725744997523beb3b8b7944e1ffe386d2750",
+          "catalogBuild": "passed",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/49073089567",
+          "pagesDeployment": "Pages deployment blocked by the existing unconfigured Pages site (Configure Pages returned Not Found)."
         }
       },
       {
