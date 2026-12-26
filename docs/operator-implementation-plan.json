@@ -2032,7 +2032,19 @@
           ],
           "runtimeTestsPassed": 61,
           "upstreamCasesPassed": 177,
-          "scope": "Static RxJS 7.8.2 combinations. Cold and live traces, empty inputs, argument shapes, selectors, synchronous feedback, admission, errors, scheduling, completion and teardown."
+          "scope": "Static RxJS 7.8.2 combinations. Cold and live traces, empty inputs, argument shapes, selectors, synchronous feedback, admission, errors, scheduling, completion and teardown.",
+          "canonicalCommit": "4ef0f08a53e87cd101058b2a17bc86cd276a2c61",
+          "canonicalBlob": "46a4c543f406ff031a6be8524e97b62dc5aae381",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/51935482202",
+          "retrievalSuitesPassed": 39,
+          "totalRuntimeTestsPassed": 447,
+          "typecheck": "passed (source tsconfig)",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/d006e28d09589f9659de8fc85db65569bb7e1795",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/51935573791",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 18,
+          "canonicalCardsChecked": 130,
+          "pagesDeployment": "Configure Pages returned “Not Found”. GitHub skipped deployment. The cards are available in the repository."
         }
       },
       {
