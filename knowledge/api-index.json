@@ -2532,8 +2532,12 @@
       "declaredName": "combineLatest",
       "sourcePath": "src/internal/observable/combineLatest.ts",
       "declarationRef": "src/internal/observable/combineLatest.ts#combineLatest",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "combineLatest([a, b]) or combineLatest({a, b}). Array inputs support a positional result selector. Rest-source and scheduler overloads are deprecated in 7.8.2. No scheduler is added by default."
+      }
     },
     {
       "id": "rxjs:combineLatestAll",
@@ -2562,8 +2566,12 @@
       "declaredName": "concat",
       "sourcePath": "src/internal/observable/concat.ts",
       "declarationRef": "src/internal/observable/concat.ts#concat",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "concat(a, b, ..., scheduler?). The final scheduler overload is present without a deprecation annotation in the 7.8.2 declaration. A sole array is one input. Use concat(...inputs) to connect its members in order."
+      }
     },
     {
       "id": "rxjs:concatAll",
@@ -2942,8 +2950,12 @@
       "declaredName": "forkJoin",
       "sourcePath": "src/internal/observable/forkJoin.ts",
       "declarationRef": "src/internal/observable/forkJoin.ts#forkJoin",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "forkJoin([a, b]) or forkJoin({a, b}). An array can be followed by a positional selector. Variadic source overloads are deprecated. No scheduler option. The null and undefined overloads error on subscription in 7.8.2."
+      }
     },
     {
       "id": "rxjs:from",
@@ -3152,8 +3164,12 @@
       "declaredName": "merge",
       "sourcePath": "src/internal/observable/merge.ts",
       "declarationRef": "src/internal/observable/merge.ts#merge",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "merge(a, b, ..., concurrent?, scheduler?). The default limit is Infinity. Use a positive integer for a finite cap. Scheduler overloads are deprecated. A sole array is one input, so spread an array of sources to connect its members."
+      }
     },
     {
       "id": "rxjs:mergeAll",
@@ -3988,8 +4004,12 @@
       "declaredName": "zip",
       "sourcePath": "src/internal/observable/zip.ts",
       "declarationRef": "src/internal/observable/zip.ts#zip",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "zip([a, b]) or zip(a, b), with an optional final positional result selector. A sole array lists inputs. Use zip([[1, 2]]) to read 1 and 2 as a single sequence. No dictionary or scheduler overload."
+      }
     },
     {
       "id": "rxjs:zipAll",

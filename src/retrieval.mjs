@@ -61,22 +61,25 @@ export function retrieve(kb,request){
  const uncoveredApi=apiMatches.filter(e=>!pool.some(r=>matchesBinding(r,e)));
  const status=eligible.length>1||(!qualified&&eligible.length>0&&uncoveredApi.length>0)?"ambiguous":eligible.length===1?(requested.length?"constraint-match-within-corpus":"candidate"):(uncoveredApi.length?(requested.length?"unresolved-api-only":"api-only"):discovered.length&&requested.length?"no-compatible-candidate":"no-match");
  const matchedName=apiMatches.length?apiMatches[0].name:null;
- return {schemaVersion:"0.1.0",rxjsVersion:kb.apiIndex.rxjsVersion,query,constraints,status,candidateCount:eligible.length,truncated:eligible.length>limit,apiMatches,uncoveredApi,candidates,nameMatchedContext:matchedName?{warning:"Name-only legacy/graph match is contextual evidence, not a verified mapping to a declaration. In particular, same-name entry-point exports may differ.",profile:kb.profiles.find(p=>p.operator===matchedName)??null,topology:expandTopology(kb,"implementation:"+matchedName)}:null,coverage:{apiExportBindings:kb.apiIndex.entries.length,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length,apiDocumentationReconciled:kb.apiIndex.documentationReconciled},provenance:{template:kb.manifest.template,profiles:kb.manifest.profiles,topology:kb.manifest.topology,apiSources:kb.manifest.apiSources},caution:"Lexical matches are discovery cues, not probabilities or interpreted requirements. Negation and business context are not inferred. Structured constraints are compared against curated scoped variants only; a match is not proof or a unique global operator selection. API-only and legacy records do not imply complete semantic coverage."};
+ // Same spelling does not make the pipeable graph node a root implementation.
+ const contextId = qualified && pool.length === 1
+   ? pool[0].semanticIdentity.implementationId : 'implementation:' + matchedName;
+ return {schemaVersion:"0.1.0",rxjsVersion:kb.apiIndex.rxjsVersion,query,constraints,status,candidateCount:eligible.length,truncated:eligible.length>limit,apiMatches,uncoveredApi,candidates,nameMatchedContext:matchedName?{warning:"Name-only legacy/graph match is contextual evidence, not a verified mapping to a declaration. In particular, same-name entry-point exports may differ.",profile:kb.profiles.find(p=>p.operator===matchedName)??null,topology:expandTopology(kb,contextId)}:null,coverage:{apiExportBindings:kb.apiIndex.entries.length,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length,apiDocumentationReconciled:kb.apiIndex.documentationReconciled},provenance:{template:kb.manifest.template,profiles:kb.manifest.profiles,topology:kb.manifest.topology,apiSources:kb.manifest.apiSources},caution:"Lexical matches are discovery cues, not probabilities or interpreted requirements. Negation and business context are not inferred. Structured constraints are compared against curated scoped variants only; a match is not proof or a unique global operator selection. API-only and legacy records do not imply complete semantic coverage."};
 }
 
-// The pinned topology predates the SRC strategy family. Require the local
-// mapping and preserve the difference between partial and missing graph evidence.
+// Source-track IDs cover both 0 → 1 creation and N → 1 static coordination.
+// The qualified API distinguishes a static function from a legacy pipeable.
 function validateSource(kb, record, ids, assert) {
- const { semanticIdentity: s, semanticVector: vector, evidence } = record;
- const target = kb.registry.sourceStrategies[s.strategyId];
- const binding = kb.apiIndex.entries.find(entry => entry.id === target?.apiId);
+ const { semanticIdentity: s, semanticVector: { values }, evidence } = record;
+ const apiId = 'rxjs:' + s.operator;
+ const binding = kb.apiIndex.entries.find(entry => entry.id === apiId);
+ const staticBinding = kb.registry.staticCombinators[apiId];
+ const target = staticBinding ?? kb.registry.sourceStrategies[s.strategyId];
  const impl = 'implementation:' + s.operator;
- const known = ids.has(impl);
- assert(record.id === 'source.' + s.operator && s.familyId === 'SRC' &&
-   binding?.id === 'rxjs:' + s.operator && binding.kind === 'function' &&
+ const node = kb.graph.nodes.find(n => n.id === impl);
+ assert(record.id === 'source.' + s.operator && target && binding?.kind === 'function' &&
    binding.sourcePath === evidence.implementation.path &&
-   s.apiIds.length === 1 && s.apiIds[0] === binding.id &&
-   target.productionPolicy === vector.values['source.productionPolicy'],
+   s.apiIds.length === 1 && s.apiIds[0] === apiId,
    'Invalid source strategy or binding: ' + record.id);
  assert(/^docs\/SRC-\d{2}\.md$/.test(evidence.report) &&
    /^test\/[a-z-]+\.test\.ts$/.test(evidence.runtimeTest) &&
@@ -87,10 +90,33 @@ function validateSource(kb, record, ids, assert) {
    evidence.implementation.url === 'https://github.com/ReactiveX/rxjs/blob/' + record.rxjsVersion + '/' + binding.sourcePath &&
    evidence.upstreamTestReference === evidence.upstreamTest.url,
    'Invalid source verification references: ' + record.id);
+
+ if (staticBinding) {
+   assert(s.familyId === 'COO' && s.strategyId === target.strategyId &&
+     values['source.productionPolicy'] === 'notApplicable' &&
+     values['coordination.inputSetPolicy'] === 'fixed-static-inputs' &&
+     values['coordination.apiParameterization'] === target.parameterization &&
+     evidence.profileStatus === 'name-only' &&
+     /^test\/[a-z-]+\.test\.ts$/.test(evidence.comparisonTest) &&
+     kb.graph.edges.some(e => e.from === s.familyId && e.relation === 'contains' && e.to === s.strategyId),
+     'Invalid static coordination strategy: ' + record.id);
+   const mapped = node?.api === 'static-combinator';
+   assert(s.externalTopology === 'N → 1' && s.topologyIds.length === 1 &&
+     s.topologyIds[0] === 'topology:Combination' && ids.has('topology:Combination') &&
+     s.implementationId === (mapped ? impl : null) &&
+     evidence.topologyStatus === (mapped ? 'static-combinator' : 'pipeable-only') &&
+     (mapped ? kb.graph.edges.some(e => e.from === impl && e.relation === 'realizes' && e.to === s.strategyId)
+             : node?.api === 'pipeable-profile' && node.imports?.includes('rxjs/operators')),
+     'Invalid static coordination topology: ' + record.id);
+   return;
+ }
+ assert(s.familyId === 'SRC' && target.apiId === apiId &&
+   target.productionPolicy === values['source.productionPolicy'],
+   'Invalid source strategy or binding: ' + record.id);
  assert(s.externalTopology === '0 → 1' && s.topologyIds.length === 1 &&
    s.topologyIds[0] === 'topology:Production' && ids.has('topology:Production') &&
-   s.implementationId === (known ? impl : null) &&
-   evidence.topologyStatus === (known ? 'production-only' : 'missing-in-snapshot'),
+   s.implementationId === (node ? impl : null) &&
+   evidence.topologyStatus === (node ? 'production-only' : 'missing-in-snapshot'),
    'Invalid source topology or provenance: ' + record.id);
 }
 

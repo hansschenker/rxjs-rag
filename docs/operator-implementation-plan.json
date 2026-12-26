@@ -1978,39 +1978,62 @@
       {
         "id": "SRC-04",
         "topic": "Static coordination",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "combineLatest",
             "apiId": "rxjs:combineLatest",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.combineLatest",
+            "runtimeVerification": "passed"
           },
           {
             "name": "forkJoin",
             "apiId": "rxjs:forkJoin",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.forkJoin",
+            "runtimeVerification": "passed"
           },
           {
             "name": "zip",
             "apiId": "rxjs:zip",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.zip",
+            "runtimeVerification": "passed"
           },
           {
             "name": "merge",
             "apiId": "rxjs:merge",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.merge",
+            "runtimeVerification": "passed"
           },
           {
             "name": "concat",
             "apiId": "rxjs:concat",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.concat",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-26",
+        "verification": {
+          "report": "docs/SRC-04.md",
+          "tests": [
+            "test/latest-join.test.ts",
+            "test/static-zip.test.ts",
+            "test/static-flatten.test.ts",
+            "test/static-coordination.test.ts"
+          ],
+          "runtimeTestsPassed": 61,
+          "upstreamCasesPassed": 177,
+          "scope": "Static RxJS 7.8.2 combinations. Cold and live traces, empty inputs, argument shapes, selectors, synchronous feedback, admission, errors, scheduling, completion and teardown."
+        }
       },
       {
         "id": "SRC-05",
@@ -2113,10 +2136,10 @@
       }
     ],
     "progress": {
-      "reviewedNames": 15,
-      "verifiedNames": 15,
-      "remainingNames": 18,
-      "nextScheduledSession": "SRC-04"
+      "reviewedNames": 20,
+      "verifiedNames": 20,
+      "remainingNames": 13,
+      "nextScheduledSession": "SRC-05"
     }
   },
   "statusVocabulary": {

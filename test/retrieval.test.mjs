@@ -614,8 +614,16 @@ test('OP-21 qualified legacy pipeable combinations and parameterization retrieva
  for(const [name,mode] of [["combineLatest","legacy-list-and-selector"],["concat","legacy-admission-scheduler"],["merge","legacy-cap-and-admission-scheduler"],["race","legacy-list-normalization"],["zip","legacy-selector-array-overload-mismatch"]]){
   const exact=retrieve(kb,{query:'rxjs/operators:'+name}),c=exact.candidates[0];
   check(name+' exact pipeable',exact.status==='candidate'&&c.rku.id==='operator.'+name&&c.api.length===1&&c.api[0].deprecation.status==='deprecated-in-7.8.2');
-  check(name+' static remains API-only',retrieve(kb,{query:'rxjs:'+name}).status==='api-only');
-  const ambiguous=retrieve(kb,{query:name});check(name+' unqualified binding ambiguity',ambiguous.status==='ambiguous'&&ambiguous.uncoveredApi.some(e=>e.id==='rxjs:'+name));
+  const root=retrieve(kb,{query:'rxjs:'+name});
+  const ambiguous=retrieve(kb,{query:name});
+  check(name+' unqualified binding ambiguity',ambiguous.status==='ambiguous');
+  if(name==='race'){
+    check('race awaits SRC-05',root.status==='api-only'&&ambiguous.uncoveredApi.some(e=>e.id==='rxjs:race'));
+  }else{
+    check(name+' distinct static record',root.status==='candidate'&&root.candidates[0].rku.id==='source.'+name);
+    assert.deepEqual(ambiguous.candidates.map(x=>x.rku.id).sort(),['operator.'+name,'source.'+name]);
+    assert.deepEqual(ambiguous.uncoveredApi,[]);
+  }
   const parent=retrieve(kb,{query:name+'With'}).candidates[0].rku;
   check(name+' distinct API and same default core',c.rku.semanticVector.values['coordination.apiParameterization']===mode&&parent.semanticVector.values['coordination.apiParameterization']==='with-variadic'&&Object.entries(parent.semanticVector.values).every(([k,v])=>k==='coordination.apiParameterization'||c.rku.semanticVector.values[k]===v));
   check(name+' reciprocal relation',parent.semanticNeighbors.some(n=>n.id===c.rku.id)&&c.rku.semanticNeighbors.some(n=>n.id===parent.id));
@@ -734,7 +742,7 @@ test('all qualified bindings and plan totals agree with the current source and p
     assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
   }
   assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
-  assert.equal(expected.size, 235)
+  assert.equal(expected.size, 240)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
     const result = retrieve(kb, {query: id})
@@ -894,4 +902,115 @@ test('SRC-03 rejects a guessed spec name, a mismatched implementation and fabric
   frames.evidence.implementation = ref
   frames.semanticIdentity.implementationId = 'implementation:animationFrames'
   assert.throws(() => validateKnowledge(kb), /source topology/)
+})
+
+test('SRC-04 resolves qualified static functions by intention and checks both runtime references', () => {
+  const kb = loadKnowledge()
+  const names = ['combineLatest', 'forkJoin', 'zip', 'merge', 'concat']
+  for (const name of names) {
+    const key = 'rxjs:' + name
+    const result = retrieve(kb, {query: key})
+    assert.equal(result.status, 'candidate')
+    const {rku, api, topology, legacyProfile} = result.candidates[0]
+    assert.equal(rku.id, 'source.' + name)
+    assert.equal(rku.semanticIdentity.externalTopology, 'N → 1')
+    assert.equal(rku.semanticIdentity.familyId, 'COO')
+    assert.deepEqual(api.map(a => a.id), [key])
+    assert.equal(api[0].deprecation.status, ['zip','concat'].includes(name) ? 'not-deprecated' : 'overloads-only')
+    assert.equal(rku.evidence.implementation.path, 'src/internal/observable/' + name + '.ts')
+    assert.equal(rku.evidence.upstreamTest.path, 'spec/observables/' + name + '-spec.ts')
+    assert.equal(rku.evidence.report, 'docs/SRC-04.md')
+    assert.equal(rku.evidence.comparisonTest, 'test/static-coordination.test.ts')
+    assert.equal(legacyProfile.operator, name)
+    assert.equal(rku.evidence.profileStatus, 'name-only')
+    for (const path of [rku.evidence.report, rku.evidence.runtimeTest, rku.evidence.comparisonTest]) {
+      assert.ok(readFileSync(new URL('../' + path, import.meta.url), 'utf8').includes(name), path)
+    }
+    for (const ref of [rku.evidence.implementation, rku.evidence.upstreamTest, ...rku.evidence.dependencies]) {
+      assert.match(ref.blob, /^[a-f0-9]{40}$/)
+      assert.equal(ref.url, 'https://github.com/ReactiveX/rxjs/blob/7.8.2/' + ref.path)
+    }
+    assert.ok(rku.semanticIntentions.length >= 3 && rku.domainExamples.length && rku.semanticNeighbors.length)
+    for (const {phrase} of rku.semanticIntentions) {
+      assert.equal(retrieve(kb, {query: phrase}).candidates[0]?.rku.id, rku.id, phrase)
+    }
+    if (name === 'forkJoin') {
+      assert.equal(retrieve(kb, {query: 'forkJoin'}).status, 'candidate')
+      assert.equal(retrieve(kb, {query: 'rxjs/operators:forkJoin'}).status, 'no-match')
+      assert.ok(topology.edges.some(e => e.relation === 'realizes' && e.to === 'COO.Join'))
+      assert.ok(topology.edges.some(e => e.relation === 'hasTopology' && e.to === 'topology:Combination'))
+    } else {
+      assert.equal(rku.semanticIdentity.implementationId, null)
+      assert.deepEqual(topology, {nodes: [], edges: []})
+      assert.deepEqual(result.nameMatchedContext.topology, topology)
+      const pipeable = retrieve(kb, {query: 'rxjs/operators:' + name}).candidates[0]
+      assert.equal(pipeable.rku.id, 'operator.' + name)
+      assert.notEqual(api[0].declarationRef, pipeable.api[0].declarationRef)
+      assert.ok(pipeable.topology.nodes.some(n => n.api === 'pipeable-profile'))
+      assert.ok(rku.semanticNeighbors.some(n => n.id === pipeable.rku.id))
+      assert.ok(pipeable.rku.semanticNeighbors.some(n => n.id === rku.id))
+    }
+  }
+})
+
+test('SRC-04 prevents a bare name or result limit from silently choosing an import', () => {
+  const kb = loadKnowledge()
+  const fixed = {'coordination.inputSetPolicy': 'fixed-static-inputs'}
+  const primary = {'coordination.inputSetPolicy': 'fixed-source-plus-arguments'}
+  for (const query of ['combineLatest', 'zip', 'merge', 'concat']) {
+    const broad = retrieve(kb, {query, limit: 1})
+    assert.equal(broad.status, 'ambiguous')
+    assert.equal(broad.candidateCount, 2)
+    assert.equal(broad.truncated, true)
+    assert.equal(retrieve(kb, {query, constraints: fixed}).candidates[0].rku.id, 'source.' + query)
+    assert.equal(retrieve(kb, {query, constraints: primary}).candidates[0].rku.id, 'operator.' + query)
+    assert.equal(retrieve(kb, {query: 'rxjs:' + query, constraints: primary}).status, 'no-compatible-candidate')
+    assert.equal(retrieve(kb, {query: 'rxjs/operators:' + query, constraints: fixed}).status, 'no-compatible-candidate')
+  }
+  const broad = retrieve(kb, {query: 'coordinate fixed inputs', limit: 1})
+  assert.equal(broad.candidateCount, 5)
+  assert.equal(broad.status, 'ambiguous')
+  assert.equal(broad.truncated, true)
+})
+
+test('SRC-04 differentiates trigger, memory, admission, empty completion and single arrays', () => {
+  const kb = loadKnowledge()
+  const fixed = {'coordination.inputSetPolicy': 'fixed-static-inputs'}
+  for (const [name, trigger, retention, empty] of [
+    ['combineLatest','any-input-next-after-readiness','latest-per-input','wait-for-all-without-output'],
+    ['forkJoin','last-completion-if-all-valued','last-per-input','complete-without-output'],
+    ['zip','next-completes-positional-tuple','fifo-per-input','complete-without-output'],
+    ['merge','any-connected-input-next','no-payload-buffer','free-capacity-and-continue'],
+    ['concat','active-input-next','no-payload-buffer','advance-to-next-input']
+  ]) {
+    const constraints = {...fixed, 'coordination.triggerPolicy': trigger, 'coordination.valueRetention': retention,
+      'coordination.emptyInputPolicy': empty, 'time.introducesScheduling': false, 'sharing.introducesSharing': false}
+    const result = retrieve(kb, {query: '', constraints})
+    assert.equal(result.status, 'constraint-match-within-corpus')
+    assert.equal(result.candidates[0].rku.id, 'source.' + name)
+  }
+  const names = extra => retrieve(kb, {query: '', constraints: {...fixed, ...extra}}).candidates.map(c => c.rku.id)
+  assert.deepEqual(names({'coordination.singleArrayRole':'input-list'}), ['source.combineLatest','source.forkJoin','source.zip'])
+  assert.deepEqual(names({'coordination.singleArrayRole':'single-input'}), ['source.concat','source.merge'])
+  assert.deepEqual(names({'coordination.valueRetention':'no-payload-buffer',
+    'coordination.subscriptionPolicy':'argument-order-overlap-allowed'}), ['source.merge'])
+  assert.deepEqual(names({'coordination.subscriptionPolicy':'one-at-a-time-in-argument-order'}), ['source.concat'])
+  assert.deepEqual(names({'coordination.readinessPolicy':'all-inputs-valued-and-complete',
+    'completion.knowledge':'missing-input-or-all-final-values'}), ['source.forkJoin'])
+})
+
+test('SRC-04 rejects borrowed implementation edges, wrong API policies and a pipeable spec', () => {
+  const kb = loadKnowledge()
+  const unit = kb.rkus.find(r => r.id === 'source.zip')
+  unit.semanticIdentity.implementationId = 'implementation:zip'
+  unit.evidence.topologyImplementation = 'implementation:zip'
+  assert.throws(() => validateKnowledge(kb), /static coordination topology/)
+  unit.semanticIdentity.implementationId = unit.evidence.topologyImplementation = null
+  const values = unit.semanticVector.values
+  values['coordination.inputSetPolicy'] = 'fixed-source-plus-arguments'
+  assert.throws(() => validateKnowledge(kb), /static coordination strategy/)
+  values['coordination.inputSetPolicy'] = 'fixed-static-inputs'
+  unit.evidence.upstreamTest = kb.rkus.find(r => r.id === 'operator.zip').evidence.upstreamTest
+  unit.evidence.upstreamTestReference = unit.evidence.upstreamTest.url
+  assert.throws(() => validateKnowledge(kb), /source verification/)
 })

@@ -84,7 +84,7 @@ OP-01 through OP-21 schedule five new names each. OP-22 schedules the remaining 
 
 ### Dimension registry and ownership
 
-The [current registry](../knowledge/dimensions.json) covers 125 reviewed records, including fifteen provisional SRC strategies. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
+The [current registry](../knowledge/dimensions.json) covers 130 reviewed records, including fifteen provisional SRC strategies and five static coordination bindings. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
 
 ### Definition of done for each operator name
 
@@ -109,14 +109,14 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 | [SRC-01](SRC-01.md) | Basic source creation · reviewed and tested | `of`, `from`, `defer`, `generate`, `range` |
 | [SRC-02](SRC-02.md) | Event, callback and resource adapters · reviewed and tested | `fromEvent`, `fromEventPattern`, `bindCallback`, `bindNodeCallback`, `using` |
 | [SRC-03](SRC-03.md) | Time and conditional creation · reviewed and tested | `interval`, `timer`, `animationFrames`, `scheduled`, `iif` |
-| SRC-04 | Static coordination | `combineLatest`, `forkJoin`, `zip`, `merge`, `concat` |
+| [SRC-04](SRC-04.md) | Static coordination · reviewed and tested | `combineLatest`, `forkJoin`, `zip`, `merge`, `concat` |
 | SRC-05 | Static routing, connection and error | `race`, `partition`, `onErrorResumeNext`, `connectable`, `throwError` |
 | SRC-06 | External sources and legacy empty/never functions | `ajax`, `fromFetch`, `webSocket`, `empty`, `never` |
 | SRC-07 | Compatibility and source constants | `pairs`, `EMPTY`, `NEVER` |
 
 ## Progress and next session
 
-**26 December 2026** · 110 pipeable behaviors plus four aliases cover 114 names. 113 have scoped verification. The other has a known equality discrepancy. [SRC-01](SRC-01.md), [SRC-02](SRC-02.md) and [SRC-03](SRC-03.md) add fifteen source behaviors with scoped tests, bringing the total to 125 canonical RKUs. **SRC-04** is next, with 18 source and static entries remaining across four sessions.
+**26 December 2026** · 110 pipeable behaviors plus four aliases cover 114 names. 113 have scoped verification. The other has a known equality discrepancy. [SRC-01](SRC-01.md), [SRC-02](SRC-02.md) and [SRC-03](SRC-03.md) cover fifteen creation functions. [SRC-04](SRC-04.md) adds five static combinators. All 20 have scoped verification, bringing the total to 130 canonical RKUs. **SRC-05** is next, with 13 source and static entries remaining across three sessions.
 
 ## Historical session notes
 

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.27.0",
-  "scope": "Provisional versioned registry for 125 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler. SRC-03 distinguishes the first due time and repeat options of time sources. The timer completion vector covers the single tick default. A nonnegative period requires the repeating specialization.",
+  "schemaVersion": "0.28.0",
+  "scope": "Provisional versioned registry for 130 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler. SRC-03 distinguishes the first due time and repeat options of time sources. The timer completion vector covers the single tick default. A nonnegative period requires the repeating specialization. SRC-04 covers static coordination of fixed inputs. The default vectors describe a nonempty input list, no scheduler or selector, and unbounded capacity for merge. API capabilities and edge cases are qualified separately.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -69,7 +69,8 @@
         "one-result-per-invocation",
         "zero-based-counter",
         "timestamp-and-elapsed",
-        "per-adapted-input-occurrence"
+        "per-adapted-input-occurrence",
+        "one-final-combination-if-all-valued"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -157,7 +158,9 @@
         "detach-observer-keep-started-work",
         "close-source-then-release-resource",
         "cancel-pending-frame",
-        "cancel-scheduled-work-and-release-input-by-protocol"
+        "cancel-scheduled-work-and-release-input-by-protocol",
+        "close-active-inputs-and-discard-state",
+        "close-active-and-drop-pending"
       ],
       "meaning": "What is replaced, cancelled or released when a connection closes or a new value supersedes work? The policy alone cannot guarantee physical abort."
     },
@@ -214,7 +217,8 @@
         "no-event-completion",
         "complete-after-result",
         "no-natural-completion",
-        "complete-after-first-tick"
+        "complete-after-first-tick",
+        "any-empty-or-all-complete"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -326,7 +330,8 @@
         "distribute-final",
         "automate-connection",
         "partition-complementary-branches",
-        "produce"
+        "produce",
+        "combine-final-input-values"
       ],
       "meaning": "Primary value behavior in the scoped variant: project new values, select original values, suppress all next, pass through, accumulate, or flatten inner work. Pass-through does not guarantee user effects cannot mutate or throw. pair-adjacent constructs overlapping previous/current tuples; compare-sequences emits a Boolean comparison result."
     },
@@ -429,7 +434,8 @@
         "fixed-connector-connection-and-pending-final",
         "fixed-connector-connection-and-replay-buffer",
         "legacy-connectable-count-and-connection-identity",
-        "independent-branch-index"
+        "independent-branch-index",
+        "last-slots-and-completion-counts"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -609,7 +615,8 @@
         "condition-false",
         "count-exhausted",
         "callback-succeeds",
-        "first-tick-delivered"
+        "first-tick-delivered",
+        "empty-input-or-last-normal-completion"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -672,7 +679,8 @@
         "multicast-final-then-complete-retain",
         "inherited-connectable-terminal",
         "propagate-per-branch",
-        "complete-output"
+        "complete-output",
+        "complete-empty-or-emit-last-tuple-and-complete"
       ],
       "meaning": "Completion-sensitive action or compound action in scope, not a complete transition table. Forwarding is an explicit classification; absence error/default variants, ignored control completion, teardown and multiple-origin actions retain qualifications. No action is inferred for error or unsubscription."
     },
@@ -724,7 +732,8 @@
         "end-of-branch-input",
         "end-of-values",
         "iteration-ended",
-        "deadline-reached"
+        "deadline-reached",
+        "missing-input-or-all-final-values"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -808,7 +817,8 @@
         "all-inputs-have-first-value",
         "all-auxiliaries-have-first-value",
         "all-input-queues-nonempty",
-        "no-global-barrier"
+        "no-global-barrier",
+        "all-inputs-valued-and-complete"
       ],
       "meaning": "Requirement before downstream value emission. Flattening forwards each admitted inner next without a global readiness barrier. Latest-value combination requires each participating inner to supply at least one next; empty completion can make readiness impossible, without necessarily ending the output in RxJS 7.8.2."
     },
@@ -825,9 +835,10 @@
         "admitted-root-or-recursive-next",
         "new-key-and-group-next",
         "window-opening-and-data-next",
-        "first-notification-then-winner-next"
+        "first-notification-then-winner-next",
+        "last-completion-if-all-valued"
       ],
-      "meaning": "Which observed next may cause downstream next, conditional on readiness. Auxiliary updates alone do not trigger withLatestFrom. Positional pairing consumes queued values; latest sampling reuses them."
+      "meaning": "Which event can trigger the output after readiness? Latest snapshots and positional pairs depend on input values. A completion join depends on the last normal completion."
     },
     "coordination.valueRetention": {
       "values": [
@@ -836,7 +847,8 @@
         "latest-per-input",
         "latest-per-auxiliary",
         "fifo-per-input",
-        "no-payload-buffer"
+        "no-payload-buffer",
+        "last-per-input"
       ],
       "meaning": "Payload retention for coordination, not total heap usage or input-description queues. Latest slots overwrite; FIFO queues retain unmatched values; forwarding does not retain payload history. Source implementations can retain additional values."
     },
@@ -851,7 +863,9 @@
         "dynamic-admission",
         "keyed-live-distribution",
         "window-local-live-distribution",
-        "source-first-until-winner-or-terminal"
+        "source-first-until-winner-or-terminal",
+        "argument-order-overlap-allowed",
+        "one-at-a-time-in-argument-order"
       ],
       "meaning": "Order and temporal relationship of input connections. Source-first overlap allowed means connection attempts in declared order without waiting for normal completion; synchronous sources may finish before the next connects. It does not imply simultaneous starts or a guarantee of no later subscription attempt after synchronous failure. See scope qualifications."
     },
@@ -863,9 +877,10 @@
         "collect-until-outer-completion",
         "arrivals-over-time",
         "recursive-arrivals",
-        "dynamic-keyed-groups"
+        "dynamic-keyed-groups",
+        "fixed-static-inputs"
       ],
-      "meaning": "How the group of potential input connections is established. Fixed inputs are declared before subscription; higher-order All collection establishes a fixed group only at outer completion; dynamic admission receives new inputs during execution."
+      "meaning": "How the group of potential input connections is established. Fixed inputs are declared before subscription; higher-order All collection establishes a fixed group only at outer completion; dynamic admission receives new inputs during execution. Fixed static inputs are all supplied in the call, without a primary pipeline input."
     },
     "feedback.policy": {
       "values": [
@@ -1308,9 +1323,14 @@
         "legacy-admission-scheduler",
         "legacy-cap-and-admission-scheduler",
         "legacy-list-normalization",
-        "legacy-selector-array-overload-mismatch"
+        "legacy-selector-array-overload-mismatch",
+        "static-latest-list-object-selector-scheduler",
+        "static-final-list-object-selector",
+        "static-positional-list-selector",
+        "static-variadic-cap-scheduler",
+        "static-variadic-admission-scheduler"
       ],
-      "meaning": "Public pipeable combination parameterization capability, independent of the default behavioral policy. With forms accept variadic inputs; legacy forms expose qualified extra argument, result-selector, capacity or admission-scheduling behavior. Do not infer active optional behavior from capability alone."
+      "meaning": "Public combination capabilities. A static call receives all inputs directly. A pipeable operator takes its primary input from the pipeline. Selectors, concurrency limits and scheduler capabilities are independent of default behavior."
     },
     "source.productionPolicy": {
       "values": [
@@ -1375,6 +1395,24 @@
         "request-next-frame"
       ],
       "meaning": "Does the source require repetition, offer an optional repeat period or request another display frame? This describes the available parameterization separately from default completion."
+    },
+    "coordination.emptyInputPolicy": {
+      "values": [
+        "not-classified",
+        "wait-for-all-without-output",
+        "complete-without-output",
+        "free-capacity-and-continue",
+        "advance-to-next-input"
+      ],
+      "meaning": "How does a static coordinator react to one input completing before it has emitted? This differs from supplying no inputs."
+    },
+    "coordination.singleArrayRole": {
+      "values": [
+        "not-classified",
+        "input-list",
+        "single-input"
+      ],
+      "meaning": "After removing options, does one array argument list the inputs or act as a single ObservableInput whose elements are data?"
     }
   },
   "sourceStrategies": {
@@ -1467,6 +1505,33 @@
       "productionPolicy": "choose-input-on-subscription",
       "meaning": "Read a condition once on each connection and follow only the chosen input.",
       "upstreamSpec": "spec/observables/if-spec.ts"
+    }
+  },
+  "staticCombinators": {
+    "rxjs:combineLatest": {
+      "strategyId": "COO.Latest",
+      "parameterization": "static-latest-list-object-selector-scheduler",
+      "upstreamSpec": "spec/observables/combineLatest-spec.ts"
+    },
+    "rxjs:forkJoin": {
+      "strategyId": "COO.Join",
+      "parameterization": "static-final-list-object-selector",
+      "upstreamSpec": "spec/observables/forkJoin-spec.ts"
+    },
+    "rxjs:zip": {
+      "strategyId": "COO.Pair",
+      "parameterization": "static-positional-list-selector",
+      "upstreamSpec": "spec/observables/zip-spec.ts"
+    },
+    "rxjs:merge": {
+      "strategyId": "COO.Concurrent",
+      "parameterization": "static-variadic-cap-scheduler",
+      "upstreamSpec": "spec/observables/merge-spec.ts"
+    },
+    "rxjs:concat": {
+      "strategyId": "COO.Sequential",
+      "parameterization": "static-variadic-admission-scheduler",
+      "upstreamSpec": "spec/observables/concat-spec.ts"
     }
   }
 }

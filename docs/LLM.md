@@ -45,6 +45,16 @@ Registry 0.19.0 adds sharing scope, connector, activation, zero-consumer and ter
 
 Registry 0.20.0 adds projection.mode, projection.outputRole and projection.legacyResultSelector. A constant inner description is not a shared execution. Constant-inner-input remains ambiguous between queue, overlap and latest until concurrency is specified. Use scoped generalization/specialization links; do not treat a deprecated specialization as an alias with identical arguments. See [OP-18](OP-18.md).
 
+## Static coordination
+
+In registry 0.28.0, `coordination.inputSetPolicy = fixed-static-inputs` means all inputs are provided at the call site. Compare `fixed-source-plus-arguments` for a pipeable with a primary sequence. A bare `combineLatest`, `zip`, `merge` or `concat` is ambiguous. For example, `rxjs:zip` resolves to `source.zip`, and `rxjs/operators:zip` resolves to `operator.zip`. A single result limit still reports ambiguity.
+
+- Distinguish `any-input-next-after-readiness`, `last-completion-if-all-valued` and `next-completes-positional-tuple` with `coordination.triggerPolicy`.
+- For forwarding, use `coordination.subscriptionPolicy` to distinguish `argument-order-overlap-allowed` from `one-at-a-time-in-argument-order`. The default `merge` profile assumes unbounded capacity. Specialize finite limits before reasoning about which inputs connect.
+- A single array can be an `input-list` or a `single-input`. Consult `coordination.singleArrayRole` before spreading arguments. Distinguish one empty input from no inputs using `coordination.emptyInputPolicy`.
+
+Read the [five-way comparison](SRC-04.md) before selecting a binding. Only `forkJoin` has an imported static implementation node. The four shared spellings have a pipeable node and an unqualified profile. Their static candidates carry a strategy and pinned implementation evidence with an empty implementation graph.
+
 ## Source selection and lifetime
 
 Use a qualified name for an exact API. `rxjs:from` returns `source.from`. The nonexistent `rxjs/operators:from` returns no match. Ordinary uses of “of”, “from” and “using” in prose do not by themselves select a source. A full normalized phrase breaks ties between equally many matching cues. Other candidates remain visible.
