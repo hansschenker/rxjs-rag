@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.26.0",
-  "scope": "Provisional versioned registry for 120 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler.",
+  "schemaVersion": "0.27.0",
+  "scope": "Provisional versioned registry for 125 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler. SRC-03 distinguishes the first due time and repeat options of time sources. The timer completion vector covers the single tick default. A nonnegative period requires the repeating specialization.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -66,7 +66,10 @@
         "per-accepted-state",
         "per-integer",
         "per-handler-call",
-        "one-result-per-invocation"
+        "one-result-per-invocation",
+        "zero-based-counter",
+        "timestamp-and-elapsed",
+        "per-adapted-input-occurrence"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -106,7 +109,9 @@
         "subscription",
         "input-dependent",
         "host-event",
-        "callback-success"
+        "callback-success",
+        "scheduled-tick",
+        "host-animation-frame"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -150,9 +155,11 @@
         "remove-event-listener",
         "invoke-optional-remover",
         "detach-observer-keep-started-work",
-        "close-source-then-release-resource"
+        "close-source-then-release-resource",
+        "cancel-pending-frame",
+        "cancel-scheduled-work-and-release-input-by-protocol"
       ],
-      "meaning": "Whether an active inner is replaced on source next; not a claim of physical abort. Downstream teardown is separate."
+      "meaning": "What is replaced, cancelled or released when a connection closes or a new value supersedes work? The policy alone cannot guarantee physical abort."
     },
     "termination.completionPolicy": {
       "values": [
@@ -205,7 +212,9 @@
         "condition-false",
         "count-exhausted",
         "no-event-completion",
-        "complete-after-result"
+        "complete-after-result",
+        "no-natural-completion",
+        "complete-after-first-tick"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -236,7 +245,11 @@
         "registration-or-selector-error",
         "producer-throw-or-selector-error",
         "retain-callback-error",
-        "propagate-release-after-setup"
+        "propagate-release-after-setup",
+        "initial-scheduling-error",
+        "frame-setup-error",
+        "input-protocol-dependent",
+        "condition-or-chosen-input-error"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -595,7 +608,8 @@
         "selected-input-ends",
         "condition-false",
         "count-exhausted",
-        "callback-succeeds"
+        "callback-succeeds",
+        "first-tick-delivered"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -709,7 +723,8 @@
         "main-ended-or-control-ended-not-necessarily-workflow-ended",
         "end-of-branch-input",
         "end-of-values",
-        "iteration-ended"
+        "iteration-ended",
+        "deadline-reached"
       ],
       "meaning": "Evidence established by a complete notification and remembered state under stated observation scope. end-of-input is protocol finality only, not proof of business-wide success. Final aggregates depend on applicable ordering and state assumptions; sequence-comparison-evidence does not certify equality (known 7.8.2 discrepancy)."
     },
@@ -1126,9 +1141,12 @@
         "not-classified",
         "notApplicable",
         "downstream-notifications",
-        "upstream-connection"
+        "upstream-connection",
+        "counter-ticks",
+        "host-frame-request",
+        "input-protocol-dependent"
       ],
-      "meaning": "Explicit observeOn/subscribeOn scheduling boundary; not a classification of all scheduler-using gates/shifts."
+      "meaning": "Which work is scheduled by observeOn, subscribeOn or an SRC-03 source? Frame requests use the host. Scheduled conversion depends on the input protocol. Other gates and shifts are outside this classification."
     },
     "recovery.trigger": {
       "values": [
@@ -1306,7 +1324,12 @@
         "register-handler",
         "bind-result-callback",
         "bind-error-first-callback",
-        "acquire-and-release"
+        "acquire-and-release",
+        "count-every-period",
+        "count-from-due-time",
+        "measure-animation-frames",
+        "schedule-input",
+        "choose-input-on-subscription"
       ],
       "meaning": "Which rule establishes a source at its public boundary? Pipeable transformations have no source production policy."
     },
@@ -1334,58 +1357,116 @@
         "empty-array"
       ],
       "meaning": "Which single value is sent for zero data arguments before result selection? For error-first callbacks, exclude the successful error slot."
+    },
+    "source.firstDuePolicy": {
+      "values": [
+        "notApplicable",
+        "after-one-period",
+        "relative-delay-or-date",
+        "next-host-frame"
+      ],
+      "meaning": "What sets the first tick of a counter or the first display update on a new connection?"
+    },
+    "source.repeatPolicy": {
+      "values": [
+        "notApplicable",
+        "every-period",
+        "optional-period",
+        "request-next-frame"
+      ],
+      "meaning": "Does the source require repetition, offer an optional repeat period or request another display frame? This describes the available parameterization separately from default completion."
     }
   },
   "sourceStrategies": {
     "SRC.Values": {
       "apiId": "rxjs:of",
       "productionPolicy": "emit-arguments",
-      "meaning": "Deliver each argument once, preserving order and identity."
+      "meaning": "Deliver each argument once, preserving order and identity.",
+      "upstreamSpec": "spec/observables/of-spec.ts"
     },
     "SRC.Adapt": {
       "apiId": "rxjs:from",
       "productionPolicy": "adapt-input",
-      "meaning": "Expose the occurrences of one existing input through a common sequence interface."
+      "meaning": "Expose the occurrences of one existing input through a common sequence interface.",
+      "upstreamSpec": "spec/observables/from-spec.ts"
     },
     "SRC.Factory": {
       "apiId": "rxjs:defer",
       "productionPolicy": "call-factory",
-      "meaning": "Invoke a factory once per connection and observe the input it returns."
+      "meaning": "Invoke a factory once per connection and observe the input it returns.",
+      "upstreamSpec": "spec/observables/defer-spec.ts"
     },
     "SRC.Iteration": {
       "apiId": "rxjs:generate",
       "productionPolicy": "iterate-state",
-      "meaning": "Test a state, emit its projection and advance while the condition holds."
+      "meaning": "Test a state, emit its projection and advance while the condition holds.",
+      "upstreamSpec": "spec/observables/generate-spec.ts"
     },
     "SRC.Count": {
       "apiId": "rxjs:range",
       "productionPolicy": "count-up",
-      "meaning": "Emit a fixed number of consecutive integers from a chosen start."
+      "meaning": "Emit a fixed number of consecutive integers from a chosen start.",
+      "upstreamSpec": "spec/observables/range-spec.ts"
     },
     "SRC.NamedEvent": {
       "apiId": "rxjs:fromEvent",
       "productionPolicy": "listen-named-event",
-      "meaning": "Receive each occurrence of a named event while connected to a live target."
+      "meaning": "Receive each occurrence of a named event while connected to a live target.",
+      "upstreamSpec": "spec/observables/fromEvent-spec.ts"
     },
     "SRC.HandlerRegistration": {
       "apiId": "rxjs:fromEventPattern",
       "productionPolicy": "register-handler",
-      "meaning": "Pair a custom registration with its matching removal operation and token."
+      "meaning": "Pair a custom registration with its matching removal operation and token.",
+      "upstreamSpec": "spec/observables/fromEventPattern-spec.ts"
     },
     "SRC.ResultCallback": {
       "apiId": "rxjs:bindCallback",
       "productionPolicy": "bind-result-callback",
-      "meaning": "Share one result from a callback that supplies only data."
+      "meaning": "Share one result from a callback that supplies only data.",
+      "upstreamSpec": "spec/observables/bindCallback-spec.ts"
     },
     "SRC.ErrorFirstCallback": {
       "apiId": "rxjs:bindNodeCallback",
       "productionPolicy": "bind-error-first-callback",
-      "meaning": "Adapt a callback whose first argument reports failure and share its outcome."
+      "meaning": "Adapt a callback whose first argument reports failure and share its outcome.",
+      "upstreamSpec": "spec/observables/bindNodeCallback-spec.ts"
     },
     "SRC.ResourceScope": {
       "apiId": "rxjs:using",
       "productionPolicy": "acquire-and-release",
-      "meaning": "Acquire a resource for each connection and release it when the selected sequence ends or the consumer closes."
+      "meaning": "Acquire a resource for each connection and release it when the selected sequence ends or the consumer closes.",
+      "upstreamSpec": "spec/observables/using-spec.ts"
+    },
+    "SRC.PeriodicCounter": {
+      "apiId": "rxjs:interval",
+      "productionPolicy": "count-every-period",
+      "meaning": "Wait one period, then emit a zero-based counter at that same cadence.",
+      "upstreamSpec": "spec/observables/interval-spec.ts"
+    },
+    "SRC.DueTime": {
+      "apiId": "rxjs:timer",
+      "productionPolicy": "count-from-due-time",
+      "meaning": "Emit zero at a relative delay or absolute deadline, then stop or repeat at a separate period.",
+      "upstreamSpec": "spec/observables/timer-spec.ts"
+    },
+    "SRC.FrameClock": {
+      "apiId": "rxjs:animationFrames",
+      "productionPolicy": "measure-animation-frames",
+      "meaning": "Follow display frames and measure elapsed time from each connection.",
+      "upstreamSpec": "spec/observables/dom/animationFrames-spec.ts"
+    },
+    "SRC.ScheduledInput": {
+      "apiId": "rxjs:scheduled",
+      "productionPolicy": "schedule-input",
+      "meaning": "Use a scheduler to control how an existing input is observed or read.",
+      "upstreamSpec": "spec/scheduled/scheduled-spec.ts"
+    },
+    "SRC.ConditionalInput": {
+      "apiId": "rxjs:iif",
+      "productionPolicy": "choose-input-on-subscription",
+      "meaning": "Read a condition once on each connection and follow only the chosen input.",
+      "upstreamSpec": "spec/observables/if-spec.ts"
     }
   }
 }

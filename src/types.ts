@@ -50,7 +50,7 @@ export type RKU = {
 };
 export type Knowledge = {
   apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };
-  registry: { schemaVersion: string; sourceStrategies: Record<string, { apiId: string; productionPolicy: string; meaning: string }>; dimensions: Record<string, { values: DimensionValue[]; meaning: string }> };
+  registry: { schemaVersion: string; sourceStrategies: Record<string, { apiId: string; productionPolicy: string; meaning: string; upstreamSpec: string }>; dimensions: Record<string, { values: DimensionValue[]; meaning: string }> };
   rkus: RKU[];
   graph: TopologyContext & { rxjsVersion: string; schemaVersion: string };
   profiles: LegacyProfile[];

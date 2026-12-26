@@ -2345,8 +2345,12 @@
       "declaredName": "animationFrames",
       "sourcePath": "src/internal/observable/dom/animationFrames.ts",
       "declarationRef": "src/internal/observable/dom/animationFrames.ts#animationFrames",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "animationFrames(timestampProvider?) takes an optional object with now(). The host provides requestAnimationFrame and cancelAnimationFrame. Changing this clock leaves the host in charge of frame requests."
+      }
     },
     {
       "id": "rxjs:asap",
@@ -3034,8 +3038,12 @@
       "declaredName": "iif",
       "sourcePath": "src/internal/observable/iif.ts",
       "declarationRef": "src/internal/observable/iif.ts#iif",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "iif(condition, trueResult, falseResult) requires a synchronous zero-argument Boolean function and two ObservableInput arguments. Supply EMPTY explicitly for a branch with no values."
+      }
     },
     {
       "id": "rxjs:interval",
@@ -3044,8 +3052,12 @@
       "declaredName": "interval",
       "sourcePath": "src/internal/observable/interval.ts",
       "declarationRef": "src/internal/observable/interval.ts#interval",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "interval(period = 0, scheduler = asyncScheduler). The period is in milliseconds for the default scheduler. Negative periods clamp to zero."
+      }
     },
     {
       "id": "rxjs:isEmpty",
@@ -3582,8 +3594,12 @@
       "declaredName": "scheduled",
       "sourcePath": "src/internal/scheduled/scheduled.ts",
       "declarationRef": "src/internal/scheduled/scheduled.ts#scheduled",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "scheduled(input, scheduler) requires an ObservableInput and a SchedulerLike. There is no default scheduler. A zero-delay action may run synchronously with queueScheduler."
+      }
     },
     {
       "id": "rxjs:sequenceEqual",
@@ -3864,8 +3880,12 @@
       "declaredName": "timer",
       "sourcePath": "src/internal/observable/timer.ts",
       "declarationRef": "src/internal/observable/timer.ts#timer",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "timer(due, scheduler?) or timer(due, period, scheduler?). The typed API requires a number or Date for due. The implementation defaults an omitted due to 0 in JavaScript. asyncScheduler is the default. Only the explicit undefined middle placeholder overload is deprecated."
+      }
     },
     {
       "id": "rxjs:timestamp",

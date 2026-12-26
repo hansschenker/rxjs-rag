@@ -1906,39 +1906,62 @@
       {
         "id": "SRC-03",
         "topic": "Time and conditional creation",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "interval",
             "apiId": "rxjs:interval",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.interval",
+            "runtimeVerification": "passed"
           },
           {
             "name": "timer",
             "apiId": "rxjs:timer",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.timer",
+            "runtimeVerification": "passed"
           },
           {
             "name": "animationFrames",
             "apiId": "rxjs:animationFrames",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.animationFrames",
+            "runtimeVerification": "passed"
           },
           {
             "name": "scheduled",
             "apiId": "rxjs:scheduled",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.scheduled",
+            "runtimeVerification": "passed"
           },
           {
             "name": "iif",
             "apiId": "rxjs:iif",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.iif",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-26",
+        "verification": {
+          "report": "docs/SRC-03.md",
+          "tests": [
+            "test/time-sources.test.ts",
+            "test/animation-frames.test.ts",
+            "test/scheduled.test.ts",
+            "test/iif.test.ts"
+          ],
+          "runtimeTestsPassed": 50,
+          "upstreamCasesPassed": 38,
+          "scope": "RxJS 7.8.2 relative and absolute timing, repetition, frame clocks, protocol-specific scheduling and branch selection. Controlled hosts and virtual time. Async iterator rejection handling is source inspection only."
+        }
       },
       {
         "id": "SRC-04",
@@ -2078,10 +2101,10 @@
       }
     ],
     "progress": {
-      "reviewedNames": 10,
-      "verifiedNames": 10,
-      "remainingNames": 23,
-      "nextScheduledSession": "SRC-03"
+      "reviewedNames": 15,
+      "verifiedNames": 15,
+      "remainingNames": 18,
+      "nextScheduledSession": "SRC-04"
     }
   },
   "statusVocabulary": {

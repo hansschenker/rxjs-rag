@@ -734,7 +734,7 @@ test('all qualified bindings and plan totals agree with the current source and p
     assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
   }
   assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
-  assert.equal(expected.size, 230)
+  assert.equal(expected.size, 235)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
     const result = retrieve(kb, {query: id})
@@ -813,4 +813,85 @@ test('SRC-02 rejects invented profile evidence and unrelated verification refere
   evidence.profileOperator = null
   evidence.upstreamTest = kb.rkus.find(r => r.id === 'source.fromEvent').evidence.upstreamTest
   assert.throws(() => validateKnowledge(kb), /source verification/)
+})
+
+test('SRC-03 resolves each root source, its intentions and its actual 7.8.2 implementation and spec', () => {
+  const kb = loadKnowledge()
+  const mappings = [
+    ['interval', 'count-every-period', 'observable/interval', 'observables/interval', 'time-sources'],
+    ['timer', 'count-from-due-time', 'observable/timer', 'observables/timer', 'time-sources'],
+    ['animationFrames', 'measure-animation-frames', 'observable/dom/animationFrames', 'observables/dom/animationFrames', 'animation-frames'],
+    ['scheduled', 'schedule-input', 'scheduled/scheduled', 'scheduled/scheduled', 'scheduled'],
+    ['iif', 'choose-input-on-subscription', 'observable/iif', 'observables/if', 'iif']
+  ]
+  for (const [name, policy, implementation, spec, suite] of mappings) {
+    const id = 'source.' + name
+    const result = retrieve(kb, {query: '', constraints: {'source.productionPolicy': policy}})
+    assert.equal(result.status, 'constraint-match-within-corpus')
+    const {rku, api, topology, legacyProfile} = result.candidates[0]
+    assert.equal(rku.id, id)
+    assert.equal(rku.semanticIdentity.externalTopology, '0 → 1')
+    assert.deepEqual(api.map(entry => entry.id), ['rxjs:' + name])
+    assert.equal(api[0].deprecation.status, name === 'timer' ? 'overloads-only' : 'not-deprecated')
+    assert.equal(topology.edges.some(edge => edge.to === 'topology:Production'), ['timer', 'interval'].includes(name))
+    assert.equal(legacyProfile?.operator ?? null, ['animationFrames', 'scheduled'].includes(name) ? null : name)
+    assert.equal(rku.evidence.implementation.path, 'src/internal/' + implementation + '.ts')
+    assert.equal(rku.evidence.upstreamTest.path, 'spec/' + spec + '-spec.ts')
+    assert.equal(rku.evidence.report, 'docs/SRC-03.md')
+    assert.equal(rku.evidence.runtimeTest, 'test/' + suite + '.test.ts')
+    for (const path of [rku.evidence.report, rku.evidence.runtimeTest]) {
+      assert.ok(readFileSync(new URL('../' + path, import.meta.url), 'utf8').includes(name), path)
+    }
+    for (const ref of [rku.evidence.implementation, rku.evidence.upstreamTest, ...rku.evidence.dependencies]) {
+      assert.match(ref.blob, /^[a-f0-9]{40}$/)
+      assert.equal(ref.url, 'https://github.com/ReactiveX/rxjs/blob/7.8.2/' + ref.path)
+    }
+    assert.ok(rku.semanticIntentions.length >= 3 && rku.domainExamples.length && rku.semanticNeighbors.length)
+    for (const query of [name, 'rxjs:' + name, ...rku.semanticIntentions.map(i => i.phrase)]) {
+      assert.equal(retrieve(kb, {query}).candidates[0]?.rku.id, id, query)
+    }
+    assert.equal(retrieve(kb, {query: 'rxjs/operators:' + name}).status, 'no-match')
+  }
+})
+
+test('SRC-03 distinguishes first due time, repeat capability and the default completion policy', () => {
+  const kb = loadKnowledge()
+  const broad = retrieve(kb, {query: 'create a time source', limit: 1})
+  assert.equal(broad.status, 'ambiguous')
+  assert.equal(broad.candidateCount, 3)
+  assert.equal(broad.truncated, true)
+  const matching = constraints => retrieve(kb, {query: '', constraints}).candidates.map(c => c.rku.id)
+  const tick = {'scheduling.target': 'counter-ticks', 'time.introducesScheduling': true}
+  assert.deepEqual(matching(tick), ['source.interval', 'source.timer'])
+  assert.deepEqual(matching({...tick, 'source.firstDuePolicy': 'after-one-period',
+    'source.repeatPolicy': 'every-period', 'termination.completionPolicy': 'no-natural-completion'}), ['source.interval'])
+  assert.deepEqual(matching({...tick, 'source.firstDuePolicy': 'relative-delay-or-date',
+    'source.repeatPolicy': 'optional-period', 'termination.completionPolicy': 'complete-after-first-tick'}), ['source.timer'])
+  assert.deepEqual(matching({...tick, 'source.firstDuePolicy': 'next-host-frame'}), [])
+  assert.deepEqual(matching({'source.repeatPolicy': 'request-next-frame',
+    'scheduling.target': 'host-frame-request', 'cancellation.policy': 'cancel-pending-frame'}), ['source.animationFrames'])
+  assert.deepEqual(matching({'scheduling.target': 'input-protocol-dependent',
+    'time.introducesScheduling': true, 'lifetime.subscriptionScope': 'input-dependent'}), ['source.scheduled'])
+  assert.deepEqual(matching({'source.productionPolicy': 'choose-input-on-subscription',
+    'sharing.introducesSharing': false, 'time.introducesScheduling': false, 'cancellation.policy': 'release-selected-input'}), ['source.iif'])
+  assert.equal(retrieve(kb, {query: 'iif', constraints: {'time.introducesScheduling': true}}).status, 'no-compatible-candidate')
+})
+
+test('SRC-03 rejects a guessed spec name, a mismatched implementation and fabricated frame topology', () => {
+  const kb = loadKnowledge()
+  const choice = kb.rkus.find(r => r.id === 'source.iif')
+  const spec = choice.evidence.upstreamTest
+  const original = {...spec}
+  spec.path = 'spec/observables/iif-spec.ts'
+  choice.evidence.upstreamTestReference = spec.url = 'https://github.com/ReactiveX/rxjs/blob/7.8.2/' + spec.path
+  assert.throws(() => validateKnowledge(kb), /source verification/)
+  Object.assign(spec, original)
+  choice.evidence.upstreamTestReference = spec.url
+  const frames = kb.rkus.find(r => r.id === 'source.animationFrames')
+  const ref = frames.evidence.implementation
+  frames.evidence.implementation = choice.evidence.implementation
+  assert.throws(() => validateKnowledge(kb), /source strategy/)
+  frames.evidence.implementation = ref
+  frames.semanticIdentity.implementationId = 'implementation:animationFrames'
+  assert.throws(() => validateKnowledge(kb), /source topology/)
 })

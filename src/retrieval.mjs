@@ -81,7 +81,10 @@ function validateSource(kb, record, ids, assert) {
  assert(/^docs\/SRC-\d{2}\.md$/.test(evidence.report) &&
    /^test\/[a-z-]+\.test\.ts$/.test(evidence.runtimeTest) &&
    evidence.upstreamTest?.ref === record.rxjsVersion &&
-   evidence.upstreamTest.path === 'spec/observables/' + s.operator + '-spec.ts' &&
+   evidence.upstreamTest.path === target.upstreamSpec &&
+   evidence.upstreamTest.url === 'https://github.com/ReactiveX/rxjs/blob/' + record.rxjsVersion + '/' + target.upstreamSpec &&
+   evidence.implementation.ref === record.rxjsVersion &&
+   evidence.implementation.url === 'https://github.com/ReactiveX/rxjs/blob/' + record.rxjsVersion + '/' + binding.sourcePath &&
    evidence.upstreamTestReference === evidence.upstreamTest.url,
    'Invalid source verification references: ' + record.id);
  assert(s.externalTopology === '0 → 1' && s.topologyIds.length === 1 &&

@@ -57,4 +57,10 @@ For “adapt an external API”, first ask whether the consumer needs repeated e
 - For a bound call, set `source.callbackConvention` to `all-arguments-as-data` or `error-first-non-nullish`. Both share an invocation across subscribers. Ask whether fresh work is needed for each connection. Zero result arguments are counted after removing any error slot and before projection.
 - For a resource, check `cancellation.policy = close-source-then-release-resource`. In 7.8.2 a synchronous throw during source selection can bypass release. See the [tested setup pattern](SRC-02.md#when-does-a-resource-get-released).
 
+For “create a time source”, distinguish a fixed period, a deadline and a host frame. See the [SRC-03 traces](SRC-03.md).
+
+- Set `source.firstDuePolicy` to `after-one-period`, `relative-delay-or-date` or `next-host-frame`. The matching `source.repeatPolicy` values are `every-period`, `optional-period` and `request-next-frame`. The completion vector for `timer` describes the default single emission. Specialize it when a nonnegative repeat period is supplied.
+- For a supplied input, `source.productionPolicy = schedule-input` leaves timing dependent on its protocol. Check the [async iteration limits](SRC-03.md#what-does-scheduling-control) before assuming ordered pulls or automatic resource release.
+- For a decision taken once per connection, use `source.productionPolicy = choose-input-on-subscription`. Use `defer` inside each branch if calling the factory itself starts work. A later flag change does not replace the selected branch.
+
 For a count shared across separately composed outputs of a legacy connectable, use `lifetime.subscriptionScope = per-existing-connectable`. A `share()` output instead holds state per composed shared instance. Read [the synchronous cases](SRC-01.md#synchronous-boundaries) before assuming ordinary policy labels cover feedback inside projection, control setup or delivery.
