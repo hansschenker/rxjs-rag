@@ -1,19 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { defer, from, generate, of, range, take, tap, type Observable } from 'rxjs'
+import { defer, from, generate, of, range, take, tap } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
-
-const complete = Symbol('complete')
-
-function trace(source$: Observable<unknown>) {
-  const events: unknown[] = []
-  const connection = source$.subscribe({
-    next: value => events.push(value),
-    error: error => events.push(error),
-    complete: () => events.push(complete)
-  })
-  return { events, connection }
-}
+import { complete, trace } from './source-trace.ts'
 
 const virtualClock = () => new TestScheduler((actual, expected) => assert.deepEqual(actual, expected))
 

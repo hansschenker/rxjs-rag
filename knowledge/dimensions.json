@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.25.0",
-  "scope": "Provisional versioned registry for 115 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output.",
+  "schemaVersion": "0.26.0",
+  "scope": "Provisional versioned registry for 120 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -64,7 +64,9 @@
         "per-input-occurrence",
         "per-selected-input-occurrence",
         "per-accepted-state",
-        "per-integer"
+        "per-integer",
+        "per-handler-call",
+        "one-result-per-invocation"
       ],
       "meaning": "Notification that normally triggers downstream next; qualifications define empty and error cases. Opening-gate emissions begin at the qualifying source event or after an external opening; count-lag emissions are released on later source next, not scheduled time. Novel-key output follows unseen membership; first-or-unsuppressed-next retains the last accepted reference; adjacent pairs start at second input; sequence decision releases a Boolean once in the ordinary non-reentrant scope."
     },
@@ -102,7 +104,9 @@
         "connection-and-source-notifications",
         "source-notifications",
         "subscription",
-        "input-dependent"
+        "input-dependent",
+        "host-event",
+        "callback-success"
       ],
       "meaning": "Events controlling the behavior."
     },
@@ -142,7 +146,11 @@
         "stop-production",
         "release-adapted-input",
         "release-selected-input",
-        "stop-iteration"
+        "stop-iteration",
+        "remove-event-listener",
+        "invoke-optional-remover",
+        "detach-observer-keep-started-work",
+        "close-source-then-release-resource"
       ],
       "meaning": "Whether an active inner is replaced on source next; not a claim of physical abort. Downstream teardown is separate."
     },
@@ -195,7 +203,9 @@
         "adapted-input-ends",
         "selected-input-ends",
         "condition-false",
-        "count-exhausted"
+        "count-exhausted",
+        "no-event-completion",
+        "complete-after-result"
       ],
       "meaning": "Normal completion condition; queued values must also drain when present. For first-eligible-or-source-empty-error, source completion without a match is an error in the no-default scope. position-or-source-range-error completes at requested position, but source completion without it errors in the no-default scope. sequence-decision completes at detected false or equality decision after both inputs complete normally."
     },
@@ -222,7 +232,11 @@
         "multicast-error-retain-history",
         "inherited-connectable-error",
         "per-branch-propagate-and-teardown",
-        "no-intrinsic-error"
+        "no-intrinsic-error",
+        "registration-or-selector-error",
+        "producer-throw-or-selector-error",
+        "retain-callback-error",
+        "propagate-release-after-setup"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -251,9 +265,10 @@
         "per-composed-shared-instance",
         "per-branch-subscription",
         "per-existing-connectable",
-        "input-dependent"
+        "input-dependent",
+        "per-bound-invocation"
       ],
-      "meaning": "The per-subscription policy gives each subscription its own control state. Supplied sources and seed objects may still be shared. Under per-outer-with-active-group-leases, active group subscriptions can extend the life of the outer connection. Under per-composed-shared-instance, consumers of one returned Observable share state and each separate composition allocates fresh state. Under per-existing-connectable, the supplied legacy connectable owns the count and connection across separately composed outputs. Under per-branch-subscription, each subscription to a branch has independent state. For input-dependent behavior, the chosen adapter and input determine ownership."
+      "meaning": "The per-subscription policy gives each subscription its own control state. Supplied sources and seed objects may still be shared. Under per-outer-with-active-group-leases, active group subscriptions can extend the life of the outer connection. Under per-composed-shared-instance, consumers of one returned Observable share state and each separate composition allocates fresh state. Under per-existing-connectable, the supplied legacy connectable owns the count and connection across separately composed outputs. Under per-branch-subscription, each subscription to a branch has independent state. For input-dependent behavior, the chosen adapter and input determine ownership. For per-bound-invocation, all subscribers to the same returned Observable share a single invocation."
     },
     "value.action": {
       "values": [
@@ -579,7 +594,8 @@
         "adapted-input-ends",
         "selected-input-ends",
         "condition-false",
-        "count-exhausted"
+        "count-exhausted",
+        "callback-succeeds"
       ],
       "meaning": "Incoming normal completion event plus relevant state or guard, assuming output is still active. For dynamic flattening, each inner or outer complete updates state, with output completion only after outer completion and admitted work drain. For multiple data inputs distinguish input-completion state and peer state. The output termination policy remains separate."
     },
@@ -1285,9 +1301,39 @@
         "adapt-input",
         "call-factory",
         "iterate-state",
-        "count-up"
+        "count-up",
+        "listen-named-event",
+        "register-handler",
+        "bind-result-callback",
+        "bind-error-first-callback",
+        "acquire-and-release"
       ],
       "meaning": "Which rule establishes a source at its public boundary? Pipeable transformations have no source production policy."
+    },
+    "source.adapterKind": {
+      "values": [
+        "notApplicable",
+        "event",
+        "callback",
+        "resource"
+      ],
+      "meaning": "Which SRC-02 boundary is adapted? A repeating event, a callback result or a resource lifetime."
+    },
+    "source.callbackConvention": {
+      "values": [
+        "notApplicable",
+        "all-arguments-as-data",
+        "error-first-non-nullish"
+      ],
+      "meaning": "For a bound callback, does every argument carry data or does a non-nullish first argument represent an error?"
+    },
+    "source.zeroArgumentResult": {
+      "values": [
+        "notApplicable",
+        "undefined-value",
+        "empty-array"
+      ],
+      "meaning": "Which single value is sent for zero data arguments before result selection? For error-first callbacks, exclude the successful error slot."
     }
   },
   "sourceStrategies": {
@@ -1315,6 +1361,31 @@
       "apiId": "rxjs:range",
       "productionPolicy": "count-up",
       "meaning": "Emit a fixed number of consecutive integers from a chosen start."
+    },
+    "SRC.NamedEvent": {
+      "apiId": "rxjs:fromEvent",
+      "productionPolicy": "listen-named-event",
+      "meaning": "Receive each occurrence of a named event while connected to a live target."
+    },
+    "SRC.HandlerRegistration": {
+      "apiId": "rxjs:fromEventPattern",
+      "productionPolicy": "register-handler",
+      "meaning": "Pair a custom registration with its matching removal operation and token."
+    },
+    "SRC.ResultCallback": {
+      "apiId": "rxjs:bindCallback",
+      "productionPolicy": "bind-result-callback",
+      "meaning": "Share one result from a callback that supplies only data."
+    },
+    "SRC.ErrorFirstCallback": {
+      "apiId": "rxjs:bindNodeCallback",
+      "productionPolicy": "bind-error-first-callback",
+      "meaning": "Adapt a callback whose first argument reports failure and share its outcome."
+    },
+    "SRC.ResourceScope": {
+      "apiId": "rxjs:using",
+      "productionPolicy": "acquire-and-release",
+      "meaning": "Acquire a resource for each connection and release it when the selected sequence ends or the consumer closes."
     }
   }
 }

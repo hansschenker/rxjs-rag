@@ -538,7 +538,10 @@ test('OP-17 sharing scope, connector, reset and notification representation retr
  check(op+' discriminated',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
  }
  const ambiguous=retrieve(kb,{query:'',constraints:{'sharing.scope':'across-output-subscribers'},limit:1});
- check('cross-subscriber sharing requires connector choice',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===(kb.rkus.some(r=>r.id==='operator.refCount')?8:7)&&ambiguous.truncated);
+ const shared=retrieve(kb,{query:'',constraints:{'sharing.scope':'across-output-subscribers'},limit:20});
+ check('sharing scope remains ambiguous even at limit one',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===shared.candidateCount&&ambiguous.truncated);
+ assert.equal(shared.candidates.filter(c=>c.rku.id.startsWith('operator.')).length,8);
+ assert.deepEqual(shared.candidates.filter(c=>c.rku.id.startsWith('source.')).map(c=>c.rku.id),['source.bindCallback','source.bindNodeCallback']);
  check('shareReplay default not reset on zero consumers',retrieve(kb,{query:'shareReplay',constraints:{'sharing.zeroConsumerPolicy':'reset-and-disconnect'}}).status==='no-compatible-candidate');
  check('connect scope not cross-subscriber',retrieve(kb,{query:'connect',constraints:{'sharing.scope':'across-output-subscribers'}}).status==='no-compatible-candidate');
  check('materialize does not decode',retrieve(kb,{query:'materialize',constraints:{'protocol.representationPolicy':'decode-data-as-notification'}}).status==='no-compatible-candidate');
@@ -731,11 +734,83 @@ test('all qualified bindings and plan totals agree with the current source and p
     assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
   }
   assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
-  assert.equal(expected.size, 225)
+  assert.equal(expected.size, 230)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
     const result = retrieve(kb, {query: id})
     assert.equal(result.status, expected.has(id) ? 'candidate' : 'api-only', id)
     assert.equal(result.candidates[0]?.rku.id, expected.get(id), id)
   }
+})
+
+test('SRC-02 resolves all five root adapters with their own intentions, evidence and graph limits', () => {
+  const kb = loadKnowledge()
+  const adapters = [
+    ['fromEvent', 'listen-named-event', 'events'],
+    ['fromEventPattern', 'register-handler', 'events'],
+    ['bindCallback', 'bind-result-callback', 'callbacks'],
+    ['bindNodeCallback', 'bind-error-first-callback', 'callbacks'],
+    ['using', 'acquire-and-release', 'using']
+  ]
+  for (const [name, policy, suite] of adapters) {
+    const id = 'source.' + name
+    const constraints = { 'source.productionPolicy': policy }
+    const selected = retrieve(kb, {query: '', constraints})
+    assert.equal(selected.status, 'constraint-match-within-corpus')
+    const { rku, topology, legacyProfile, api } = selected.candidates[0]
+    assert.equal(rku.id, id)
+    assert.deepEqual(api.map(entry => entry.id), ['rxjs:' + name])
+    assert.equal(api[0].deprecation.status, name === 'fromEvent' ? 'overloads-only' : 'not-deprecated')
+    assert.equal(legacyProfile?.operator ?? null, name === 'using' ? null : name)
+    assert.equal(topology.edges.some(e => e.to === 'topology:Production'), name === 'fromEvent')
+    assert.equal(rku.semanticIdentity.externalTopology, '0 → 1')
+    assert.ok(rku.semanticIntentions.length >= 3 && rku.domainExamples.length && rku.semanticNeighbors.length)
+    for (const query of [name, 'rxjs:' + name, ...rku.semanticIntentions.map(i => i.phrase)]) {
+      assert.equal(retrieve(kb, {query}).candidates[0]?.rku.id, id, query)
+    }
+    assert.equal(retrieve(kb, {query: 'rxjs/operators:' + name}).status, 'no-match')
+    assert.equal(rku.evidence.report, 'docs/SRC-02.md')
+    assert.equal(rku.evidence.runtimeTest, 'test/' + suite + '.test.ts')
+    for (const file of [rku.evidence.report, rku.evidence.runtimeTest]) {
+      assert.ok(readFileSync(new URL('../' + file, import.meta.url), 'utf8').includes(name), file)
+    }
+    for (const ref of [rku.evidence.implementation, rku.evidence.upstreamTest, ...rku.evidence.dependencies]) {
+      assert.match(ref.blob, /^[a-f0-9]{40}$/)
+      assert.equal(ref.url, 'https://github.com/ReactiveX/rxjs/blob/7.8.2/' + ref.path)
+    }
+  }
+  const broad = retrieve(kb, {query: 'adapt an external API', limit: 1})
+  assert.equal(broad.status, 'ambiguous')
+  assert.equal(broad.candidateCount, 5)
+  assert.equal(broad.truncated, true)
+  assert.equal(retrieve(kb, {query: 'measure distance using meters'}).candidateCount, 0)
+})
+
+test('SRC-02 distinguishes registration, result shape, sharing and release by constraint', () => {
+  const kb = loadKnowledge()
+  const matching = constraints => retrieve(kb, {query: '', constraints}).candidates.map(c => c.rku.id)
+  const event = {'source.adapterKind': 'event', 'sharing.introducesSharing': false}
+  const callback = {'source.adapterKind': 'callback', 'lifetime.subscriptionScope': 'per-bound-invocation',
+    'sharing.connectorPolicy': 'async-subject', 'sharing.zeroConsumerPolicy': 'keep-active'}
+  assert.deepEqual(matching(event), ['source.fromEvent', 'source.fromEventPattern'])
+  assert.deepEqual(matching({...event, 'source.zeroArgumentResult': 'undefined-value'}), ['source.fromEvent'])
+  assert.deepEqual(matching({...event, 'source.zeroArgumentResult': 'empty-array'}), ['source.fromEventPattern'])
+  assert.deepEqual(matching(callback), ['source.bindCallback', 'source.bindNodeCallback'])
+  assert.deepEqual(matching({...callback, 'source.callbackConvention': 'all-arguments-as-data'}), ['source.bindCallback'])
+  assert.deepEqual(matching({...callback, 'source.callbackConvention': 'error-first-non-nullish',
+    'sharing.errorResetPolicy': 'retain'}), ['source.bindNodeCallback'])
+  assert.deepEqual(matching({...callback, 'sharing.introducesSharing': false}), [])
+  const release = {'source.adapterKind': 'resource', 'cancellation.policy': 'close-source-then-release-resource'}
+  assert.deepEqual(matching(release), ['source.using'])
+  assert.equal(retrieve(kb, {query: 'defer', constraints: release}).status, 'no-compatible-candidate')
+})
+
+test('SRC-02 rejects invented profile evidence and unrelated verification references', () => {
+  const kb = loadKnowledge()
+  const {evidence} = kb.rkus.find(r => r.id === 'source.using')
+  evidence.profileOperator = 'using'
+  assert.throws(() => validateKnowledge(kb), /missing profile/)
+  evidence.profileOperator = null
+  evidence.upstreamTest = kb.rkus.find(r => r.id === 'source.fromEvent').evidence.upstreamTest
+  assert.throws(() => validateKnowledge(kb), /source verification/)
 })

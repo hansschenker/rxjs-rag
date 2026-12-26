@@ -46,7 +46,7 @@ export type RKU = {
     comparisons: { neighborId: string; selectWhen: string; selectAlternativeWhen: string; dimensionId: string }[];
     positiveSelectionRule: string; exclusionRule: string; ambiguityRule: string; verificationReference: string;
   };
-  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string | null; topologyStatus?: 'production-only' | 'missing-in-snapshot'; dependencies?: SourceRef[]; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
+  evidence: { implementation: SourceRef; report?: string; runtimeTest?: string; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string | null; topologyStatus?: 'production-only' | 'missing-in-snapshot'; dependencies?: SourceRef[]; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
 };
 export type Knowledge = {
   apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };

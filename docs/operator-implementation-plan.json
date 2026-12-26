@@ -1835,39 +1835,61 @@
       {
         "id": "SRC-02",
         "topic": "Event, callback and resource adapters",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "fromEvent",
             "apiId": "rxjs:fromEvent",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.fromEvent",
+            "runtimeVerification": "passed"
           },
           {
             "name": "fromEventPattern",
             "apiId": "rxjs:fromEventPattern",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.fromEventPattern",
+            "runtimeVerification": "passed"
           },
           {
             "name": "bindCallback",
             "apiId": "rxjs:bindCallback",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.bindCallback",
+            "runtimeVerification": "passed"
           },
           {
             "name": "bindNodeCallback",
             "apiId": "rxjs:bindNodeCallback",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.bindNodeCallback",
+            "runtimeVerification": "passed"
           },
           {
             "name": "using",
             "apiId": "rxjs:using",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.using",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-26",
+        "verification": {
+          "report": "docs/SRC-02.md",
+          "tests": [
+            "test/events.test.ts",
+            "test/callbacks.test.ts",
+            "test/using.test.ts"
+          ],
+          "runtimeTestsPassed": 42,
+          "upstreamCasesPassed": 61,
+          "scope": "RxJS 7.8.2 event registration and removal, argument shapes, callback activation, scheduling, sharing, resource ownership and setup failure characterizations."
+        }
       },
       {
         "id": "SRC-03",
@@ -2044,10 +2066,10 @@
       }
     ],
     "progress": {
-      "reviewedNames": 5,
-      "verifiedNames": 5,
-      "remainingNames": 28,
-      "nextScheduledSession": "SRC-02"
+      "reviewedNames": 10,
+      "verifiedNames": 10,
+      "remainingNames": 23,
+      "nextScheduledSession": "SRC-03"
     }
   },
   "statusVocabulary": {

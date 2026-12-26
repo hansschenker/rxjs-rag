@@ -10,7 +10,7 @@ function lexicalMatches(record,query){
  const q=` ${normalize(query)} `;
  // A preposition in ordinary prose is insufficient evidence for a source.
  const name=record.semanticIdentity.operator;
- const names = name === 'of' || name === 'from' ? [] : [name];
+ const names = ['of', 'from', 'using'].includes(name) ? [] : [name];
  const phrases=[...names,record.semanticIdentity.canonicalIntention,...record.semanticVocabulary.flatMap(x=>x.terms),...record.semanticIntentions.map(x=>x.phrase),...record.domainExamples.map(x=>x.businessIntention)];
  return [...new Set(phrases.map(normalize).filter(p=>p&&q.includes(` ${p} `)))].sort();
 }
@@ -78,6 +78,12 @@ function validateSource(kb, record, ids, assert) {
    s.apiIds.length === 1 && s.apiIds[0] === binding.id &&
    target.productionPolicy === vector.values['source.productionPolicy'],
    'Invalid source strategy or binding: ' + record.id);
+ assert(/^docs\/SRC-\d{2}\.md$/.test(evidence.report) &&
+   /^test\/[a-z-]+\.test\.ts$/.test(evidence.runtimeTest) &&
+   evidence.upstreamTest?.ref === record.rxjsVersion &&
+   evidence.upstreamTest.path === 'spec/observables/' + s.operator + '-spec.ts' &&
+   evidence.upstreamTestReference === evidence.upstreamTest.url,
+   'Invalid source verification references: ' + record.id);
  assert(s.externalTopology === '0 → 1' && s.topologyIds.length === 1 &&
    s.topologyIds[0] === 'topology:Production' && ids.has('topology:Production') &&
    s.implementationId === (known ? impl : null) &&

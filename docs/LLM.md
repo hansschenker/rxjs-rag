@@ -47,8 +47,14 @@ Registry 0.20.0 adds projection.mode, projection.outputRole and projection.legac
 
 ## Source selection and lifetime
 
-Use a qualified name for an exact API. `rxjs:from` returns `source.from`. The nonexistent `rxjs/operators:from` returns no match. Ordinary uses of “of” and “from” in prose do not by themselves select a source. A full normalized phrase breaks ties between equally many matching cues. Other candidates remain visible.
+Use a qualified name for an exact API. `rxjs:from` returns `source.from`. The nonexistent `rxjs/operators:from` returns no match. Ordinary uses of “of”, “from” and “using” in prose do not by themselves select a source. A full normalized phrase breaks ties between equally many matching cues. Other candidates remain visible.
 
 A request for “create a sequence” leaves five choices. Ask what the consumer should receive and when the input should be acquired. Use `source.productionPolicy` with `emit-arguments`, `adapt-input`, `call-factory`, `iterate-state` or `count-up`. Read [the source evidence](SRC-01.md#topology-evidence) before interpreting a missing graph link. For example, a missing implementation node does not make a reviewed source disappear from the API.
+
+For “adapt an external API”, first ask whether the consumer needs repeated events, one result or a resource lifetime. Constrain `source.adapterKind` to `event`, `callback` or `resource`.
+
+- For events, choose `source.productionPolicy` of `listen-named-event` or `register-handler`. A handler called without arguments gives `source.zeroArgumentResult` of `undefined-value` or `empty-array` respectively.
+- For a bound call, set `source.callbackConvention` to `all-arguments-as-data` or `error-first-non-nullish`. Both share an invocation across subscribers. Ask whether fresh work is needed for each connection. Zero result arguments are counted after removing any error slot and before projection.
+- For a resource, check `cancellation.policy = close-source-then-release-resource`. In 7.8.2 a synchronous throw during source selection can bypass release. See the [tested setup pattern](SRC-02.md#when-does-a-resource-get-released).
 
 For a count shared across separately composed outputs of a legacy connectable, use `lifetime.subscriptionScope = per-existing-connectable`. A `share()` output instead holds state per composed shared instance. Read [the synchronous cases](SRC-01.md#synchronous-boundaries) before assuming ordinary policy labels cover feedback inside projection, control setup or delivery.

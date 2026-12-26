@@ -2415,8 +2415,12 @@
       "declaredName": "bindCallback",
       "sourcePath": "src/internal/observable/bindCallback.ts",
       "declarationRef": "src/internal/observable/bindCallback.ts#bindCallback",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "bindCallback(fn, resultSelector?, scheduler?) returns a function. A scheduler can also occupy the second position. Call the returned function with the original receiver and arguments except for the final callback."
+      }
     },
     {
       "id": "rxjs:bindNodeCallback",
@@ -2425,8 +2429,12 @@
       "declaredName": "bindNodeCallback",
       "sourcePath": "src/internal/observable/bindNodeCallback.ts",
       "declarationRef": "src/internal/observable/bindNodeCallback.ts#bindNodeCallback",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "bindNodeCallback(fn, resultSelector?, scheduler?) returns a function. A scheduler can also occupy the second position. Call the returned function with the original receiver and arguments except for the final callback."
+      }
     },
     {
       "id": "rxjs:buffer",
@@ -2954,8 +2962,12 @@
       "declaredName": "fromEvent",
       "sourcePath": "src/internal/observable/fromEvent.ts",
       "declarationRef": "src/internal/observable/fromEvent.ts#fromEvent",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "fromEvent(target, eventName, options?, resultSelector?) also accepts a selector in the third position. DOM options pass through. Two explicit generic emitter overloads are deprecated in 7.8.2."
+      }
     },
     {
       "id": "rxjs:fromEventPattern",
@@ -2964,8 +2976,12 @@
       "declaredName": "fromEventPattern",
       "sourcePath": "src/internal/observable/fromEventPattern.ts",
       "declarationRef": "src/internal/observable/fromEventPattern.ts#fromEventPattern",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "fromEventPattern(addHandler, removeHandler?, resultSelector?). The optional removeHandler receives the exact handler and the return value of addHandler."
+      }
     },
     {
       "id": "rxjs:generate",
@@ -3878,8 +3894,12 @@
       "declaredName": "using",
       "sourcePath": "src/internal/observable/using.ts",
       "declarationRef": "src/internal/observable/using.ts#using",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "using(resourceFactory, observableFactory) takes two factories. The first returns an Unsubscribable or void. The second receives that result and returns an ObservableInput or void."
+      }
     },
     {
       "id": "rxjs:window",
