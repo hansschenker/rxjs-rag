@@ -75,6 +75,16 @@ All 42 focused cases passed locally against RxJS 7.8.2. The full project run pas
 
 All 61 upstream adapter cases passed locally. Across 116 referenced upstream spec files, the first run had one timing-sensitive failure in [window](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/window-spec.ts#L285-L306). It passed in isolation and on the full rerun, which recorded **2,331 passing and three pending**. The pending cases are in [groupBy](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/groupBy-spec.ts#L1391), [repeatWhen](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/repeatWhen-spec.ts#L339) and [take](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts#L222). Passing characterizations preserve observed limitations, including the resource leak.
 
+## Verified delivery
+
+| Evidence | Result |
+| --- | --- |
+| [Machine snapshot](https://github.com/hansschenker/rxjs-rag/commit/7d3285217a4b6885c03c8449cc73b0ff7767653f) | Registry 0.26.0, JSON blob `fb725bf22db0b09bc50228926c98e2077f096876` |
+| [Machine CI](https://github.com/hansschenker/rxjs-rag/actions/runs/51923285363) | 32 retrieval checks, 336 RxJS runtime tests and source type checking passed |
+| [Teaching snapshot](https://github.com/hansschenker/rxjs-rku/commit/bb16c61731a6ac358e73684f10b76dbc17a4cbc4) | All 120 cards and the index matched regeneration from the [pinned JSON](https://github.com/hansschenker/rxjs-rku/blob/bb16c61731a6ac358e73684f10b76dbc17a4cbc4/data/source.json) |
+| [Catalog build](https://github.com/hansschenker/rxjs-rku/actions/runs/51923355917/job/160535617017) | 13 tests passed, 123 pages built and the artifact was uploaded |
+| [Pages deployment](https://github.com/hansschenker/rxjs-rku/actions/runs/51923355917/job/160535778496) | Configure Pages returned “Not Found”. GitHub skipped deployment. The teaching cards are available in the repository. |
+
 [Previous session](SRC-01.md) · [Operator and source plan](operator-implementation-plan.md) · [Teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md)
 
 Hans Schenker and OpenAI ChatGPT (Astra)

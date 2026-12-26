@@ -1888,7 +1888,19 @@
           ],
           "runtimeTestsPassed": 42,
           "upstreamCasesPassed": 61,
-          "scope": "RxJS 7.8.2 event registration and removal, argument shapes, callback activation, scheduling, sharing, resource ownership and setup failure characterizations."
+          "scope": "RxJS 7.8.2 event registration and removal, argument shapes, callback activation, scheduling, sharing, resource ownership and setup failure characterizations.",
+          "canonicalCommit": "7d3285217a4b6885c03c8449cc73b0ff7767653f",
+          "canonicalBlob": "fb725bf22db0b09bc50228926c98e2077f096876",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/51923285363",
+          "retrievalSuitesPassed": 32,
+          "totalRuntimeTestsPassed": 336,
+          "typecheck": "passed (source tsconfig)",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/bb16c61731a6ac358e73684f10b76dbc17a4cbc4",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/51923355917",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 13,
+          "canonicalCardsChecked": 120,
+          "pagesDeployment": "Configure Pages returned “Not Found”. GitHub skipped deployment. The teaching cards are available in the repository."
         }
       },
       {
