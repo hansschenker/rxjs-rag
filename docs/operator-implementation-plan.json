@@ -60,7 +60,7 @@
         "runtimeVerification": "passed"
       }
     ],
-    "remainingNames": 13,
+    "remainingNames": 0,
     "sessionCount": 22,
     "sessions": [
       {
@@ -1817,7 +1817,19 @@
           "test": "test/sources.test.ts",
           "runtimeTestsPassed": 16,
           "upstreamCasesPassed": 90,
-          "scope": "RxJS 7.8.2 scoped traces, including cancellation and selected scheduler variants. Graph strategy mappings remain local."
+          "scope": "RxJS 7.8.2 scoped traces, including cancellation and selected scheduler variants. Graph strategy mappings remain local.",
+          "canonicalCommit": "9f1cb059f213b4324b00b38931023d1af9b4321a",
+          "canonicalBlob": "dcb30bc66573fb28e5748e9a6e97c95ac3f25878",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/51919861849",
+          "retrievalSuitesPassed": 29,
+          "totalRuntimeTestsPassed": 294,
+          "typecheck": "passed (source tsconfig)",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/8e7c1a6902c0a05a35a3603976bbab261c31a533",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/51919935336",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 10,
+          "canonicalCardsChecked": 115,
+          "pagesDeployment": "Configure Pages returned 404. The build and artifact upload succeeded. Deployment was skipped."
         }
       },
       {

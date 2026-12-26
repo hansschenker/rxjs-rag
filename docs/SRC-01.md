@@ -49,6 +49,16 @@ The [runtime tests](../test/reactive.test.ts) characterize these exact orderings
 | [sample](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sample.ts#L51-L69) | The data source finishes synchronously. | Completion precedes notifier setup with a closed subscriber and immediate teardown. No value is sampled. |
 | [sequenceEqual](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sequenceEqual.ts#L104-L123) | The first input fails synchronously. | Error, comparison setup with a closed subscriber, teardown. No Boolean. The [unequal-length discrepancy](OP-04.md) remains separately characterized. |
 
+## Verified delivery
+
+| Evidence | Result |
+| --- | --- |
+| [Canonical machine snapshot](https://github.com/hansschenker/rxjs-rag/commit/9f1cb059f213b4324b00b38931023d1af9b4321a) | Registry 0.25.0, JSON blob `dcb30bc66573fb28e5748e9a6e97c95ac3f25878` |
+| [Machine CI](https://github.com/hansschenker/rxjs-rag/actions/runs/51919861849) | 29 retrieval tests, 294 runtime tests and source type checking passed |
+| [Teaching snapshot](https://github.com/hansschenker/rxjs-rku/commit/8e7c1a6902c0a05a35a3603976bbab261c31a533) | All 115 cards and the index matched the renderer using the pinned JSON |
+| [Catalog CI](https://github.com/hansschenker/rxjs-rku/actions/runs/51919935336/job/160524552704) | 10 tests and 118 pages built successfully. The artifact was uploaded. |
+| [Pages deployment](https://github.com/hansschenker/rxjs-rku/actions/runs/51919935336/job/160524699222) | Configure Pages returned HTTP 404 and deployment was skipped. The cards are available in GitHub. |
+
 ## Verification
 
 Run `npm test`, `npm run typecheck` and `npm run test:rxjs` in this repository. The local Node 24 run passed 29 retrieval checks and 294 runtime tests, including 16 source cases. TypeScript checked the source contracts specified in [tsconfig](../tsconfig.json). Runtime tests use type stripping.

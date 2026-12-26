@@ -702,6 +702,8 @@ test('all qualified bindings and plan totals agree with the current source and p
   const plan = JSON.parse(readFileSync(new URL('../docs/operator-implementation-plan.json', import.meta.url), 'utf8'))
   const pipeables = [...plan.pipeable.initialReviewed, ...plan.pipeable.sessions.flatMap(s => s.entries)]
   const sources = plan.sourceTrack.sessions.flatMap(s => s.entries)
+  assert.equal(plan.pipeable.remainingNames, plan.pipeable.progress.remainingNames)
+  assert.equal(plan.pipeable.sessionCount, plan.pipeable.sessions.length)
   const expected = new Map()
   for (const [entries, track] of [[pipeables, plan.pipeable], [sources, plan.sourceTrack]]) {
     const reviewed = entries.filter(e => e.status === 'reviewed' || e.status === 'verified')
@@ -720,6 +722,15 @@ test('all qualified bindings and plan totals agree with the current source and p
     }
   }
   assert.equal(new Set(expected.values()).size, kb.rkus.length)
+  const summary = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  for (const [label, entries] of [['Pipeable operators', pipeables], ['Sources and static APIs', sources]]) {
+    const reviewed = entries.filter(e => e.status === 'reviewed' || e.status === 'verified')
+    const unique = new Set(reviewed.map(e => e.rkuId)).size
+    const verified = reviewed.filter(e => e.runtimeVerification === 'passed').length
+    const row = [label, reviewed.length + ' / ' + entries.length, unique, reviewed.length - unique, verified]
+    assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
+  }
+  assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
   assert.equal(expected.size, 225)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
