@@ -99,6 +99,16 @@ All 50 project cases and all 38 upstream cases for these five APIs passed locall
 
 Across 121 referenced upstream files, the local run with `--expose-gc` recorded **2,369 passing and three pending**. The pending cases are in [groupBy](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/groupBy-spec.ts#L1391), [repeatWhen](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/repeatWhen-spec.ts#L339) and [take](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts#L222).
 
+## Verified delivery
+
+| Evidence | Result |
+| --- | --- |
+| [Machine snapshot](https://github.com/hansschenker/rxjs-rag/commit/26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0) | Registry 0.27.0, JSON blob `377c9322449d1b07044bf881099151650774af42` |
+| [Machine CI](https://github.com/hansschenker/rxjs-rag/actions/runs/51932154995) | 35 retrieval checks, 386 RxJS runtime tests and source type checking passed |
+| [Teaching snapshot](https://github.com/hansschenker/rxjs-rku/commit/15f0bb734d5fcf9da888825534d2ae60bc26cd04) | All 125 cards and the index matched regeneration from the [pinned JSON](https://github.com/hansschenker/rxjs-rku/blob/15f0bb734d5fcf9da888825534d2ae60bc26cd04/data/source.json) |
+| [Catalog build](https://github.com/hansschenker/rxjs-rku/actions/runs/51932246529/job/160563677466) | 15 tests passed, 128 pages built and the artifact was uploaded |
+| [Pages deployment](https://github.com/hansschenker/rxjs-rku/actions/runs/51932246529/job/160563869194) | Configure Pages returned “Not Found”. GitHub skipped deployment. The cards are available in the repository. |
+
 [Previous session](SRC-02.md) · [Operator and source plan](operator-implementation-plan.md) · [Teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md)
 
 Hans Schenker and OpenAI ChatGPT (Astra)

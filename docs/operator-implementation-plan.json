@@ -1960,7 +1960,19 @@
           ],
           "runtimeTestsPassed": 50,
           "upstreamCasesPassed": 38,
-          "scope": "RxJS 7.8.2 relative and absolute timing, repetition, frame clocks, protocol-specific scheduling and branch selection. Controlled hosts and virtual time. Async iterator rejection handling is source inspection only."
+          "scope": "RxJS 7.8.2 relative and absolute timing, repetition, frame clocks, protocol-specific scheduling and branch selection. Controlled hosts and virtual time. Async iterator rejection handling is source inspection only.",
+          "canonicalCommit": "26e0a4fbf3dc7d97d0cc8c09d8cd85080447a8a0",
+          "canonicalBlob": "377c9322449d1b07044bf881099151650774af42",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/51932154995",
+          "retrievalSuitesPassed": 35,
+          "totalRuntimeTestsPassed": 386,
+          "typecheck": "passed (source tsconfig)",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/15f0bb734d5fcf9da888825534d2ae60bc26cd04",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/51932246529",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 15,
+          "canonicalCardsChecked": 125,
+          "pagesDeployment": "Configure Pages returned “Not Found”. GitHub skipped deployment. The cards are available in the repository."
         }
       },
       {
