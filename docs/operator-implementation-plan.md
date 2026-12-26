@@ -8,13 +8,13 @@
 
 Implement operator **knowledge** (not the RxJS runtime implementation): five public operator entries per working session using the [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md). Organize by related behavior so that neighbors and discriminators can be developed together.
 
-The pinned [root exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/index.ts) (Operators section) contain 107 function names; [rxjs/operators exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts) contain 113. Their union contains **114 public pipeable names**, including legacy and alias names. 6 reviewed starter RKUs already exist; 108 names remain. This is source-derived coverage, not the count of all RxJS API entities or unique behaviors. The rendered [official API Index](https://rxjs.dev/api/index) has not yet been fully reconciled.
+The pinned [root exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/index.ts) (Operators section) contain 107 function names; [rxjs/operators exports](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts) contain 113. Their union contains **114 public pipeable names**, including legacy and alias names. Six starter RKUs and 22 operator sessions covered all 114 names. This is source-derived coverage, not the count of all RxJS API entities or unique behaviors. The rendered [official API Index](https://rxjs.dev/api/index) has not yet been fully reconciled.
 
 Modern operators are prioritized; compatibility entries are documented with their actual deprecation and migration evidence. Do not confuse a deprecated overload or import path with a deprecated operator. Resolve verified aliases to the existing canonical RKU instead of duplicating behavioral facts; count alias-name coverage separately from unique RKUs. Preserve distinct qualified API bindings for same-name creation and pipeable functions. Classes, members, types, sinks and utilities are outside the operator and source tracks.
 
 ## Starting baseline
 
-Reviewed: `mergeMap`, `switchMap`, `concatMap`, `exhaustMap`, `scan`, `reduce`. The existing six records have not yet achieved full runtime verification. Before extending the corpus, run the existing Node retrieval tests, TypeScript checks and RxJS marble tests; record outcomes and resolve failures. The current suite assumes exactly six records and treats map as API-only: replace these fixed-corpus assertions with baseline-fixture tests or inventory-driven assertions without weakening ambiguity, incompatibility and missing-coverage tests.
+The initial six were `mergeMap`, `switchMap`, `concatMap`, `exhaustMap`, `scan` and `reduce`. The [baseline fixture](../test/retrieval.test.mjs) retains the original six-record checks independently of later additions.
 
 ## Pipeable operator sessions
 
@@ -84,7 +84,7 @@ OP-01 through OP-21 schedule five new names each. OP-22 schedules the remaining 
 
 ### Dimension registry and ownership
 
-The current dimension registry is provisional and scoped to fifty-six reviewed records. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
+The [current registry](../knowledge/dimensions.json) covers 115 reviewed records, including the five provisional SRC strategies. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
 
 ### Definition of done for each operator name
 
@@ -106,7 +106,7 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 
 | Session | Behavioral focus | Public entries |
 | --- | --- | --- |
-| SRC-01 | Basic source creation | `of`, `from`, `defer`, `generate`, `range` |
+| [SRC-01](SRC-01.md) | Basic source creation · reviewed and tested | `of`, `from`, `defer`, `generate`, `range` |
 | SRC-02 | Event, callback and resource adapters | `fromEvent`, `fromEventPattern`, `bindCallback`, `bindNodeCallback`, `using` |
 | SRC-03 | Time and conditional creation | `interval`, `timer`, `animationFrames`, `scheduled`, `iif` |
 | SRC-04 | Static coordination | `combineLatest`, `forkJoin`, `zip`, `merge`, `concat` |
@@ -115,6 +115,10 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 | SRC-07 | Compatibility and source constants | `pairs`, `EMPTY`, `NEVER` |
 
 ## Progress and next session
+
+**26 December 2026** · 110 pipeable behaviors plus four aliases cover 114 names. 113 have scoped verification. The other has a known equality discrepancy. [SRC-01](SRC-01.md) adds five source behaviors with scoped tests, bringing the total to 115 canonical RKUs. **SRC-02** is next, with 28 source and static entries remaining across six sessions.
+
+## Historical session notes
 
 - Machine-readable schedule: [operator-implementation-plan.json](operator-implementation-plan.json).
 - Human-readable catalog (OP-04 historical baseline): [26/26 canonical RKU cards](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) published for the reviewed baseline and OP-01 through OP-04; [catalog commit](https://github.com/hansschenker/rxjs-rku/commit/a7de13fd1a0aa99ad2044df2d29dc5d9f33d75df).

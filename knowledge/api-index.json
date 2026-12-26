@@ -2676,8 +2676,12 @@
       "declaredName": "defer",
       "sourcePath": "src/internal/observable/defer.ts",
       "declarationRef": "src/internal/observable/defer.ts#defer",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "defer(factory) expects a zero-argument function returning an ObservableInput. No scheduler argument."
+      }
     },
     {
       "id": "rxjs:delay",
@@ -2936,8 +2940,12 @@
       "declaredName": "from",
       "sourcePath": "src/internal/observable/from.ts",
       "declarationRef": "src/internal/observable/from.ts#from",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "from(input) accepts an ObservableInput. The optional scheduler argument is deprecated. The ordinary form dispatches through innerFrom."
+      }
     },
     {
       "id": "rxjs:fromEvent",
@@ -2966,8 +2974,12 @@
       "declaredName": "generate",
       "sourcePath": "src/internal/observable/generate.ts",
       "declarationRef": "src/internal/observable/generate.ts#generate",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "generate({ initialState, iterate, condition?, resultSelector?, scheduler? }). The condition defaults to always true and the projection to identity. Positional overloads are deprecated."
+      }
     },
     {
       "id": "rxjs:groupBy",
@@ -3244,8 +3256,12 @@
       "declaredName": "of",
       "sourcePath": "src/internal/observable/of.ts",
       "declarationRef": "src/internal/observable/of.ts#of",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "of(...values) accepts zero or more values. A final scheduler-like argument selects the deprecated scheduling overload."
+      }
     },
     {
       "id": "rxjs:onErrorResumeNext",
@@ -3434,8 +3450,12 @@
       "declaredName": "range",
       "sourcePath": "src/internal/observable/range.ts",
       "declarationRef": "src/internal/observable/range.ts#range",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "range(count) starts at zero. range(start, count) starts at start. A third scheduler argument is deprecated."
+      }
     },
     {
       "id": "rxjs:reduce",

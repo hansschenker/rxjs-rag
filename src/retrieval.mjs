@@ -8,7 +8,10 @@ function normalize(value){
 
 function lexicalMatches(record,query){
  const q=` ${normalize(query)} `;
- const phrases=[record.semanticIdentity.operator,record.semanticIdentity.canonicalIntention,...record.semanticVocabulary.flatMap(x=>x.terms),...record.semanticIntentions.map(x=>x.phrase),...record.domainExamples.map(x=>x.businessIntention)];
+ // A preposition in ordinary prose is insufficient evidence for a source.
+ const name=record.semanticIdentity.operator;
+ const names = name === 'of' || name === 'from' ? [] : [name];
+ const phrases=[...names,record.semanticIdentity.canonicalIntention,...record.semanticVocabulary.flatMap(x=>x.terms),...record.semanticIntentions.map(x=>x.phrase),...record.domainExamples.map(x=>x.businessIntention)];
  return [...new Set(phrases.map(normalize).filter(p=>p&&q.includes(` ${p} `)))].sort();
 }
 
@@ -42,17 +45,44 @@ export function retrieve(kb,request){
  const requested=Object.entries(constraints);
  const qualified=/^(rxjs(?:\/[A-Za-z]+)?):([A-Za-z_$][\w$]*)$/.exec(query);
  const apiMatches=qualified?lookupApi(kb,qualified[2],qualified[1]):lookupApi(kb,query);
- const exactScope=apiMatches.length>0;
+ const exactScope=Boolean(qualified)||apiMatches.length>0;
  const matchesBinding=(r,e)=>r.semanticIdentity.apiIds.includes(e.id)||e.canonicalRkuId===r.id;
  const pool=kb.rkus.filter(r=>!exactScope||apiMatches.some(e=>matchesBinding(r,e)));
  const discovered=pool.map(rku=>({rku,matchedPhrases:lexicalMatches(rku,query)})).filter(c=>exactScope||requested.length||c.matchedPhrases.length);
  const eligible=discovered.filter(c=>requested.every(([id,value])=>Object.hasOwn(c.rku.semanticVector.values,id)&&c.rku.semanticVector.values[id]===value));
- eligible.sort((a,b)=>b.matchedPhrases.length-a.matchedPhrases.length||(a.rku.id<b.rku.id?-1:a.rku.id>b.rku.id?1:0));
+ // Prefer a full intention over a single incidental cue when the hit counts tie.
+ const phrase = normalize(query);
+ eligible.sort((a,b) =>
+   b.matchedPhrases.length - a.matchedPhrases.length ||
+   Number(b.matchedPhrases.includes(phrase)) - Number(a.matchedPhrases.includes(phrase)) ||
+   (a.rku.id < b.rku.id ? -1 : a.rku.id > b.rku.id ? 1 : 0)
+ );
  const candidates=eligible.slice(0,limit).map(c=>({...c,api:kb.apiIndex.entries.filter(e=>c.rku.semanticIdentity.apiIds.includes(e.id)),legacyProfile:kb.profiles.find(p=>p.operator===c.rku.semanticIdentity.operator)??null,topology:expandTopology(kb,c.rku.semanticIdentity.implementationId),matchedConstraints:Object.fromEntries(requested)}));
  const uncoveredApi=apiMatches.filter(e=>!pool.some(r=>matchesBinding(r,e)));
  const status=eligible.length>1||(!qualified&&eligible.length>0&&uncoveredApi.length>0)?"ambiguous":eligible.length===1?(requested.length?"constraint-match-within-corpus":"candidate"):(uncoveredApi.length?(requested.length?"unresolved-api-only":"api-only"):discovered.length&&requested.length?"no-compatible-candidate":"no-match");
  const matchedName=apiMatches.length?apiMatches[0].name:null;
  return {schemaVersion:"0.1.0",rxjsVersion:kb.apiIndex.rxjsVersion,query,constraints,status,candidateCount:eligible.length,truncated:eligible.length>limit,apiMatches,uncoveredApi,candidates,nameMatchedContext:matchedName?{warning:"Name-only legacy/graph match is contextual evidence, not a verified mapping to a declaration. In particular, same-name entry-point exports may differ.",profile:kb.profiles.find(p=>p.operator===matchedName)??null,topology:expandTopology(kb,"implementation:"+matchedName)}:null,coverage:{apiExportBindings:kb.apiIndex.entries.length,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length,apiDocumentationReconciled:kb.apiIndex.documentationReconciled},provenance:{template:kb.manifest.template,profiles:kb.manifest.profiles,topology:kb.manifest.topology,apiSources:kb.manifest.apiSources},caution:"Lexical matches are discovery cues, not probabilities or interpreted requirements. Negation and business context are not inferred. Structured constraints are compared against curated scoped variants only; a match is not proof or a unique global operator selection. API-only and legacy records do not imply complete semantic coverage."};
+}
+
+// The pinned topology predates the SRC strategy family. Require the local
+// mapping and preserve the difference between partial and missing graph evidence.
+function validateSource(kb, record, ids, assert) {
+ const { semanticIdentity: s, semanticVector: vector, evidence } = record;
+ const target = kb.registry.sourceStrategies[s.strategyId];
+ const binding = kb.apiIndex.entries.find(entry => entry.id === target?.apiId);
+ const impl = 'implementation:' + s.operator;
+ const known = ids.has(impl);
+ assert(record.id === 'source.' + s.operator && s.familyId === 'SRC' &&
+   binding?.id === 'rxjs:' + s.operator && binding.kind === 'function' &&
+   binding.sourcePath === evidence.implementation.path &&
+   s.apiIds.length === 1 && s.apiIds[0] === binding.id &&
+   target.productionPolicy === vector.values['source.productionPolicy'],
+   'Invalid source strategy or binding: ' + record.id);
+ assert(s.externalTopology === '0 → 1' && s.topologyIds.length === 1 &&
+   s.topologyIds[0] === 'topology:Production' && ids.has('topology:Production') &&
+   s.implementationId === (known ? impl : null) &&
+   evidence.topologyStatus === (known ? 'production-only' : 'missing-in-snapshot'),
+   'Invalid source topology or provenance: ' + record.id);
 }
 
 export function validateKnowledge(kb){
@@ -61,6 +91,7 @@ export function validateKnowledge(kb){
  const unique=(list,label)=>assert(new Set(list).size===list.length,`Duplicate ${label}`);
  unique(kb.apiIndex.entries.map(e=>e.id),"API bindings");
  unique(kb.rkus.map(r=>r.id),"RKU IDs");
+ unique(kb.rkus.flatMap(r=>r.semanticIdentity.apiIds),"canonical API mappings");
  unique(kb.graph.nodes.map(n=>n.id),"graph IDs");
  const ids=new Set(kb.graph.nodes.map(n=>n.id)),apiIds=new Set(kb.apiIndex.entries.map(e=>e.id)),rkuIds=new Set(kb.rkus.map(r=>r.id));
  for(const edge of kb.graph.edges)assert(ids.has(edge.from)&&ids.has(edge.to),"Dangling graph edge");
@@ -72,17 +103,23 @@ export function validateKnowledge(kb){
  }
  for(const r of kb.rkus)for(const a of r.evidence.apiAliases??[])for(const id of a.apiIds)assert(kb.apiIndex.entries.some(e=>e.id===id&&e.canonicalRkuId===r.id),"Missing reciprocal API alias mapping: "+id);
  for(const r of kb.rkus){
-  assert(r.rxjsVersion==="7.8.2"&&r.dimensionRegistryVersion===kb.registry.schemaVersion,`Version mismatch: ${r.id}`);
+  assert(r.rxjsVersion==="7.8.2"&&r.dimensionRegistryVersion===kb.registry.schemaVersion&&r.semanticVector.registryVersion===kb.registry.schemaVersion,`Version mismatch: ${r.id}`);
   for(const part of ["semanticIdentity","semanticVocabulary","semanticIntentions","domainExamples","semanticVector","semanticNeighbors","semanticDiscriminators"])assert(r[part]!==undefined,`Missing ${part}: ${r.id}`);
   assert(r.semanticIdentity.apiIds.length&&r.semanticIdentity.apiIds.every(id=>apiIds.has(id)),`Missing API mapping: ${r.id}`);
-  assert(ids.has(r.semanticIdentity.implementationId)&&ids.has(r.semanticIdentity.strategyId)&&ids.has(r.semanticIdentity.familyId),`Missing graph identity: ${r.id}`);
-  assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="realizes"&&e.to===r.semanticIdentity.strategyId),`Missing strategy link: ${r.id}`);
+  const source = r.id.startsWith('source.');
+  if (source) {
+   validateSource(kb, r, ids, assert);
+  } else {
+   assert(r.semanticVector.values['source.productionPolicy'] === 'notApplicable', 'Source policy on pipeable: ' + r.id);
+   assert(ids.has(r.semanticIdentity.implementationId)&&ids.has(r.semanticIdentity.strategyId)&&ids.has(r.semanticIdentity.familyId),`Missing graph identity: ${r.id}`);
+   assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="realizes"&&e.to===r.semanticIdentity.strategyId),`Missing strategy link: ${r.id}`);
+   assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.familyId&&e.relation==="contains"&&e.to===r.semanticIdentity.strategyId),`Missing family-strategy link: ${r.id}`);
+  }
   const profile=kb.profiles.find(p=>p.operator===r.semanticIdentity.operator);
   if(profile)assert(r.evidence.profileOperator===r.semanticIdentity.operator&&r.evidence.profileStatus!=="missing-in-snapshot",`Incorrect profile evidence: ${r.id}`);
   else assert(r.evidence.profileOperator===null&&r.evidence.profileStatus==="missing-in-snapshot",`Unacknowledged missing profile: ${r.id}`);
   assert(r.evidence.topologyImplementation===r.semanticIdentity.implementationId,`Incorrect topology provenance: ${r.id}`);
-  assert(kb.graph.edges.some(e=>e.from===r.semanticIdentity.familyId&&e.relation==="contains"&&e.to===r.semanticIdentity.strategyId),`Missing family-strategy link: ${r.id}`);
-  for(const id of r.semanticIdentity.topologyIds)assert(ids.has(id)&&kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="hasTopology"&&e.to===id),`Missing topology link: ${r.id}`);
+  if (r.semanticIdentity.implementationId !== null) for(const id of r.semanticIdentity.topologyIds)assert(ids.has(id)&&kb.graph.edges.some(e=>e.from===r.semanticIdentity.implementationId&&e.relation==="hasTopology"&&e.to===id),`Missing topology link: ${r.id}`);
   for(const [id,definition] of Object.entries(kb.registry.dimensions))assert(Object.hasOwn(r.semanticVector.values,id)&&definition.values.includes(r.semanticVector.values[id]),`Invalid ${id}: ${r.id}`);
   assert(Object.keys(r.semanticVector.values).length===Object.keys(kb.registry.dimensions).length,`Extra dimensions: ${r.id}`);
   for(const neighbor of r.semanticNeighbors)assert(rkuIds.has(neighbor.id),`Unknown neighbor: ${r.id}`);

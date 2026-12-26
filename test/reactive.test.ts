@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo, combineAll, exhaust, flatMap, repeatWhen, timeoutWith, multicast, publish, publishBehavior, publishLast, publishReplay } from 'rxjs';
+import { Observable, EMPTY, NEVER, of, throwError, map, filter, tap, ignoreElements, finalize, scan, reduce, mergeMap, switchMap, concatMap, exhaustMap, take, takeLast, takeUntil, takeWhile, first, EmptyError, defer, Subject, skip, skipLast, skipUntil, skipWhile, elementAt, ArgumentOutOfRangeError, distinct, distinctUntilChanged, distinctUntilKeyChanged, pairwise, sequenceEqual, find, findIndex, last, single, isEmpty, SequenceError, count, min, max, every, toArray, defaultIfEmpty, throwIfEmpty, startWith, endWith, timeout, TimeoutError, mergeAll, switchAll, concatAll, exhaustAll, combineLatestAll, combineLatestWith, withLatestFrom, zipWith, mergeWith, concatWith, from, mergeScan, switchScan, expand, groupBy, zipAll, ReplaySubject, buffer, bufferCount, bufferTime, bufferToggle, bufferWhen, window, windowCount, windowTime, windowToggle, windowWhen, ObjectUnsubscribedError, debounce, debounceTime, throttle, throttleTime, audit, timer, auditTime, sample, sampleTime, delay, delayWhen, timeInterval, timestamp, observeOn, subscribeOn, raceWith, queueScheduler, catchError, retry, repeat, onErrorResumeNextWith, retryWhen, share, shareReplay, connect, materialize, dematerialize, merge, mapTo, pluck, concatMapTo, mergeMapTo, switchMapTo, combineAll, exhaust, flatMap, repeatWhen, timeoutWith, multicast, publish, publishBehavior, publishLast, publishReplay } from 'rxjs';
 import * as legacyOperators from 'rxjs/operators';
 import { TestScheduler } from 'rxjs/testing';
 import { retrieve$ } from '../src/reactive.ts';
@@ -2415,3 +2415,141 @@ test('OP-22 fold slots independent but seed reference not cloned',()=>{
 test('OP-22 reduce cancellation and failure do not release partial state',()=>{
  const src=new Subject<number>();const a:unknown[]=[];const s=src.pipe(reduce((x,y)=>x+y,0)).subscribe({next:v=>a.push(v),complete:()=>a.push('done')});src.next(4);s.unsubscribe();src.complete();assert.deepEqual(a,[]);const errors:unknown[]=[];of(1,2).pipe(reduce((x,y)=>{if(y===2)throw 'fold';return x+y},0)).subscribe({next:v=>errors.push(v),error:e=>errors.push(e)});assert.deepEqual(errors,['fold']);
 });
+
+test('refCount counts across outputs of one connectable while separate share compositions own separate connections', () => {
+  const run = (strategy: 'refCount' | 'share') => {
+    let starts = 0
+    let stops = 0
+    const source = defer(() => {
+      starts++
+      return NEVER.pipe(finalize(() => { stops++ }))
+    })
+    const connectable = source.pipe(publish())
+    const compose = () => strategy === 'refCount'
+      ? connectable.pipe(legacyOperators.refCount())
+      : source.pipe(share())
+
+    const a = compose().subscribe()
+    const b = compose().subscribe()
+    const afterBoth = { starts, stops }
+    a.unsubscribe()
+    const afterFirstRelease = { starts, stops }
+    b.unsubscribe()
+    return [afterBoth, afterFirstRelease, { starts, stops }]
+  }
+
+  assert.deepEqual(run('refCount'), [
+    { starts: 1, stops: 0 }, { starts: 1, stops: 0 }, { starts: 1, stops: 1 }
+  ])
+  assert.deepEqual(run('share'), [
+    { starts: 2, stops: 0 }, { starts: 2, stops: 1 }, { starts: 2, stops: 2 }
+  ])
+})
+
+test('switchMap characterization when projecting A synchronously feeds B back to the outer source', () => {
+  const outer = new Subject<'A' | 'B'>()
+  const branches = { A: new Subject<string>(), B: new Subject<string>() }
+  const events: string[] = []
+  const releases: string[] = []
+  const result = outer.pipe(
+    switchMap(key => {
+      if (key === 'A') outer.next('B')
+      return defer(() => {
+        events.push('connect ' + key)
+        return branches[key].pipe(finalize(() => releases.push(key)))
+      })
+    })
+  ).subscribe({
+    next: value => events.push(value),
+    complete: () => events.push('complete')
+  })
+
+  outer.next('A')
+  branches.A.next('A1')
+  branches.B.next('B1')
+  outer.complete()
+  assert.equal(result.closed, false)
+  assert.deepEqual(releases, [])
+  branches.B.complete()
+  branches.A.next('A2')
+  assert.equal(result.closed, true)
+  assert.deepEqual(events, ['connect B', 'connect A', 'A1', 'B1', 'complete'])
+  assert.deepEqual(releases.sort(), ['A', 'B'])
+})
+
+test('take characterization when value N synchronously triggers a source error before completion', () => {
+  const source = new Subject<string>()
+  const failure = new Error('source failed during delivery')
+  const events: unknown[] = []
+  const result = source.pipe(
+    finalize(() => events.push('release source')),
+    take(1)
+  ).subscribe({
+    next: value => {
+      events.push(value)
+      source.error(failure)
+    },
+    error: error => events.push(error),
+    complete: () => events.push('complete')
+  })
+
+  source.next('A')
+  assert.deepEqual(events, ['A', failure, 'release source'])
+  assert.equal(result.closed, true)
+})
+
+test('throttle characterization with synchronous trailing releases and nested control subscriptions', () => {
+  const selected: string[] = []
+  const events: string[] = []
+  const active: number[] = []
+  let controls = 0
+  const trackOpenControl = defer(() => {
+    active.push(++controls)
+    return NEVER.pipe(finalize(() => { active.push(--controls) }))
+  })
+
+  const result = of('A', 'B').pipe(
+    throttle(value => {
+      selected.push(value)
+      return selected.length % 2 === 1 ? of(0) : trackOpenControl
+    }, { leading: false, trailing: true })
+  ).subscribe({
+    next: value => events.push(value),
+    complete: () => events.push('complete')
+  })
+
+  assert.deepEqual(selected, ['A', 'A', 'B', 'B'])
+  assert.deepEqual(events, ['A', 'B', 'complete'])
+  assert.deepEqual(active, [1, 2, 1, 0])
+  assert.equal(result.closed, true)
+})
+
+test('sample characterization after synchronous data completion still sets up and releases the notifier', () => {
+  const events: string[] = []
+  const notifier = new Observable<void>(subscriber => {
+    events.push('connect closed=' + subscriber.closed)
+    subscriber.next()
+    return () => events.push('release notifier')
+  })
+  const result = of(1, 2).pipe(sample(notifier)).subscribe({
+    next: value => events.push('unexpected ' + value),
+    complete: () => events.push('complete')
+  })
+  assert.deepEqual(events, ['complete', 'connect closed=true', 'release notifier'])
+  assert.equal(result.closed, true)
+})
+
+test('sequenceEqual still attempts a comparison connection after a synchronous source error', () => {
+  const events: unknown[] = []
+  const failure = new Error('source failed')
+  const comparison$ = new Observable<number>(subscriber => {
+    events.push(['connect', subscriber.closed])
+    return () => events.push('teardown')
+  })
+  throwError(() => failure).pipe(sequenceEqual(comparison$)).subscribe({
+    next: value => events.push(value),
+    error: error => events.push(error),
+    complete: () => events.push('complete')
+  })
+  assert.deepEqual(events, [failure, ['connect', true], 'teardown'])
+})

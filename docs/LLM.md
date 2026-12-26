@@ -44,3 +44,11 @@ Registry 0.18.0 adds recovery.trigger, recovery.target, recovery.permission and 
 Registry 0.19.0 adds sharing scope, connector, activation, zero-consumer and terminal reset policies, and protocol.representationPolicy. Across-output-subscribers remains ambiguous between share and shareReplay until connector/replay/reset policy is resolved. Connect is selector-scoped. Encoding and decoding are inverse only over a compatible preserved notification sequence. See [OP-17](OP-17.md).
 
 Registry 0.20.0 adds projection.mode, projection.outputRole and projection.legacyResultSelector. A constant inner description is not a shared execution. Constant-inner-input remains ambiguous between queue, overlap and latest until concurrency is specified. Use scoped generalization/specialization links; do not treat a deprecated specialization as an alias with identical arguments. See [OP-18](OP-18.md).
+
+## Source selection and lifetime
+
+Use a qualified name for an exact API. `rxjs:from` returns `source.from`. The nonexistent `rxjs/operators:from` returns no match. Ordinary uses of “of” and “from” in prose do not by themselves select a source. A full normalized phrase breaks ties between equally many matching cues. Other candidates remain visible.
+
+A request for “create a sequence” leaves five choices. Ask what the consumer should receive and when the input should be acquired. Use `source.productionPolicy` with `emit-arguments`, `adapt-input`, `call-factory`, `iterate-state` or `count-up`. Read [the source evidence](SRC-01.md#topology-evidence) before interpreting a missing graph link. For example, a missing implementation node does not make a reviewed source disappear from the API.
+
+For a count shared across separately composed outputs of a legacy connectable, use `lifetime.subscriptionScope = per-existing-connectable`. A `share()` output instead holds state per composed shared instance. Read [the synchronous cases](SRC-01.md#synchronous-boundaries) before assuming ordinary policy labels cover feedback inside projection, control setup or delivery.

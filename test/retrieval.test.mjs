@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { loadKnowledge } from '../src/knowledge.mjs';
 import { lookupApi, retrieve, validateKnowledge } from '../src/retrieval.mjs';
@@ -620,7 +622,7 @@ test('OP-21 qualified legacy pipeable combinations and parameterization retrieva
 
 test('OP-22 pipeable coverage, qualified alias, partition and connection policies',()=>{
  const kb=loadKnowledge(),check=(n,c)=>{if(!c)throw Error('OP-22: '+n)};
- check('integrity',validateKnowledge(kb).curatedRecords===110);
+ check('pipeable identities',kb.rkus.filter(r=>r.id.startsWith('operator.')).length===110);
  const bindings=kb.apiIndex.entries.filter(e=>e.entryPoint==='rxjs/operators'&&/^[a-z]/.test(e.name));
  check('113 operator-entry-point functions plus one root-only pipeable',bindings.length===113&&bindings.every(e=>kb.rkus.some(r=>r.semanticIdentity.apiIds.includes(e.id)||e.canonicalRkuId===r.id))&&kb.rkus.some(r=>r.semanticIdentity.apiIds.includes('rxjs:onErrorResumeNextWith')));
  check('four exact alias names',new Set(kb.apiIndex.entries.filter(e=>e.canonicalRkuId).map(e=>e.name)).size===4);
@@ -630,3 +632,99 @@ test('OP-22 pipeable coverage, qualified alias, partition and connection policie
  check('refCount inherited',retrieve(kb,{query:'refCount'}).candidates[0].rku.semanticVector.values['sharing.connectorPolicy']==='inherited-connectable');
  for(const n of ['scan','reduce'])check(n+' shared fold',retrieve(kb,{query:n}).candidates[0].rku.evidence.delegateImplementation.path.endsWith('scanInternals.ts'));
 });
+
+test('refCount shares the supplied connectable across separate compositions', () => {
+  const kb = loadKnowledge()
+  validateKnowledge(kb)
+  const select = (query, scope) => retrieve(kb, {
+    query,
+    constraints: { 'lifetime.subscriptionScope': scope }
+  })
+
+  const inherited = select('', 'per-existing-connectable')
+  assert.equal(inherited.candidateCount, 1)
+  assert.equal(inherited.candidates[0].rku.id, 'operator.refCount')
+  assert.equal(select('rxjs/operators:refCount', 'per-composed-shared-instance').candidateCount, 0)
+  assert.equal(select('rxjs:share', 'per-existing-connectable').candidateCount, 0)
+  assert.equal(select('rxjs:share', 'per-composed-shared-instance').candidateCount, 1)
+})
+
+test('SRC-01 resolves the five source strategies by public API, intention and policy', () => {
+  const kb = loadKnowledge()
+  const sources = [
+    ['of', 'emit-arguments', 'send the whole list as one value'],
+    ['from', 'adapt-input', 'send the elements of an array separately'],
+    ['defer', 'call-factory', 'create a fresh iterator for each connection'],
+    ['generate', 'iterate-state', 'double the state until a limit'],
+    ['range', 'count-up', 'produce consecutive page numbers']
+  ]
+  for (const [name, policy, intention] of sources) {
+    const id = 'source.' + name
+    for (const query of [name, 'rxjs:' + name, intention]) {
+      const result = retrieve(kb, { query })
+      assert.equal(result.candidates[0]?.rku.id, id, query)
+      assert.deepEqual(result.candidates[0].api.map(e => e.id), ['rxjs:' + name])
+    }
+    const constraints = { 'source.productionPolicy': policy }
+    const selected = retrieve(kb, { query: '', constraints })
+    assert.equal(selected.status, 'constraint-match-within-corpus')
+    const { rku, topology, legacyProfile } = selected.candidates[0]
+    assert.equal(rku.id, id)
+    for (const { phrase } of rku.semanticIntentions) {
+      assert.equal(retrieve(kb, {query: phrase}).candidates[0].rku.id, id, phrase)
+    }
+    assert.equal(legacyProfile.operator, name)
+    assert.equal(rku.semanticIdentity.externalTopology, '0 → 1')
+    assert.equal(topology.edges.some(e => e.to === 'topology:Production'), ['of','from','defer'].includes(name))
+    assert.ok(rku.semanticIntentions.length >= 3 && rku.domainExamples.length && rku.semanticNeighbors.length)
+    assert.equal(retrieve(kb, {query: 'rxjs/operators:' + name}).status, 'no-match')
+    assert.equal(retrieve(kb, {query: name, constraints: {'source.productionPolicy': 'notApplicable'}}).status, 'no-compatible-candidate')
+  }
+  const broad = retrieve(kb, {query: 'create a sequence', limit: 1})
+  assert.equal(broad.candidateCount, 5)
+  assert.equal(broad.status, 'ambiguous')
+  assert.equal(broad.truncated, true)
+  assert.equal(retrieve(kb, {query: 'a bag of stones from home'}).candidateCount, 0)
+})
+
+test('SRC-01 rejects fabricated source evidence and conflicting policies', () => {
+  const kb = loadKnowledge()
+  const unit = kb.rkus.find(r => r.id === 'source.range')
+  unit.semanticIdentity.implementationId = 'implementation:range'
+  assert.throws(() => validateKnowledge(kb), /source topology/)
+  unit.semanticIdentity.implementationId = null
+  unit.semanticVector.values['source.productionPolicy'] = 'emit-arguments'
+  assert.throws(() => validateKnowledge(kb), /source strategy/)
+})
+
+test('all qualified bindings and plan totals agree with the current source and pipeable inventory', () => {
+  const kb = loadKnowledge()
+  const plan = JSON.parse(readFileSync(new URL('../docs/operator-implementation-plan.json', import.meta.url), 'utf8'))
+  const pipeables = [...plan.pipeable.initialReviewed, ...plan.pipeable.sessions.flatMap(s => s.entries)]
+  const sources = plan.sourceTrack.sessions.flatMap(s => s.entries)
+  const expected = new Map()
+  for (const [entries, track] of [[pipeables, plan.pipeable], [sources, plan.sourceTrack]]) {
+    const reviewed = entries.filter(e => e.status === 'reviewed' || e.status === 'verified')
+    assert.equal(new Set(entries.map(e => e.name)).size, track.totalNames ?? track.entryCount)
+    assert.equal(reviewed.length, track.progress.reviewedNames)
+    assert.equal(entries.length - reviewed.length, track.progress.remainingNames)
+    assert.equal(reviewed.filter(e => e.runtimeVerification === 'passed').length, track.progress.verifiedNames)
+    for (const entry of reviewed) {
+      const unit = kb.rkus.find(r => r.id === entry.rkuId)
+      assert.ok(unit, entry.name)
+      const bindings = entry.apiIds ?? (entry.apiId ? [entry.apiId] : unit.semanticIdentity.apiIds)
+      for (const key of bindings) {
+        assert.ok(!expected.has(key), key)
+        expected.set(key, unit.id)
+      }
+    }
+  }
+  assert.equal(new Set(expected.values()).size, kb.rkus.length)
+  assert.equal(expected.size, 225)
+  assert.equal(kb.apiIndex.entries.length, 365)
+  for (const { id } of kb.apiIndex.entries) {
+    const result = retrieve(kb, {query: id})
+    assert.equal(result.status, expected.has(id) ? 'candidate' : 'api-only', id)
+    assert.equal(result.candidates[0]?.rku.id, expected.get(id), id)
+  }
+})

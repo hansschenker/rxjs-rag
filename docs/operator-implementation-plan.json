@@ -1757,7 +1757,7 @@
       "verifiedNames": 113,
       "remainingNames": 0,
       "nextScheduledSession": null,
-      "verificationGate": "OP-22 native CI, source typecheck, deterministic catalog synchronization and site build passed. All 114 names reviewed; 113 verified under scoped rule, sequenceEqual characterization excluded. Pages deployment blocked. Next separate track SRC-01."
+      "verificationGate": "OP-22 native CI, source typecheck, deterministic catalog synchronization and site build passed. All 114 names reviewed; 113 verified under scoped rule, sequenceEqual characterization excluded. See sourceTrack.progress for the current source session."
     }
   },
   "sourceTrack": {
@@ -1768,39 +1768,57 @@
       {
         "id": "SRC-01",
         "topic": "Basic source creation",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "of",
             "apiId": "rxjs:of",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.of",
+            "runtimeVerification": "passed"
           },
           {
             "name": "from",
             "apiId": "rxjs:from",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.from",
+            "runtimeVerification": "passed"
           },
           {
             "name": "defer",
             "apiId": "rxjs:defer",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.defer",
+            "runtimeVerification": "passed"
           },
           {
             "name": "generate",
             "apiId": "rxjs:generate",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.generate",
+            "runtimeVerification": "passed"
           },
           {
             "name": "range",
             "apiId": "rxjs:range",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.range",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-26",
+        "verification": {
+          "report": "docs/SRC-01.md",
+          "test": "test/sources.test.ts",
+          "runtimeTestsPassed": 16,
+          "upstreamCasesPassed": 90,
+          "scope": "RxJS 7.8.2 scoped traces, including cancellation and selected scheduler variants. Graph strategy mappings remain local."
+        }
       },
       {
         "id": "SRC-02",
@@ -2012,7 +2030,13 @@
           }
         ]
       }
-    ]
+    ],
+    "progress": {
+      "reviewedNames": 5,
+      "verifiedNames": 5,
+      "remainingNames": 28,
+      "nextScheduledSession": "SRC-02"
+    }
   },
   "statusVocabulary": {
     "planned": "Not yet implemented",

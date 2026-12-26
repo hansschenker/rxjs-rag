@@ -2,7 +2,18 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.23.0 · OP-21 reviewed 2026-12-13**
+**RxJS 7.8.2 · Semantic registry 0.25.0 · 26 December 2026**
+
+## Current coverage
+
+| Track | Reviewed names | Canonical RKUs | Exact aliases | Verified names within scope |
+| --- | ---: | ---: | ---: | ---: |
+| Pipeable operators | 114 / 114 | 110 | 4 | 113 |
+| Sources and static APIs | 5 / 33 | 5 | 0 | 5 |
+
+[**SRC-01 — Basic source creation**](docs/SRC-01.md) covers `of`, `from`, `defer`, `generate` and `range`. It also records the corrected ownership of `refCount` and the synchronous boundaries of `switchMap`, `take`, `throttle` and `sample`. The [teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) has one card for each of the 115 RKUs.
+
+The [inventory](docs/operator-implementation-plan.json) distinguishes 225 qualified bindings from 119 reviewed names. The [sequenceEqual characterization](docs/OP-04.md) still reproduces an unequal-length false positive. It remains outside the verified count. **SRC-02** covers event, callback and resource adapters.
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -25,12 +36,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 108 reviewed seven-perspective RKUs (111 reviewed public names, including three exact aliases); 111 imported operator fingerprints (finalize, sequenceEqual, throwIfEmpty, endWith, combineLatestWith, zipWith, mergeWith, concatWith and zipAll, raceWith, repeat, onErrorResumeNextWith, shareReplay, connect and repeatWhen explicitly missing from the snapshot) |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 115 reviewed RKUs in seven perspectives and 111 imported operator fingerprints. Missing fingerprints are recorded per RKU. |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The existing projects remain authoritative. The upstream graph and profile files are immutable-in-this-version retrieval snapshots (not independent semantic definitions). Update through explicit versioned synchronization. The 108 RKUs are reviewed records derived from the saved Template, with evidence and canonical graph IDs. They are not a complete verified operator specification. OPS will eventually own the shared registry and curated entities; this prototype keeps a provisional snapshot and local 108-record crosswalk until OPS-01 through OPS-04 mature.
+The pinned graph and profile snapshots remain unchanged. The local [dimension registry](knowledge/dimensions.json) supplies the provisional SRC strategies. The [SRC-01 report](docs/SRC-01.md#topology-evidence) records the exact boundary of the imported graph evidence. OPS remains the intended long-term owner of the shared registry.
 
 ## Seven semantic perspectives
 
@@ -48,7 +59,7 @@ The starter records distinguish **mergeMap / switchMap / concatMap / exhaustMap*
 
 [rxjs-rku](https://github.com/hansschenker/rxjs-rku) is the human-readable companion to the canonical [rkus.json](knowledge/rkus.json). Its [behavior catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) contains one card for every reviewed canonical RKU, with exactly ten technology-neutral card fields in fixed order: Primary family, Transformation, Topology, Input, Output, Control, Time dependency, Internal state, Sharing, Cancellation. The detailed behavioral contract is retained separately. RxJS 7.8.2 binding and source evidence are presented separately.
 
-For every new or changed canonical record, the operator session must update the matching human-readable card, review the neutral presentation facets, pin the exact JSON commit/blob and run the catalog consistency check. Verified aliases link to their existing canonical card. Report both repository commits and any synchronization or verification blocker. The ten-field template and all 11 migrated cards are published at [rxjs-rku commit 50343dd](https://github.com/hansschenker/rxjs-rku/commit/50343dde06c4fb5b3e6d0d3e4c0b36f66d647963). The initial 11-record catalog was published at [rxjs-rku commit de01539](https://github.com/hansschenker/rxjs-rku/commit/de0153940b08e86d3ae760b23fa0f984147379bc). The RKU JSON remains canonical; no schema change or runtime verification is implied by generating a card.
+For every new or changed canonical record, the operator session must update the matching human-readable card, review the neutral presentation facets, pin the exact JSON commit/blob and run the catalog consistency check. Verified aliases link to their existing canonical card. Report both repository commits and any synchronization or verification blocker. The original ten-field template and the first 11 migrated cards were published at [rxjs-rku commit 50343dd](https://github.com/hansschenker/rxjs-rku/commit/50343dde06c4fb5b3e6d0d3e4c0b36f66d647963). The initial 11-record catalog was published at [rxjs-rku commit de01539](https://github.com/hansschenker/rxjs-rku/commit/de0153940b08e86d3ae760b23fa0f984147379bc). The RKU JSON remains canonical; no schema change or runtime verification is implied by generating a card.
 
 ## Run
 
@@ -94,7 +105,7 @@ The typed RxJS adapter describes a cold, synchronous retrieval computation; work
 
 ## Retrieval design
 
-Exact API bindings and normalized phrase cues discover candidate records. With explicit constraints, all curated candidates (or the exact API scope) are checked, including candidates with no lexical phrase match. Rank by matched phrase count and stable ID; the count is not a similarity probability. Apply constraints as exact comparisons within the stated scope. Expand the selected implementation's actual typed graph relationships and parent family, attach its API bindings, existing fingerprint and evidence. The returned context reports ambiguity, missing coverage, constraints and provenance. Text negation, parameter inference, physical cancellation and general natural-language understanding remain the responsibility of the LLM and RIM; a lexical hit is never an unconditional synonym.
+Exact API bindings and normalized phrase cues discover candidate records. With explicit constraints, all curated candidates (or the exact API scope) are checked, including candidates with no lexical phrase match. Rank by matched phrase count, then by a full normalized phrase match, then by stable ID. Ordinary uses of the prepositions of and from do not trigger source discovery. Apply constraints as exact comparisons within the stated scope. Expand the selected implementation's actual typed graph relationships and parent family, attach its API bindings, existing fingerprint and evidence. The returned context reports ambiguity, missing coverage, constraints and provenance. Text negation, parameter inference, physical cancellation and general natural-language understanding remain the responsibility of the LLM and RIM; a lexical hit is never an unconditional synonym.
 
 See [LLM integration](docs/LLM.md) for request/response semantics. HTTP is local-only, not a hosted MCP deployment. The prototype uses a small dependency-free functional ECMAScript core with a TypeScript model and typed RxJS adapter, rather than introducing a vector engine or framework.
 
@@ -226,7 +237,7 @@ The six-record baseline (30 named assertions) passed on the exact retrieval core
 
 [Five Operators per Session — development plan](docs/operator-implementation-plan.md) · [Machine-readable schedule](docs/operator-implementation-plan.json).
 
-The source-derived inventory covers 114 public pipeable names. **114/114 reviewed names, 110 canonical RKUs, four exact aliases, 113 scoped verified names. OP-22 native CI and catalog build passed; pipeable track complete.** Pages deployment blocked. See [OP-14](docs/OP-14.md) for temporal gating, shifting, sensitivity and occurrence preservation. The seven-session source/static-combinator track follows.
+The two inventories are counted separately. See [current coverage](#current-coverage) and the [source track](docs/operator-implementation-plan.md#separate-source-and-static-combinator-track).
 
 ## Related projects
 

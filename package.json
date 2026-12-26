@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node --test test/retrieval.test.mjs",
-    "test:rxjs": "node --experimental-strip-types --test test/reactive.test.ts",
+    "test:rxjs": "node --experimental-strip-types --test test/reactive.test.ts test/sources.test.ts",
     "typecheck": "tsc --noEmit",
     "query": "node src/cli.mjs",
     "serve": "node src/server.mjs"

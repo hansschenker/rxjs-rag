@@ -13,6 +13,7 @@ export type ApiBinding = {
   declarationRef: string;
   kind: string;
   exportSource: string;
+  deprecation?: { status: string; detail?: string };
   aliasOf?: string;
   canonicalRkuId?: string;
   aliasEvidence?: SourceRef;
@@ -34,7 +35,7 @@ export type RKU = {
     operator: string; externalTopology: string; topologyIds: string[];
     familyId: string; strategyId: string; localBehaviorVariant: string;
     fundamentalConcept: string; canonicalIntention: string; behavioralDefinition: string;
-    parameterization: string; apiIds: string[]; implementationId: string;
+    parameterization: string; apiIds: string[]; implementationId: string | null;
   };
   semanticVocabulary: { cluster: string; terms: string[]; meaning: string }[];
   semanticIntentions: { id: string; phrase: string; qualification: string }[];
@@ -45,11 +46,11 @@ export type RKU = {
     comparisons: { neighborId: string; selectWhen: string; selectAlternativeWhen: string; dimensionId: string }[];
     positiveSelectionRule: string; exclusionRule: string; ambiguityRule: string; verificationReference: string;
   };
-  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
+  evidence: { implementation: SourceRef; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot'; upstreamTest?: SourceRef; topologyImplementation: string | null; topologyStatus?: 'production-only' | 'missing-in-snapshot'; dependencies?: SourceRef[]; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
 };
 export type Knowledge = {
   apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };
-  registry: { schemaVersion: string; dimensions: Record<string, { values: DimensionValue[]; meaning: string }> };
+  registry: { schemaVersion: string; sourceStrategies: Record<string, { apiId: string; productionPolicy: string; meaning: string }>; dimensions: Record<string, { values: DimensionValue[]; meaning: string }> };
   rkus: RKU[];
   graph: TopologyContext & { rxjsVersion: string; schemaVersion: string };
   profiles: LegacyProfile[];
