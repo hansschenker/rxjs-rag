@@ -2104,7 +2104,19 @@
           "runtimeTestsPassed": 43,
           "upstreamCasesPassed": 46,
           "scope": "RxJS 7.8.2 root functions. Timed winner selection, branch subscriptions, error suppression and teardown, connection ownership and reset, synchronous and scheduled failure factories.",
-          "upstreamFilesChecked": 5
+          "upstreamFilesChecked": 5,
+          "canonicalCommit": "6c16dc836a2c3d349c9fad95ce66b8b3c129627e",
+          "canonicalBlob": "28e7f100de067b275aa674032d34b66310eff58c",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/52060153898",
+          "retrievalSuitesPassed": 43,
+          "totalRuntimeTestsPassed": 490,
+          "typecheck": "passed (source tsconfig)",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/502fdd4b456e87e3ad98c2c57e672358d9ccf218",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/52060222628",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 21,
+          "canonicalCardsChecked": 135,
+          "pagesDeployment": "Configure Pages returned “Not Found”. GitHub skipped deployment. The cards are available in the repository."
         }
       },
       {

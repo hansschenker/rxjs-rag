@@ -52,6 +52,18 @@ The local project run passed **43 retrieval checks** (`npm test`), **490 behavio
 
 All **46 cases** from the five upstream specs linked above passed locally. The wider run used the 131 distinct referenced spec files from the 7.8.2 tag, transpiled for Mocha and run against the published 7.8.2 package with `--expose-gc`. It recorded **2,592 passing, three pending and zero failures**. The pending tests belong to [groupBy](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/groupBy-spec.ts#L1391), [repeatWhen](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/repeatWhen-spec.ts#L339) and [take](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts#L222). This run covers the referenced upstream specs only.
 
+## Verified delivery
+
+| Evidence | Result |
+| --- | --- |
+| [Machine snapshot](https://github.com/hansschenker/rxjs-rag/commit/6c16dc836a2c3d349c9fad95ce66b8b3c129627e) | Registry 0.29.0, JSON blob `28e7f100de067b275aa674032d34b66310eff58c` |
+| [Machine CI](https://github.com/hansschenker/rxjs-rag/actions/runs/52060153898) | 43 retrieval checks, 490 RxJS cases and source type checking passed |
+| [Teaching snapshot](https://github.com/hansschenker/rxjs-rku/commit/502fdd4b456e87e3ad98c2c57e672358d9ccf218) | All 135 cards and the index matched regeneration from the [pinned machine data](https://github.com/hansschenker/rxjs-rku/blob/502fdd4b456e87e3ad98c2c57e672358d9ccf218/data/source.json) |
+| [Catalog build](https://github.com/hansschenker/rxjs-rku/actions/runs/52060222628/job/160971291310) | 21 tests passed, 138 pages built and the artifact was uploaded |
+| [Pages deployment](https://github.com/hansschenker/rxjs-rku/actions/runs/52060222628/job/160971437054) | Configure Pages returned “Not Found”. GitHub skipped deployment. The cards are available in the repository. |
+
+[Try the two displays with one sensor](https://github.com/hansschenker/rxjs-rku/blob/502fdd4b456e87e3ad98c2c57e672358d9ccf218/README.md#src-05--static-routing-connection-and-error). For the related question of which readings belong together, see [Essential Statement 215 on static coordination](https://github.com/hansschenker/rxjs-cse-glossary/blob/3ffd34a9264b914296b993256a00bbcc716cc958/ESSENTIAL-STATEMENTS.md#static-coordination).
+
 [Previous session](SRC-04.md) · [Operator and source plan](operator-implementation-plan.md) · [Teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md)
 
 Hans Schenker and OpenAI ChatGPT (Astra)
