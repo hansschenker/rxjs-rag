@@ -1082,6 +1082,9 @@ test('SRC-05 keeps both qualified routes even for the legacy continuation alias'
     }
     const legacy = retrieve(kb, {query: 'rxjs/operators:' + query})
     assert.equal(legacy.candidates[0].rku.id, operator)
+    const {evidence, semanticDiscriminators} = legacy.candidates[0].rku
+    assert.ok(evidence.validationNote.includes(root), query)
+    assert.doesNotMatch(semanticDiscriminators.exclusionRule, /requires separate source-track review/)
     assert.notEqual(legacy.apiMatches[0].declarationRef, lookupApi(kb, query, 'rxjs')[0].declarationRef)
     assert.equal(retrieve(kb, {query: 'rxjs/operators:' + query, constraints: {'binding.callForm':'static'}}).status,
       'no-compatible-candidate')

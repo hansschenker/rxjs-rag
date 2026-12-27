@@ -21667,7 +21667,7 @@
       "profileOperator": null,
       "profileStatus": "missing-in-snapshot",
       "topologyImplementation": "implementation:onErrorResumeNextWith",
-      "validationNote": "Pinned RxJS 7.8.2 implementation and upstream tests reviewed. OP-16 native tests authored; Scoped tests passed in the 2026-12-26 RxJS 7.8.2 run. Legacy fingerprints contextual only.",
+      "validationNote": "Pinned RxJS 7.8.2 implementation and upstream tests reviewed. The OP-16 and OP-22 cases and the SRC-05 import comparison passed. Only the legacy pipeable binding is an exact alias. See source.onErrorResumeNext for the static form.",
       "apiAliases": [
         {
           "name": "onErrorResumeNext",
@@ -26921,7 +26921,7 @@
         }
       ],
       "positiveSelectionRule": "Race a fixed set of sources and mirror the first source to notify, without switching later. accept either variadic inputs or one auxiliary input array; argsOrArgArray normalizes a sole array into a list and calls raceWith(...inputs). This is a distinct wrapper, not an exact function-reference alias. raceWith([a,b]) treats the array as one ObservableInput emitting a and b as values, while race([a,b]) races the streams themselves; use from(array) to race array values explicitly. Empty list and no extras return identity. Early completion/error before any next terminates the race.",
-      "exclusionRule": "Need first successful value despite early failures, later switching, or all inputs' values. Root static function requires separate source-track review.",
+      "exclusionRule": "Use a different strategy for the first successful value despite earlier failures, later switching or all input values. Use rxjs:race when the call supplies every contender.",
       "ambiguityRule": "Should early empty completion/error win? Need the winner's entire stream or just its first value? Decide entry point, auxiliary input form and required optional capabilities.",
       "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/raceWith-spec.ts"
     },
@@ -26950,7 +26950,7 @@
       },
       "profileOperator": "race",
       "topologyImplementation": "implementation:race",
-      "validationNote": "Pinned 7.8.2 operator and With implementations reviewed; With upstream test reference retained for shared default scope; no same-name legacy spec at that path. Scoped OP-21 tests authored; native CI not yet established. Legacy profile contextual; root static API excluded."
+      "validationNote": "The pinned 7.8.2 pipeable race delegates to raceWith for the reviewed scope. The shared upstream spec and the OP-21 cases in test/reactive.test.ts passed in the SRC-05 run. See source.race for the root function."
     }
   },
   {
@@ -27670,7 +27670,7 @@
       "profileOperator": "partition",
       "profileStatus": "contextual-only",
       "topologyImplementation": "implementation:partition",
-      "validationNote": "Pinned implementation and filter delegate tests reviewed; dedicated pipeable partition spec not found at expected path. OP-22 native tests authored; CI tracked separately."
+      "validationNote": "Reviewed the pipeable implementation and its filter delegate. The OP-22 cases and the SRC-05 import comparison passed. The upstream observables/partition spec belongs to the root function, source.partition."
     }
   },
   {
