@@ -2,24 +2,26 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.28.0 · 26 December 2026**
+**RxJS 7.8.2 · Semantic registry 0.29.0 · 27 December 2026**
 
 ## Current coverage
 
 | Track | Reviewed names | Canonical RKUs | Exact aliases | Verified names within scope |
 | --- | ---: | ---: | ---: | ---: |
 | Pipeable operators | 114 / 114 | 110 | 4 | 113 |
-| Sources and static APIs | 20 / 33 | 20 | 0 | 20 |
+| Sources and static APIs | 25 / 33 | 25 | 0 | 25 |
 
-[**SRC-04 — Static Coordination**](docs/SRC-04.md) follows the same two inputs through `combineLatest`, `forkJoin`, `zip`, `merge` and `concat`. All five are static N → 1 combinators imported from `rxjs`. The source track also includes 15 creation functions with 0 → 1 topology.
+[**SRC-05 — Static Routing, Connection and Error**](docs/SRC-05.md) shows how `race` chooses a feed, `partition` builds two independent views and `connectable` lets both attach before one sensor starts. Compare a failure from `throwError` with the continuation and teardown rules of `onErrorResumeNext`.
+
+[**SRC-04 — Static Coordination**](docs/SRC-04.md) follows the same two inputs through `combineLatest`, `forkJoin`, `zip`, `merge` and `concat`. All five are static N → 1 combinators imported from `rxjs`. With SRC-05 the track covers 16 creation functions, seven N → 1 combinations, one 1 → 2 split and one manually controlled shared connection.
 
 [**SRC-03 — Time and Conditional Creation**](docs/SRC-03.md) compares `interval`, `timer`, `animationFrames`, `scheduled` and `iif`. Trace the first tick, distinguish a frame timestamp from elapsed time, and see which work a scheduler or a branch decision controls.
 
 [**SRC-02 — Event, Callback and Resource Adapters**](docs/SRC-02.md) compares `fromEvent`, `fromEventPattern`, `bindCallback`, `bindNodeCallback` and `using`. See which connections install independent listeners, which share one result, and when a resource gets released. The [setup failure example](docs/SRC-02.md#when-does-a-resource-get-released) shows why the placement of `defer` matters.
 
-[**SRC-01 — Basic source creation**](docs/SRC-01.md) covers `of`, `from`, `defer`, `generate` and `range`. It also records the corrected ownership of `refCount` and the synchronous boundaries of `switchMap`, `take`, `throttle` and `sample`. The [teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) has one card for each of the 130 RKUs.
+[**SRC-01 — Basic source creation**](docs/SRC-01.md) covers `of`, `from`, `defer`, `generate` and `range`. It also records the corrected ownership of `refCount` and the synchronous boundaries of `switchMap`, `take`, `throttle` and `sample`. The [teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) has one card for each of the 135 RKUs.
 
-The [inventory](docs/operator-implementation-plan.json) covers 240 of 365 qualified bindings. Counting names within each track gives 134 entries with 130 distinct spellings. Four root names also have legacy pipeable declarations. The [sequenceEqual characterization](docs/OP-04.md) still reproduces an unequal-length false positive. It remains outside the verified count. **SRC-05** is next with static routing, connection and error handling.
+The [inventory](docs/operator-implementation-plan.json) covers 245 of 365 qualified bindings. Counting names within each track gives 139 entries with 132 distinct spellings. Seven root names also have legacy pipeable declarations. The [sequenceEqual characterization](docs/OP-04.md) still reproduces an unequal-length false positive. It remains outside the verified count. **SRC-06** is next with `ajax`, `fromFetch`, `webSocket`, `empty` and `never`.
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -42,12 +44,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 130 reviewed RKUs in seven perspectives and 111 imported operator fingerprints. Missing fingerprints are recorded per RKU. |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 135 reviewed RKUs in seven perspectives and 111 imported operator fingerprints. Missing fingerprints are recorded per RKU. |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The pinned graph and profile snapshots remain unchanged. The local [dimension registry](knowledge/dimensions.json) supplies the provisional SRC strategies. The [SRC-01](docs/SRC-01.md#topology-evidence), [SRC-02](docs/SRC-02.md#coverage-and-verification), [SRC-03](docs/SRC-03.md#coverage-and-verification) and [SRC-04](docs/SRC-04.md#coverage-and-verification) reports record the exact boundary of the imported graph evidence. OPS remains the intended long-term owner of the shared registry.
+The pinned graph and profile snapshots remain unchanged. The local [dimension registry](knowledge/dimensions.json) supplies the provisional SRC strategies. The [SRC-01](docs/SRC-01.md#topology-evidence), [SRC-02](docs/SRC-02.md#coverage-and-verification), [SRC-03](docs/SRC-03.md#coverage-and-verification), [SRC-04](docs/SRC-04.md#coverage-and-verification) and [SRC-05](docs/SRC-05.md#coverage-and-verification) reports record the exact boundary of the imported graph evidence. OPS remains the intended long-term owner of the shared registry.
 
 ## Seven semantic perspectives
 
@@ -273,7 +275,7 @@ Five canonical variants distinguish manual activation and connector retention. A
 
 ## OP-21 — Pipeable Combination Operators
 
-Five legacy pipeable combinations and modern With forms share core coordination but differ in qualified public parameterization. 111/114 reviewed names, 108 canonical RKUs, registry 0.23.0; scoped verification passed. [Report](docs/OP-21.md). Root static functions remain source-track work. OP-22 next.
+Five legacy pipeable combinations and modern With forms share core coordination but differ in qualified public parameterization. 111/114 reviewed names, 108 canonical RKUs, registry 0.23.0; scoped verification passed. [Report](docs/OP-21.md). The root functions have separate records in [SRC-04](docs/SRC-04.md) and [SRC-05](docs/SRC-05.md).
 
 **OP-21 verification (2026-12-13):** [Native CI](https://github.com/hansschenker/rxjs-rag/actions/runs/49117049029) passed 24/24 retrieval suites, 261/261 native RxJS tests (13 new OP-21 tests), and source TypeScript check. The zip auxiliary-array mismatch, race list normalization, scheduler admission, capacity and cancellation characterizations passed. [108 synchronized cards](https://github.com/hansschenker/rxjs-rku/commit/f8652a2291bce20e2d6abe54f79bc50f452e8694) pin [canonical commit](https://github.com/hansschenker/rxjs-rag/commit/aee5517a7901b081aa0d4d7166a6558057cb4119), JSON blob 25c393c26e59b1fe6ac8139fc36da9e56f301149. The exact committed renderer independently regenerated 108 cards and catalog index; the resulting Git tree equals 71c02f05349bad2a907aa396ccd29c1d14c5e56f. [Catalog navigation, production build and artifact upload](https://github.com/hansschenker/rxjs-rku/actions/runs/49117124719) passed. Pages deployment failed at Configure Pages; the existing site configuration blocker remains. Prior sequenceEqual and timeout diagnostic limitations retained.
 

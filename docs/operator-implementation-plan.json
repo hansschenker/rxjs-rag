@@ -2050,39 +2050,62 @@
       {
         "id": "SRC-05",
         "topic": "Static routing, connection and error",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "race",
             "apiId": "rxjs:race",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.race",
+            "runtimeVerification": "passed"
           },
           {
             "name": "partition",
             "apiId": "rxjs:partition",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.partition",
+            "runtimeVerification": "passed"
           },
           {
             "name": "onErrorResumeNext",
             "apiId": "rxjs:onErrorResumeNext",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.onErrorResumeNext",
+            "runtimeVerification": "passed"
           },
           {
             "name": "connectable",
             "apiId": "rxjs:connectable",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.connectable",
+            "runtimeVerification": "passed"
           },
           {
             "name": "throwError",
             "apiId": "rxjs:throwError",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.throwError",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-27",
+        "verification": {
+          "report": "docs/SRC-05.md",
+          "tests": [
+            "test/static-routing.test.ts",
+            "test/static-errors.test.ts",
+            "test/connectable.test.ts"
+          ],
+          "runtimeTestsPassed": 43,
+          "upstreamCasesPassed": 46,
+          "scope": "RxJS 7.8.2 root functions. Timed winner selection, branch subscriptions, error suppression and teardown, connection ownership and reset, synchronous and scheduled failure factories.",
+          "upstreamFilesChecked": 5
+        }
       },
       {
         "id": "SRC-06",
@@ -2148,10 +2171,10 @@
       }
     ],
     "progress": {
-      "reviewedNames": 20,
-      "verifiedNames": 20,
-      "remainingNames": 13,
-      "nextScheduledSession": "SRC-05"
+      "reviewedNames": 25,
+      "verifiedNames": 25,
+      "remainingNames": 8,
+      "nextScheduledSession": "SRC-06"
     }
   },
   "statusVocabulary": {

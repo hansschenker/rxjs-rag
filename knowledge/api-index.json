@@ -2646,8 +2646,12 @@
       "declaredName": "connectable",
       "sourcePath": "src/internal/observable/connectable.ts",
       "declarationRef": "src/internal/observable/connectable.ts#connectable",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "connectable(source, config?). Omitting config supplies a new Subject and resetOnDisconnect = true. A supplied config requires connector, a factory for a SubjectLike. A ReplaySubject can retain history. No scheduler is added."
+      }
     },
     {
       "id": "rxjs:count",
@@ -3314,8 +3318,12 @@
       "declaredName": "onErrorResumeNext",
       "sourcePath": "src/internal/observable/onErrorResumeNext.ts",
       "declarationRef": "src/internal/observable/onErrorResumeNext.ts#onErrorResumeNext",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "onErrorResumeNext(a, b, …) or onErrorResumeNext([a, b, …]). A single array supplies the list. Wrap an array in another array to use its elements as data. No error selector or retry budget."
+      }
     },
     {
       "id": "rxjs:onErrorResumeNextWith",
@@ -3354,8 +3362,12 @@
       "declaredName": "partition",
       "sourcePath": "src/internal/observable/partition.ts",
       "declarationRef": "src/internal/observable/partition.ts#partition",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "partition(source, predicate) accepts a boolean predicate or a type guard. Only overloads taking thisArg are deprecated. Prefer a closure. An array source supplies its elements as values."
+      }
     },
     {
       "id": "rxjs:pipe",
@@ -3474,8 +3486,12 @@
       "declaredName": "race",
       "sourcePath": "src/internal/observable/race.ts",
       "declarationRef": "src/internal/observable/race.ts#race",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "race(a, b, …) or race([a, b, …]). A single array is a list of contenders. To compete with one array as data, wrap it in an outer list."
+      }
     },
     {
       "id": "rxjs:raceWith",
@@ -3840,8 +3856,12 @@
       "declaredName": "throwError",
       "sourcePath": "src/internal/observable/throwError.ts",
       "declarationRef": "src/internal/observable/throwError.ts#throwError",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "deprecation": {
+        "status": "overloads-only",
+        "detail": "throwError(() => error) returns Observable<never>. Passing a direct error value or a scheduler is deprecated. A function argument is treated as a factory. To signal a function as the error, return it from another function."
+      }
     },
     {
       "id": "rxjs:throwIfEmpty",

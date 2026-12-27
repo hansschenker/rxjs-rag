@@ -67,14 +67,15 @@ export function retrieve(kb,request){
  return {schemaVersion:"0.1.0",rxjsVersion:kb.apiIndex.rxjsVersion,query,constraints,status,candidateCount:eligible.length,truncated:eligible.length>limit,apiMatches,uncoveredApi,candidates,nameMatchedContext:matchedName?{warning:"Name-only legacy/graph match is contextual evidence, not a verified mapping to a declaration. In particular, same-name entry-point exports may differ.",profile:kb.profiles.find(p=>p.operator===matchedName)??null,topology:expandTopology(kb,contextId)}:null,coverage:{apiExportBindings:kb.apiIndex.entries.length,curatedRecords:kb.rkus.length,legacyProfiles:kb.profiles.length,graphNodes:kb.graph.nodes.length,graphEdges:kb.graph.edges.length,apiDocumentationReconciled:kb.apiIndex.documentationReconciled},provenance:{template:kb.manifest.template,profiles:kb.manifest.profiles,topology:kb.manifest.topology,apiSources:kb.manifest.apiSources},caution:"Lexical matches are discovery cues, not probabilities or interpreted requirements. Negation and business context are not inferred. Structured constraints are compared against curated scoped variants only; a match is not proof or a unique global operator selection. API-only and legacy records do not imply complete semantic coverage."};
 }
 
-// Source-track IDs cover both 0 → 1 creation and N → 1 static coordination.
+// Source-track IDs include creation, coordination, independent views and shared execution.
 // The qualified API distinguishes a static function from a legacy pipeable.
 function validateSource(kb, record, ids, assert) {
  const { semanticIdentity: s, semanticVector: { values }, evidence } = record;
  const apiId = 'rxjs:' + s.operator;
  const binding = kb.apiIndex.entries.find(entry => entry.id === apiId);
  const staticBinding = kb.registry.staticCombinators[apiId];
- const target = staticBinding ?? kb.registry.sourceStrategies[s.strategyId];
+ const helper = kb.registry.staticHelpers[apiId];
+ const target = staticBinding ?? helper ?? kb.registry.sourceStrategies[s.strategyId];
  const impl = 'implementation:' + s.operator;
  const node = kb.graph.nodes.find(n => n.id === impl);
  assert(record.id === 'source.' + s.operator && target && binding?.kind === 'function' &&
@@ -91,20 +92,29 @@ function validateSource(kb, record, ids, assert) {
    evidence.upstreamTestReference === evidence.upstreamTest.url,
    'Invalid source verification references: ' + record.id);
 
- if (staticBinding) {
-   assert(s.familyId === 'COO' && s.strategyId === target.strategyId &&
+ if (staticBinding || helper) {
+   const profile = kb.profiles.some(p => p.operator === s.operator);
+   assert(s.strategyId === target.strategyId &&
      values['source.productionPolicy'] === 'notApplicable' &&
-     values['coordination.inputSetPolicy'] === 'fixed-static-inputs' &&
-     values['coordination.apiParameterization'] === target.parameterization &&
-     evidence.profileStatus === 'name-only' &&
-     /^test\/[a-z-]+\.test\.ts$/.test(evidence.comparisonTest) &&
+     evidence.profileStatus === (profile ? 'name-only' : 'missing-in-snapshot') &&
      kb.graph.edges.some(e => e.from === s.familyId && e.relation === 'contains' && e.to === s.strategyId),
-     'Invalid static coordination strategy: ' + record.id);
-   const mapped = node?.api === 'static-combinator';
-   assert(s.externalTopology === 'N → 1' && s.topologyIds.length === 1 &&
-     s.topologyIds[0] === 'topology:Combination' && ids.has('topology:Combination') &&
+     'Invalid static binding strategy: ' + record.id);
+
+   if (staticBinding) {
+     assert(values['coordination.inputSetPolicy'] === 'fixed-static-inputs' &&
+       values['coordination.apiParameterization'] === target.parameterization &&
+       (evidence.report !== 'docs/SRC-04.md' || /^test\/[a-z-]+\.test\.ts$/.test(evidence.comparisonTest)),
+       'Invalid static coordination strategy: ' + record.id);
+   }
+   // A pair of independently filtered views has no exact split node in the snapshot.
+   const topologies = helper?.topologyIds ?? ['topology:Combination'];
+   const kind = helper ? 'static-helper' : 'static-combinator';
+   const mapped = node?.api === kind;
+   assert(s.externalTopology === (helper?.externalTopology ?? 'N → 1') &&
+     s.topologyIds.length === topologies.length &&
+     topologies.every((id, i) => s.topologyIds[i] === id && ids.has(id)) &&
      s.implementationId === (mapped ? impl : null) &&
-     evidence.topologyStatus === (mapped ? 'static-combinator' : 'pipeable-only') &&
+     evidence.topologyStatus === (mapped ? kind : 'pipeable-only') &&
      (mapped ? kb.graph.edges.some(e => e.from === impl && e.relation === 'realizes' && e.to === s.strategyId)
              : node?.api === 'pipeable-profile' && node.imports?.includes('rxjs/operators')),
      'Invalid static coordination topology: ' + record.id);
@@ -142,6 +152,7 @@ export function validateKnowledge(kb){
   for(const part of ["semanticIdentity","semanticVocabulary","semanticIntentions","domainExamples","semanticVector","semanticNeighbors","semanticDiscriminators"])assert(r[part]!==undefined,`Missing ${part}: ${r.id}`);
   assert(r.semanticIdentity.apiIds.length&&r.semanticIdentity.apiIds.every(id=>apiIds.has(id)),`Missing API mapping: ${r.id}`);
   const source = r.id.startsWith('source.');
+  assert(r.semanticVector.values['binding.callForm'] === (source ? 'static' : 'pipeable'), 'Invalid call form: ' + r.id);
   if (source) {
    validateSource(kb, r, ids, assert);
   } else {

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "0.28.0",
-  "scope": "Provisional versioned registry for 130 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler. SRC-03 distinguishes the first due time and repeat options of time sources. The timer completion vector covers the single tick default. A nonnegative period requires the repeating specialization. SRC-04 covers static coordination of fixed inputs. The default vectors describe a nonempty input list, no scheduler or selector, and unbounded capacity for merge. API capabilities and edge cases are qualified separately.",
+  "schemaVersion": "0.29.0",
+  "scope": "Provisional versioned registry for 135 reviewed RKUs. Unknown evidence is not false; notApplicable is irrelevant; not-classified means the dimension was not classified for that record's scope. Absent query constraints are unspecified. Values describe scoped variants, not arbitrary user functions. Completion dimensions classify normal incoming complete notifications separately from termination, error and teardown. OP-07 adds boundary introduction, deadline and diagnostic discriminators. OP-08 distinguishes higher-order input form, activation, pending work and readiness. OP-09 distinguishes trigger ownership, value retention, subscription ordering and input-set formation. OP-10 adds state feedback and keyed group lifetime/connector discriminators. OP-11 adds buffer opening, release, membership and empty-array policy; completion separately classifies final flush. OP-12 adds shared Batch/Chunk boundary dimensions and window cancellation distinctions. OP-13 adds temporal control form, boundary initiation, busy arrivals, release and control-completion discriminators. OP-14 extends temporal gate and per-value release discriminators and adds RSM sensitivity and occurrence preservation for the ten reviewed temporal gating/shifting RKUs. Other existing RKUs are explicitly not-classified on these new fields; no prior dimension value is changed. OP-15 extends temporal behavior for measurement, notification scheduling, connection scheduling and fixed-source race; adds time.measurementPolicy and scheduling.target. Previous scalar values are preserved. OP-16 distinguishes recovery trigger, target, permission and budget. Earlier values unchanged; new dimensions are not-classified for earlier records. OP-17 adds sharing scope, connector, activation, zero-consumer and terminal reset policies plus protocol representation. Previous scalar values preserved. OP-18 adds projection mode, output role and legacy result-selector availability. Four parent records classified on new dimensions; all earlier scalar values unchanged. Other earlier records remain unclassified on new dimensions. OP-21 distinguishes API parameterization of fixed-source combinations; optional capabilities do not imply activation in the default vector. OP-22 adds inherited connector lifetime and independent branch routing values; prior scalar values preserved. Four exact aliases map to canonical behavior. SRC-01 adds local source production strategies and distinguishes connectable-owned counts from state local to a composed output. SRC-02 distinguishes adapter contracts, result shape and sharing per invocation. Vectors describe defaults before any optional selector or scheduler. SRC-03 distinguishes the first due time and repeat options of time sources. The timer completion vector covers the single tick default. A nonnegative period requires the repeating specialization. SRC-04 covers static coordination of fixed inputs. The default vectors describe a nonempty input list, no scheduler or selector, and unbounded capacity for merge. API capabilities and edge cases are qualified separately. SRC-05 distinguishes calls that supply all inputs from pipeable operators, independent predicate branches from a manually shared connection, and producing an error from continuing after one. The default connectable uses a fresh Subject on reset. The error source uses a synchronous factory.",
   "dimensions": {
     "state.retainsInternalState": {
       "values": [
@@ -253,7 +253,8 @@
         "initial-scheduling-error",
         "frame-setup-error",
         "input-protocol-dependent",
-        "condition-or-chosen-input-error"
+        "condition-or-chosen-input-error",
+        "produce-factory-error"
       ],
       "meaning": "Unhandled source, inner or computation/hook errors on the notification path terminate the output and tear down active subscriptions. Exceptions during teardown are distinct from downstream error notifications. propagate-or-empty-error additionally generates absence error on normal completion without an eligible value (first without default). propagate-or-range-error additionally signals missing-position error on normal completion; negative index construction throws separately."
     },
@@ -435,7 +436,8 @@
         "fixed-connector-connection-and-replay-buffer",
         "legacy-connectable-count-and-connection-identity",
         "independent-branch-index",
-        "last-slots-and-completion-counts"
+        "last-slots-and-completion-counts",
+        "connector-and-connection"
       ],
       "meaning": "OP-04 memory strategy, not a full heap complexity metric: all-seen key set; last emitted selected key; last emitted value for live property comparison; previous incoming value; unmatched positional queues. Older unclassified records are not assumed stateless."
     },
@@ -865,7 +867,8 @@
         "window-local-live-distribution",
         "source-first-until-winner-or-terminal",
         "argument-order-overlap-allowed",
-        "one-at-a-time-in-argument-order"
+        "one-at-a-time-in-argument-order",
+        "argument-order-until-winner-or-terminal"
       ],
       "meaning": "Order and temporal relationship of input connections. Source-first overlap allowed means connection attempts in declared order without waiting for normal completion; synchronous sources may finish before the next connects. It does not imply simultaneous starts or a guarantee of no later subscription attempt after synchronous failure. See scope qualifications."
     },
@@ -1328,7 +1331,8 @@
         "static-final-list-object-selector",
         "static-positional-list-selector",
         "static-variadic-cap-scheduler",
-        "static-variadic-admission-scheduler"
+        "static-variadic-admission-scheduler",
+        "static-list-or-variadic"
       ],
       "meaning": "Public combination capabilities. A static call receives all inputs directly. A pipeable operator takes its primary input from the pipeline. Selectors, concurrency limits and scheduler capabilities are independent of default behavior."
     },
@@ -1349,7 +1353,8 @@
         "count-from-due-time",
         "measure-animation-frames",
         "schedule-input",
-        "choose-input-on-subscription"
+        "choose-input-on-subscription",
+        "signal-error"
       ],
       "meaning": "Which rule establishes a source at its public boundary? Pipeable transformations have no source production policy."
     },
@@ -1402,7 +1407,8 @@
         "wait-for-all-without-output",
         "complete-without-output",
         "free-capacity-and-continue",
-        "advance-to-next-input"
+        "advance-to-next-input",
+        "complete-if-still-racing"
       ],
       "meaning": "How does a static coordinator react to one input completing before it has emitted? This differs from supplying no inputs."
     },
@@ -1413,6 +1419,13 @@
         "single-input"
       ],
       "meaning": "After removing options, does one array argument list the inputs or act as a single ObservableInput whose elements are data?"
+    },
+    "binding.callForm": {
+      "values": [
+        "static",
+        "pipeable"
+      ],
+      "meaning": "Does the call itself supply the inputs or create the source (static), or does it return an operator that still needs the primary pipeline input (pipeable)? This is independent of the import path."
     }
   },
   "sourceStrategies": {
@@ -1505,6 +1518,12 @@
       "productionPolicy": "choose-input-on-subscription",
       "meaning": "Read a condition once on each connection and follow only the chosen input.",
       "upstreamSpec": "spec/observables/if-spec.ts"
+    },
+    "SRC.Error": {
+      "apiId": "rxjs:throwError",
+      "productionPolicy": "signal-error",
+      "meaning": "Start a sequence that signals an error as soon as a consumer subscribes.",
+      "upstreamSpec": "spec/observables/throwError-spec.ts"
     }
   },
   "staticCombinators": {
@@ -1532,6 +1551,32 @@
       "strategyId": "COO.Sequential",
       "parameterization": "static-variadic-admission-scheduler",
       "upstreamSpec": "spec/observables/concat-spec.ts"
+    },
+    "rxjs:race": {
+      "strategyId": "COO.Race",
+      "parameterization": "static-list-or-variadic",
+      "upstreamSpec": "spec/observables/race-spec.ts"
+    },
+    "rxjs:onErrorResumeNext": {
+      "strategyId": "ERR.Resume",
+      "parameterization": "static-list-or-variadic",
+      "upstreamSpec": "spec/observables/onErrorResumeNext-spec.ts"
+    }
+  },
+  "staticHelpers": {
+    "rxjs:partition": {
+      "strategyId": "VAL.Select",
+      "externalTopology": "1 → 2",
+      "topologyIds": [],
+      "upstreamSpec": "spec/observables/partition-spec.ts"
+    },
+    "rxjs:connectable": {
+      "strategyId": "SHR.Connection",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Distribution"
+      ],
+      "upstreamSpec": "spec/observables/connectable-spec.ts"
     }
   }
 }

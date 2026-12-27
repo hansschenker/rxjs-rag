@@ -46,11 +46,17 @@ export type RKU = {
     comparisons: { neighborId: string; selectWhen: string; selectAlternativeWhen: string; dimensionId: string }[];
     positiveSelectionRule: string; exclusionRule: string; ambiguityRule: string; verificationReference: string;
   };
-  evidence: { implementation: SourceRef; report?: string; runtimeTest?: string; comparisonTest?: string; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot' | 'name-only'; upstreamTest?: SourceRef; topologyImplementation: string | null; topologyStatus?: 'production-only' | 'missing-in-snapshot' | 'static-combinator' | 'pipeable-only'; dependencies?: SourceRef[]; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
+  evidence: { implementation: SourceRef; report?: string; runtimeTest?: string; comparisonTest?: string; upstreamTestReference: string; profileOperator: string | null; profileStatus?: 'missing-in-snapshot' | 'name-only'; upstreamTest?: SourceRef; topologyImplementation: string | null; topologyStatus?: 'production-only' | 'missing-in-snapshot' | 'static-combinator' | 'static-helper' | 'pipeable-only'; dependencies?: SourceRef[]; validationNote: string; apiAliases?: { name: string; apiIds: string[]; canonicalRkuId: string; relationship: 'same-function-reference'; implementation: SourceRef; canonicalUpstreamTest: SourceRef; qualification: string }[]; relatedImplementation?: SourceRef };
 };
 export type Knowledge = {
   apiIndex: { rxjsVersion: string; schemaVersion: string; documentationReconciled: boolean; entries: ApiBinding[] };
-  registry: { schemaVersion: string; staticCombinators: Record<string, { strategyId: string; parameterization: string; upstreamSpec: string }>; sourceStrategies: Record<string, { apiId: string; productionPolicy: string; meaning: string; upstreamSpec: string }>; dimensions: Record<string, { values: DimensionValue[]; meaning: string }> };
+  registry: {
+    schemaVersion: string;
+    staticHelpers: Record<string, { strategyId: string; externalTopology: string; topologyIds: string[]; upstreamSpec: string }>;
+    staticCombinators: Record<string, { strategyId: string; parameterization: string; upstreamSpec: string }>;
+    sourceStrategies: Record<string, { apiId: string; productionPolicy: string; meaning: string; upstreamSpec: string }>;
+    dimensions: Record<string, { values: DimensionValue[]; meaning: string }>;
+  };
   rkus: RKU[];
   graph: TopologyContext & { rxjsVersion: string; schemaVersion: string };
   profiles: LegacyProfile[];

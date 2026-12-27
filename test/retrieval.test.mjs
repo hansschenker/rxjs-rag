@@ -515,14 +515,14 @@ test('OP-16 recovery trigger, target, permission and budget retrieval',()=>{
  check(op+' exact',exact.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===(op==='onErrorResumeNextWith'?1:2)&&c.api.every(a=>a.kind==='function'));
  check(op+' evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.topology.edges.some(e=>e.relation==='realizes'&&e.to===c.rku.semanticIdentity.strategyId));
  check(op+' discover',retrieve(kb,{query:c.rku.semanticVocabulary[0].terms[0]}).candidates.some(x=>x.rku.id===c.rku.id));
- const selected=retrieve(kb,{query:'',constraints:{'recovery.trigger':trigger,'recovery.target':target,'recovery.permission':permission,'recovery.budget':budget}});
+ const selected=retrieve(kb,{query:'',constraints:{'binding.callForm':'pipeable','recovery.trigger':trigger,'recovery.target':target,'recovery.permission':permission,'recovery.budget':budget}});
  check(op+' discriminated',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
  }
  const ambiguous=retrieve(kb,{query:'',constraints:{'recovery.trigger':'error','recovery.target':'same-source'},limit:1});
  check('retry policy ambiguous until permission chosen',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===2&&ambiguous.truncated);
  check('retry does not repeat normal completion',retrieve(kb,{query:'retry',constraints:{'recovery.trigger':'complete'}}).status==='no-compatible-candidate');
  check('repeat counts total executions',retrieve(kb,{query:'repeat',constraints:{'recovery.budget':'additional-reconnections'}}).status==='no-compatible-candidate');
- check('static resume distinct',retrieve(kb,{query:'rxjs:onErrorResumeNext'}).status==='api-only');
+ check('static resume distinct',retrieve(kb,{query:'rxjs:onErrorResumeNext'}).candidates[0].rku.id==='source.onErrorResumeNext');
 });
 
 
@@ -541,7 +541,7 @@ test('OP-17 sharing scope, connector, reset and notification representation retr
  const shared=retrieve(kb,{query:'',constraints:{'sharing.scope':'across-output-subscribers'},limit:20});
  check('sharing scope remains ambiguous even at limit one',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===shared.candidateCount&&ambiguous.truncated);
  assert.equal(shared.candidates.filter(c=>c.rku.id.startsWith('operator.')).length,8);
- assert.deepEqual(shared.candidates.filter(c=>c.rku.id.startsWith('source.')).map(c=>c.rku.id),['source.bindCallback','source.bindNodeCallback']);
+ assert.deepEqual(shared.candidates.filter(c=>c.rku.id.startsWith('source.')).map(c=>c.rku.id),['source.bindCallback','source.bindNodeCallback','source.connectable']);
  check('shareReplay default not reset on zero consumers',retrieve(kb,{query:'shareReplay',constraints:{'sharing.zeroConsumerPolicy':'reset-and-disconnect'}}).status==='no-compatible-candidate');
  check('connect scope not cross-subscriber',retrieve(kb,{query:'connect',constraints:{'sharing.scope':'across-output-subscribers'}}).status==='no-compatible-candidate');
  check('materialize does not decode',retrieve(kb,{query:'materialize',constraints:{'protocol.representationPolicy':'decode-data-as-notification'}}).status==='no-compatible-candidate');
@@ -598,11 +598,11 @@ test('OP-20 explicit activation and connector retention',()=>{
   const exact=retrieve(kb,{query:'rxjs:'+op}),c=exact.candidates[0];
   check(op+' exact',exact.status==='candidate'&&c.rku.id==='operator.'+op&&c.api.length===2&&c.api.every(a=>a.deprecation.status==='deprecated-in-7.8.2'));
   check(op+' source evidence',c.rku.evidence.upstreamTest.ref==='7.8.2'&&c.legacyProfile!==null);
-  const selected=retrieve(kb,{query:'',constraints:{'sharing.activationPolicy':'explicit-connect','sharing.connectorPolicy':connector}});
+  const selected=retrieve(kb,{query:'',constraints:{'binding.callForm':'pipeable','sharing.activationPolicy':'explicit-connect','sharing.connectorPolicy':connector}});
   check(op+' selection',selected.status==='constraint-match-within-corpus'&&selected.candidates[0].rku.id===c.rku.id);
  }
  const manual=retrieve(kb,{query:'',constraints:{'sharing.activationPolicy':'explicit-connect'}});
- check('manual activation alone ambiguous',manual.status==='ambiguous'&&manual.candidateCount===5);
+ check('manual activation alone ambiguous',manual.status==='ambiguous'&&manual.candidateCount===6);
  check('publish not automatic',retrieve(kb,{query:'publish',constraints:{'sharing.activationPolicy':'first-subscriber'}}).status==='no-compatible-candidate');
  check('current is not replay history',retrieve(kb,{query:'publishBehavior',constraints:{'sharing.replayPolicy':'bounded-or-unbounded-history'}}).status==='no-compatible-candidate');
 });
@@ -617,13 +617,9 @@ test('OP-21 qualified legacy pipeable combinations and parameterization retrieva
   const root=retrieve(kb,{query:'rxjs:'+name});
   const ambiguous=retrieve(kb,{query:name});
   check(name+' unqualified binding ambiguity',ambiguous.status==='ambiguous');
-  if(name==='race'){
-    check('race awaits SRC-05',root.status==='api-only'&&ambiguous.uncoveredApi.some(e=>e.id==='rxjs:race'));
-  }else{
-    check(name+' distinct static record',root.status==='candidate'&&root.candidates[0].rku.id==='source.'+name);
-    assert.deepEqual(ambiguous.candidates.map(x=>x.rku.id).sort(),['operator.'+name,'source.'+name]);
-    assert.deepEqual(ambiguous.uncoveredApi,[]);
-  }
+  check(name+' distinct static record',root.status==='candidate'&&root.candidates[0].rku.id==='source.'+name);
+  assert.deepEqual(ambiguous.candidates.map(x=>x.rku.id).sort(),['operator.'+name,'source.'+name]);
+  assert.deepEqual(ambiguous.uncoveredApi,[]);
   const parent=retrieve(kb,{query:name+'With'}).candidates[0].rku;
   check(name+' distinct API and same default core',c.rku.semanticVector.values['coordination.apiParameterization']===mode&&parent.semanticVector.values['coordination.apiParameterization']==='with-variadic'&&Object.entries(parent.semanticVector.values).every(([k,v])=>k==='coordination.apiParameterization'||c.rku.semanticVector.values[k]===v));
   check(name+' reciprocal relation',parent.semanticNeighbors.some(n=>n.id===c.rku.id)&&c.rku.semanticNeighbors.some(n=>n.id===parent.id));
@@ -638,7 +634,7 @@ test('OP-22 pipeable coverage, qualified alias, partition and connection policie
  check('113 operator-entry-point functions plus one root-only pipeable',bindings.length===113&&bindings.every(e=>kb.rkus.some(r=>r.semanticIdentity.apiIds.includes(e.id)||e.canonicalRkuId===r.id))&&kb.rkus.some(r=>r.semanticIdentity.apiIds.includes('rxjs:onErrorResumeNextWith')));
  check('four exact alias names',new Set(kb.apiIndex.entries.filter(e=>e.canonicalRkuId).map(e=>e.name)).size===4);
  check('resume exact alias',retrieve(kb,{query:'rxjs/operators:onErrorResumeNext'}).candidates[0].rku.id==='operator.onErrorResumeNextWith');
- for(const n of ['partition','onErrorResumeNext'])check(n+' static separate',retrieve(kb,{query:'rxjs:'+n}).status==='api-only'&&retrieve(kb,{query:n}).status==='ambiguous');
+ for(const n of ['partition','onErrorResumeNext'])check(n+' static separate',retrieve(kb,{query:'rxjs:'+n}).candidates[0].rku.id==='source.'+n&&retrieve(kb,{query:n}).status==='ambiguous');
  check('partition independent',retrieve(kb,{query:'rxjs/operators:partition'}).candidates[0].rku.semanticVector.values['lifetime.subscriptionScope']==='per-branch-subscription');
  check('refCount inherited',retrieve(kb,{query:'refCount'}).candidates[0].rku.semanticVector.values['sharing.connectorPolicy']==='inherited-connectable');
  for(const n of ['scan','reduce'])check(n+' shared fold',retrieve(kb,{query:n}).candidates[0].rku.evidence.delegateImplementation.path.endsWith('scanInternals.ts'));
@@ -742,7 +738,7 @@ test('all qualified bindings and plan totals agree with the current source and p
     assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
   }
   assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
-  assert.equal(expected.size, 240)
+  assert.equal(expected.size, 245)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
     const result = retrieve(kb, {query: id})
@@ -983,18 +979,18 @@ test('SRC-04 differentiates trigger, memory, admission, empty completion and sin
     ['merge','any-connected-input-next','no-payload-buffer','free-capacity-and-continue'],
     ['concat','active-input-next','no-payload-buffer','advance-to-next-input']
   ]) {
-    const constraints = {...fixed, 'coordination.triggerPolicy': trigger, 'coordination.valueRetention': retention,
+    const constraints = {...fixed, 'termination.errorPolicy':'propagate-and-teardown', 'coordination.triggerPolicy': trigger, 'coordination.valueRetention': retention,
       'coordination.emptyInputPolicy': empty, 'time.introducesScheduling': false, 'sharing.introducesSharing': false}
     const result = retrieve(kb, {query: '', constraints})
     assert.equal(result.status, 'constraint-match-within-corpus')
     assert.equal(result.candidates[0].rku.id, 'source.' + name)
   }
   const names = extra => retrieve(kb, {query: '', constraints: {...fixed, ...extra}}).candidates.map(c => c.rku.id)
-  assert.deepEqual(names({'coordination.singleArrayRole':'input-list'}), ['source.combineLatest','source.forkJoin','source.zip'])
+  assert.deepEqual(names({'coordination.singleArrayRole':'input-list'}), ['source.combineLatest','source.forkJoin','source.onErrorResumeNext','source.race','source.zip'])
   assert.deepEqual(names({'coordination.singleArrayRole':'single-input'}), ['source.concat','source.merge'])
   assert.deepEqual(names({'coordination.valueRetention':'no-payload-buffer',
     'coordination.subscriptionPolicy':'argument-order-overlap-allowed'}), ['source.merge'])
-  assert.deepEqual(names({'coordination.subscriptionPolicy':'one-at-a-time-in-argument-order'}), ['source.concat'])
+  assert.deepEqual(names({'coordination.subscriptionPolicy':'one-at-a-time-in-argument-order'}), ['source.concat','source.onErrorResumeNext'])
   assert.deepEqual(names({'coordination.readinessPolicy':'all-inputs-valued-and-complete',
     'completion.knowledge':'missing-input-or-all-final-values'}), ['source.forkJoin'])
 })
@@ -1013,4 +1009,115 @@ test('SRC-04 rejects borrowed implementation edges, wrong API policies and a pip
   unit.evidence.upstreamTest = kb.rkus.find(r => r.id === 'operator.zip').evidence.upstreamTest
   unit.evidence.upstreamTestReference = unit.evidence.upstreamTest.url
   assert.throws(() => validateKnowledge(kb), /source verification/)
+})
+
+const routingCases = [
+  ['race', 'COO.Race', 'N → 1', 'static-routing', 'coordination.triggerPolicy', 'first-notification-then-winner-next'],
+  ['partition', 'VAL.Select', '1 → 2', 'static-routing', 'lifetime.subscriptionScope', 'per-branch-subscription'],
+  ['onErrorResumeNext', 'ERR.Resume', 'N → 1', 'static-errors', 'recovery.trigger', 'error-or-complete'],
+  ['connectable', 'SHR.Connection', '1 → 1', 'connectable', 'sharing.activationPolicy', 'explicit-connect'],
+  ['throwError', 'SRC.Error', '0 → 1', 'static-errors', 'source.productionPolicy', 'signal-error']
+]
+
+test('SRC-05 resolves the five root declarations, their scoped intentions and pinned evidence', () => {
+  const kb = loadKnowledge()
+  for (const [name, strategy, ports, suite] of routingCases) {
+    const key = 'rxjs:' + name
+    const result = retrieve(kb, {query: key})
+    assert.equal(result.status, 'candidate')
+    const {rku, api, topology, legacyProfile} = result.candidates[0]
+    assert.equal(rku.id, 'source.' + name)
+    assert.deepEqual(api.map(e => e.id), [key])
+    const overloads = ['partition', 'throwError'].includes(name)
+    assert.equal(api[0].deprecation.status, overloads ? 'overloads-only' : 'not-deprecated')
+    assert.equal(rku.semanticIdentity.strategyId, strategy)
+    assert.equal(rku.semanticIdentity.externalTopology, ports)
+    assert.equal(rku.evidence.implementation.path, 'src/internal/observable/' + name + '.ts')
+    assert.equal(rku.evidence.upstreamTest.path, 'spec/observables/' + name + '-spec.ts')
+    assert.equal(rku.evidence.runtimeTest, 'test/' + suite + '.test.ts')
+    assert.equal(rku.evidence.report, 'docs/SRC-05.md')
+    for (const path of [rku.evidence.report, rku.evidence.runtimeTest]) {
+      assert.ok(readFileSync(new URL('../' + path, import.meta.url), 'utf8').includes(name), path)
+    }
+    for (const ref of [rku.evidence.implementation, rku.evidence.upstreamTest, ...rku.evidence.dependencies]) {
+      assert.match(ref.blob, /^[0-9a-f]{40}$/)
+      assert.equal(ref.url, 'https://github.com/ReactiveX/rxjs/blob/7.8.2/' + ref.path)
+    }
+    const profile = ['race','partition','throwError'].includes(name)
+    assert.equal(legacyProfile?.operator ?? null, profile ? name : null)
+    assert.equal(rku.evidence.profileStatus, profile ? 'name-only' : 'missing-in-snapshot')
+    if (name === 'connectable') {
+      assert.ok(topology.edges.some(e => e.relation === 'realizes' && e.to === strategy))
+      assert.ok(topology.edges.some(e => e.relation === 'hasTopology' && e.to === 'topology:Distribution'))
+    } else {
+      assert.deepEqual(topology, {nodes: [], edges: []})
+      assert.deepEqual(result.nameMatchedContext.topology, topology)
+    }
+    assert.ok(rku.semanticIntentions.length >= 3 && rku.domainExamples.length > 0)
+    for (const {phrase} of rku.semanticIntentions) {
+      assert.equal(retrieve(kb, {query: phrase}).candidates[0]?.rku.id, rku.id, phrase)
+    }
+    for (const {neighborId, dimensionId} of rku.semanticDiscriminators.comparisons) {
+      const peer = kb.rkus.find(r => r.id === neighborId)
+      assert.ok(peer.semanticNeighbors.some(n => n.id === rku.id))
+      assert.notEqual(rku.semanticVector.values[dimensionId], peer.semanticVector.values[dimensionId])
+    }
+  }
+})
+
+test('SRC-05 keeps both qualified routes even for the legacy continuation alias', () => {
+  const kb = loadKnowledge()
+  for (const query of ['race','partition','onErrorResumeNext']) {
+    const root = 'source.' + query
+    const operator = 'operator.' + (query === 'onErrorResumeNext' ? 'onErrorResumeNextWith' : query)
+    const broad = retrieve(kb, {query, limit: 1})
+    assert.equal(broad.status, 'ambiguous')
+    assert.equal(broad.candidateCount, 2)
+    assert.equal(broad.truncated, true)
+    assert.deepEqual(broad.uncoveredApi, [])
+    for (const [form, id] of [['static', root], ['pipeable', operator]]) {
+      const resolved = retrieve(kb, {query, constraints: {'binding.callForm': form}})
+      assert.equal(resolved.status, 'constraint-match-within-corpus')
+      assert.equal(resolved.candidates[0].rku.id, id)
+    }
+    const legacy = retrieve(kb, {query: 'rxjs/operators:' + query})
+    assert.equal(legacy.candidates[0].rku.id, operator)
+    assert.notEqual(legacy.apiMatches[0].declarationRef, lookupApi(kb, query, 'rxjs')[0].declarationRef)
+    assert.equal(retrieve(kb, {query: 'rxjs/operators:' + query, constraints: {'binding.callForm':'static'}}).status,
+      'no-compatible-candidate')
+  }
+})
+
+test('SRC-05 differentiates admission, routing, continuation, activation and failure by policy', () => {
+  const kb = loadKnowledge()
+  for (const [name, , , , dimension, value] of routingCases) {
+    const constraints = {'binding.callForm':'static', [dimension]:value}
+    const resolved = retrieve(kb, {query:'', constraints})
+    assert.equal(resolved.status, 'constraint-match-within-corpus', name)
+    assert.equal(resolved.candidates[0].rku.id, 'source.' + name)
+    const incompatible = retrieve(kb, {query:'rxjs:' + name, constraints:{...constraints, 'time.introducesScheduling':true}})
+    assert.equal(incompatible.status, 'no-compatible-candidate', name)
+  }
+  const values = name => retrieve(kb, {query:'rxjs:' + name}).candidates[0].rku.semanticVector.values
+  assert.equal(values('race')['coordination.emptyInputPolicy'], 'complete-if-still-racing')
+  assert.equal(values('partition')['sharing.introducesSharing'], false)
+  assert.equal(values('connectable')['sharing.zeroConsumerPolicy'], 'keep-active-until-explicit-disconnect')
+  assert.equal(values('connectable')['sharing.errorResetPolicy'], 'reset')
+  assert.equal(values('onErrorResumeNext')['cancellation.policy'], 'detach-with-teardown-advance-caveat')
+  assert.equal(values('throwError')['value.emissionPolicy'], 'no-next')
+  assert.equal(values('throwError')['completion.origin'], 'notApplicable')
+})
+
+test('SRC-05 rejects borrowed pipeable evidence, fictitious split topology and incorrect call forms', () => {
+  for (const [name, mutate, expected] of [
+    ['race', r => { r.semanticIdentity.implementationId = r.evidence.topologyImplementation = 'implementation:race' }, /topology/],
+    ['partition', r => { r.semanticIdentity.topologyIds = ['topology:Distribution'] }, /topology/],
+    ['connectable', r => { r.evidence.profileStatus = 'name-only' }, /strategy/],
+    ['onErrorResumeNext', r => { r.semanticVector.values['binding.callForm'] = 'pipeable' }, /call form/],
+    ['throwError', r => { r.evidence.upstreamTest.path = 'spec/operators/throwIfEmpty-spec.ts' }, /verification/]
+  ]) {
+    const kb = loadKnowledge()
+    mutate(kb.rkus.find(r => r.id === 'source.' + name))
+    assert.throws(() => validateKnowledge(kb), expected)
+  }
 })

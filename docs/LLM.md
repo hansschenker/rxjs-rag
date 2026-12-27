@@ -53,7 +53,18 @@ In registry 0.28.0, `coordination.inputSetPolicy = fixed-static-inputs` means al
 - For forwarding, use `coordination.subscriptionPolicy` to distinguish `argument-order-overlap-allowed` from `one-at-a-time-in-argument-order`. The default `merge` profile assumes unbounded capacity. Specialize finite limits before reasoning about which inputs connect.
 - A single array can be an `input-list` or a `single-input`. Consult `coordination.singleArrayRole` before spreading arguments. Distinguish one empty input from no inputs using `coordination.emptyInputPolicy`.
 
-Read the [five-way comparison](SRC-04.md) before selecting a binding. Only `forkJoin` has an imported static implementation node. The four shared spellings have a pipeable node and an unqualified profile. Their static candidates carry a strategy and pinned implementation evidence with an empty implementation graph.
+Read the [five-way comparison](SRC-04.md) before selecting a binding. Of those five, only `forkJoin` has an imported static implementation node. The four shared spellings have a pipeable node and an unqualified profile. Their static candidates carry a strategy and pinned implementation evidence with an empty implementation graph.
+
+## Routing, activation and errors
+
+Registry 0.29.0 adds `binding.callForm`. Select `static` to supply all inputs directly or create a source. Select `pipeable` when the first input comes from the pipeline. Both forms can be exported by `rxjs`. A bare `race`, `partition` or `onErrorResumeNext` has two candidates even at limit one. Only `rxjs/operators:onErrorResumeNext` aliases `operator.onErrorResumeNextWith`.
+
+- To follow one contender, combine `binding.callForm = static` and `coordination.triggerPolicy = first-notification-then-winner-next`. An empty contender can end the race. An empty list leaves it open.
+- For two independent views use `lifetime.subscriptionScope = per-branch-subscription`. When both need one synchronous execution, attach them to a `connectable` first. Look for `sharing.activationPolicy = explicit-connect` and assign an owner to the returned connection.
+- Both `concat` and `onErrorResumeNext` connect one input at a time. Choose `termination.errorPolicy = swallow-and-advance-until-exhausted` for the latter. Its teardown can still run later setup after cancellation.
+- To produce an error use `source.productionPolicy = signal-error`. The default factory runs synchronously for each subscription. A scheduler argument changes when the factory runs.
+
+See the [tested traces and graph boundaries](SRC-05.md). The default vector omits optional replay and scheduling. Read each record’s qualification before specializing it.
 
 ## Source selection and lifetime
 
