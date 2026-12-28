@@ -2208,34 +2208,61 @@
       {
         "id": "SRC-07",
         "topic": "Compatibility and source constants",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "pairs",
             "apiId": "rxjs:pairs",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.pairs",
+            "runtimeVerification": "passed"
           },
           {
             "name": "EMPTY",
             "apiId": "rxjs:EMPTY",
             "kind": "constant",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.EMPTY",
+            "runtimeVerification": "passed"
           },
           {
             "name": "NEVER",
             "apiId": "rxjs:NEVER",
             "kind": "constant",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.NEVER",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-28",
+        "verification": {
+          "report": "docs/SRC-07.md",
+          "tests": [
+            "test/compatibility-sources.test.ts"
+          ],
+          "runtimeTestsPassed": 14,
+          "scope": "RxJS 7.8.2: call-time shallow object capture, property enumeration, construction errors, synchronous and scheduled delivery/cancellation; direct constant identity, completion, independent cancellation and composition.",
+          "upstreamFilesChecked": 3,
+          "upstreamCasesPassed": 11,
+          "upstreamRuns": [
+            {
+              "node": "24.24.0",
+              "passed": 11,
+              "failed": 0
+            }
+          ],
+          "retrievalSuitesPassed": 50,
+          "totalRuntimeTestsPassed": 554,
+          "typecheck": "passed (source tsconfig and separate strict SRC-07 test check)"
+        }
       }
     ],
     "progress": {
-      "reviewedNames": 30,
-      "verifiedNames": 30,
-      "remainingNames": 3,
-      "nextScheduledSession": "SRC-07"
+      "reviewedNames": 33,
+      "verifiedNames": 33,
+      "remainingNames": 0,
+      "nextScheduledSession": null
     }
   },
   "statusVocabulary": {

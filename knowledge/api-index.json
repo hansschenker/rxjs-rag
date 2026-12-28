@@ -1670,8 +1670,12 @@
       "declaredName": "EMPTY",
       "sourcePath": "src/internal/observable/empty.ts",
       "declarationRef": "src/internal/observable/empty.ts#EMPTY",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "constant",
+      "exportSource": "src/index.ts",
+      "declarationKind": "const",
+      "deprecation": {
+        "status": "not-deprecated"
+      }
     },
     {
       "id": "rxjs:EmptyError",
@@ -1790,8 +1794,12 @@
       "declaredName": "NEVER",
       "sourcePath": "src/internal/observable/never.ts",
       "declarationRef": "src/internal/observable/never.ts#NEVER",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "constant",
+      "exportSource": "src/index.ts",
+      "declarationKind": "const",
+      "deprecation": {
+        "status": "not-deprecated"
+      }
     },
     {
       "id": "rxjs:NextNotification",
@@ -3371,8 +3379,15 @@
       "declaredName": "pairs",
       "sourcePath": "src/internal/observable/pairs.ts",
       "declarationRef": "src/internal/observable/pairs.ts#pairs",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "declarationKind": "function",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "detail": "Prefer from(Object.entries(obj)); use scheduled(Object.entries(obj), scheduler) for scheduled delivery.",
+        "plannedRemoval": "v8",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/pairs.ts"
+      }
     },
     {
       "id": "rxjs:pairwise",

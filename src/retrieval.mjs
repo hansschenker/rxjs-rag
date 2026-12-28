@@ -10,7 +10,7 @@ function lexicalMatches(record,query){
  const q=` ${normalize(query)} `;
  // Common words in ordinary prose are insufficient evidence for a source.
  const name=record.semanticIdentity.operator;
- const names = ['of', 'from', 'using', 'empty', 'never'].includes(name) ? [] : [name];
+ const names = ['of', 'from', 'using', 'empty', 'never', 'EMPTY', 'NEVER'].includes(name) ? [] : [name];
  const phrases=[...names,record.semanticIdentity.canonicalIntention,...record.semanticVocabulary.flatMap(x=>x.terms),...record.semanticIntentions.map(x=>x.phrase),...record.domainExamples.map(x=>x.businessIntention)];
  return [...new Set(phrases.map(normalize).filter(p=>p&&q.includes(` ${p} `)))].sort();
 }
@@ -79,13 +79,17 @@ function validateSource(kb, record, ids, assert) {
  const target = staticBinding ?? helper ?? kb.registry.sourceStrategies[s.strategyId];
  const impl = 'implementation:' + s.operator;
  const node = kb.graph.nodes.find(n => n.id === impl);
- assert(record.id === 'source.' + s.operator && target && binding?.kind === 'function' &&
+ assert(record.id === 'source.' + s.operator && target && binding?.kind === (target.bindingKind ?? 'function') &&
    binding.sourcePath === evidence.implementation.path &&
    s.apiIds.length === 1 && binding.name === s.operator &&
    apiId === binding.entryPoint + ':' + s.operator,
    'Invalid source strategy or binding: ' + record.id);
- if (binding.entryPoint !== 'rxjs') {
-   const path = 'src/' + binding.entryPoint.slice('rxjs/'.length) + '/index.ts';
+ if (binding.kind === 'constant') {
+   assert(binding.declarationKind === 'const' && binding.deprecation?.status === 'not-deprecated' &&
+     values['binding.callForm'] === 'constant', 'Invalid source constant binding: ' + record.id);
+ }
+ if (binding.entryPoint !== 'rxjs' || evidence.report === 'docs/SRC-07.md') {
+   const path = binding.entryPoint === 'rxjs' ? 'src/index.ts' : 'src/' + binding.entryPoint.slice('rxjs/'.length) + '/index.ts';
    const pinned = kb.manifest.apiSources.find(ref => ref.path === path);
    assert(binding.exportSource === path && pinned?.ref === record.rxjsVersion &&
      evidence.dependencies?.some(ref => ref.path === path && ref.blob === pinned.blob && ref.url === pinned.url),
@@ -163,7 +167,8 @@ export function validateKnowledge(kb){
   for(const part of ["semanticIdentity","semanticVocabulary","semanticIntentions","domainExamples","semanticVector","semanticNeighbors","semanticDiscriminators"])assert(r[part]!==undefined,`Missing ${part}: ${r.id}`);
   assert(r.semanticIdentity.apiIds.length&&r.semanticIdentity.apiIds.every(id=>apiIds.has(id)),`Missing API mapping: ${r.id}`);
   const source = r.id.startsWith('source.');
-  assert(r.semanticVector.values['binding.callForm'] === (source ? 'static' : 'pipeable'), 'Invalid call form: ' + r.id);
+  const constant = source && kb.apiIndex.entries.some(e => e.id === r.semanticIdentity.apiIds[0] && e.kind === 'constant');
+  assert(r.semanticVector.values['binding.callForm'] === (source ? (constant ? 'constant' : 'static') : 'pipeable'), 'Invalid call form: ' + r.id);
   if (source) {
    validateSource(kb, r, ids, assert);
   } else {

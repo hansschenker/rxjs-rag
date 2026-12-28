@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node --test test/retrieval.test.mjs",
-    "test:rxjs": "node --experimental-strip-types --test test/reactive.test.ts test/sources.test.ts test/events.test.ts test/callbacks.test.ts test/using.test.ts test/time-sources.test.ts test/animation-frames.test.ts test/scheduled.test.ts test/iif.test.ts test/latest-join.test.ts test/static-zip.test.ts test/static-flatten.test.ts test/static-coordination.test.ts test/static-routing.test.ts test/static-errors.test.ts test/connectable.test.ts test/ajax.test.ts test/from-fetch.test.ts test/web-socket.test.ts test/silent-sources.test.ts",
+    "test:rxjs": "node --experimental-strip-types --test test/reactive.test.ts test/sources.test.ts test/events.test.ts test/callbacks.test.ts test/using.test.ts test/time-sources.test.ts test/animation-frames.test.ts test/scheduled.test.ts test/iif.test.ts test/latest-join.test.ts test/static-zip.test.ts test/static-flatten.test.ts test/static-coordination.test.ts test/static-routing.test.ts test/static-errors.test.ts test/connectable.test.ts test/ajax.test.ts test/from-fetch.test.ts test/web-socket.test.ts test/silent-sources.test.ts test/compatibility-sources.test.ts",
     "typecheck": "tsc --noEmit",
     "query": "node src/cli.mjs",
     "serve": "node src/server.mjs"

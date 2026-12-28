@@ -738,7 +738,7 @@ test('all qualified bindings and plan totals agree with the current source and p
     assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
   }
   assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
-  assert.equal(expected.size, 250)
+  assert.equal(expected.size, 253)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
     const result = retrieve(kb, {query: id})
@@ -1171,7 +1171,7 @@ test('SRC-06 resolves real package exports, scoped intentions and evidence witho
     for (const {phrase} of rku.semanticIntentions) {
       assert.equal(retrieve(kb, {query:phrase}).candidates[0]?.rku.id, rku.id, phrase)
     }
-    const constraints = {'source.productionPolicy':production, 'source.responsePolicy':response}
+    const constraints = {'binding.callForm':'static','source.productionPolicy':production, 'source.responsePolicy':response}
     const selected = retrieve(kb, {query:'', constraints})
     assert.equal(selected.status, 'constraint-match-within-corpus')
     assert.equal(selected.candidates[0].rku.id, rku.id)
@@ -1212,7 +1212,7 @@ test('SRC-06 distinguishes completion, silence and failure, including case-sensi
   const kb = loadKnowledge()
   const silent = retrieve(kb, {query:'start a silent sequence'})
   assert.equal(silent.status, 'ambiguous')
-  assert.deepEqual(silent.candidates.map(c => c.rku.id), ['source.empty','source.never'])
+  assert.deepEqual(silent.candidates.map(c => c.rku.id), ['source.EMPTY','source.NEVER','source.empty','source.never'])
   for (const name of ['empty','never']) {
     const key = 'rxjs:' + name
     const constant = 'rxjs:' + name.toUpperCase()
@@ -1250,5 +1250,80 @@ test('SRC-06 rejects wrong export evidence, transport policies, fabricated graph
     const kb = loadKnowledge()
     change(kb.rkus.find(r => r.id === 'source.' + name))
     assert.throws(() => validateKnowledge(kb), message)
+  }
+})
+
+test('SRC-07 resolves all three qualified declarations without inventing exact function aliases', () => {
+  const kb = loadKnowledge()
+  for (const [name, strategy, policy, spec, form] of [
+    ['pairs','ObjectEntries','snapshot-object-entries','pairs','static'],
+    ['EMPTY','EmptyConstant','complete-without-values','empty','constant'],
+    ['NEVER','NeverConstant','stay-open-silently','never','constant']
+  ]) {
+    const binding = 'rxjs:' + name
+    const result = retrieve(kb, {query:binding})
+    assert.equal(result.status, 'candidate', binding)
+    const {rku, api, topology, legacyProfile} = result.candidates[0]
+    assert.equal(rku.id, 'source.' + name)
+    assert.deepEqual(api.map(e => e.id), [binding])
+    assert.equal(api[0].kind, form === 'constant' ? 'constant' : 'function')
+    assert.equal(api[0].declarationKind, form === 'constant' ? 'const' : 'function')
+    assert.equal(api[0].deprecation.status, form === 'constant' ? 'not-deprecated' : 'deprecated-in-7.8.2')
+    assert.equal(api[0].canonicalRkuId, undefined)
+    assert.equal(rku.semanticIdentity.strategyId, 'SRC.' + strategy)
+    assert.equal(rku.semanticIdentity.externalTopology, '0 → 1')
+    assert.equal(rku.semanticIdentity.implementationId, null)
+    assert.deepEqual(topology, {nodes:[], edges:[]})
+    assert.equal(legacyProfile, null)
+    assert.equal(rku.evidence.upstreamTest.path, 'spec/observables/' + spec + '-spec.ts')
+    assert.equal(rku.evidence.report, 'docs/SRC-07.md')
+    assert.equal(rku.evidence.runtimeTest, 'test/compatibility-sources.test.ts')
+    const root = kb.manifest.apiSources.find(ref => ref.path === 'src/index.ts')
+    assert.ok(rku.evidence.dependencies.some(ref => ref.blob === root.blob && ref.path === root.path))
+    assert.equal(retrieve(kb, {query:name}).candidates[0].rku.id, rku.id)
+    assert.equal(retrieve(kb, {query:'rxjs/operators:' + name}).status, 'no-match')
+    assert.equal(retrieve(kb, {query:binding,constraints:{'binding.callForm':form === 'static' ? 'constant' : 'static'}}).status, 'no-compatible-candidate')
+    assert.equal(retrieve(kb, {query:'',constraints:{'binding.callForm':form,'source.productionPolicy':policy}}).candidates[0].rku.id,rku.id)
+    for (const {phrase} of rku.semanticIntentions) {
+      assert.equal(retrieve(kb, {query:phrase}).candidates[0]?.rku.id, rku.id, phrase)
+    }
+    for (const {neighborId,dimensionId} of rku.semanticDiscriminators.comparisons) {
+      const other = kb.rkus.find(r => r.id === neighborId)
+      assert.ok(other.semanticNeighbors.some(n => n.id === rku.id))
+      assert.notEqual(other.semanticVector.values[dimensionId], rku.semanticVector.values[dimensionId])
+    }
+  }
+})
+
+test('SRC-07 broad silence remains ambiguous while binding form and completion discriminate', () => {
+  const kb = loadKnowledge()
+  for (const [name, policy] of [['EMPTY','complete-without-values'],['NEVER','stay-open-silently']]) {
+    const production = {'source.productionPolicy':policy}
+    const broad = retrieve(kb, {query:'',constraints:production})
+    assert.equal(broad.status, 'ambiguous')
+    assert.deepEqual(broad.candidates.map(c => c.rku.id), ['source.'+name,'source.'+name.toLowerCase()])
+    for (const [binding, form] of [[name,'constant'],[name.toLowerCase(),'static']]) {
+      const match = retrieve(kb,{query:'',constraints:{...production,'binding.callForm':form}})
+      assert.equal(match.status,'constraint-match-within-corpus')
+      assert.equal(match.candidates[0].rku.id,'source.'+binding)
+    }
+  }
+  assert.equal(retrieve(kb, {query:'never save an empty address'}).candidateCount,0)
+  const pair = retrieve(kb,{query:'pairs'}).candidates[0].rku
+  assert.equal(pair.semanticVector.values['value.emissionPolicy'],'per-captured-entry')
+  assert.equal(pair.semanticVector.values['state.memoryPolicy'],'captured-entry-array-and-cursor')
+  assert.equal(pair.semanticVector.values['termination.completionPolicy'],'entries-exhausted')
+})
+
+test('SRC-07 rejects invented binding forms, missing root export evidence and wrong strategy', () => {
+  for (const [name,change,error] of [
+    ['EMPTY', (r) => { r.semanticVector.values['binding.callForm'] = 'static' }, /Invalid call form/],
+    ['NEVER', (r) => { r.semanticIdentity.strategyId = 'SRC.Never' }, /source strategy/],
+    ['pairs', (r) => { r.evidence.dependencies = [] }, /entry point evidence/],
+    ['pairs', (r) => { r.semanticVector.values['source.productionPolicy'] = 'adapt-input' }, /source strategy/]
+  ]) {
+    const kb = loadKnowledge()
+    change(kb.rkus.find(r => r.id === 'source.'+name))
+    assert.throws(() => validateKnowledge(kb),error)
   }
 })

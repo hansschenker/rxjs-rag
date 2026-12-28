@@ -2,28 +2,30 @@
 
 ### API Index · Semantic Knowledge · Semantic Topology
 
-**RxJS 7.8.2 · Semantic registry 0.30.0 · 28 December 2026**
+**RxJS 7.8.2 · Semantic registry 0.31.0 · 28 December 2026**
 
 ## Current coverage
 
 | Track | Reviewed names | Canonical RKUs | Exact aliases | Verified names within scope |
 | --- | ---: | ---: | ---: | ---: |
 | Pipeable operators | 114 / 114 | 110 | 4 | 113 |
-| Sources and static APIs | 30 / 33 | 30 | 0 | 30 |
+| Sources and static APIs | 33 / 33 | 33 | 0 | 33 |
+
+[**SRC-07 — Compatibility and Source Constants**](docs/SRC-07.md) completes the planned source track with `pairs`, `EMPTY` and `NEVER`. Compare call-time capture with subscription-time delivery and completion-only silence with an open silent connection.
 
 [**SRC-06 — External Sources and Legacy Empty/Never Functions**](docs/SRC-06.md) compares two HTTP requests and one shared socket. Follow a 503 response through `ajax` and `fromFetch`, then check which listener closes a `webSocket` connection. Compare how `empty()` and `never()` control the next step of a sequential workflow.
 
 [**SRC-05 — Static Routing, Connection and Error**](docs/SRC-05.md) shows how `race` chooses a feed, `partition` builds two independent views and `connectable` lets both attach before one sensor starts. Compare a failure from `throwError` with the continuation and teardown rules of `onErrorResumeNext`.
 
-[**SRC-04 — Static Coordination**](docs/SRC-04.md) follows the same two inputs through `combineLatest`, `forkJoin`, `zip`, `merge` and `concat`. All five are static N → 1 combinators imported from `rxjs`. With SRC-06 the track covers 21 creation functions, seven N → 1 combinations, one 1 → 2 split and one manually controlled shared connection.
+[**SRC-04 — Static Coordination**](docs/SRC-04.md) follows the same two inputs through `combineLatest`, `forkJoin`, `zip`, `merge` and `concat`. All five are static N → 1 combinators imported from `rxjs`. The completed SRC track covers 22 creation functions, two Observable constants, seven N → 1 combinations, one 1 → 2 split and one manually controlled shared connection.
 
 [**SRC-03 — Time and Conditional Creation**](docs/SRC-03.md) compares `interval`, `timer`, `animationFrames`, `scheduled` and `iif`. Trace the first tick, distinguish a frame timestamp from elapsed time, and see which work a scheduler or a branch decision controls.
 
 [**SRC-02 — Event, Callback and Resource Adapters**](docs/SRC-02.md) compares `fromEvent`, `fromEventPattern`, `bindCallback`, `bindNodeCallback` and `using`. See which connections install independent listeners, which share one result, and when a resource gets released. The [setup failure example](docs/SRC-02.md#when-does-a-resource-get-released) shows why the placement of `defer` matters.
 
-[**SRC-01 — Basic source creation**](docs/SRC-01.md) covers `of`, `from`, `defer`, `generate` and `range`. It also records the corrected ownership of `refCount` and the synchronous boundaries of `switchMap`, `take`, `throttle` and `sample`. The [teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) has one card for each of the 140 RKUs.
+[**SRC-01 — Basic source creation**](docs/SRC-01.md) covers `of`, `from`, `defer`, `generate` and `range`. It also records the corrected ownership of `refCount` and the synchronous boundaries of `switchMap`, `take`, `throttle` and `sample`. The [teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) has one card for each of the 143 RKUs.
 
-The [inventory](docs/operator-implementation-plan.json) covers 250 of 365 qualified bindings. Counting names within each track gives 144 entries with 137 distinct spellings. Seven root names also have legacy pipeable declarations. The [sequenceEqual characterization](docs/OP-04.md) still reproduces an unequal-length false positive. It remains outside the verified count. **SRC-07** will complete this track with `pairs`, `EMPTY` and `NEVER`.
+The [inventory](docs/operator-implementation-plan.json) covers 253 of 365 qualified bindings. Counting names within each track gives 147 entries with 140 distinct spellings. Seven root names also have legacy pipeable declarations. The [sequenceEqual characterization](docs/OP-04.md) still reproduces an unequal-length false positive. It remains outside the verified count. Both planned tracks are now reviewed. The 143 canonical records describe public binding scopes, not 143 necessarily distinct default runtime behaviors: `empty()` returns `EMPTY` and `never()` returns `NEVER`, but neither factory is an exact function alias of its constant. The wider API index is not fully documented.
 
 The RxJS Construction Engine needs explainable, machine-readable knowledge. RxJS RAG connects three independent knowledge dimensions and exposes them through a deterministic retrieval service. It retrieves evidence; it does not invent business requirements, select a globally unique implementation or execute generated workflows.
 
@@ -46,12 +48,12 @@ flowchart TD
 | Dimension | Source | Initial implementation |
 | --- | --- | --- |
 | API Index | [RxJS official API Index](https://rxjs.dev/api/index), pinned 7.8.2 public export files | 365 public export bindings across six entry points; 248 distinct syntactic declaration references |
-| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 140 reviewed RKUs in seven perspectives and 111 imported operator fingerprints. Missing fingerprints are recorded per RKU. |
+| Semantic Knowledge | [rxjs-ops](https://github.com/hansschenker/rxjs-ops), [Operator Semantic Template](https://github.com/hansschenker/rxjs-ops/blob/main/templates/operator-semantic-template.md), [rxjs-operator-semantics](https://github.com/hansschenker/rxjs-operator-semantics) | 143 reviewed RKUs in seven perspectives and 111 imported operator fingerprints. Missing fingerprints are recorded per RKU. |
 | Semantic Topology | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology) | 222 imported nodes and 683 directional edges |
 
 The API registry is extracted from the six pinned source entry points (`rxjs`, `rxjs/operators`, `rxjs/testing`, `rxjs/ajax`, `rxjs/fetch`, `rxjs/webSocket`) and the root type-star export. The official index is a JavaScript-rendered documentation page; its full rendered entries have **not** yet been reconciled against the generated registry. Member APIs, deprecated/alias status and classification of most declaration kinds are not yet audited. Internal deep imports are excluded. A binding is an entry point plus exported name; distinct declaration references are not proof of distinct semantic entities. See the [source manifest](knowledge/source-manifest.json) for upstream blob identifiers and scope.
 
-The pinned graph and profile snapshots remain unchanged. The local [dimension registry](knowledge/dimensions.json) supplies the provisional SRC strategies. The [SRC-01](docs/SRC-01.md#topology-evidence), [SRC-02](docs/SRC-02.md#coverage-and-verification), [SRC-03](docs/SRC-03.md#coverage-and-verification), [SRC-04](docs/SRC-04.md#coverage-and-verification), [SRC-05](docs/SRC-05.md#coverage-and-verification) and [SRC-06](docs/SRC-06.md#coverage-and-verification) reports record the exact boundary of the imported graph evidence. OPS remains the intended long-term owner of the shared registry.
+The pinned graph and profile snapshots remain unchanged. The local [dimension registry](knowledge/dimensions.json) supplies the provisional SRC strategies. The [SRC-01](docs/SRC-01.md#topology-evidence), [SRC-02](docs/SRC-02.md#coverage-and-verification), [SRC-03](docs/SRC-03.md#coverage-and-verification), [SRC-04](docs/SRC-04.md#coverage-and-verification), [SRC-05](docs/SRC-05.md#coverage-and-verification) [SRC-06](docs/SRC-06.md#coverage-and-verification) and [SRC-07](docs/SRC-07.md#coverage-and-verification) reports record the exact boundary of the imported graph evidence. OPS remains the intended long-term owner of the shared registry.
 
 ## Seven semantic perspectives
 

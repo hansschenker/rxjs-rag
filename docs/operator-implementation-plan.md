@@ -84,7 +84,7 @@ OP-01 through OP-21 schedule five new names each. OP-22 schedules the remaining 
 
 ### Dimension registry and ownership
 
-The [current registry](../knowledge/dimensions.json) covers 140 reviewed records, including 21 provisional creation strategies, seven static combinations and two static helpers. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
+The [current registry](../knowledge/dimensions.json) covers 143 reviewed records, including 24 provisional source strategies (22 creation functions and two constants), seven static combinations and two static helpers. Introduce additional dimensions/values as required by a family (e.g. cardinality, predicate behavior, readiness, notification triggers, buffer/window policies). Version schema changes, migrate previous records, and preserve the distinction between false, unknown, notApplicable and unspecified query constraints. Represent parameter-dependent behavior with scope/conditions rather than one misleading vector. Keep graph and operator-profile snapshots read-only; fix authoritative sources in rxjs-semantic-topology or rxjs-operator-semantics, then synchronize. The OPS Template remains the common contract; the RAG-local curated records/registry are provisional until OPS owns them.
 
 ### Definition of done for each operator name
 
@@ -112,11 +112,11 @@ After the pipeable track, apply the shared Entity Semantic Template (specialized
 | [SRC-04](SRC-04.md) | Static coordination · reviewed and tested | `combineLatest`, `forkJoin`, `zip`, `merge`, `concat` |
 | [SRC-05](SRC-05.md) | Static routing, connection and error · reviewed and tested | `race`, `partition`, `onErrorResumeNext`, `connectable`, `throwError` |
 | [SRC-06](SRC-06.md) | External sources and legacy empty/never functions · reviewed and tested | `ajax`, `fromFetch`, `webSocket`, `empty`, `never` |
-| SRC-07 | Compatibility and source constants | `pairs`, `EMPTY`, `NEVER` |
+| [SRC-07](SRC-07.md) | Compatibility and source constants · reviewed and tested | `pairs`, `EMPTY`, `NEVER` |
 
 ## Progress and next session
 
-**28 December 2026** · 110 pipeable behaviors plus four exact aliases cover 114 names. 113 have scoped verification. The [sequenceEqual discrepancy](OP-04.md) remains open. [SRC-01](SRC-01.md), [SRC-02](SRC-02.md) and [SRC-03](SRC-03.md) cover fifteen creation functions. [SRC-04](SRC-04.md) adds five static combinators. [SRC-05](SRC-05.md) adds two combinations, two helpers and one error source. [SRC-06](SRC-06.md) adds three transport adapters and two deprecated functions. All 30 source and static names have scoped verification, bringing the total to 140 canonical RKUs. **SRC-07** is the final planned batch. Track the three remaining bindings `pairs`, `EMPTY` and `NEVER` separately from the two lowercase functions.
+**28 December 2026** · 110 pipeable behaviors plus four exact aliases cover 114 names. 113 have scoped verification. The [sequenceEqual discrepancy](OP-04.md) remains open. [SRC-01](SRC-01.md), [SRC-02](SRC-02.md) and [SRC-03](SRC-03.md) cover fifteen creation functions. [SRC-04](SRC-04.md) adds five static combinators. [SRC-05](SRC-05.md) adds two combinations, two helpers and one error source. [SRC-06](SRC-06.md) adds three transport adapters and two deprecated functions. [SRC-07](SRC-07.md) adds `pairs`, `EMPTY` and `NEVER`. All 33 source and static names now have scoped verification, bringing both tracks to 143 canonical RKUs and 253 of 365 qualified bindings. The constants have distinct declarations from the lowercase functions, even when defaults return the same object. The planned OP and SRC coverage is complete; follow-up work should address known behavioral limitations and broader API reconciliation rather than invent another planned batch.
 
 ## Historical session notes
 
