@@ -2122,39 +2122,76 @@
       {
         "id": "SRC-06",
         "topic": "External sources and legacy empty/never functions",
-        "status": "planned",
+        "status": "reviewed",
         "entries": [
           {
             "name": "ajax",
             "apiId": "rxjs/ajax:ajax",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.ajax",
+            "runtimeVerification": "passed"
           },
           {
             "name": "fromFetch",
             "apiId": "rxjs/fetch:fromFetch",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.fromFetch",
+            "runtimeVerification": "passed"
           },
           {
             "name": "webSocket",
             "apiId": "rxjs/webSocket:webSocket",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.webSocket",
+            "runtimeVerification": "passed"
           },
           {
             "name": "empty",
             "apiId": "rxjs:empty",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.empty",
+            "runtimeVerification": "passed"
           },
           {
             "name": "never",
             "apiId": "rxjs:never",
             "kind": "function",
-            "status": "planned"
+            "status": "reviewed",
+            "rkuId": "source.never",
+            "runtimeVerification": "passed"
           }
-        ]
+        ],
+        "reviewedOn": "2026-12-28",
+        "verification": {
+          "report": "docs/SRC-06.md",
+          "tests": [
+            "test/ajax.test.ts",
+            "test/from-fetch.test.ts",
+            "test/web-socket.test.ts",
+            "test/silent-sources.test.ts"
+          ],
+          "runtimeTestsPassed": 50,
+          "scope": "RxJS 7.8.2 with controlled XHR, fetch and WebSocket transports and virtual or synchronous completion tests. Verifies abort and close requests without a live network. The local suite directly exercises never().",
+          "upstreamFilesChecked": 5,
+          "upstreamCasesPassed": 105,
+          "upstreamRuns": [
+            {
+              "node": "18.20.8",
+              "passed": 105,
+              "failed": 0
+            },
+            {
+              "node": "24.24.0",
+              "passed": 103,
+              "failed": 2,
+              "qualification": "JSON parser text and availability of a global WebSocket constructor differ. Both behaviors have explicit local checks."
+            }
+          ]
+        }
       },
       {
         "id": "SRC-07",
@@ -2183,10 +2220,10 @@
       }
     ],
     "progress": {
-      "reviewedNames": 25,
-      "verifiedNames": 25,
-      "remainingNames": 8,
-      "nextScheduledSession": "SRC-06"
+      "reviewedNames": 30,
+      "verifiedNames": 30,
+      "remainingNames": 3,
+      "nextScheduledSession": "SRC-07"
     }
   },
   "statusVocabulary": {

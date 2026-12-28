@@ -541,7 +541,7 @@ test('OP-17 sharing scope, connector, reset and notification representation retr
  const shared=retrieve(kb,{query:'',constraints:{'sharing.scope':'across-output-subscribers'},limit:20});
  check('sharing scope remains ambiguous even at limit one',ambiguous.status==='ambiguous'&&ambiguous.candidateCount===shared.candidateCount&&ambiguous.truncated);
  assert.equal(shared.candidates.filter(c=>c.rku.id.startsWith('operator.')).length,8);
- assert.deepEqual(shared.candidates.filter(c=>c.rku.id.startsWith('source.')).map(c=>c.rku.id),['source.bindCallback','source.bindNodeCallback','source.connectable']);
+ assert.deepEqual(shared.candidates.filter(c=>c.rku.id.startsWith('source.')).map(c=>c.rku.id),['source.bindCallback','source.bindNodeCallback','source.connectable','source.webSocket']);
  check('shareReplay default not reset on zero consumers',retrieve(kb,{query:'shareReplay',constraints:{'sharing.zeroConsumerPolicy':'reset-and-disconnect'}}).status==='no-compatible-candidate');
  check('connect scope not cross-subscriber',retrieve(kb,{query:'connect',constraints:{'sharing.scope':'across-output-subscribers'}}).status==='no-compatible-candidate');
  check('materialize does not decode',retrieve(kb,{query:'materialize',constraints:{'protocol.representationPolicy':'decode-data-as-notification'}}).status==='no-compatible-candidate');
@@ -738,7 +738,7 @@ test('all qualified bindings and plan totals agree with the current source and p
     assert.ok(summary.includes('| ' + row.join(' | ') + ' |'), 'Stale README coverage for ' + label)
   }
   assert.ok(summary.includes('Semantic registry ' + kb.registry.schemaVersion))
-  assert.equal(expected.size, 245)
+  assert.equal(expected.size, 250)
   assert.equal(kb.apiIndex.entries.length, 365)
   for (const { id } of kb.apiIndex.entries) {
     const result = retrieve(kb, {query: id})
@@ -1122,5 +1122,133 @@ test('SRC-05 rejects borrowed pipeable evidence, fictitious split topology and i
     const kb = loadKnowledge()
     mutate(kb.rkus.find(r => r.id === 'source.' + name))
     assert.throws(() => validateKnowledge(kb), expected)
+  }
+})
+
+const boundaryCases = [
+  ['rxjs/ajax:ajax', 'request-xhr', 'load-below-400', 'ajax/ajax', 'dom/ajax', 'ajax'],
+  ['rxjs/fetch:fromFetch', 'request-fetch', 'fulfilled-response-at-headers', 'observable/dom/fetch', 'dom/fetch', 'from-fetch'],
+  ['rxjs/webSocket:webSocket', 'open-shared-socket', 'decoded-incoming-messages', 'observable/dom/webSocket', 'dom/webSocket', 'web-socket'],
+  ['rxjs:empty', 'complete-without-values', 'notApplicable', 'observable/empty', 'empty', 'silent-sources'],
+  ['rxjs:never', 'stay-open-silently', 'notApplicable', 'observable/never', 'never', 'silent-sources']
+]
+
+test('SRC-06 resolves real package exports, scoped intentions and evidence without fabricating graph edges', () => {
+  const kb = loadKnowledge()
+  for (const [key, production, response, impl, spec, suite] of boundaryCases) {
+    const [entryPoint, name] = key.split(':')
+    const result = retrieve(kb, {query:key})
+    assert.equal(result.status, 'candidate', key)
+    const {rku, api, topology, legacyProfile} = result.candidates[0]
+    assert.deepEqual(api.map(a => a.id), [key])
+    assert.equal(api[0].declarationKind, name === 'ajax' ? 'callable-const' : 'function')
+    assert.equal(api[0].deprecation.status, entryPoint === 'rxjs' ? 'deprecated-in-7.8.2' : 'not-deprecated')
+    assert.equal(rku.id, 'source.' + name)
+    assert.equal(rku.semanticIdentity.externalTopology, '0 → 1')
+    assert.equal(rku.semanticIdentity.implementationId, null)
+    assert.deepEqual(topology, {nodes:[], edges:[]})
+    assert.equal(rku.evidence.topologyStatus, 'missing-in-snapshot')
+    const profiled = name === 'ajax' || name === 'empty'
+    assert.equal(legacyProfile?.operator ?? null, profiled ? name : null)
+    assert.equal(rku.evidence.profileStatus, profiled ? 'name-only' : 'missing-in-snapshot')
+    assert.equal(rku.evidence.implementation.path, 'src/internal/' + impl + '.ts')
+    assert.equal(rku.evidence.upstreamTest.path, 'spec/observables/' + spec + '-spec.ts')
+    assert.equal(rku.evidence.runtimeTest, 'test/' + suite + '.test.ts')
+    assert.equal(rku.evidence.report, 'docs/SRC-06.md')
+    for (const path of [rku.evidence.report, rku.evidence.runtimeTest]) {
+      assert.ok(readFileSync(new URL('../' + path, import.meta.url), 'utf8').includes(name), path)
+    }
+    const entry = kb.manifest.apiSources.find(ref => ref.path === api[0].exportSource)
+    assert.ok(entry && rku.evidence.dependencies.some(ref => ref.blob === entry.blob))
+    for (const ref of [rku.evidence.implementation, rku.evidence.upstreamTest, ...rku.evidence.dependencies]) {
+      assert.equal(ref.url, 'https://github.com/ReactiveX/rxjs/blob/7.8.2/' + ref.path)
+      assert.match(ref.blob, /^[0-9a-f]{40}$/)
+    }
+    assert.equal(retrieve(kb, {query:name}).candidates[0].rku.id, rku.id)
+    assert.equal(retrieve(kb, {query:'rxjs/operators:' + name}).status, 'no-match')
+    if (entryPoint !== 'rxjs') assert.equal(retrieve(kb, {query:'rxjs:' + name}).status, 'no-match')
+    assert.ok(rku.semanticIntentions.length >= 3 && rku.domainExamples.length && rku.semanticNeighbors.length)
+    for (const {phrase} of rku.semanticIntentions) {
+      assert.equal(retrieve(kb, {query:phrase}).candidates[0]?.rku.id, rku.id, phrase)
+    }
+    const constraints = {'source.productionPolicy':production, 'source.responsePolicy':response}
+    const selected = retrieve(kb, {query:'', constraints})
+    assert.equal(selected.status, 'constraint-match-within-corpus')
+    assert.equal(selected.candidates[0].rku.id, rku.id)
+    assert.equal(retrieve(kb, {query:key, constraints:{'source.productionPolicy':'adapt-input'}}).status, 'no-compatible-candidate')
+    for (const {neighborId, dimensionId} of rku.semanticDiscriminators.comparisons) {
+      const other = kb.rkus.find(r => r.id === neighborId)
+      assert.ok(other.semanticNeighbors.some(n => n.id === rku.id))
+      assert.notEqual(rku.semanticVector.values[dimensionId], other.semanticVector.values[dimensionId])
+    }
+  }
+})
+
+test('SRC-06 response boundaries distinguish XHR status, fetch headers and live incoming messages', () => {
+  const kb = loadKnowledge()
+  const broad = retrieve(kb, {query:'make an HTTP request', limit:1})
+  assert.equal(broad.status, 'ambiguous')
+  assert.equal(broad.candidateCount, 2)
+  assert.ok(broad.truncated)
+  for (const [id, adapter, policy, cancellation, shared] of [
+    ['source.ajax','xhr','load-below-400','abort-unfinished-xhr',false],
+    ['source.fromFetch','fetch','fulfilled-response-at-headers','abort-pending-fetch',false],
+    ['source.webSocket','web-socket','decoded-incoming-messages','close-socket-on-last',true]
+  ]) {
+    const constraints = {'source.adapterKind':adapter,'source.responsePolicy':policy,
+      'cancellation.policy':cancellation,'sharing.introducesSharing':shared,'time.introducesScheduling':false}
+    const match = retrieve(kb, {query:'', constraints})
+    assert.equal(match.status, 'constraint-match-within-corpus')
+    assert.equal(match.candidates[0].rku.id, id)
+    assert.equal(retrieve(kb, {query:'', constraints:{...constraints,'sharing.introducesSharing':!shared}}).candidateCount, 0)
+  }
+  const socket = retrieve(kb, {query:'webSocket'}).candidates[0].rku.semanticVector.values
+  assert.equal(socket['sharing.replayPolicy'], 'none-introduced')
+  assert.equal(socket['sharing.activationPolicy'], 'first-subscriber')
+  assert.equal(socket['sharing.zeroConsumerPolicy'], 'reset-and-disconnect')
+})
+
+test('SRC-06 distinguishes completion, silence and failure, including case-sensitive constant names', () => {
+  const kb = loadKnowledge()
+  const silent = retrieve(kb, {query:'start a silent sequence'})
+  assert.equal(silent.status, 'ambiguous')
+  assert.deepEqual(silent.candidates.map(c => c.rku.id), ['source.empty','source.never'])
+  for (const name of ['empty','never']) {
+    const key = 'rxjs:' + name
+    const constant = 'rxjs:' + name.toUpperCase()
+    const factory = retrieve(kb, {query:key}).candidates[0]
+    assert.deepEqual(factory.rku.semanticIdentity.apiIds, [key])
+    const uppercase = retrieve(kb, {query:constant})
+    assert.equal(uppercase.apiMatches[0].id, constant)
+    assert.notEqual(uppercase.apiMatches[0].declarationRef, factory.api[0].declarationRef)
+    assert.ok(uppercase.candidates.every(c => c.rku.id !== factory.rku.id))
+    assert.ok(!retrieve(kb, {query:'never save an empty address'}).candidates.some(c => c.rku.id === factory.rku.id))
+  }
+  for (const [name, completion, error] of [
+    ['empty','complete-without-values','no-intrinsic-error'],
+    ['never','no-natural-completion','no-intrinsic-error'],
+    ['throwError','no-natural-completion','produce-factory-error']
+  ]) {
+    const constraints = {'binding.callForm':'static','value.emissionPolicy':'no-next',
+      'termination.completionPolicy':completion,'termination.errorPolicy':error}
+    const match = retrieve(kb, {query:'', constraints})
+    assert.equal(match.status, 'constraint-match-within-corpus')
+    assert.equal(match.candidates[0].rku.id, 'source.' + name)
+  }
+  const never = retrieve(kb, {query:'never'}).candidates[0].rku
+  assert.equal(never.semanticDiscriminators.verificationReference, never.evidence.runtimeTest)
+})
+
+test('SRC-06 rejects wrong export evidence, transport policies, fabricated graph and unrelated upstream specs', () => {
+  for (const [name, change, message] of [
+    ['ajax', r => { r.evidence.dependencies = [] }, /entry point evidence/],
+    ['fromFetch', r => { r.semanticVector.values['source.responsePolicy'] = 'load-below-400' }, /source strategy/],
+    ['webSocket', r => { r.semanticIdentity.apiIds = ['rxjs/webSocket:WebSocketSubject'] }, /source strategy/],
+    ['empty', r => { r.semanticIdentity.implementationId = 'implementation:empty' }, /source topology/],
+    ['never', r => { r.evidence.upstreamTest.path = 'spec/observables/empty-spec.ts' }, /verification/]
+  ]) {
+    const kb = loadKnowledge()
+    change(kb.rkus.find(r => r.id === 'source.' + name))
+    assert.throws(() => validateKnowledge(kb), message)
   }
 })

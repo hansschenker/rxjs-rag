@@ -66,6 +66,16 @@ Registry 0.29.0 adds `binding.callForm`. Select `static` to supply all inputs di
 
 See the [tested traces and graph boundaries](SRC-05.md). The default vector omits optional replay and scheduling. Read each record’s qualification before specializing it.
 
+## External sources and silent sequences
+
+Registry 0.30.0 uses the actual package entry point. The exact queries are `rxjs/ajax:ajax`, `rxjs/fetch:fromFetch` and `rxjs/webSocket:webSocket`. An invented root binding such as `rxjs:ajax` has no match.
+
+- “Make an HTTP request” leaves two candidates. Use `source.responsePolicy = load-below-400` for an XHR download with a status check or `fulfilled-response-at-headers` for a fetch Response, including HTTP failures. Check optional progress and selector behavior separately. A body read inside a fetch selector extends the abortable lifetime.
+- For a two-way socket, `decoded-incoming-messages` describes the incoming sequence. The returned subject has a separate outgoing queue. Subscribers share the same session only through the same instance. The last departure requests closure.
+- “Start a silent sequence” leaves the end condition open. Select `source.productionPolicy = complete-without-values` to release a sequential successor or `stay-open-silently` to hold it indefinitely. The exact names `rxjs:empty` and `rxjs:never` refer to deprecated functions. The uppercase constants remain separate API bindings.
+
+See the [SRC-06 traces](SRC-06.md) for timing, error and cancellation evidence. The transport tests use controlled host events.
+
 ## Source selection and lifetime
 
 Use a qualified name for an exact API. `rxjs:from` returns `source.from`. The nonexistent `rxjs/operators:from` returns no match. Ordinary uses of “of”, “from” and “using” in prose do not by themselves select a source. A full normalized phrase breaks ties between equally many matching cues. Other candidates remain visible.

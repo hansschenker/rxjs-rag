@@ -10,6 +10,7 @@ export type ApiBinding = {
   entryPoint: string;
   sourcePath: string;
   declaredName: string;
+  declarationKind?: 'function' | 'callable-const';
   declarationRef: string;
   kind: string;
   exportSource: string;
@@ -54,7 +55,7 @@ export type Knowledge = {
     schemaVersion: string;
     staticHelpers: Record<string, { strategyId: string; externalTopology: string; topologyIds: string[]; upstreamSpec: string }>;
     staticCombinators: Record<string, { strategyId: string; parameterization: string; upstreamSpec: string }>;
-    sourceStrategies: Record<string, { apiId: string; productionPolicy: string; meaning: string; upstreamSpec: string }>;
+    sourceStrategies: Record<string, { apiId: string; productionPolicy: string; adapterKind?: string; responsePolicy?: string; meaning: string; upstreamSpec: string }>;
     dimensions: Record<string, { values: DimensionValue[]; meaning: string }>;
   };
   rkus: RKU[];

@@ -8,9 +8,9 @@ function normalize(value){
 
 function lexicalMatches(record,query){
  const q=` ${normalize(query)} `;
- // A preposition in ordinary prose is insufficient evidence for a source.
+ // Common words in ordinary prose are insufficient evidence for a source.
  const name=record.semanticIdentity.operator;
- const names = ['of', 'from', 'using'].includes(name) ? [] : [name];
+ const names = ['of', 'from', 'using', 'empty', 'never'].includes(name) ? [] : [name];
  const phrases=[...names,record.semanticIdentity.canonicalIntention,...record.semanticVocabulary.flatMap(x=>x.terms),...record.semanticIntentions.map(x=>x.phrase),...record.domainExamples.map(x=>x.businessIntention)];
  return [...new Set(phrases.map(normalize).filter(p=>p&&q.includes(` ${p} `)))].sort();
 }
@@ -71,7 +71,8 @@ export function retrieve(kb,request){
 // The qualified API distinguishes a static function from a legacy pipeable.
 function validateSource(kb, record, ids, assert) {
  const { semanticIdentity: s, semanticVector: { values }, evidence } = record;
- const apiId = 'rxjs:' + s.operator;
+ const [apiId] = s.apiIds;
+ // Transport adapters live in separate public entry points.
  const binding = kb.apiIndex.entries.find(entry => entry.id === apiId);
  const staticBinding = kb.registry.staticCombinators[apiId];
  const helper = kb.registry.staticHelpers[apiId];
@@ -80,8 +81,16 @@ function validateSource(kb, record, ids, assert) {
  const node = kb.graph.nodes.find(n => n.id === impl);
  assert(record.id === 'source.' + s.operator && target && binding?.kind === 'function' &&
    binding.sourcePath === evidence.implementation.path &&
-   s.apiIds.length === 1 && s.apiIds[0] === apiId,
+   s.apiIds.length === 1 && binding.name === s.operator &&
+   apiId === binding.entryPoint + ':' + s.operator,
    'Invalid source strategy or binding: ' + record.id);
+ if (binding.entryPoint !== 'rxjs') {
+   const path = 'src/' + binding.entryPoint.slice('rxjs/'.length) + '/index.ts';
+   const pinned = kb.manifest.apiSources.find(ref => ref.path === path);
+   assert(binding.exportSource === path && pinned?.ref === record.rxjsVersion &&
+     evidence.dependencies?.some(ref => ref.path === path && ref.blob === pinned.blob && ref.url === pinned.url),
+     'Invalid package entry point evidence: ' + record.id);
+ }
  assert(/^docs\/SRC-\d{2}\.md$/.test(evidence.report) &&
    /^test\/[a-z-]+\.test\.ts$/.test(evidence.runtimeTest) &&
    evidence.upstreamTest?.ref === record.rxjsVersion &&
@@ -121,7 +130,9 @@ function validateSource(kb, record, ids, assert) {
    return;
  }
  assert(s.familyId === 'SRC' && target.apiId === apiId &&
-   target.productionPolicy === values['source.productionPolicy'],
+   target.productionPolicy === values['source.productionPolicy'] &&
+   (target.adapterKind === undefined || target.adapterKind === values['source.adapterKind']) &&
+   (target.responsePolicy ?? 'not-classified') === values['source.responsePolicy'],
    'Invalid source strategy or binding: ' + record.id);
  assert(s.externalTopology === '0 → 1' && s.topologyIds.length === 1 &&
    s.topologyIds[0] === 'topology:Production' && ids.has('topology:Production') &&

@@ -71,8 +71,13 @@
       "declaredName": "ajax",
       "sourcePath": "src/internal/ajax/ajax.ts",
       "declarationRef": "src/internal/ajax/ajax.ts#ajax",
-      "kind": "unclassified",
-      "exportSource": "src/ajax/index.ts"
+      "kind": "function",
+      "exportSource": "src/ajax/index.ts",
+      "declarationKind": "callable-const",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "Import ajax from rxjs/ajax. Pass a URL string or AjaxConfig. Defaults include GET, async true, timeout 0, responseType json, withCredentials false and crossDomain false. Configure headers, queryParams, body, createXHR and optional upload or download progress. The crossDomain and progressSubscriber options are deprecated."
+      }
     },
     {
       "id": "rxjs/fetch:fromFetch",
@@ -81,8 +86,13 @@
       "declaredName": "fromFetch",
       "sourcePath": "src/internal/observable/dom/fetch.ts",
       "declarationRef": "src/internal/observable/dom/fetch.ts#fromFetch",
-      "kind": "unclassified",
-      "exportSource": "src/fetch/index.ts"
+      "kind": "function",
+      "exportSource": "src/fetch/index.ts",
+      "declarationKind": "function",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "Import fromFetch from rxjs/fetch. Supply a URL string or Request and optional RequestInit with signal and selector. Defaults follow fetch. A selector maps the Response to an ObservableInput whose zero or more values and terminal signal determine the result."
+      }
     },
     {
       "id": "rxjs/operators:BasicGroupByOptions",
@@ -1545,8 +1555,13 @@
       "declaredName": "webSocket",
       "sourcePath": "src/internal/observable/dom/webSocket.ts",
       "declarationRef": "src/internal/observable/dom/webSocket.ts#webSocket",
-      "kind": "unclassified",
-      "exportSource": "src/webSocket/index.ts"
+      "kind": "function",
+      "exportSource": "src/webSocket/index.ts",
+      "declarationKind": "function",
+      "deprecation": {
+        "status": "not-deprecated",
+        "detail": "Import webSocket from rxjs/webSocket. Supply a URL string or a config with url, optional protocol, WebSocketCtor, binaryType and lifecycle observers. The default serializer uses JSON.stringify and the deserializer uses JSON.parse on message data. The deprecated resultSelector is ignored in 7.8.2."
+      }
     },
     {
       "id": "rxjs:ArgumentOutOfRangeError",
@@ -2784,8 +2799,15 @@
       "declaredName": "empty",
       "sourcePath": "src/internal/observable/empty.ts",
       "declarationRef": "src/internal/observable/empty.ts#empty",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "declarationKind": "function",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "detail": "Import empty from rxjs. empty(scheduler?) is deprecated. Prefer EMPTY for synchronous completion or scheduled([], scheduler) for scheduled completion.",
+        "plannedRemoval": "v8",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/empty.ts"
+      }
     },
     {
       "id": "rxjs:endWith",
@@ -3264,8 +3286,15 @@
       "declaredName": "never",
       "sourcePath": "src/internal/observable/never.ts",
       "declarationRef": "src/internal/observable/never.ts#never",
-      "kind": "unclassified",
-      "exportSource": "src/index.ts"
+      "kind": "function",
+      "exportSource": "src/index.ts",
+      "declarationKind": "function",
+      "deprecation": {
+        "status": "deprecated-in-7.8.2",
+        "detail": "Import never from rxjs. never() has no parameters and is deprecated. Prefer the NEVER constant.",
+        "plannedRemoval": "v8",
+        "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/never.ts"
+      }
     },
     {
       "id": "rxjs:noop",
