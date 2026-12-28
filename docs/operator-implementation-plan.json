@@ -2254,7 +2254,16 @@
           ],
           "retrievalSuitesPassed": 50,
           "totalRuntimeTestsPassed": 554,
-          "typecheck": "passed (source tsconfig and separate strict SRC-07 test check)"
+          "typecheck": "passed (source tsconfig and separate strict SRC-07 test check)",
+          "canonicalCommit": "bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6",
+          "canonicalBlob": "8c9e671dec7065775b82943f0ff43b32fe1e0674",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/52254376622",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/149891af96f6c829f9b2c8457f36e6ca660cf205",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/52254531173",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 26,
+          "canonicalCardsChecked": 143,
+          "pagesDeployment": "Configure Pages returned Not Found. The deployment step was skipped; the build and artifact upload passed."
         }
       }
     ],

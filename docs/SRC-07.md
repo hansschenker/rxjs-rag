@@ -72,6 +72,16 @@ All 50 retrieval tests, 554 native RxJS tests and source type checking passed lo
 
 The three pinned upstream specs ran unchanged through TypeScript transpilation with Mocha against the released 7.8.2 package on Node 24.24.0 (11 passing). This is a scoped execution, not universal verification or a rerun of the entire upstream suite. The runtime cases verify JavaScript behavior, not the accuracy of every legacy TypeScript overload; pairs uses Object.entries even for its Iterable overload. Unbounded silence is established by implementation and finite observation plus cancellation tests rather than by waiting forever.
 
+## Verified delivery
+
+| Evidence | Result |
+| --- | --- |
+| [Machine commit](https://github.com/hansschenker/rxjs-rag/commit/bf6d8b79b4426c8812b7b7c7250ba5a23584b9b6) | Registry 0.31.0, canonical JSON blob `8c9e671dec7065775b82943f0ff43b32fe1e0674` |
+| [Machine CI](https://github.com/hansschenker/rxjs-rag/actions/runs/52254376622/job/161592880030) | 50 retrieval checks, 554 runtime cases and TypeScript source check passed on Node 22 |
+| [Teaching commit](https://github.com/hansschenker/rxjs-rku/commit/149891af96f6c829f9b2c8457f36e6ca660cf205) | All 143 cards and catalog index reproduced deterministically from the [pinned machine snapshot](https://github.com/hansschenker/rxjs-rku/blob/149891af96f6c829f9b2c8457f36e6ca660cf205/data/source.json). Committed Git blob hashes matched the generated files. |
+| [Catalog CI](https://github.com/hansschenker/rxjs-rku/actions/runs/52254531173/job/161593383266) | 26 checks passed, 146 pages built, artifact uploaded |
+| [Pages deployment](https://github.com/hansschenker/rxjs-rku/actions/runs/52254531173/job/161593771975) | Configure Pages returned Not Found. Deployment was skipped; GitHub repository cards remain available. |
+
 [Previous session](SRC-06.md) · [Operator and source plan](operator-implementation-plan.md) · [Teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md)
 
 Hans Schenker and OpenAI ChatGPT (Astra)
