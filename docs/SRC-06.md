@@ -74,6 +74,18 @@ The two Node 24 failures also reproduce when running only the new specs.
 
 The pending cases are in [groupBy](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/groupBy-spec.ts#L1391), [repeatWhen](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/repeatWhen-spec.ts#L339) and [take](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts#L222). Two earlier Node 24 attempts were interrupted by a timing-sensitive [buffer test](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/buffer-spec.ts) using a 3 ms interval and an 8 ms timeout. The table gives the completed runs. The three export checks in [ajax](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/ajax/index-spec.ts) and [webSocket](https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/websocket/index-spec.ts) passed separately on Node 24.
 
+## Verified delivery
+
+| Evidence | Result |
+| --- | --- |
+| [Machine snapshot](https://github.com/hansschenker/rxjs-rag/commit/f1234b425ad63ad1e0b833098c95c63e11f19cda) | Registry 0.30.0, JSON blob `e70cf674bfa6cdf3b147f7a2aa483d42d023a982` |
+| [Machine CI](https://github.com/hansschenker/rxjs-rag/actions/runs/52237627269) | 47 retrieval checks, 540 RxJS cases and source type checking passed |
+| [Teaching snapshot](https://github.com/hansschenker/rxjs-rku/commit/1b6fd12ce6780539c2c52ae86bdf3be01c27c22f) | All 140 cards and the index matched regeneration from the [pinned machine data](https://github.com/hansschenker/rxjs-rku/blob/1b6fd12ce6780539c2c52ae86bdf3be01c27c22f/data/source.json) |
+| [Catalog build](https://github.com/hansschenker/rxjs-rku/actions/runs/52237740232/job/161539876934) | 24 checks passed, 143 pages built and the artifact was uploaded |
+| [Pages deployment](https://github.com/hansschenker/rxjs-rku/actions/runs/52237740232/job/161540113885) | Configure Pages returned “Not Found”. GitHub skipped deployment. All cards are available in the repository. |
+
+[Try the two displays and silent steps](https://github.com/hansschenker/rxjs-rku/blob/1b6fd12ce6780539c2c52ae86bdf3be01c27c22f/README.md#src-06--external-sources-and-legacy-emptynever-functions).
+
 [Previous session](SRC-05.md) · [Operator and source plan](operator-implementation-plan.md) · [Teaching catalog](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md)
 
 Hans Schenker and OpenAI ChatGPT (Astra)

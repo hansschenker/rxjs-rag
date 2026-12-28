@@ -2190,7 +2190,19 @@
               "failed": 2,
               "qualification": "JSON parser text and availability of a global WebSocket constructor differ. Both behaviors have explicit local checks."
             }
-          ]
+          ],
+          "canonicalCommit": "f1234b425ad63ad1e0b833098c95c63e11f19cda",
+          "canonicalBlob": "e70cf674bfa6cdf3b147f7a2aa483d42d023a982",
+          "ciRun": "https://github.com/hansschenker/rxjs-rag/actions/runs/52237627269",
+          "retrievalSuitesPassed": 47,
+          "totalRuntimeTestsPassed": 540,
+          "typecheck": "passed (source tsconfig)",
+          "catalogCommit": "https://github.com/hansschenker/rxjs-rku/commit/1b6fd12ce6780539c2c52ae86bdf3be01c27c22f",
+          "catalogCiRun": "https://github.com/hansschenker/rxjs-rku/actions/runs/52237740232",
+          "catalogBuild": "passed",
+          "catalogTestsPassed": 24,
+          "canonicalCardsChecked": 140,
+          "pagesDeployment": "Configure Pages returned “Not Found”. GitHub skipped deployment. All cards are available in the repository."
         }
       },
       {
